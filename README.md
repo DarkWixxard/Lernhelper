@@ -2,6 +2,8 @@
 
 Ein Lerngerät mit Touch-Menü auf dem **ESP32-2432S028R** („Cheap Yellow Display“).
 
+**Ausführliche Dokumentation:** [DOKUMENTATION.md](DOKUMENTATION.md)
+
 | | |
 |---|---|
 | Chip | ESP32 (WROOM-32, 4 MB Flash, kein PSRAM) |

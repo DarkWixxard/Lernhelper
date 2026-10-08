@@ -1,0 +1,479 @@
+# Lernhelper – Dokumentation
+
+Ein selbstgebautes Lerngerät mit Touch-Display für **Spanisch** und **Elektrotechnik**.
+
+**Stand:** Oktober 2026
+
+---
+
+## Inhalt
+
+1. [Überblick](#1-überblick)
+2. [Hardware](#2-hardware)
+3. [Software und Bibliotheken](#3-software-und-bibliotheken)
+4. [Einrichtung Schritt für Schritt](#4-einrichtung-schritt-für-schritt)
+5. [Aufbau des Codes](#5-aufbau-des-codes)
+6. [Wie das Programm funktioniert](#6-wie-das-programm-funktioniert)
+7. [Die Seiten](#7-die-seiten)
+8. [Neue Inhalte hinzufügen](#8-neue-inhalte-hinzufügen)
+9. [Wichtige Entscheidungen und Stolperfallen](#9-wichtige-entscheidungen-und-stolperfallen)
+10. [Fehlersuche](#10-fehlersuche)
+11. [Späterer Umstieg auf das Waveshare-Display](#11-späterer-umstieg-auf-das-waveshare-display)
+12. [Ideen für später](#12-ideen-für-später)
+13. [Verlauf](#13-verlauf)
+
+---
+
+## 1. Überblick
+
+Das Gerät startet mit einem Hauptmenü und drei Bereichen:
+
+| Bereich | Inhalt | Stand |
+|---|---|---|
+| **Spanisch** | Vokabel-Karteikarten zum Aufdecken | Beispiel mit 6 Vokabeln |
+| **Elektrotechnik** | Bauteilkarten mit Schaltzeichen, Einheit und Formel | Beispiel mit 2 Bauteilen |
+| **Einstellungen** | – | noch leer |
+
+Die Oberfläche wird mit **LVGL 9** gebaut, einer Grafikbibliothek für Mikrocontroller. Programmiert wird in **C++** mit der **Arduino IDE**.
+
+---
+
+## 2. Hardware
+
+### Aktuelles Board: ESP32-2432S028R („Cheap Yellow Display“, CYD)
+
+| Eigenschaft | Wert |
+|---|---|
+| Chip | ESP32 (WROOM-32), 4 MB Flash, **kein PSRAM** |
+| Display | 2,8 Zoll, ILI9341, über SPI angeschlossen |
+| Auflösung | 320 × 240 Pixel (im Querformat) |
+| Touch | **resistiv** (reagiert auf Druck), Controller XPT2046 |
+| Größe ganzes Board | ca. 8,6 × 5,0 cm |
+| Sichtbare Bildfläche | ca. **5,7 × 4,3 cm** (etwa eine Streichholzschachtel) |
+| Extras auf der Platine | RGB-LED, Lichtsensor, Lautsprecheranschluss, SD-Kartenslot |
+
+#### Pinbelegung
+
+Die Pins sind fest auf der Platine verdrahtet und müssen nicht angeschlossen werden. Sie stehen nur im Code.
+
+**Display (SPI-Bus „HSPI“)**
+
+| Signal | Pin |
+|---|---|
+| MOSI | 13 |
+| MISO | 12 |
+| SCLK | 14 |
+| CS | 15 |
+| DC | 2 |
+| Hintergrundbeleuchtung | 21 |
+
+**Touch (eigener SPI-Bus „VSPI“)**
+
+| Signal | Pin |
+|---|---|
+| CLK | 25 |
+| MOSI | 32 |
+| MISO | 39 |
+| CS | 33 |
+| IRQ | 36 |
+
+> **Achtung:** Es gibt eine Variante des Boards mit **zwei USB-Buchsen**. Sie hat oft einen **ST7789** statt eines ILI9341 als Display-Chip. Siehe [Fehlersuche](#10-fehlersuche).
+
+### Mögliches späteres Board: Waveshare ESP32-S3-Touch-LCD-4.3
+
+| Eigenschaft | Wert |
+|---|---|
+| Chip | ESP32-S3 mit 8 MB PSRAM |
+| Display | 4,3 Zoll, RGB-Parallel-Schnittstelle |
+| Auflösung | 800 × 480 Pixel |
+| Touch | **kapazitiv** (wie beim Handy), Controller GT911 |
+| Größe ganzes Board | **10,6 × 6,8 cm** |
+| Sichtbare Bildfläche | ca. **9,4 × 5,6 cm** (etwas größer als eine Bankkarte) |
+
+### Größenvergleich
+
+| | CYD 2,8" | Waveshare 4,3" | Waveshare 7" |
+|---|---|---|---|
+| Sichtbares Bild | 5,7 × 4,3 cm | 9,4 × 5,6 cm | ca. 15 × 9 cm |
+| Bildfläche | ca. 24 cm² | ca. 53 cm² | ca. 135 cm² |
+| Pixel | 320 × 240 | 800 × 480 | 800 × 480 bzw. 1024 × 600 |
+| Zum Vorstellen | Streichholzschachtel | Bankkarte | Smartphone quer |
+
+Das 4,3"-Bild ist also gut doppelt so groß wie das CYD und durch die vielen Pixel deutlich schärfer.
+
+> **Zoll in cm umrechnen:** Die Zollangabe ist die **Bilddiagonale**. 1 Zoll = 2,54 cm, also 2,8" = 7,1 cm und 4,3" = 10,9 cm Diagonale. Breite und Höhe ergeben sich aus dem Seitenverhältnis.
+
+---
+
+## 3. Software und Bibliotheken
+
+| Was | Wofür | Woher |
+|---|---|---|
+| Arduino IDE | Programm schreiben und hochladen | arduino.cc |
+| Boardpaket **esp32** (Espressif) | Unterstützung für ESP32-Chips | Boardverwalter |
+| **lvgl** (Version 9.x) | Grafikoberfläche: Buttons, Texte, Seiten | Bibliotheksverwalter |
+| **TFT_eSPI** (Bodmer) | Ansteuerung des Displays | Bibliotheksverwalter |
+| **XPT2046_Touchscreen** (Paul Stoffregen) | Auslesen des Touchscreens | Bibliotheksverwalter |
+
+---
+
+## 4. Einrichtung Schritt für Schritt
+
+### Schritt 1: Board einrichten
+
+1. Arduino IDE öffnen.
+2. **Werkzeuge → Board → Boardverwalter**, nach `esp32` suchen und **esp32 von Espressif** installieren.
+3. Als Board **ESP32 Dev Module** auswählen.
+
+### Schritt 2: Bibliotheken installieren
+
+**Werkzeuge → Bibliotheken verwalten**, dann nacheinander installieren:
+
+- `lvgl` (eine Version 9.x wählen)
+- `TFT_eSPI`
+- `XPT2046_Touchscreen`
+
+### Schritt 3: TFT_eSPI konfigurieren
+
+TFT_eSPI muss wissen, an welchen Pins das Display hängt. Diese Einstellungen stehen in einer Datei **im Ordner der Bibliothek**, nicht im Projekt.
+
+1. Die Datei `Lernhelper/User_Setup.h` aus diesem Projekt kopieren.
+2. Damit die Datei `Arduino/libraries/TFT_eSPI/User_Setup.h` **ersetzen**.
+
+> Nach jedem Update von TFT_eSPI muss die Datei erneut kopiert werden, weil das Update sie überschreibt.
+
+### Schritt 4: LVGL konfigurieren
+
+1. Die Datei `Arduino/libraries/lvgl/lv_conf_template.h` kopieren nach `Arduino/libraries/lv_conf.h`.
+   Sie liegt also **neben** dem Ordner `lvgl`, nicht darin.
+2. In `lv_conf.h` diese Stellen ändern:
+
+```c
+#if 1                            /* ganz oben: war "#if 0" */
+
+#define LV_COLOR_DEPTH 16        /* 16 Bit Farbe (RGB565) */
+
+#define LV_FONT_MONTSERRAT_14 1  /* Standardschrift */
+#define LV_FONT_MONTSERRAT_20 1  /* größere Schrift für Titel */
+```
+
+### Schritt 5: Hochladen
+
+1. `Lernhelper/Lernhelper.ino` öffnen. Die anderen Dateien erscheinen automatisch als Tabs.
+2. Board per USB anschließen und den richtigen Port wählen.
+3. Hochladen.
+4. **Seriellen Monitor** mit **115200 Baud** öffnen und die Startmeldungen prüfen.
+
+---
+
+## 5. Aufbau des Codes
+
+```
+Lernhelper/
+├── DOKUMENTATION.md        ← diese Datei
+├── README.md               ← Kurzanleitung
+└── Lernhelper/             ← der Arduino-Sketch
+    ├── Lernhelper.ino      ← Hardware: Display, Touch, LVGL-Start, loop()
+    ├── screens.h           ← gemeinsame Konstanten und Funktionsliste
+    ├── menu.cpp            ← Hauptmenü und Hilfsfunktionen
+    ├── spanisch.cpp        ← Seite "Spanisch"
+    ├── elektrotechnik.cpp  ← Seite "Elektrotechnik"
+    └── User_Setup.h        ← Vorlage für TFT_eSPI (wird kopiert, siehe Schritt 3)
+```
+
+### Aufgaben der Dateien
+
+| Datei | Aufgabe |
+|---|---|
+| `Lernhelper.ino` | Kennt die **Hardware**: Pins, Display-Ausgabe (`display_flush`), Touch-Abfrage (`touch_read`), Kalibrierung, `setup()` und `loop()`. |
+| `screens.h` | **Gemeinsame Werte** für alle Seiten: Bildschirmgröße (`SCREEN_W`, `SCREEN_H`), Farben und die Liste aller Seitenfunktionen. |
+| `menu.cpp` | **Hauptmenü** und Bausteine, die jede Seite nutzt: `create_page()`, `create_button()`, `show_screen()`. |
+| `spanisch.cpp` | Vokabelliste und Karteikarten-Seite. |
+| `elektrotechnik.cpp` | Bauteilliste, Zeichnen der Schaltzeichen und Bauteil-Seite. |
+
+**Grundidee:** Nur die `.ino`-Datei weiß, welches Display verbaut ist. Alle Seiten benutzen ausschließlich LVGL. Bei einem anderen Display muss deshalb nur die `.ino` angepasst werden, siehe [Kapitel 11](#11-späterer-umstieg-auf-das-waveshare-display).
+
+---
+
+## 6. Wie das Programm funktioniert
+
+### Ablauf beim Start (`setup()`)
+
+```
+Serial starten
+     ↓
+Display starten (TFT_eSPI), Querformat, Hintergrundlicht an
+     ↓
+Touch starten (eigener SPI-Bus)
+     ↓
+LVGL starten
+     ↓
+Zeitquelle für LVGL setzen (millis)
+     ↓
+Display bei LVGL anmelden (Buffer + display_flush)
+     ↓
+Touch bei LVGL anmelden (touch_read)
+     ↓
+Hauptmenü anzeigen (show_menu)
+```
+
+### Dauerschleife (`loop()`)
+
+`loop()` ruft immer wieder `lv_timer_handler()` auf. Darin erledigt LVGL alles:
+
+- Touch abfragen
+- Klicks auf Buttons erkennen und die passende Funktion aufrufen
+- geänderte Bereiche neu zeichnen
+
+### Wie ein Bild auf den Bildschirm kommt
+
+```
+LVGL zeichnet einen Streifen    →   display_flush()   →   TFT_eSPI schickt die
+in den Buffer (320 × 24 Pixel)      wird aufgerufen       Pixel per SPI ans Display
+```
+
+- Der **Buffer** ist ein Zwischenspeicher. Er ist kleiner als der Bildschirm (1/10 davon), deshalb zeichnet LVGL den Bildschirm in mehreren Streifen.
+- `lv_display_flush_ready()` am Ende von `display_flush()` sagt LVGL: „Fertig, der Buffer ist wieder frei.“
+
+### Wie ein Antippen erkannt wird
+
+```
+Finger drückt   →   XPT2046 liefert Rohwerte   →   touch_read() rechnet   →   LVGL findet den
+aufs Display        (ca. 0 bis 4095)               in Pixel um               Button an der Stelle
+```
+
+Ein resistiver Touch liefert keine Pixel, sondern Messwerte. Diese werden mit `map()` und den Kalibrierwerten (`TOUCH_X_MIN` usw.) in Bildschirmkoordinaten umgerechnet.
+
+### Wie ein Seitenwechsel funktioniert
+
+1. Ein Button wird angetippt, z. B. „SPANISCH“.
+2. LVGL ruft die zugehörige Funktion auf, z. B. `spanisch_clicked()`.
+3. Diese ruft `show_spanisch()` auf, das eine **neue Seite** baut.
+4. `show_screen()` zeigt die neue Seite an und **löscht die alte**, damit der Speicher nicht vollläuft.
+
+---
+
+## 7. Die Seiten
+
+### Hauptmenü
+
+```
++--------------------------------+
+|        MEIN LERNGERAET         |
+|  +-----------+ +-----------+   |
+|  | SPANISCH  | | ELEKTRO-  |   |
+|  |           | | TECHNIK   |   |
+|  +-----------+ +-----------+   |
+|      +------------------+      |
+|      |  EINSTELLUNGEN   |      |
+|      +------------------+      |
++--------------------------------+
+```
+
+„Einstellungen“ schreibt zurzeit nur eine Meldung in den seriellen Monitor.
+
+### Spanisch: Vokabelkarten
+
+```
++--------------------------------+
+| <          SPANISCH            |
+|  +--------------------------+  |
+|  |         el perro         |  |
+|  |   Tippen zum Aufdecken   |  |
+|  +--------------------------+  |
+| 3 / 6               [Weiter >] |
++--------------------------------+
+```
+
+- **Karte antippen:** zeigt die deutsche Übersetzung (gelb).
+- **Weiter:** nächste Karte, die Übersetzung ist wieder verdeckt.
+- Nach der letzten Karte geht es von vorne los.
+- Die aktuelle Karte bleibt erhalten, auch wenn man zwischendurch ins Menü geht.
+
+### Elektrotechnik: Bauteilkarten
+
+```
++--------------------------------+
+| <       ELEKTROTECHNIK         |
+|  Widerstand         ──[▭]──    |
+|  Formelzeichen: R              |
+|  Einheit: Ohm                  |
+|  Begrenzt den Strom ...        |
+|  U = R * I                     |
+| 1 / 2               [Weiter >] |
++--------------------------------+
+```
+
+- Das Schaltzeichen (nach DIN EN 60617) wird mit Linien gezeichnet, nicht als Bild geladen.
+- Vorhandene Bauteile: **Widerstand**, **Kondensator**.
+
+---
+
+## 8. Neue Inhalte hinzufügen
+
+### Neue Vokabel
+
+In `spanisch.cpp` eine Zeile in `VOKABELN[]` ergänzen:
+
+```cpp
+static const Vokabel VOKABELN[] =
+{
+    { "hola",     "hallo"      },
+    // ...
+    { "el agua",  "das Wasser" },   // ← neu
+};
+```
+
+Die Anzahl wird automatisch berechnet.
+
+### Neues Bauteil mit vorhandenem Schaltzeichen
+
+In `elektrotechnik.cpp` einen Eintrag in `BAUTEILE[]` ergänzen:
+
+```cpp
+{
+    "Lastwiderstand",       // Name
+    Symbol::Widerstand,     // Schaltzeichen
+    "R",                    // Formelzeichen
+    "Ohm",                  // Einheit
+    "Wandelt Energie in Waerme um.",   // Erklärung
+    "P = U * I"             // Formel
+},
+```
+
+### Neues Bauteil mit neuem Schaltzeichen
+
+Beispiel Diode:
+
+1. In `enum class Symbol` einen neuen Wert eintragen: `Diode`.
+2. Die Punkte der Linien als `static const lv_point_precise_t` anlegen. Die Zeichenfläche ist 120 × 60 Pixel groß, die Leitung liegt bei y = 30.
+3. In `draw_symbol()` einen neuen `case Symbol::Diode:` mit den `add_line()`-Aufrufen ergänzen.
+4. Das Bauteil in `BAUTEILE[]` eintragen.
+
+### Neue Seite
+
+1. Neue Datei anlegen, z. B. `mathe.cpp`, mit einer Funktion `void show_mathe()`. Als Vorlage eignet sich `spanisch.cpp`.
+2. Die Funktion in `screens.h` eintragen.
+3. In `menu.cpp` einen Button mit Callback ergänzen, der `show_mathe()` aufruft.
+
+---
+
+## 9. Wichtige Entscheidungen und Stolperfallen
+
+### Keine Umlaute, Akzente und Sonderzeichen
+
+Die in LVGL eingebauten Schriften (Montserrat) enthalten nur die Grundbuchstaben A–Z. Folgende Zeichen fehlen und erscheinen als Kästchen:
+
+- deutsch: **ä ö ü ß**
+- spanisch: **ñ á é í ó ú ¿ ¡**
+- Elektrotechnik: **Ω µ ·**
+
+Deshalb steht im Code vorerst „GERAET“, „Ohm“ und `*` statt `·`.
+**Lösung für später:** Mit dem [LVGL Font Converter](https://lvgl.io/tools/fontconverter) eine eigene Schrift erzeugen, die diese Zeichen enthält.
+
+### LVGL braucht eine Zeitquelle
+
+```cpp
+lv_tick_set_cb([]() -> uint32_t { return millis(); });
+```
+
+Ohne diese Zeile weiß LVGL nicht, wie viel Zeit vergeht. Dann funktionieren Touch, Timer und Neuzeichnen nicht, und der Bildschirm bleibt oft leer. Diese Zeile fehlte in der allerersten Version des Codes.
+
+### Der Buffer ist ein Byte-Array
+
+In LVGL 9 ist `lv_color_t` immer 3 Byte groß, auch wenn das Display nur 2 Byte pro Pixel nutzt. Deshalb wird der Buffer als `uint8_t`-Array mit **2 Byte pro Pixel** angelegt und nicht als `lv_color_t`-Array.
+
+### Bytes tauschen beim Senden
+
+LVGL speichert Farben im Little-Endian-Format, der ILI9341 erwartet Big-Endian. Deshalb steht in `display_flush()`:
+
+```cpp
+tft.pushColors((uint16_t *)px_map, w * h, true);   // true = Bytes tauschen
+```
+
+Falls die Farben „verrauscht“ oder falsch aussehen, ist das die erste Stelle zum Prüfen.
+
+### Alte Seiten werden verzögert gelöscht
+
+`show_screen()` löscht die alte Seite mit `lv_obj_delete_async()` statt sofort. Der Grund: Der Seitenwechsel passiert innerhalb des Klick-Callbacks eines Buttons, der **auf der alten Seite** liegt. Sofortiges Löschen würde den Button entfernen, während LVGL ihn noch verarbeitet.
+
+### Schaltzeichen-Punkte müssen `static` sein
+
+`lv_line_set_points()` speichert nur einen Zeiger auf die Punkte, keine Kopie. Deshalb müssen die Punkt-Arrays dauerhaft im Speicher bleiben, also `static`.
+
+### Jeder Button hat seine eigene Funktion
+
+Jeder Button bekommt beim Erstellen seine eigene Callback-Funktion mitgegeben, z. B. `spanisch_clicked` oder `next_clicked`. So bleibt jede Funktion kurz und eindeutig.
+
+---
+
+## 10. Fehlersuche
+
+| Problem | Mögliche Ursache und Lösung |
+|---|---|
+| Bildschirm bleibt **weiß oder schwarz** | `User_Setup.h` nicht in den TFT_eSPI-Ordner kopiert. Beim Board mit **zwei USB-Buchsen** in `User_Setup.h` `ST7789_DRIVER` statt `ILI9341_2_DRIVER` aktivieren. |
+| **Farben invertiert** (Schwarz wird weiß) | In `User_Setup.h` `#define TFT_INVERSION_ON` aktivieren. |
+| **Rot und Blau vertauscht** | In `User_Setup.h` `#define TFT_RGB_ORDER TFT_BGR` aktivieren. |
+| **Touch trifft daneben** | Kalibrieren: In `Lernhelper.ino` `TOUCH_DEBUG = true` setzen, die vier Ecken antippen, die Rohwerte im seriellen Monitor ablesen und als `TOUCH_X_MIN/MAX` und `TOUCH_Y_MIN/MAX` eintragen. |
+| **Touch gespiegelt** (links ↔ rechts oder oben ↔ unten) | MIN- und MAX-Wert der betroffenen Achse vertauschen. |
+| **Touch reagiert gar nicht** | Fester drücken, der Touch ist resistiv. Mit `TOUCH_DEBUG = true` prüfen, ob überhaupt Werte kommen. |
+| **Absturz direkt beim Start** (Neustart-Schleife) | TFT_eSPI hat mit manchen Versionen des esp32-Boardpakets 3.x Probleme. Version **2.0.17** installieren. |
+| `lv_font_montserrat_20` **nicht gefunden** | In `lv_conf.h` `LV_FONT_MONTSERRAT_20` auf `1` setzen. |
+| `lv_conf.h` **nicht gefunden** | Die Datei muss in `Arduino/libraries/` liegen, **neben** dem Ordner `lvgl`. Oben in der Datei muss `#if 1` stehen. |
+| **Kästchen statt Buchstaben** | Umlaut oder Sonderzeichen verwendet, siehe [Kapitel 9](#keine-umlaute-akzente-und-sonderzeichen). |
+
+---
+
+## 11. Späterer Umstieg auf das Waveshare-Display
+
+Wenn das CYD nicht gefällt, ist der Umstieg auf das Waveshare ESP32-S3-Touch-LCD-4.3 vorbereitet.
+
+### Was gleich bleibt
+
+- alle Seiten: `menu.cpp`, `spanisch.cpp`, `elektrotechnik.cpp`
+- LVGL-Start, Tick und `loop()`
+
+### Was angepasst werden muss
+
+| Was | Änderung |
+|---|---|
+| Bibliotheken | **ESP32_Display_Panel** von Waveshare/Espressif statt TFT_eSPI und XPT2046_Touchscreen |
+| `Lernhelper.ino` | `display_flush()`, `touch_read()` und die Initialisierung im `setup()` neu. Am besten das Beispiel `lvgl_v9_port` der Bibliothek als Vorlage nehmen, passend zur installierten Version. |
+| `screens.h` | `SCREEN_W = 800`, `SCREEN_H = 480` |
+| Layout | Positionen und Größen der Buttons an die größere Fläche anpassen, größere Schriften verwenden |
+| Touch-Kalibrierung | entfällt, der kapazitive Touch liefert direkt Pixel |
+| Board in der Arduino IDE | **ESP32S3 Dev Module**, PSRAM auf **OPI PSRAM** stellen |
+
+### Hinweis aus der ersten Code-Version
+
+Die allererste Version des Codes war für das Waveshare-Board geschrieben. Darin waren einige Funktionen der Display-Bibliothek geraten, z. B. `getTouchPoint()`. Diese gibt es in der echten Bibliothek nicht. Beim Umstieg deshalb die **Beispiele der installierten Bibliotheksversion** als Vorlage verwenden, nicht den alten Code.
+
+### Mögliches Flackern
+
+Beim 4,3"-Waveshare liegt der Bildspeicher im PSRAM. Wenn das Bild flackert oder verrutscht, helfen die „Bounce Buffer“-Einstellungen aus den Waveshare-Beispielen.
+
+---
+
+## 12. Ideen für später
+
+- [ ] Eigene Schrift mit Umlauten und spanischen Zeichen (ä ö ü ß ñ á ¿ Ω)
+- [ ] Mehr Vokabeln, sortiert nach Themen (Tiere, Essen, Farben …)
+- [ ] Mehr Bauteile: Diode, LED, Spule, Transistor, Spannungsquelle
+- [ ] Quiz-Modus: Bauteil oder Vokabel erkennen, mit mehreren Antworten zur Auswahl
+- [ ] Lernfortschritt merken („gewusst“ / „nicht gewusst“), z. B. im Flash-Speicher (`Preferences`)
+- [ ] Vokabeln von der **SD-Karte** laden statt im Code
+- [ ] Einstellungsseite: Helligkeit, Touch-Kalibrierung per Antippen
+- [ ] RGB-LED als Feedback: grün für richtig, rot für falsch
+
+---
+
+## 13. Verlauf
+
+| Schritt | Was passiert ist |
+|---|---|
+| 1 | Erste Code-Version für das Waveshare 4,3" geprüft. Gefunden: fehlende LVGL-Zeitquelle, falscher Buffer-Typ, geratene Touch-Funktion, alle Buttons mit gleicher Reaktion. |
+| 2 | Board gewechselt auf das **ESP32-2432S028R** (CYD). Code auf TFT_eSPI und XPT2046 umgestellt, Layout auf 320 × 240 angepasst, `User_Setup.h` und Einrichtungsanleitung erstellt. |
+| 3 | Code in mehrere Dateien aufgeteilt. Beispielseiten für **Spanisch** (Vokabelkarten) und **Elektrotechnik** (Bauteilkarten mit Schaltzeichen) hinzugefügt. Gegen die LVGL-9.2-Header ohne Fehler und Warnungen kompiliert. |
+| 4 | Größenvergleich der Displays in cm ergänzt, diese Dokumentation erstellt. |
+
+**Noch offen:** Der Code ist noch nicht auf dem echten Board getestet. Display- und Touch-Bibliotheken konnten nur mit Platzhaltern geprüft werden.
