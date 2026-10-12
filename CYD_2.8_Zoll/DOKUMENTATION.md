@@ -1,6 +1,9 @@
-# Lernhelper – Dokumentation
+# Lernhelper – Dokumentation: CYD 2,8"
 
 Ein selbstgebautes Lerngerät mit Touch-Display für **Spanisch** und **Elektrotechnik**.
+
+> Diese Dokumentation gilt für das **ESP32-2432S028R („Cheap Yellow Display“, 2,8")**.
+> Für das Waveshare 4,3" gibt es eine eigene: [../Waveshare_4.3_Zoll/DOKUMENTATION.md](../Waveshare_4.3_Zoll/DOKUMENTATION.md)
 
 **Stand:** Oktober 2026
 
@@ -79,7 +82,7 @@ Die Pins sind fest auf der Platine verdrahtet und müssen nicht angeschlossen we
 
 > **Achtung:** Es gibt eine Variante des Boards mit **zwei USB-Buchsen**. Sie hat oft einen **ST7789** statt eines ILI9341 als Display-Chip. Siehe [Fehlersuche](#10-fehlersuche).
 
-### Mögliches späteres Board: Waveshare ESP32-S3-Touch-LCD-4.3
+### Zum Vergleich: Waveshare ESP32-S3-Touch-LCD-4.3
 
 | Eigenschaft | Wert |
 |---|---|
@@ -137,7 +140,7 @@ Das 4,3"-Bild ist also gut doppelt so groß wie das CYD und durch die vielen Pix
 
 TFT_eSPI muss wissen, an welchen Pins das Display hängt. Diese Einstellungen stehen in einer Datei **im Ordner der Bibliothek**, nicht im Projekt.
 
-1. Die Datei `Lernhelper/User_Setup.h` aus diesem Projekt kopieren.
+1. Die Datei `Lernhelper_CYD/User_Setup.h` aus diesem Projekt kopieren.
 2. Damit die Datei `Arduino/libraries/TFT_eSPI/User_Setup.h` **ersetzen**.
 
 > Nach jedem Update von TFT_eSPI muss die Datei erneut kopiert werden, weil das Update sie überschreibt.
@@ -155,11 +158,15 @@ TFT_eSPI muss wissen, an welchen Pins das Display hängt. Diese Einstellungen st
 
 #define LV_FONT_MONTSERRAT_14 1  /* Standardschrift */
 #define LV_FONT_MONTSERRAT_20 1  /* größere Schrift für Titel */
+#define LV_FONT_MONTSERRAT_28 1  /* nur fürs Waveshare-Projekt nötig */
+#define LV_FONT_MONTSERRAT_40 1  /* nur fürs Waveshare-Projekt nötig */
 ```
+
+> Die `lv_conf.h` gilt für **alle** Projekte auf dem Rechner. Mit den Schriften 28 und 40 funktioniert sie für beide Boards, das CYD-Projekt nutzt sie nur nicht.
 
 ### Schritt 5: Hochladen
 
-1. `Lernhelper/Lernhelper.ino` öffnen. Die anderen Dateien erscheinen automatisch als Tabs.
+1. `Lernhelper_CYD/Lernhelper_CYD.ino` öffnen. Die anderen Dateien erscheinen automatisch als Tabs.
 2. Board per USB anschließen und den richtigen Port wählen.
 3. Hochladen.
 4. **Seriellen Monitor** mit **115200 Baud** öffnen und die Startmeldungen prüfen.
@@ -169,11 +176,11 @@ TFT_eSPI muss wissen, an welchen Pins das Display hängt. Diese Einstellungen st
 ## 5. Aufbau des Codes
 
 ```
-Lernhelper/
-├── DOKUMENTATION.md        ← diese Datei
-├── README.md               ← Kurzanleitung
-└── Lernhelper/             ← der Arduino-Sketch
-    ├── Lernhelper.ino      ← Hardware: Display, Touch, LVGL-Start, loop()
+CYD_2.8_Zoll/
+├── DOKUMENTATION.md          ← diese Datei
+├── bilder/                   ← Screenshots der Seiten
+└── Lernhelper_CYD/           ← der Arduino-Sketch
+    ├── Lernhelper_CYD.ino    ← Hardware: Display, Touch, LVGL-Start, loop()
     ├── screens.h           ← gemeinsame Konstanten und Funktionsliste
     ├── menu.cpp            ← Hauptmenü und Hilfsfunktionen
     ├── spanisch.cpp        ← Seite "Spanisch"
@@ -185,13 +192,13 @@ Lernhelper/
 
 | Datei | Aufgabe |
 |---|---|
-| `Lernhelper.ino` | Kennt die **Hardware**: Pins, Display-Ausgabe (`display_flush`), Touch-Abfrage (`touch_read`), Kalibrierung, `setup()` und `loop()`. |
+| `Lernhelper_CYD.ino` | Kennt die **Hardware**: Pins, Display-Ausgabe (`display_flush`), Touch-Abfrage (`touch_read`), Kalibrierung, `setup()` und `loop()`. |
 | `screens.h` | **Gemeinsame Werte** für alle Seiten: Bildschirmgröße (`SCREEN_W`, `SCREEN_H`), Farben und die Liste aller Seitenfunktionen. |
 | `menu.cpp` | **Hauptmenü** und Bausteine, die jede Seite nutzt: `create_page()`, `create_button()`, `show_screen()`. |
 | `spanisch.cpp` | Vokabelliste und Karteikarten-Seite. |
 | `elektrotechnik.cpp` | Bauteilliste, Zeichnen der Schaltzeichen und Bauteil-Seite. |
 
-**Grundidee:** Nur die `.ino`-Datei weiß, welches Display verbaut ist. Alle Seiten benutzen ausschließlich LVGL. Bei einem anderen Display muss deshalb nur die `.ino` angepasst werden, siehe [Kapitel 11](#11-späterer-umstieg-auf-das-waveshare-display).
+**Grundidee:** Nur die `.ino`-Datei weiß, welches Display verbaut ist. Alle Seiten benutzen ausschließlich LVGL. Deshalb sehen die Seiten im Waveshare-Projekt fast genauso aus, nur Größen und Schriften sind angepasst.
 
 ---
 
@@ -255,7 +262,11 @@ Ein resistiver Touch liefert keine Pixel, sondern Messwerte. Diese werden mit `m
 
 ## 7. Die Seiten
 
+Die Bilder wurden auf dem PC mit genau diesem Code und LVGL 9.2 gerendert. Auf dem echten Display sehen sie gleich aus, nur kleiner.
+
 ### Hauptmenü
+
+![Hauptmenü](bilder/1_menu.png)
 
 ```
 +--------------------------------+
@@ -274,6 +285,8 @@ Ein resistiver Touch liefert keine Pixel, sondern Messwerte. Diese werden mit `m
 
 ### Spanisch: Vokabelkarten
 
+![Spanisch](bilder/2_spanisch.png) ![Spanisch aufgedeckt](bilder/3_spanisch_aufgedeckt.png)
+
 ```
 +--------------------------------+
 | <          SPANISCH            |
@@ -291,6 +304,8 @@ Ein resistiver Touch liefert keine Pixel, sondern Messwerte. Diese werden mit `m
 - Die aktuelle Karte bleibt erhalten, auch wenn man zwischendurch ins Menü geht.
 
 ### Elektrotechnik: Bauteilkarten
+
+![Widerstand](bilder/5_elektro_widerstand.png) ![Kondensator](bilder/6_elektro_kondensator.png)
 
 ```
 +--------------------------------+
@@ -414,7 +429,7 @@ Jeder Button bekommt beim Erstellen seine eigene Callback-Funktion mitgegeben, z
 | Bildschirm bleibt **weiß oder schwarz** | `User_Setup.h` nicht in den TFT_eSPI-Ordner kopiert. Beim Board mit **zwei USB-Buchsen** in `User_Setup.h` `ST7789_DRIVER` statt `ILI9341_2_DRIVER` aktivieren. |
 | **Farben invertiert** (Schwarz wird weiß) | In `User_Setup.h` `#define TFT_INVERSION_ON` aktivieren. |
 | **Rot und Blau vertauscht** | In `User_Setup.h` `#define TFT_RGB_ORDER TFT_BGR` aktivieren. |
-| **Touch trifft daneben** | Kalibrieren: In `Lernhelper.ino` `TOUCH_DEBUG = true` setzen, die vier Ecken antippen, die Rohwerte im seriellen Monitor ablesen und als `TOUCH_X_MIN/MAX` und `TOUCH_Y_MIN/MAX` eintragen. |
+| **Touch trifft daneben** | Kalibrieren: In `Lernhelper_CYD.ino` `TOUCH_DEBUG = true` setzen, die vier Ecken antippen, die Rohwerte im seriellen Monitor ablesen und als `TOUCH_X_MIN/MAX` und `TOUCH_Y_MIN/MAX` eintragen. |
 | **Touch gespiegelt** (links ↔ rechts oder oben ↔ unten) | MIN- und MAX-Wert der betroffenen Achse vertauschen. |
 | **Touch reagiert gar nicht** | Fester drücken, der Touch ist resistiv. Mit `TOUCH_DEBUG = true` prüfen, ob überhaupt Werte kommen. |
 | **Absturz direkt beim Start** (Neustart-Schleife) | TFT_eSPI hat mit manchen Versionen des esp32-Boardpakets 3.x Probleme. Version **2.0.17** installieren. |
@@ -426,31 +441,22 @@ Jeder Button bekommt beim Erstellen seine eigene Callback-Funktion mitgegeben, z
 
 ## 11. Späterer Umstieg auf das Waveshare-Display
 
-Wenn das CYD nicht gefällt, ist der Umstieg auf das Waveshare ESP32-S3-Touch-LCD-4.3 vorbereitet.
+Für das Waveshare ESP32-S3-Touch-LCD-4.3 gibt es ein **fertiges eigenes Projekt** im Ordner [`../Waveshare_4.3_Zoll/`](../Waveshare_4.3_Zoll/), mit eigener Dokumentation.
 
-### Was gleich bleibt
+Was sich gegenüber dem CYD unterscheidet:
 
-- alle Seiten: `menu.cpp`, `spanisch.cpp`, `elektrotechnik.cpp`
-- LVGL-Start, Tick und `loop()`
-
-### Was angepasst werden muss
-
-| Was | Änderung |
-|---|---|
-| Bibliotheken | **ESP32_Display_Panel** von Waveshare/Espressif statt TFT_eSPI und XPT2046_Touchscreen |
-| `Lernhelper.ino` | `display_flush()`, `touch_read()` und die Initialisierung im `setup()` neu. Am besten das Beispiel `lvgl_v9_port` der Bibliothek als Vorlage nehmen, passend zur installierten Version. |
-| `screens.h` | `SCREEN_W = 800`, `SCREEN_H = 480` |
-| Layout | Positionen und Größen der Buttons an die größere Fläche anpassen, größere Schriften verwenden |
-| Touch-Kalibrierung | entfällt, der kapazitive Touch liefert direkt Pixel |
-| Board in der Arduino IDE | **ESP32S3 Dev Module**, PSRAM auf **OPI PSRAM** stellen |
+| | CYD (dieser Ordner) | Waveshare |
+|---|---|---|
+| Display-Bibliothek | TFT_eSPI + XPT2046_Touchscreen | ESP32_Display_Panel |
+| Pins einstellen | `User_Setup.h` in den Bibliotheksordner kopieren | Board-Auswahl in `esp_panel_board_supported_conf.h`, liegt im Sketch-Ordner |
+| Touch-Kalibrierung | nötig | entfällt |
+| Bytes tauschen in `display_flush()` | ja | nein |
+| Seiten (`menu.cpp` usw.) | 320 × 240 | gleicher Aufbau, für 800 × 480 vergrößert |
+| LVGL und `lv_conf.h` | dieselben | dieselben |
 
 ### Hinweis aus der ersten Code-Version
 
-Die allererste Version des Codes war für das Waveshare-Board geschrieben. Darin waren einige Funktionen der Display-Bibliothek geraten, z. B. `getTouchPoint()`. Diese gibt es in der echten Bibliothek nicht. Beim Umstieg deshalb die **Beispiele der installierten Bibliotheksversion** als Vorlage verwenden, nicht den alten Code.
-
-### Mögliches Flackern
-
-Beim 4,3"-Waveshare liegt der Bildspeicher im PSRAM. Wenn das Bild flackert oder verrutscht, helfen die „Bounce Buffer“-Einstellungen aus den Waveshare-Beispielen.
+Die allererste Version des Codes war für das Waveshare-Board geschrieben. Darin waren einige Funktionen der Display-Bibliothek geraten, z. B. `getTouchPoint()`. Diese gibt es in der echten Bibliothek nicht. Das neue Waveshare-Projekt verwendet die echten Funktionen der Bibliothek.
 
 ---
 
@@ -475,5 +481,6 @@ Beim 4,3"-Waveshare liegt der Bildspeicher im PSRAM. Wenn das Bild flackert oder
 | 2 | Board gewechselt auf das **ESP32-2432S028R** (CYD). Code auf TFT_eSPI und XPT2046 umgestellt, Layout auf 320 × 240 angepasst, `User_Setup.h` und Einrichtungsanleitung erstellt. |
 | 3 | Code in mehrere Dateien aufgeteilt. Beispielseiten für **Spanisch** (Vokabelkarten) und **Elektrotechnik** (Bauteilkarten mit Schaltzeichen) hinzugefügt. Gegen die LVGL-9.2-Header ohne Fehler und Warnungen kompiliert. |
 | 4 | Größenvergleich der Displays in cm ergänzt, diese Dokumentation erstellt. |
+| 5 | Projekt in den Ordner `CYD_2.8_Zoll/` verschoben, Sketch in `Lernhelper_CYD` umbenannt. Eigenes Projekt für das **Waveshare 4,3"** im Ordner `Waveshare_4.3_Zoll/` angelegt. Alle Seiten auf dem PC mit LVGL gerendert und die Screenshots geprüft (siehe [7. Die Seiten](#7-die-seiten)). |
 
-**Noch offen:** Der Code ist noch nicht auf dem echten Board getestet. Display- und Touch-Bibliotheken konnten nur mit Platzhaltern geprüft werden.
+**Noch offen:** Der Code ist noch nicht auf dem echten Board getestet. Die Oberfläche läuft in der PC-Simulation. Display- und Touch-Ansteuerung konnten aber nur mit Platzhaltern geprüft werden.

@@ -1,61 +1,49 @@
 # Lernhelper
 
-Ein Lerngerät mit Touch-Menü auf dem **ESP32-2432S028R** („Cheap Yellow Display“).
+Ein selbstgebautes Lerngerät mit Touch-Display für **Spanisch** und **Elektrotechnik**, gebaut mit ESP32, LVGL 9 und der Arduino IDE.
 
-**Ausführliche Dokumentation:** [DOKUMENTATION.md](DOKUMENTATION.md)
+Das Projekt gibt es für **zwei verschiedene Displays**. Jedes hat seinen eigenen Ordner mit eigenem Code und eigener Dokumentation:
 
-| | |
+| Ordner | Board | Bildfläche | Dokumentation |
+|---|---|---|---|
+| [`CYD_2.8_Zoll/`](CYD_2.8_Zoll/) | ESP32-2432S028R („Cheap Yellow Display“), 2,8" | 5,7 × 4,3 cm, 320 × 240 Pixel | [DOKUMENTATION.md](CYD_2.8_Zoll/DOKUMENTATION.md) |
+| [`Waveshare_4.3_Zoll/`](Waveshare_4.3_Zoll/) | Waveshare ESP32-S3-Touch-LCD-4.3, 4,3" | 9,4 × 5,6 cm, 800 × 480 Pixel | [DOKUMENTATION.md](Waveshare_4.3_Zoll/DOKUMENTATION.md) |
+
+> **Wichtig:** Nur den Ordner des Boards öffnen, das du wirklich angeschlossen hast. Der Code des einen Boards läuft nicht auf dem anderen.
+
+## Welche Datei öffne ich?
+
+| Board | In der Arduino IDE öffnen |
 |---|---|
-| Chip | ESP32 (WROOM-32, 4 MB Flash, kein PSRAM) |
-| Display | 2,8", 320 × 240, ILI9341 über SPI |
-| Touch | resistiv, XPT2046 |
-| GUI | LVGL 9 |
+| CYD 2,8" | `CYD_2.8_Zoll/Lernhelper_CYD/Lernhelper_CYD.ino` |
+| Waveshare 4,3" | `Waveshare_4.3_Zoll/Lernhelper_Waveshare/Lernhelper_Waveshare.ino` |
 
-## Einrichtung (Arduino IDE)
+## Was beide Projekte gemeinsam haben
 
-### 1. Board
+- **LVGL 9.x**: Beide nutzen dieselbe LVGL-Installation.
+- **`lv_conf.h`**: eine Datei für beide, in `Arduino/libraries/lv_conf.h`. Darin müssen aktiviert sein:
 
-- Boardverwalter: **esp32** von Espressif installieren
-- Board: **ESP32 Dev Module**
+  ```c
+  #if 1                            /* ganz oben: war "#if 0" */
+  #define LV_COLOR_DEPTH 16
+  #define LV_FONT_MONTSERRAT_14 1
+  #define LV_FONT_MONTSERRAT_20 1
+  #define LV_FONT_MONTSERRAT_28 1
+  #define LV_FONT_MONTSERRAT_40 1
+  ```
 
-### 2. Bibliotheken
+- **Seiten:** Hauptmenü, Spanisch (Vokabelkarten), Elektrotechnik (Bauteilkarten mit Schaltzeichen). Sie sind in beiden Projekten gleich aufgebaut und nur in der Größe angepasst.
 
-Über den Bibliotheksverwalter installieren:
+## Vorschau
 
-- **lvgl** (Version 9.x)
-- **TFT_eSPI** (Bodmer)
-- **XPT2046_Touchscreen** (Paul Stoffregen)
-
-### 3. TFT_eSPI konfigurieren
-
-`Lernhelper/User_Setup.h` aus diesem Repo nach
-`Arduino/libraries/TFT_eSPI/User_Setup.h` kopieren und die vorhandene Datei ersetzen.
-
-### 4. LVGL konfigurieren
-
-1. `Arduino/libraries/lvgl/lv_conf_template.h` nach `Arduino/libraries/lv_conf.h` kopieren.
-   Die Datei liegt also **neben** dem Ordner `lvgl`, nicht darin.
-2. In `lv_conf.h` ändern:
-
-```c
-#if 1                          /* ganz oben: war "#if 0" */
-
-#define LV_COLOR_DEPTH 16
-
-#define LV_FONT_MONTSERRAT_14 1
-#define LV_FONT_MONTSERRAT_20 1  /* für den Titel */
-```
-
-### 5. Hochladen
-
-`Lernhelper/Lernhelper.ino` öffnen und hochladen. Der serielle Monitor läuft mit 115200 Baud.
-
-## Fehlersuche
-
-| Problem | Lösung |
+| CYD 2,8" | Waveshare 4,3" |
 |---|---|
-| Bildschirm bleibt weiß oder schwarz | `User_Setup.h` wirklich in den TFT_eSPI-Ordner kopiert? Beim Board mit zwei USB-Buchsen `ST7789_DRIVER` statt `ILI9341_2_DRIVER` verwenden. |
-| Farben invertiert oder Rot/Blau vertauscht | In `User_Setup.h` `TFT_INVERSION_ON` bzw. `TFT_RGB_ORDER TFT_BGR` aktivieren. |
-| Touch trifft daneben oder ist gespiegelt | In `Lernhelper.ino` `TOUCH_DEBUG = true` setzen, Ecken antippen und die Rohwerte ablesen. Damit `TOUCH_X_MIN/MAX` und `TOUCH_Y_MIN/MAX` anpassen. Ist eine Achse gespiegelt, MIN und MAX dieser Achse vertauschen. |
-| Absturz direkt beim Start | Mit dem esp32-Boardpaket 2.0.17 statt 3.x probieren. TFT_eSPI hat mit manchen 3.x-Versionen Probleme. |
-| `lv_font_montserrat_20` nicht gefunden | `LV_FONT_MONTSERRAT_20` in `lv_conf.h` auf `1` setzen. |
+| ![CYD Menü](CYD_2.8_Zoll/bilder/1_menu.png) | ![Waveshare Menü](Waveshare_4.3_Zoll/bilder/1_menu.png) |
+| ![CYD Spanisch](CYD_2.8_Zoll/bilder/3_spanisch_aufgedeckt.png) | ![Waveshare Spanisch](Waveshare_4.3_Zoll/bilder/3_spanisch_aufgedeckt.png) |
+| ![CYD Elektrotechnik](CYD_2.8_Zoll/bilder/5_elektro_widerstand.png) | ![Waveshare Elektrotechnik](Waveshare_4.3_Zoll/bilder/5_elektro_widerstand.png) |
+
+Die Bilder wurden auf dem PC mit dem echten Code und LVGL 9.2 gerendert. In Wirklichkeit ist das Waveshare-Bild gut doppelt so groß wie das CYD-Bild.
+
+## Stand
+
+Beide Projekte kompilieren ohne Fehler und laufen in der PC-Simulation. Auf echter Hardware sind sie **noch nicht getestet**.
