@@ -33,7 +33,7 @@ Das Gerät startet mit einem Hauptmenü und drei Bereichen:
 
 | Bereich | Inhalt | Stand |
 |---|---|---|
-| **Spanisch** | Vokabel-Karteikarten zum Aufdecken | 310 Vokabeln in 17 Themen |
+| **Spanisch** | Untermenü: Vokabeln, Sätze, Grammatik | 310 Vokabeln, 44 Sätze, 17 Grammatik-Themen |
 | **Elektrotechnik** | Bauteilkarten mit Schaltzeichen, Einheit, Formel und Erklärung | 14 Bauteile |
 | **Einstellungen** | – | noch leer |
 
@@ -179,8 +179,10 @@ CYD_2.8_Zoll/
     ├── Lernhelper_CYD.ino    ← Hardware: Display, Touch, LVGL-Start, loop()
     ├── screens.h           ← gemeinsame Konstanten und Funktionsliste
     ├── menu.cpp            ← Hauptmenü und Hilfsfunktionen
-    ├── spanisch.cpp        ← Seite "Spanisch"
+    ├── spanisch.cpp        ← Spanisch: Untermenü, Vokabeln, Sätze, Grammatik
     ├── elektrotechnik.cpp  ← Seite "Elektrotechnik"
+    ├── lernfont_14.c       ← eigene Schrift 14 px mit ä ö ü ß á é ñ ¿ ¡ Ω
+    ├── lernfont_20.c       ← dieselbe Schrift in 20 px
     └── User_Setup.h        ← Vorlage für TFT_eSPI (wird kopiert, siehe Schritt 3)
 ```
 
@@ -191,7 +193,8 @@ CYD_2.8_Zoll/
 | `Lernhelper_CYD.ino` | Kennt die **Hardware**: Pins, Display-Ausgabe (`display_flush`), Touch-Abfrage (`touch_read`), Kalibrierung, `setup()` und `loop()`. |
 | `screens.h` | **Gemeinsame Werte** für alle Seiten: Bildschirmgröße (`SCREEN_W`, `SCREEN_H`), Farben und die Liste aller Seitenfunktionen. |
 | `menu.cpp` | **Hauptmenü** und Bausteine, die jede Seite nutzt: `create_page()`, `create_button()`, `show_screen()`. |
-| `spanisch.cpp` | Vokabelliste und Karteikarten-Seite. |
+| `spanisch.cpp` | Untermenü, Listen für Vokabeln, Sätze und Grammatik, Karteikarten- und Grammatik-Seite. |
+| `lernfont_14.c`, `lernfont_20.c` | Eigene Schriften. Sie werden automatisch mitkompiliert, man muss nichts installieren. |
 | `elektrotechnik.cpp` | Bauteilliste, Zeichnen der Schaltzeichen und Bauteil-Seite. |
 
 **Grundidee:** Nur die `.ino`-Datei weiß, welches Display verbaut ist. Alle Seiten benutzen ausschließlich LVGL. Deshalb sehen die Seiten im Waveshare-Projekt fast genauso aus, nur Größen und Schriften sind angepasst.
@@ -266,7 +269,7 @@ Die Bilder wurden auf dem PC mit genau diesem Code und LVGL 9.2 gerendert. Auf d
 
 ```
 +--------------------------------+
-|        MEIN LERNGERAET         |
+|        MEIN LERNGERÄT          |
 |  +-----------+ +-----------+   |
 |  | SPANISCH  | | ELEKTRO-  |   |
 |  |           | | TECHNIK   |   |
@@ -279,26 +282,59 @@ Die Bilder wurden auf dem PC mit genau diesem Code und LVGL 9.2 gerendert. Auf d
 
 „Einstellungen“ schreibt zurzeit nur eine Meldung in den seriellen Monitor.
 
-### Spanisch: Vokabelkarten
+### Spanisch: Untermenü
 
-![Spanisch](bilder/2_spanisch.png) ![Spanisch aufgedeckt](bilder/3_spanisch_aufgedeckt.png)
+![Spanisch-Menü](bilder/2_spanisch.png)
 
 ```
 +--------------------------------+
 | <          SPANISCH            |
+|   +------------------------+   |
+|   |    VOKABELN (310)      |   |
+|   |    SÄTZE (44)          |   |
+|   |    GRAMMATIK (17)      |   |
+|   +------------------------+   |
++--------------------------------+
+```
+
+Die Zahlen in Klammern zählt der Code selbst. `<` führt ins Hauptmenü, auf den Unterseiten führt `<` zurück in dieses Menü.
+
+### Vokabeln und Sätze: Karteikarten
+
+![Satz aufgedeckt](bilder/3_spanisch_aufgedeckt.png)
+
+```
++--------------------------------+
+| <           SÄTZE              |
 |  +--------------------------+  |
-|  |         el perro         |  |
-|  |   Tippen zum Aufdecken   |  |
+|  |      ¿Cómo estás?        |  |
+|  |    Wie geht es dir?      |  |
 |  +--------------------------+  |
-| [< Zurueck]  3 / 6  [Weiter >] |
+| [< Zurück]  1 / 44  [Weiter >] |
 +--------------------------------+
 ```
 
 - **Karte antippen:** zeigt die deutsche Übersetzung (gelb).
-- **Weiter:** nächste Karte, die Übersetzung ist wieder verdeckt.
-- **Zurueck:** vorherige Karte.
-- Nach der letzten Karte geht es von vorne los, vor der ersten Karte kommt die letzte.
-- Die aktuelle Karte bleibt erhalten, auch wenn man zwischendurch ins Menü geht.
+- **Weiter / Zurück:** nächste bzw. vorherige Karte. Nach der letzten geht es von vorne los.
+- Sätze dürfen auf der Karte **höchstens 2 Zeilen** lang sein.
+- Vokabeln und Sätze merken sich **getrennt**, bei welcher Karte man war.
+
+### Grammatik
+
+![Grammatik](bilder/7_grammatik.png)
+
+```
++--------------------------------+
+| <          GRAMMATIK           |
+|  ser = sein (dauerhaft)        |
+|  yo soy = ich bin              |
+|  tú eres = du bist             |
+|  ...                           |
+| [< Zurück]  2 / 17  [Weiter >] |
++--------------------------------+
+```
+
+Themen: Artikel, ser, estar, ser oder estar, tener, ir, Verben auf -ar/-er/-ir, Plural, Adjektive, Verneinung, Fragen, gustar, Possessivbegleiter, hay, Uhrzeit. Jedes Thema darf **höchstens 6 Zeilen** haben.
 
 ### Elektrotechnik: Bauteilkarten
 
@@ -309,10 +345,10 @@ Die Bilder wurden auf dem PC mit genau diesem Code und LVGL 9.2 gerendert. Auf d
 | <       ELEKTROTECHNIK         |
 |  Widerstand         ──[▭]──    |
 |  Formelzeichen: R              |
-|  Einheit: Ohm                  |
-|  Begrenzt den Strom ...        |
+|  Einheit: Ohm (Ω)              |
 |  U = R * I                     |
-| [< Zurueck]  1 / 2  [Weiter >] |
+|  Begrenzt den Strom ...        |
+| [< Zurück]  1 / 14  [Weiter >] |
 +--------------------------------+
 ```
 
@@ -324,20 +360,32 @@ Die Bilder wurden auf dem PC mit genau diesem Code und LVGL 9.2 gerendert. Auf d
 
 ## 8. Neue Inhalte hinzufügen
 
-### Neue Vokabel
+### Neue Vokabel oder neuer Satz
 
-In `spanisch.cpp` eine Zeile in `VOKABELN[]` ergänzen:
+In `spanisch.cpp` eine Zeile in `VOKABELN[]` oder `SAETZE[]` ergänzen:
 
 ```cpp
-static const Vokabel VOKABELN[] =
-{
-    { "hola",     "hallo"      },
-    // ...
-    { "el agua",  "das Wasser" },   // ← neu
-};
+    { "el agua",  "das Wasser" },
+    { "¿Dónde vives?",  "Wo wohnst du?" },
 ```
 
-Die Anzahl wird automatisch berechnet.
+Akzente, ñ, ¿ ¡ und Umlaute sind erlaubt. Die Anzahl wird automatisch berechnet.
+
+### Neues Grammatik-Thema
+
+In `GRAMMATIK[]` einen Eintrag ergänzen. `\n` beginnt eine neue Zeile, höchstens 6 Zeilen:
+
+```cpp
+    {
+        "querer = wollen",
+        "yo quiero = ich will\n"
+        "tú quieres = du willst\n"
+        "él / ella quiere = er / sie will\n"
+        "nosotros queremos = wir wollen\n"
+        "vosotros queréis = ihr wollt\n"
+        "ellos / ellas quieren = sie wollen"
+    },
+```
 
 ### Neues Bauteil mit vorhandenem Schaltzeichen
 
@@ -373,16 +421,18 @@ Beispiel Diode:
 
 ## 9. Wichtige Entscheidungen und Stolperfallen
 
-### Keine Umlaute, Akzente und Sonderzeichen
+### Eigene Schrift für Umlaute und Akzente
 
-Die in LVGL eingebauten Schriften (Montserrat) enthalten nur die Grundbuchstaben A–Z. Folgende Zeichen fehlen und erscheinen als Kästchen:
+Die in LVGL eingebauten Schriften enthalten nur A–Z. Für **ä ö ü ß**, **á é í ó ú ñ ¿ ¡** und **Ω µ °** gibt es deshalb eigene Schriften: `lernfont_14.c` und `lernfont_20.c`.
 
-- deutsch: **ä ö ü ß**
-- spanisch: **ñ á é í ó ú ¿ ¡**
-- Elektrotechnik: **Ω µ ·**
+- Sie sind aus derselben Schrift (Montserrat) erzeugt wie die LVGL-Schriften, sehen also gleich aus.
+- Sie enthalten alle Zeichen von Latin-1 (westeuropäische Sprachen), Ω und die Pfeile für die Buttons.
+- In `screens.h` heißen sie `FONT_NORMAL` (14 px) und `FONT_GROSS` (20 px).
+- Erzeugt mit [lv_font_conv](https://github.com/lvgl/lv_font_conv). Die genauen Einstellungen stehen oben in den Dateien.
 
-Deshalb steht im Code vorerst „GERAET“, „Ohm“ und `*` statt `·`.
-**Lösung für später:** Mit dem [LVGL Font Converter](https://lvgl.io/tools/fontconverter) eine eigene Schrift erzeugen, die diese Zeichen enthält.
+Die Zeilen der eigenen Schrift sind 2 Pixel höher als bei der eingebauten (18 statt 16 px), weil Großbuchstaben mit Akzent wie „Á“ Platz brauchen. Deshalb gelten die Grenzen „3 Zeilen“ (Elektrotechnik) und „6 Zeilen“ (Grammatik).
+
+**Nicht enthalten** sind z. B. „–“ (langer Strich), „→“ und „·“. Dafür im Text `-`, `->` und `*` verwenden.
 
 ### LVGL braucht eine Zeitquelle
 
@@ -439,7 +489,7 @@ Jeder Button bekommt beim Erstellen seine eigene Callback-Funktion mitgegeben, z
 | `XPT2046_Touchscreen.h`, `TFT_eSPI.h` oder `lvgl.h` **nicht gefunden** | Bibliothek nicht installiert, oder sie liegt nicht im `libraries`-Ordner des aktuellen Sketchbook-Speicherorts (**Datei → Einstellungen**). Bei der Touch-Bibliothek genau **XPT2046_Touchscreen von Paul Stoffregen** nehmen. `XPT2046_Touchscreen_TT` passt nicht, weil ihre Datei anders heißt. Findet der Bibliotheksverwalter das Original nicht: auf [github.com/PaulStoffregen/XPT2046_Touchscreen](https://github.com/PaulStoffregen/XPT2046_Touchscreen) unter **Code → Download ZIP** herunterladen und mit **Sketch → Bibliothek einbinden → .ZIP-Bibliothek hinzufügen** installieren. |
 | `lv_conf.h` **nicht gefunden** | Die Datei muss in `Arduino/libraries/` liegen, **neben** dem Ordner `lvgl`. Am einfachsten `Gemeinsam/lv_conf.h` dorthin kopieren. Bei neueren LVGL-Versionen steht in der Fehlermeldung `../../../../lv_conf.h`, gemeint ist derselbe Ort. |
 | Warnung **„deprecated“** bei `lv_obj_add_flag` oder `lv_obj_remove_flag` | Harmlos. Ab LVGL 9.6 gibt es dafür neue Funktionen. Die alten funktionieren weiter und werden absichtlich verwendet, damit der Code auch mit älteren 9.x-Versionen läuft. |
-| **Kästchen statt Buchstaben** | Umlaut oder Sonderzeichen verwendet, siehe [Kapitel 9](#keine-umlaute-akzente-und-sonderzeichen). |
+| **Kästchen statt Buchstaben** | Zeichen, das nicht in der eigenen Schrift ist, z. B. „–“ oder „→“. Siehe [Kapitel 9](#eigene-schrift-für-umlaute-und-akzente). |
 
 ---
 
@@ -466,7 +516,8 @@ Die allererste Version des Codes war für das Waveshare-Board geschrieben. Darin
 
 ## 12. Ideen für später
 
-- [ ] Eigene Schrift mit Umlauten und spanischen Zeichen (ä ö ü ß ñ á ¿ Ω)
+- [x] Eigene Schrift mit Umlauten und spanischen Zeichen (ä ö ü ß ñ á ¿ Ω)
+- [ ] Vokabeln mit Akzenten ergänzen, die bisher fehlen (adiós, el niño, el café …)
 - [ ] Mehr Vokabeln, sortiert nach Themen (Tiere, Essen, Farben …)
 - [x] Mehr Bauteile: Diode, LED, Spule, Transistor, Batterie u. a.
 - [ ] Weitere Bauteile: Relais, Lautsprecher, Masse/Erde, Z-Diode, PNP-Transistor
@@ -491,5 +542,6 @@ Die allererste Version des Codes war für das Waveshare-Board geschrieben. Darin
 | 7 | 310 Vokabeln in 17 Themen eingetragen (ohne Akzente, ñ und Umlaute). Blättern in beide Richtungen in der Simulation geprüft. |
 | 8 | Auf dem echten CYD getestet: Farben waren invertiert. Schalter `DISPLAY_INVERTIEREN` in `Lernhelper_CYD.ino` ergänzt. |
 | 9 | 12 neue Bauteile mit Schaltzeichen und Erklärung, Seite umgeordnet (Formel über der Erklärung, bis zu 3 Zeilen Text). |
+| 10 | Spanisch-Untermenü mit Vokabeln, 44 Sätzen und 17 Grammatik-Themen. Eigene Schrift mit Umlauten, spanischen Zeichen und Ω. Elektrotechnik-Texte mit echten Umlauten. |
 
 **Noch offen:** Der Code ist noch nicht auf dem echten Board getestet. Die Oberfläche läuft in der PC-Simulation. Display- und Touch-Ansteuerung konnten aber nur mit Platzhaltern geprüft werden.

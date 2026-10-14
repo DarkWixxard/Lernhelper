@@ -18,8 +18,10 @@ static lv_obj_t *create_screen()
 
     lv_obj_set_style_bg_color(screen, lv_color_hex(COLOR_BACKGROUND), 0);
 
-    // Die Textfarbe wird an alle Labels auf der Seite vererbt.
+    // Textfarbe und Schrift werden an alle Labels auf der Seite
+    // vererbt, auch an die Texte in Buttons.
     lv_obj_set_style_text_color(screen, lv_color_white(), 0);
+    lv_obj_set_style_text_font(screen, FONT_NORMAL, 0);
 
     lv_obj_remove_flag(screen, LV_OBJ_FLAG_SCROLLABLE);
 
@@ -76,15 +78,16 @@ static void back_clicked(lv_event_t *event)
 }
 
 
-lv_obj_t *create_page(const char *title)
+lv_obj_t *create_page(const char *title, lv_event_cb_t on_back)
 {
     lv_obj_t *screen = create_screen();
 
-    create_button(screen, LV_SYMBOL_LEFT, 5, 5, 44, 32, back_clicked);
+    create_button(screen, LV_SYMBOL_LEFT, 5, 5, 44, 32,
+                  on_back != nullptr ? on_back : back_clicked);
 
     lv_obj_t *label = lv_label_create(screen);
     lv_label_set_text(label, title);
-    lv_obj_set_style_text_font(label, &lv_font_montserrat_20, 0);
+    lv_obj_set_style_text_font(label, FONT_GROSS, 0);
     lv_obj_align(label, LV_ALIGN_TOP_MID, 0, 10);
 
     return screen;
@@ -114,7 +117,7 @@ static void einstellungen_clicked(lv_event_t *event)
 // Aufteilung (320 x 240):
 //
 //   +--------------------------------+
-//   |        MEIN LERNGERAET         |
+//   |        MEIN LERNGERÄT          |
 //   |  +-----------+ +-----------+   |
 //   |  | SPANISCH  | | ELEKTRO-  |   |
 //   |  |           | | TECHNIK   |   |
@@ -123,16 +126,13 @@ static void einstellungen_clicked(lv_event_t *event)
 //   |      |  EINSTELLUNGEN   |      |
 //   |      +------------------+      |
 //   +--------------------------------+
-//
-// Die Umlaute fehlen absichtlich: Die eingebauten LVGL-Schriften
-// enthalten kein ä, ö, ü.
 void show_menu()
 {
     lv_obj_t *screen = create_screen();
 
     lv_obj_t *title = lv_label_create(screen);
-    lv_label_set_text(title, "MEIN LERNGERAET");
-    lv_obj_set_style_text_font(title, &lv_font_montserrat_20, 0);
+    lv_label_set_text(title, "MEIN LERNGERÄT");
+    lv_obj_set_style_text_font(title, FONT_GROSS, 0);
     lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 12);
 
     constexpr int MARGIN = 10;

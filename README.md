@@ -31,7 +31,9 @@ Dazu gibt es den Ordner [`Gemeinsam/`](Gemeinsam/) mit der `lv_conf.h`, die beid
   └── lv_conf.h      ← hierhin
   ```
 
-- **Seiten:** Hauptmenü, Spanisch (Vokabelkarten), Elektrotechnik (Bauteilkarten mit Schaltzeichen). Sie sind in beiden Projekten gleich aufgebaut und nur in der Größe angepasst.
+- **Seiten:** Hauptmenü, Spanisch, Elektrotechnik (Bauteilkarten mit Schaltzeichen).
+  - **CYD:** Spanisch mit Untermenü (310 Vokabeln, 44 Sätze, 17 Grammatik-Themen), 14 Bauteile, eigene Schrift mit Umlauten und spanischen Zeichen.
+  - **Waveshare:** noch der erste Stand (6 Vokabeln, 2 Bauteile, ohne Umlaute).
 
 ## Vorschau
 

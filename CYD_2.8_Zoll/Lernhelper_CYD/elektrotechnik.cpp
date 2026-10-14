@@ -8,11 +8,11 @@
 //   | <       ELEKTROTECHNIK         |
 //   |  Widerstand        --[___]--   |
 //   |  Formelzeichen: R              |
-//   |  Einheit: Ohm                  |
+//   |  Einheit: Ohm (Ω)              |
 //   |  U = R * I                     |
 //   |  Begrenzt den Strom im         |
 //   |  Stromkreis. ...               |
-//   | [< Zurueck]  1 / 14 [Weiter >] |
+//   | [< Zurück]   1 / 14 [Weiter >] |
 //   +--------------------------------+
 // ============================================================
 
@@ -53,45 +53,44 @@ struct Bauteil
     const char *erklaerung;   // höchstens 3 Zeilen auf dem Display
 };
 
-// Ohne Umlaute und ohne Sonderzeichen wie Omega, weil die
-// eingebaute Schrift diese Zeichen nicht enthält.
-// "-" bei der Einheit heißt: Das Bauteil hat keinen eigenen
+// Umlaute und Ω sind erlaubt, die eigene Schrift (lernfont)
+// enthält sie. "-" bei der Einheit heißt: Das Bauteil hat keinen eigenen
 // Kennwert mit Einheit.
 static const Bauteil BAUTEILE[] =
 {
     {
         "Widerstand", Symbol::Widerstand,
-        "R", "Ohm",
+        "R", "Ohm (Ω)",
         "U = R * I",
-        "Begrenzt den Strom im Stromkreis. Je groesser R, "
+        "Begrenzt den Strom im Stromkreis. Je größer R, "
         "desto kleiner der Strom bei gleicher Spannung."
     },
     {
         "Potentiometer", Symbol::Potentiometer,
-        "R", "Ohm",
+        "R", "Ohm (Ω)",
         "U2 = U * R2 / R",
         "Einstellbarer Widerstand mit Schleifer. Damit kann "
-        "man eine Teilspannung abgreifen, z. B. fuer Lautstaerke."
+        "man eine Teilspannung abgreifen, z. B. für Lautstärke."
     },
     {
         "Kondensator", Symbol::Kondensator,
         "C", "Farad (F)",
         "Q = C * U",
         "Speichert Ladung zwischen zwei Platten. Gleichstrom "
-        "sperrt er, Wechselstrom laesst er durch."
+        "sperrt er, Wechselstrom lässt er durch."
     },
     {
         "Spule", Symbol::Spule,
         "L", "Henry (H)",
         "U = L * dI/dt",
         "Gewickelter Draht. Speichert Energie im Magnetfeld "
-        "und wehrt sich gegen schnelle Stromaenderungen."
+        "und wehrt sich gegen schnelle Stromänderungen."
     },
     {
         "Diode", Symbol::Diode,
         "D", "-",
         "UF = ca. 0,7 V",
-        "Laesst Strom nur in Pfeilrichtung durch. Bei Silizium "
+        "Lässt Strom nur in Pfeilrichtung durch. Bei Silizium "
         "fallen in Durchlassrichtung etwa 0,7 V ab."
     },
     {
@@ -99,20 +98,20 @@ static const Bauteil BAUTEILE[] =
         "D", "-",
         "Rv = (U - UF) / I",
         "Leuchtdiode: leuchtet, wenn Strom in Durchlassrichtung "
-        "fliesst. Braucht immer einen Vorwiderstand Rv."
+        "fließt. Braucht immer einen Vorwiderstand Rv."
     },
     {
         "Transistor", Symbol::Transistor,
         "T", "-",
         "IC = B * IB",
-        "Verstaerker und Schalter. Ein kleiner Basisstrom IB "
-        "steuert einen grossen Kollektorstrom IC (hier NPN)."
+        "Verstärker und Schalter. Ein kleiner Basisstrom IB "
+        "steuert einen großen Kollektorstrom IC (hier NPN)."
     },
     {
         "Lampe", Symbol::Lampe,
         "P", "Watt (W)",
         "P = U * I",
-        "Wandelt elektrische Energie in Licht und Waerme um. "
+        "Wandelt elektrische Energie in Licht und Wärme um. "
         "P sagt, wie viel Energie pro Sekunde umgesetzt wird."
     },
     {
@@ -126,14 +125,14 @@ static const Bauteil BAUTEILE[] =
         "Schalter", Symbol::Schalter,
         "S", "-",
         "offen: I = 0",
-        "Oeffnet oder schliesst den Stromkreis. Er wird immer "
+        "Öffnet oder schließt den Stromkreis. Er wird immer "
         "im Ruhezustand gezeichnet, hier also offen."
     },
     {
         "Sicherung", Symbol::Sicherung,
         "F", "Ampere (A)",
         "I > IN: aus",
-        "Schuetzt Leitungen. Ist der Strom zu gross (ueber IN), "
+        "Schützt Leitungen. Ist der Strom zu groß (über IN), "
         "schmilzt der Draht und trennt den Kreis."
     },
     {
@@ -148,7 +147,7 @@ static const Bauteil BAUTEILE[] =
         "U", "Volt (V)",
         "parallel messen",
         "Misst die Spannung. Wird parallel zum Bauteil "
-        "angeschlossen und hat einen sehr grossen Innenwiderstand."
+        "angeschlossen und hat einen sehr großen Innenwiderstand."
     },
     {
         "Amperemeter", Symbol::Amperemeter,
@@ -271,7 +270,7 @@ static void add_circle(lv_obj_t *parent, int radius, const char *letter)
     {
         lv_obj_t *label = lv_label_create(circle);
         lv_label_set_text(label, letter);
-        lv_obj_set_style_text_font(label, &lv_font_montserrat_20, 0);
+        lv_obj_set_style_text_font(label, FONT_GROSS, 0);
         lv_obj_center(label);
     }
 }
@@ -454,7 +453,7 @@ void show_elektrotechnik()
     lv_obj_t *screen = create_page("ELEKTROTECHNIK");
 
     label_name = lv_label_create(screen);
-    lv_obj_set_style_text_font(label_name, &lv_font_montserrat_20, 0);
+    lv_obj_set_style_text_font(label_name, FONT_GROSS, 0);
     lv_obj_set_style_text_color(label_name, lv_color_hex(COLOR_HIGHLIGHT), 0);
     lv_obj_set_pos(label_name, 15, 46);
 
@@ -467,23 +466,23 @@ void show_elektrotechnik()
     lv_obj_remove_flag(symbol_canvas, LV_OBJ_FLAG_SCROLLABLE);
 
     label_details = lv_label_create(screen);
-    lv_obj_set_pos(label_details, 15, 72);
+    lv_obj_set_pos(label_details, 15, 69);
 
     label_formel = lv_label_create(screen);
-    lv_obj_set_style_text_font(label_formel, &lv_font_montserrat_20, 0);
-    lv_obj_set_pos(label_formel, 15, 108);
+    lv_obj_set_style_text_font(label_formel, FONT_GROSS, 0);
+    lv_obj_set_pos(label_formel, 15, 104);
 
     // Die Erklärung darf bis zu 3 Zeilen lang sein
     label_erklaerung = lv_label_create(screen);
     lv_label_set_long_mode(label_erklaerung, LV_LABEL_LONG_WRAP);
     lv_obj_set_width(label_erklaerung, SCREEN_W - 30);
-    lv_obj_set_pos(label_erklaerung, 15, 136);
+    lv_obj_set_pos(label_erklaerung, 15, 130);
 
     // Zähler in der Mitte, links "Zurueck", rechts "Weiter"
     label_counter = lv_label_create(screen);
     lv_obj_align(label_counter, LV_ALIGN_BOTTOM_MID, 0, -22);
 
-    create_button(screen, LV_SYMBOL_LEFT " Zurueck",
+    create_button(screen, LV_SYMBOL_LEFT " Zurück",
                   10, SCREEN_H - 50, 110, 40, prev_clicked);
 
     create_button(screen, "Weiter " LV_SYMBOL_RIGHT,

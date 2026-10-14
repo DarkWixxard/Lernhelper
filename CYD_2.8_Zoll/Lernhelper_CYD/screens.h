@@ -22,6 +22,14 @@ constexpr uint32_t COLOR_HIGHLIGHT  = 0xFFD166;
 constexpr uint32_t COLOR_HINT       = 0x8899AA;
 constexpr uint32_t COLOR_BUTTON     = 0xE53935;  // rot, für alle Buttons
 
+// Eigene Schriften mit ä ö ü ß und á é í ó ú ñ ¿ ¡ (lernfont_14.c,
+// lernfont_20.c). Die eingebauten LVGL-Schriften können das nicht.
+LV_FONT_DECLARE(lernfont_14);
+LV_FONT_DECLARE(lernfont_20);
+
+static const lv_font_t *const FONT_NORMAL = &lernfont_14;
+static const lv_font_t *const FONT_GROSS  = &lernfont_20;
+
 
 // --- Seiten (jeweils in eigener Datei) ----------------------
 
@@ -32,9 +40,9 @@ void show_elektrotechnik();  // elektrotechnik.cpp
 
 // --- Hilfsfunktionen (menu.cpp) -----------------------------
 
-// Erstellt eine leere Seite mit Titel und Zurück-Button,
-// der ins Hauptmenü führt.
-lv_obj_t *create_page(const char *title);
+// Erstellt eine leere Seite mit Titel und Zurück-Button.
+// Ohne "on_back" führt der Zurück-Button ins Hauptmenü.
+lv_obj_t *create_page(const char *title, lv_event_cb_t on_back = nullptr);
 
 // Zeigt eine fertig aufgebaute Seite an und löscht die vorherige.
 void show_screen(lv_obj_t *screen);
