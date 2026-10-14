@@ -413,7 +413,8 @@ Beim CYD (SPI) müssen die zwei Bytes jedes Pixels vertauscht werden. Beim RGB-D
 | Kompilierfehler mit **„FILE_VERSION“** oder „configuration file version“ | Die Bibliothek ist neuer als `esp_panel_board_supported_conf.h`. Die Datei neu aus dem Bibliotheksordner `Arduino/libraries/ESP32_Display_Panel/` in den Sketch-Ordner kopieren und die zwei Änderungen aus [Schritt 4](#schritt-4-board-auswahl-prüfen) wiederholen. |
 | Kompilierfehler **„requires arduino-esp32 …“** oder fehlende `esp_lcd`-Dateien | Boardpaket esp32 ist älter als 3.1.0. Aktualisieren. |
 | `lv_font_montserrat_28` oder `_40` **nicht gefunden** | In `lv_conf.h` `LV_FONT_MONTSERRAT_28` und `LV_FONT_MONTSERRAT_40` auf `1` setzen. |
-| `lv_conf.h` **nicht gefunden** | Die Datei muss in `Arduino/libraries/` liegen, **neben** dem Ordner `lvgl`. Oben in der Datei muss `#if 1` stehen. |
+| `lv_conf.h` **nicht gefunden** | Die Datei muss in `Arduino/libraries/` liegen, **neben** dem Ordner `lvgl`. Oben in der Datei muss `#if 1` stehen. Bei neueren LVGL-Versionen steht in der Fehlermeldung `../../../../lv_conf.h`, gemeint ist derselbe Ort. |
+| Warnung **„deprecated“** bei `lv_obj_add_flag` oder `lv_obj_remove_flag` | Harmlos. Ab LVGL 9.6 gibt es dafür neue Funktionen. Die alten funktionieren weiter und werden absichtlich verwendet, damit der Code auch mit älteren 9.x-Versionen läuft. |
 | Kompilierfehler wie `lv_button_create` **nicht gefunden** | LVGL 8 statt 9 installiert. Im Bibliotheksverwalter eine Version 9.x wählen. |
 | **Hochladen schlägt fehl** | Taste **BOOT** gedrückt halten, kurz **RESET** drücken, BOOT loslassen, dann erneut hochladen. |
 | **Kästchen statt Buchstaben** | Umlaut oder Sonderzeichen verwendet, siehe [Kapitel 9](#keine-umlaute-akzente-und-sonderzeichen). |
