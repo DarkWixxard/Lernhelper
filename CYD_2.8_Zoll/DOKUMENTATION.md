@@ -428,7 +428,7 @@ Jeder Button bekommt beim Erstellen seine eigene Callback-Funktion mitgegeben, z
 | Problem | Mögliche Ursache und Lösung |
 |---|---|
 | Bildschirm bleibt **weiß oder schwarz** | `User_Setup.h` nicht in den TFT_eSPI-Ordner kopiert. Beim Board mit **zwei USB-Buchsen** in `User_Setup.h` `ST7789_DRIVER` statt `ILI9341_2_DRIVER` aktivieren. |
-| **Farben invertiert** (Schwarz wird weiß) | In `User_Setup.h` `#define TFT_INVERSION_ON` aktivieren. |
+| **Farben invertiert** (Hintergrund weiß statt dunkel, Schrift schwarz, rote Buttons türkis) | In `Lernhelper_CYD.ino` `DISPLAY_INVERTIEREN` umstellen (`true` ↔ `false`). Ab Werk steht es auf `true`, weil das CYD, mit dem getestet wurde, invertiert. |
 | **Rot und Blau vertauscht** | In `User_Setup.h` `#define TFT_RGB_ORDER TFT_BGR` aktivieren. |
 | **Touch trifft daneben** | Kalibrieren: In `Lernhelper_CYD.ino` `TOUCH_DEBUG = true` setzen, die vier Ecken antippen, die Rohwerte im seriellen Monitor ablesen und als `TOUCH_X_MIN/MAX` und `TOUCH_Y_MIN/MAX` eintragen. |
 | **Touch gespiegelt** (links ↔ rechts oder oben ↔ unten) | MIN- und MAX-Wert der betroffenen Achse vertauschen. |
@@ -487,5 +487,6 @@ Die allererste Version des Codes war für das Waveshare-Board geschrieben. Darin
 | 5 | Projekt in den Ordner `CYD_2.8_Zoll/` verschoben, Sketch in `Lernhelper_CYD` umbenannt. Eigenes Projekt für das **Waveshare 4,3"** im Ordner `Waveshare_4.3_Zoll/` angelegt. Alle Seiten auf dem PC mit LVGL gerendert und die Screenshots geprüft (siehe [7. Die Seiten](#7-die-seiten)). |
 | 6 | Zurueck-Button bei Spanisch und Elektrotechnik, alle Buttons rot (`COLOR_BUTTON`), Hinweis zur Touch-Bibliothek `XPT2046_Touchscreen` vs. `_TT`. |
 | 7 | 310 Vokabeln in 17 Themen eingetragen (ohne Akzente, ñ und Umlaute). Blättern in beide Richtungen in der Simulation geprüft. |
+| 8 | Auf dem echten CYD getestet: Farben waren invertiert. Schalter `DISPLAY_INVERTIEREN` in `Lernhelper_CYD.ino` ergänzt. |
 
 **Noch offen:** Der Code ist noch nicht auf dem echten Board getestet. Die Oberfläche läuft in der PC-Simulation. Display- und Touch-Ansteuerung konnten aber nur mit Platzhaltern geprüft werden.

@@ -40,6 +40,14 @@ constexpr int TOUCH_CLK  = 25;
 // Hintergrundbeleuchtung
 constexpr int BACKLIGHT_PIN = 21;
 
+// Farben umkehren.
+//
+// Manche CYD-Boards zeigen ab Werk alle Farben invertiert an:
+// Der dunkle Hintergrund erscheint weiß, weiße Schrift schwarz
+// und rote Buttons türkis. Dann hier true eintragen.
+// Ist danach alles invertiert (weißer Hintergrund), auf false stellen.
+constexpr bool DISPLAY_INVERTIEREN = true;
+
 // Kalibrierung des resistiven Touchscreens.
 //
 // Der XPT2046 liefert Rohwerte von ungefähr 0 bis 4095,
@@ -162,6 +170,7 @@ void setup()
     // --- Display ---------------------------------------------
     tft.init();
     tft.setRotation(1);  // Querformat: 320 x 240
+    tft.invertDisplay(DISPLAY_INVERTIEREN);
 
     pinMode(BACKLIGHT_PIN, OUTPUT);
     digitalWrite(BACKLIGHT_PIN, HIGH);
