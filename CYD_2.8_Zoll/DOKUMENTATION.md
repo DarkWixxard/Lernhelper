@@ -33,7 +33,7 @@ Das Gerät startet mit einem Hauptmenü und drei Bereichen:
 
 | Bereich | Inhalt | Stand |
 |---|---|---|
-| **Spanisch** | Vokabel-Karteikarten zum Aufdecken | Beispiel mit 6 Vokabeln |
+| **Spanisch** | Vokabel-Karteikarten zum Aufdecken | 310 Vokabeln in 17 Themen |
 | **Elektrotechnik** | Bauteilkarten mit Schaltzeichen, Einheit und Formel | Beispiel mit 2 Bauteilen |
 | **Einstellungen** | – | noch leer |
 
@@ -486,5 +486,6 @@ Die allererste Version des Codes war für das Waveshare-Board geschrieben. Darin
 | 4 | Größenvergleich der Displays in cm ergänzt, diese Dokumentation erstellt. |
 | 5 | Projekt in den Ordner `CYD_2.8_Zoll/` verschoben, Sketch in `Lernhelper_CYD` umbenannt. Eigenes Projekt für das **Waveshare 4,3"** im Ordner `Waveshare_4.3_Zoll/` angelegt. Alle Seiten auf dem PC mit LVGL gerendert und die Screenshots geprüft (siehe [7. Die Seiten](#7-die-seiten)). |
 | 6 | Zurueck-Button bei Spanisch und Elektrotechnik, alle Buttons rot (`COLOR_BUTTON`), Hinweis zur Touch-Bibliothek `XPT2046_Touchscreen` vs. `_TT`. |
+| 7 | 310 Vokabeln in 17 Themen eingetragen (ohne Akzente, ñ und Umlaute). Blättern in beide Richtungen in der Simulation geprüft. |
 
 **Noch offen:** Der Code ist noch nicht auf dem echten Board getestet. Die Oberfläche läuft in der PC-Simulation. Display- und Touch-Ansteuerung konnten aber nur mit Platzhaltern geprüft werden.
