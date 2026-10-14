@@ -108,24 +108,18 @@ Waveshare verkauft auch ein **ESP32-S3-Touch-LCD-4.3B**. Es hat dieselbe Bildgr�
 
 ### Schritt 3: LVGL konfigurieren
 
-> Wenn das CYD-Projekt schon eingerichtet ist, existiert `lv_conf.h` bereits. Dann nur prüfen, ob die Schriften **28 und 40** aktiviert sind.
+1. Die fertige Datei [`Gemeinsam/lv_conf.h`](../Gemeinsam/lv_conf.h) aus diesem Projekt kopieren.
+2. In den Ordner `libraries` deines Sketchbooks einfügen, **neben** den Ordner `lvgl`, nicht darin:
 
-1. Die Datei `Arduino/libraries/lvgl/lv_conf_template.h` kopieren nach `Arduino/libraries/lv_conf.h`.
-   Sie liegt also **neben** dem Ordner `lvgl`, nicht darin.
-2. In `lv_conf.h` diese Stellen ändern:
-
-```c
-#if 1                            /* ganz oben: war "#if 0" */
-
-#define LV_COLOR_DEPTH 16        /* 16 Bit Farbe (RGB565) */
-
-#define LV_FONT_MONTSERRAT_14 1  /* Standardschrift (CYD) */
-#define LV_FONT_MONTSERRAT_20 1  /* normaler Text */
-#define LV_FONT_MONTSERRAT_28 1  /* Buttons und Überschriften */
-#define LV_FONT_MONTSERRAT_40 1  /* große Wörter und Formeln */
+```
+Arduino/libraries/
+├── lvgl/
+└── lv_conf.h      ← hierhin
 ```
 
-Diese `lv_conf.h` funktioniert für **beide** Projekte, CYD und Waveshare.
+Mehr ist nicht nötig. Die Datei enthält nur die Einstellungen, die vom Standard abweichen: Speichergröße und die Schriften 14, 20, 28 und 40. Alles andere setzt LVGL automatisch. Sie funktioniert für **beide** Projekte und für alle LVGL-Versionen 9.x (getestet mit 9.2 und 9.6).
+
+> **Lieber die große Vorlage?** Dann `Arduino/libraries/lvgl/lv_conf_template.h` als `lv_conf.h` neben den `lvgl`-Ordner kopieren, ganz oben `#if 0` in `#if 1` ändern und `LV_FONT_MONTSERRAT_20`, `_28` und `_40` auf `1` setzen.
 
 ### Schritt 4: Board-Auswahl prüfen
 
@@ -412,8 +406,8 @@ Beim CYD (SPI) müssen die zwei Bytes jedes Pixels vertauscht werden. Beim RGB-D
 | **Kein Text im seriellen Monitor** | **USB CDC On Boot** passt nicht zur verwendeten Buchse, siehe [Schritt 5](#schritt-5-einstellungen-in-der-arduino-ide). |
 | Kompilierfehler mit **„FILE_VERSION“** oder „configuration file version“ | Die Bibliothek ist neuer als `esp_panel_board_supported_conf.h`. Die Datei neu aus dem Bibliotheksordner `Arduino/libraries/ESP32_Display_Panel/` in den Sketch-Ordner kopieren und die zwei Änderungen aus [Schritt 4](#schritt-4-board-auswahl-prüfen) wiederholen. |
 | Kompilierfehler **„requires arduino-esp32 …“** oder fehlende `esp_lcd`-Dateien | Boardpaket esp32 ist älter als 3.1.0. Aktualisieren. |
-| `lv_font_montserrat_28` oder `_40` **nicht gefunden** | In `lv_conf.h` `LV_FONT_MONTSERRAT_28` und `LV_FONT_MONTSERRAT_40` auf `1` setzen. |
-| `lv_conf.h` **nicht gefunden** | Die Datei muss in `Arduino/libraries/` liegen, **neben** dem Ordner `lvgl`. Oben in der Datei muss `#if 1` stehen. Bei neueren LVGL-Versionen steht in der Fehlermeldung `../../../../lv_conf.h`, gemeint ist derselbe Ort. |
+| `lv_font_montserrat_28` oder `_40` **nicht gefunden** | Die `lv_conf.h` aus `Gemeinsam/` verwenden, oder in deiner `lv_conf.h` `LV_FONT_MONTSERRAT_28` und `_40` auf `1` setzen. |
+| `lv_conf.h` **nicht gefunden** | Die Datei muss in `Arduino/libraries/` liegen, **neben** dem Ordner `lvgl`. Am einfachsten `Gemeinsam/lv_conf.h` dorthin kopieren. Bei neueren LVGL-Versionen steht in der Fehlermeldung `../../../../lv_conf.h`, gemeint ist derselbe Ort. |
 | Warnung **„deprecated“** bei `lv_obj_add_flag` oder `lv_obj_remove_flag` | Harmlos. Ab LVGL 9.6 gibt es dafür neue Funktionen. Die alten funktionieren weiter und werden absichtlich verwendet, damit der Code auch mit älteren 9.x-Versionen läuft. |
 | Kompilierfehler wie `lv_button_create` **nicht gefunden** | LVGL 8 statt 9 installiert. Im Bibliotheksverwalter eine Version 9.x wählen. |
 | **Hochladen schlägt fehl** | Taste **BOOT** gedrückt halten, kurz **RESET** drücken, BOOT loslassen, dann erneut hochladen. |

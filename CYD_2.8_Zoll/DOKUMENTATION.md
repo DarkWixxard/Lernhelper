@@ -147,22 +147,18 @@ TFT_eSPI muss wissen, an welchen Pins das Display hängt. Diese Einstellungen st
 
 ### Schritt 4: LVGL konfigurieren
 
-1. Die Datei `Arduino/libraries/lvgl/lv_conf_template.h` kopieren nach `Arduino/libraries/lv_conf.h`.
-   Sie liegt also **neben** dem Ordner `lvgl`, nicht darin.
-2. In `lv_conf.h` diese Stellen ändern:
+1. Die fertige Datei [`Gemeinsam/lv_conf.h`](../Gemeinsam/lv_conf.h) aus diesem Projekt kopieren.
+2. In den Ordner `libraries` deines Sketchbooks einfügen, **neben** den Ordner `lvgl`, nicht darin:
 
-```c
-#if 1                            /* ganz oben: war "#if 0" */
-
-#define LV_COLOR_DEPTH 16        /* 16 Bit Farbe (RGB565) */
-
-#define LV_FONT_MONTSERRAT_14 1  /* Standardschrift */
-#define LV_FONT_MONTSERRAT_20 1  /* größere Schrift für Titel */
-#define LV_FONT_MONTSERRAT_28 1  /* nur fürs Waveshare-Projekt nötig */
-#define LV_FONT_MONTSERRAT_40 1  /* nur fürs Waveshare-Projekt nötig */
+```
+Arduino/libraries/
+├── lvgl/
+└── lv_conf.h      ← hierhin
 ```
 
-> Die `lv_conf.h` gilt für **alle** Projekte auf dem Rechner. Mit den Schriften 28 und 40 funktioniert sie für beide Boards, das CYD-Projekt nutzt sie nur nicht.
+Mehr ist nicht nötig. Die Datei enthält nur die Einstellungen, die vom Standard abweichen: Speichergröße und die Schriften 14, 20, 28 und 40. Alles andere setzt LVGL automatisch. Sie funktioniert für **beide** Projekte und für alle LVGL-Versionen 9.x (getestet mit 9.2 und 9.6).
+
+> **Lieber die große Vorlage?** Dann `Arduino/libraries/lvgl/lv_conf_template.h` als `lv_conf.h` neben den `lvgl`-Ordner kopieren, ganz oben `#if 0` in `#if 1` ändern und `LV_FONT_MONTSERRAT_20`, `_28` und `_40` auf `1` setzen.
 
 ### Schritt 5: Hochladen
 
@@ -433,8 +429,8 @@ Jeder Button bekommt beim Erstellen seine eigene Callback-Funktion mitgegeben, z
 | **Touch gespiegelt** (links ↔ rechts oder oben ↔ unten) | MIN- und MAX-Wert der betroffenen Achse vertauschen. |
 | **Touch reagiert gar nicht** | Fester drücken, der Touch ist resistiv. Mit `TOUCH_DEBUG = true` prüfen, ob überhaupt Werte kommen. |
 | **Absturz direkt beim Start** (Neustart-Schleife) | TFT_eSPI hat mit manchen Versionen des esp32-Boardpakets 3.x Probleme. Version **2.0.17** installieren. |
-| `lv_font_montserrat_20` **nicht gefunden** | In `lv_conf.h` `LV_FONT_MONTSERRAT_20` auf `1` setzen. |
-| `lv_conf.h` **nicht gefunden** | Die Datei muss in `Arduino/libraries/` liegen, **neben** dem Ordner `lvgl`. Oben in der Datei muss `#if 1` stehen. Bei neueren LVGL-Versionen steht in der Fehlermeldung `../../../../lv_conf.h`, gemeint ist derselbe Ort. |
+| `lv_font_montserrat_20` **nicht gefunden** | Die `lv_conf.h` aus `Gemeinsam/` verwenden, oder in deiner `lv_conf.h` `LV_FONT_MONTSERRAT_20` auf `1` setzen. |
+| `lv_conf.h` **nicht gefunden** | Die Datei muss in `Arduino/libraries/` liegen, **neben** dem Ordner `lvgl`. Am einfachsten `Gemeinsam/lv_conf.h` dorthin kopieren. Bei neueren LVGL-Versionen steht in der Fehlermeldung `../../../../lv_conf.h`, gemeint ist derselbe Ort. |
 | Warnung **„deprecated“** bei `lv_obj_add_flag` oder `lv_obj_remove_flag` | Harmlos. Ab LVGL 9.6 gibt es dafür neue Funktionen. Die alten funktionieren weiter und werden absichtlich verwendet, damit der Code auch mit älteren 9.x-Versionen läuft. |
 | **Kästchen statt Buchstaben** | Umlaut oder Sonderzeichen verwendet, siehe [Kapitel 9](#keine-umlaute-akzente-und-sonderzeichen). |
 

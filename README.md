@@ -9,6 +9,8 @@ Das Projekt gibt es für **zwei verschiedene Displays**. Jedes hat seinen eigene
 | [`CYD_2.8_Zoll/`](CYD_2.8_Zoll/) | ESP32-2432S028R („Cheap Yellow Display“), 2,8" | 5,7 × 4,3 cm, 320 × 240 Pixel | [DOKUMENTATION.md](CYD_2.8_Zoll/DOKUMENTATION.md) |
 | [`Waveshare_4.3_Zoll/`](Waveshare_4.3_Zoll/) | Waveshare ESP32-S3-Touch-LCD-4.3, 4,3" | 9,4 × 5,6 cm, 800 × 480 Pixel | [DOKUMENTATION.md](Waveshare_4.3_Zoll/DOKUMENTATION.md) |
 
+Dazu gibt es den Ordner [`Gemeinsam/`](Gemeinsam/) mit der `lv_conf.h`, die beide Projekte brauchen.
+
 > **Wichtig:** Nur den Ordner des Boards öffnen, das du wirklich angeschlossen hast. Der Code des einen Boards läuft nicht auf dem anderen.
 
 ## Welche Datei öffne ich?
@@ -21,15 +23,12 @@ Das Projekt gibt es für **zwei verschiedene Displays**. Jedes hat seinen eigene
 ## Was beide Projekte gemeinsam haben
 
 - **LVGL 9.x**: Beide nutzen dieselbe LVGL-Installation.
-- **`lv_conf.h`**: eine Datei für beide, in `Arduino/libraries/lv_conf.h`. Darin müssen aktiviert sein:
+- **`lv_conf.h`**: eine Datei für beide Projekte. Die fertige Datei liegt in [`Gemeinsam/lv_conf.h`](Gemeinsam/lv_conf.h). Einfach in den `libraries`-Ordner deines Sketchbooks kopieren, **neben** den Ordner `lvgl`:
 
-  ```c
-  #if 1                            /* ganz oben: war "#if 0" */
-  #define LV_COLOR_DEPTH 16
-  #define LV_FONT_MONTSERRAT_14 1
-  #define LV_FONT_MONTSERRAT_20 1
-  #define LV_FONT_MONTSERRAT_28 1
-  #define LV_FONT_MONTSERRAT_40 1
+  ```
+  Arduino/libraries/
+  ├── lvgl/
+  └── lv_conf.h      ← hierhin
   ```
 
 - **Seiten:** Hauptmenü, Spanisch (Vokabelkarten), Elektrotechnik (Bauteilkarten mit Schaltzeichen). Sie sind in beiden Projekten gleich aufgebaut und nur in der Größe angepasst.
