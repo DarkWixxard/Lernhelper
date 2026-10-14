@@ -34,7 +34,7 @@ Das Gerät startet mit einem Hauptmenü und drei Bereichen:
 | Bereich | Inhalt | Stand |
 |---|---|---|
 | **Spanisch** | Vokabel-Karteikarten zum Aufdecken | 310 Vokabeln in 17 Themen |
-| **Elektrotechnik** | Bauteilkarten mit Schaltzeichen, Einheit und Formel | Beispiel mit 2 Bauteilen |
+| **Elektrotechnik** | Bauteilkarten mit Schaltzeichen, Einheit, Formel und Erklärung | 14 Bauteile |
 | **Einstellungen** | – | noch leer |
 
 Die Oberfläche wird mit **LVGL 9** gebaut, einer Grafikbibliothek für Mikrocontroller. Programmiert wird in **C++** mit der **Arduino IDE**.
@@ -317,7 +317,8 @@ Die Bilder wurden auf dem PC mit genau diesem Code und LVGL 9.2 gerendert. Auf d
 ```
 
 - Das Schaltzeichen (nach DIN EN 60617) wird mit Linien gezeichnet, nicht als Bild geladen.
-- Vorhandene Bauteile: **Widerstand**, **Kondensator**.
+- Vorhandene Bauteile (14): **Widerstand, Potentiometer, Kondensator, Spule, Diode, LED, Transistor (NPN), Lampe, Batterie, Schalter, Sicherung, Motor, Voltmeter, Amperemeter**.
+- Jede Erklärung darf höchstens **3 Zeilen** lang sein, sonst überlappt sie die Buttons.
 
 ---
 
@@ -467,7 +468,8 @@ Die allererste Version des Codes war für das Waveshare-Board geschrieben. Darin
 
 - [ ] Eigene Schrift mit Umlauten und spanischen Zeichen (ä ö ü ß ñ á ¿ Ω)
 - [ ] Mehr Vokabeln, sortiert nach Themen (Tiere, Essen, Farben …)
-- [ ] Mehr Bauteile: Diode, LED, Spule, Transistor, Spannungsquelle
+- [x] Mehr Bauteile: Diode, LED, Spule, Transistor, Batterie u. a.
+- [ ] Weitere Bauteile: Relais, Lautsprecher, Masse/Erde, Z-Diode, PNP-Transistor
 - [ ] Quiz-Modus: Bauteil oder Vokabel erkennen, mit mehreren Antworten zur Auswahl
 - [ ] Lernfortschritt merken („gewusst“ / „nicht gewusst“), z. B. im Flash-Speicher (`Preferences`)
 - [ ] Vokabeln von der **SD-Karte** laden statt im Code
@@ -488,5 +490,6 @@ Die allererste Version des Codes war für das Waveshare-Board geschrieben. Darin
 | 6 | Zurueck-Button bei Spanisch und Elektrotechnik, alle Buttons rot (`COLOR_BUTTON`), Hinweis zur Touch-Bibliothek `XPT2046_Touchscreen` vs. `_TT`. |
 | 7 | 310 Vokabeln in 17 Themen eingetragen (ohne Akzente, ñ und Umlaute). Blättern in beide Richtungen in der Simulation geprüft. |
 | 8 | Auf dem echten CYD getestet: Farben waren invertiert. Schalter `DISPLAY_INVERTIEREN` in `Lernhelper_CYD.ino` ergänzt. |
+| 9 | 12 neue Bauteile mit Schaltzeichen und Erklärung, Seite umgeordnet (Formel über der Erklärung, bis zu 3 Zeilen Text). |
 
 **Noch offen:** Der Code ist noch nicht auf dem echten Board getestet. Die Oberfläche läuft in der PC-Simulation. Display- und Touch-Ansteuerung konnten aber nur mit Platzhaltern geprüft werden.
