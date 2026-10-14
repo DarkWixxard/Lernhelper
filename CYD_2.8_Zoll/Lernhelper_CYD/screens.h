@@ -20,6 +20,7 @@ constexpr uint32_t COLOR_BACKGROUND = 0x101820;
 constexpr uint32_t COLOR_CARD       = 0x1E3A5F;
 constexpr uint32_t COLOR_HIGHLIGHT  = 0xFFD166;
 constexpr uint32_t COLOR_HINT       = 0x8899AA;
+constexpr uint32_t COLOR_BUTTON     = 0xE53935;  // rot, für alle Buttons
 
 
 // --- Seiten (jeweils in eigener Datei) ----------------------

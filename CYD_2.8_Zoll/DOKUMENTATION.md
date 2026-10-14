@@ -116,7 +116,7 @@ Das 4,3"-Bild ist also gut doppelt so groß wie das CYD und durch die vielen Pix
 | Boardpaket **esp32** (Espressif) | Unterstützung für ESP32-Chips | Boardverwalter |
 | **lvgl** (Version 9.x) | Grafikoberfläche: Buttons, Texte, Seiten | Bibliotheksverwalter |
 | **TFT_eSPI** (Bodmer) | Ansteuerung des Displays | Bibliotheksverwalter |
-| **XPT2046_Touchscreen** (Paul Stoffregen) | Auslesen des Touchscreens | Bibliotheksverwalter |
+| **XPT2046_Touchscreen** (Paul Stoffregen) | Auslesen des Touchscreens | Bibliotheksverwalter. **Nicht** `XPT2046_Touchscreen_TT` nehmen, das ist eine andere Bibliothek. |
 
 ---
 
@@ -290,13 +290,14 @@ Die Bilder wurden auf dem PC mit genau diesem Code und LVGL 9.2 gerendert. Auf d
 |  |         el perro         |  |
 |  |   Tippen zum Aufdecken   |  |
 |  +--------------------------+  |
-| 3 / 6               [Weiter >] |
+| [< Zurueck]  3 / 6  [Weiter >] |
 +--------------------------------+
 ```
 
 - **Karte antippen:** zeigt die deutsche Übersetzung (gelb).
 - **Weiter:** nächste Karte, die Übersetzung ist wieder verdeckt.
-- Nach der letzten Karte geht es von vorne los.
+- **Zurueck:** vorherige Karte.
+- Nach der letzten Karte geht es von vorne los, vor der ersten Karte kommt die letzte.
 - Die aktuelle Karte bleibt erhalten, auch wenn man zwischendurch ins Menü geht.
 
 ### Elektrotechnik: Bauteilkarten
@@ -311,7 +312,7 @@ Die Bilder wurden auf dem PC mit genau diesem Code und LVGL 9.2 gerendert. Auf d
 |  Einheit: Ohm                  |
 |  Begrenzt den Strom ...        |
 |  U = R * I                     |
-| 1 / 2               [Weiter >] |
+| [< Zurueck]  1 / 2  [Weiter >] |
 +--------------------------------+
 ```
 
@@ -412,6 +413,10 @@ Falls die Farben „verrauscht“ oder falsch aussehen, ist das die erste Stelle
 
 `lv_line_set_points()` speichert nur einen Zeiger auf die Punkte, keine Kopie. Deshalb müssen die Punkt-Arrays dauerhaft im Speicher bleiben, also `static`.
 
+### Button-Farbe an einer Stelle
+
+Alle Buttons bekommen ihre Farbe in `create_button()` aus der Konstante `COLOR_BUTTON` in `screens.h`, zurzeit Rot (`0xE53935`). Wer die Farbe ändern will, ändert nur diese eine Zeile. Die Vokabelkarte hat ihre eigene Farbe `COLOR_CARD`.
+
 ### Jeder Button hat seine eigene Funktion
 
 Jeder Button bekommt beim Erstellen seine eigene Callback-Funktion mitgegeben, z. B. `spanisch_clicked` oder `next_clicked`. So bleibt jede Funktion kurz und eindeutig.
@@ -430,6 +435,7 @@ Jeder Button bekommt beim Erstellen seine eigene Callback-Funktion mitgegeben, z
 | **Touch reagiert gar nicht** | Fester drücken, der Touch ist resistiv. Mit `TOUCH_DEBUG = true` prüfen, ob überhaupt Werte kommen. |
 | **Absturz direkt beim Start** (Neustart-Schleife) | TFT_eSPI hat mit manchen Versionen des esp32-Boardpakets 3.x Probleme. Version **2.0.17** installieren. |
 | `lv_font_montserrat_20` **nicht gefunden** | Die `lv_conf.h` aus `Gemeinsam/` verwenden, oder in deiner `lv_conf.h` `LV_FONT_MONTSERRAT_20` auf `1` setzen. |
+| `XPT2046_Touchscreen.h`, `TFT_eSPI.h` oder `lvgl.h` **nicht gefunden** | Bibliothek nicht installiert, oder sie liegt nicht im `libraries`-Ordner des aktuellen Sketchbook-Speicherorts (**Datei → Einstellungen**). Bei der Touch-Bibliothek genau **XPT2046_Touchscreen von Paul Stoffregen** nehmen. `XPT2046_Touchscreen_TT` passt nicht, weil ihre Datei anders heißt. Findet der Bibliotheksverwalter das Original nicht: auf [github.com/PaulStoffregen/XPT2046_Touchscreen](https://github.com/PaulStoffregen/XPT2046_Touchscreen) unter **Code → Download ZIP** herunterladen und mit **Sketch → Bibliothek einbinden → .ZIP-Bibliothek hinzufügen** installieren. |
 | `lv_conf.h` **nicht gefunden** | Die Datei muss in `Arduino/libraries/` liegen, **neben** dem Ordner `lvgl`. Am einfachsten `Gemeinsam/lv_conf.h` dorthin kopieren. Bei neueren LVGL-Versionen steht in der Fehlermeldung `../../../../lv_conf.h`, gemeint ist derselbe Ort. |
 | Warnung **„deprecated“** bei `lv_obj_add_flag` oder `lv_obj_remove_flag` | Harmlos. Ab LVGL 9.6 gibt es dafür neue Funktionen. Die alten funktionieren weiter und werden absichtlich verwendet, damit der Code auch mit älteren 9.x-Versionen läuft. |
 | **Kästchen statt Buchstaben** | Umlaut oder Sonderzeichen verwendet, siehe [Kapitel 9](#keine-umlaute-akzente-und-sonderzeichen). |
@@ -479,5 +485,6 @@ Die allererste Version des Codes war für das Waveshare-Board geschrieben. Darin
 | 3 | Code in mehrere Dateien aufgeteilt. Beispielseiten für **Spanisch** (Vokabelkarten) und **Elektrotechnik** (Bauteilkarten mit Schaltzeichen) hinzugefügt. Gegen die LVGL-9.2-Header ohne Fehler und Warnungen kompiliert. |
 | 4 | Größenvergleich der Displays in cm ergänzt, diese Dokumentation erstellt. |
 | 5 | Projekt in den Ordner `CYD_2.8_Zoll/` verschoben, Sketch in `Lernhelper_CYD` umbenannt. Eigenes Projekt für das **Waveshare 4,3"** im Ordner `Waveshare_4.3_Zoll/` angelegt. Alle Seiten auf dem PC mit LVGL gerendert und die Screenshots geprüft (siehe [7. Die Seiten](#7-die-seiten)). |
+| 6 | Zurueck-Button bei Spanisch und Elektrotechnik, alle Buttons rot (`COLOR_BUTTON`), Hinweis zur Touch-Bibliothek `XPT2046_Touchscreen` vs. `_TT`. |
 
 **Noch offen:** Der Code ist noch nicht auf dem echten Board getestet. Die Oberfläche läuft in der PC-Simulation. Display- und Touch-Ansteuerung konnten aber nur mit Platzhaltern geprüft werden.

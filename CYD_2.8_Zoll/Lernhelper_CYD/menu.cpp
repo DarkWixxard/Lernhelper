@@ -56,6 +56,10 @@ lv_obj_t *create_button(
     lv_obj_set_size(button, w, h);
     lv_obj_set_pos(button, x, y);
 
+    // Farbe für alle Buttons, einstellbar in screens.h.
+    // Beim Drücken dunkelt LVGL sie automatisch ab.
+    lv_obj_set_style_bg_color(button, lv_color_hex(COLOR_BUTTON), 0);
+
     lv_obj_t *label = lv_label_create(button);
     lv_label_set_text(label, text);
     lv_obj_center(label);

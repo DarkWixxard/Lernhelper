@@ -11,7 +11,7 @@
 //   |  Einheit: Ohm                  |
 //   |  Begrenzt den Strom ...        |
 //   |  U = R * I                     |
-//   | 1 / 2               [Weiter >] |
+//   | [< Zurueck]  1 / 2  [Weiter >] |
 //   +--------------------------------+
 // ============================================================
 
@@ -163,6 +163,15 @@ static void next_clicked(lv_event_t *event)
     update_card();
 }
 
+static void prev_clicked(lv_event_t *event)
+{
+    // Vor der ersten Karte zur letzten springen.
+    // "+ ANZAHL" verhindert, dass current negativ wird.
+    current = (current - 1 + ANZAHL) % ANZAHL;
+    update_card();
+}
+
+
 
 // ------------------------------------------------------------
 // Seite aufbauen
@@ -197,11 +206,15 @@ void show_elektrotechnik()
     lv_obj_set_style_text_font(label_formel, &lv_font_montserrat_20, 0);
     lv_obj_set_pos(label_formel, 15, 150);
 
+    // Zähler in der Mitte, links "Zurueck", rechts "Weiter"
     label_counter = lv_label_create(screen);
-    lv_obj_align(label_counter, LV_ALIGN_BOTTOM_LEFT, 20, -20);
+    lv_obj_align(label_counter, LV_ALIGN_BOTTOM_MID, 0, -22);
+
+    create_button(screen, LV_SYMBOL_LEFT " Zurueck",
+                  10, SCREEN_H - 50, 110, 40, prev_clicked);
 
     create_button(screen, "Weiter " LV_SYMBOL_RIGHT,
-                  SCREEN_W - 130, SCREEN_H - 50, 120, 40, next_clicked);
+                  SCREEN_W - 120, SCREEN_H - 50, 110, 40, next_clicked);
 
     update_card();
     show_screen(screen);
