@@ -8,11 +8,12 @@
 //
 // GUI: LVGL 9
 // Benötigte Bibliotheken: lvgl (9.x), TFT_eSPI, XPT2046_Touchscreen
+// (Preferences ist beim ESP32 schon eingebaut)
 // Einrichtung: siehe README.md
 //
 // Diese Datei kümmert sich nur um die Hardware.
-// Die Seiten stehen in menu.cpp, spanisch.cpp und
-// elektrotechnik.cpp.
+// Die Seiten stehen in menu.cpp, spanisch.cpp,
+// elektrotechnik.cpp und einstellungen.cpp.
 // ============================================================
 
 #include <Arduino.h>
@@ -20,6 +21,7 @@
 #include <lvgl.h>
 #include <TFT_eSPI.h>             // Display (Pins stehen in User_Setup.h)
 #include <XPT2046_Touchscreen.h>  // Touch-Controller
+#include <Preferences.h>          // Einstellungen im Flash speichern (eingebaut)
 
 #include "screens.h"               // Menü, Spanisch, Elektrotechnik
 
@@ -51,17 +53,12 @@ constexpr bool DISPLAY_INVERTIEREN = true;
 // Kalibrierung des resistiven Touchscreens.
 //
 // Der XPT2046 liefert Rohwerte von ungefähr 0 bis 4095,
-// nicht direkt Pixel. Diese Grenzen rechnen wir auf
-// 0..319 bzw. 0..239 um.
+// nicht direkt Pixel. Welche Rohwerte zu den Bildschirmrändern
+// gehören, steht in den Einstellungen (einstellungen.touch_...)
+// und wird unter Einstellungen > Gerät > Touch kalibrieren
+// eingemessen.
 //
-// Wenn Berührungen versetzt ankommen: TOUCH_DEBUG auf true
-// setzen, die Ecken antippen und die Rohwerte im seriellen
-// Monitor ablesen. Ist eine Achse gespiegelt, einfach MIN
-// und MAX dieser Achse vertauschen.
-constexpr int TOUCH_X_MIN = 200;
-constexpr int TOUCH_X_MAX = 3700;
-constexpr int TOUCH_Y_MIN = 240;
-constexpr int TOUCH_Y_MAX = 3800;
+// TOUCH_DEBUG = true gibt die Rohwerte im seriellen Monitor aus.
 constexpr bool TOUCH_DEBUG = false;
 
 
@@ -75,6 +72,16 @@ TFT_eSPI tft;
 // das Display am anderen (HSPI).
 SPIClass touch_spi(VSPI);
 XPT2046_Touchscreen touchscreen(TOUCH_CS, TOUCH_IRQ);
+
+// Speicher für die Einstellungen im Flash
+Preferences preferences;
+
+// Bildschirm wegen Timeout abgeschaltet?
+static bool bildschirm_aus = false;
+
+// Nach dem Aufwecken den Finger ignorieren, bis er losgelassen
+// wird. Sonst würde das Aufwecken gleich einen Button drücken.
+static bool beruehrung_ignorieren = false;
 
 
 // ------------------------------------------------------------
@@ -131,6 +138,22 @@ void touch_read(lv_indev_t *indev, lv_indev_data_t *data)
 {
     if (!touchscreen.tirqTouched() || !touchscreen.touched())
     {
+        beruehrung_ignorieren = false;
+        data->state = LV_INDEV_STATE_RELEASED;
+        return;
+    }
+
+    // Bildschirm war aus: nur aufwecken, nichts antippen
+    if (bildschirm_aus)
+    {
+        bildschirm_aus = false;
+        beruehrung_ignorieren = true;
+        hw_helligkeit(einstellungen.helligkeit);
+        lv_display_trigger_activity(nullptr);  // Timeout neu starten
+    }
+
+    if (beruehrung_ignorieren)
+    {
         data->state = LV_INDEV_STATE_RELEASED;
         return;
     }
@@ -143,8 +166,8 @@ void touch_read(lv_indev_t *indev, lv_indev_data_t *data)
     }
 
     // Rohwerte in Pixel umrechnen und auf den Bildschirm begrenzen.
-    int x = map(p.x, TOUCH_X_MIN, TOUCH_X_MAX, 0, SCREEN_W - 1);
-    int y = map(p.y, TOUCH_Y_MIN, TOUCH_Y_MAX, 0, SCREEN_H - 1);
+    int x = map(p.x, einstellungen.touch_x_min, einstellungen.touch_x_max, 0, SCREEN_W - 1);
+    int y = map(p.y, einstellungen.touch_y_min, einstellungen.touch_y_max, 0, SCREEN_H - 1);
 
     data->point.x = constrain(x, 0, SCREEN_W - 1);
     data->point.y = constrain(y, 0, SCREEN_H - 1);
@@ -153,7 +176,80 @@ void touch_read(lv_indev_t *indev, lv_indev_data_t *data)
 
 
 // ============================================================
-// 6. SETUP
+// 6. HARDWARE-FUNKTIONEN FÜR DIE SEITEN
+// ============================================================
+//
+// Die Seiten (z. B. einstellungen.cpp) kennen die Hardware
+// nicht. Sie rufen diese Funktionen auf (deklariert in screens.h).
+
+// Helligkeit per PWM: Das Licht wird sehr schnell an- und
+// ausgeschaltet. Je länger es an ist, desto heller wirkt es.
+void hw_helligkeit(uint8_t prozent)
+{
+    uint32_t wert = (uint32_t)prozent * 255 / 100;  // 0..255
+#if ESP_ARDUINO_VERSION_MAJOR >= 3
+    ledcWrite(BACKLIGHT_PIN, wert);
+#else
+    ledcWrite(0, wert);
+#endif
+}
+
+
+bool hw_touch_roh(int &x, int &y)
+{
+    if (!touchscreen.touched())
+    {
+        return false;
+    }
+    TS_Point p = touchscreen.getPoint();
+    x = p.x;
+    y = p.y;
+    return true;
+}
+
+
+uint32_t hw_freier_speicher()
+{
+    return ESP.getFreeHeap();
+}
+
+
+// Einstellungen als ein Block im Flash ("NVS") speichern
+void hw_einstellungen_speichern()
+{
+    preferences.begin("lernhelper", false);
+    preferences.putBytes("einst", &einstellungen, sizeof(einstellungen));
+    preferences.end();
+}
+
+
+// Gespeicherte Einstellungen laden. Passt die Größe oder die
+// Version nicht (z. B. nach einem Update), bleiben die
+// Standardwerte aus einstellungen.cpp.
+static void einstellungen_laden()
+{
+    Einstellungen gelesen;
+
+    preferences.begin("lernhelper", true);  // true = nur lesen
+    bool ok = preferences.getBytesLength("einst") == sizeof(gelesen) &&
+              preferences.getBytes("einst", &gelesen, sizeof(gelesen)) == sizeof(gelesen) &&
+              gelesen.version == EINSTELLUNGEN_VERSION;
+    preferences.end();
+
+    if (ok)
+    {
+        einstellungen = gelesen;
+        Serial.println("Einstellungen geladen.");
+    }
+    else
+    {
+        Serial.println("Keine gespeicherten Einstellungen, nehme Standardwerte.");
+    }
+}
+
+
+// ============================================================
+// 7. SETUP
 // ============================================================
 
 void setup()
@@ -172,8 +268,21 @@ void setup()
     tft.setRotation(1);  // Querformat: 320 x 240
     tft.invertDisplay(DISPLAY_INVERTIEREN);
 
-    pinMode(BACKLIGHT_PIN, OUTPUT);
-    digitalWrite(BACKLIGHT_PIN, HIGH);
+    // --- Einstellungen ---------------------------------------
+    einstellungen_laden();
+
+    // Zufallsgenerator mit echtem Zufall starten, sonst wären
+    // die gemischten Karten nach jedem Start gleich
+    srand(esp_random());
+
+    // --- Hintergrundlicht per PWM (für die Helligkeit) ------
+#if ESP_ARDUINO_VERSION_MAJOR >= 3
+    ledcAttach(BACKLIGHT_PIN, 5000, 8);  // Pin, 5 kHz, 8 Bit (0..255)
+#else
+    ledcSetup(0, 5000, 8);               // Kanal 0, 5 kHz, 8 Bit
+    ledcAttachPin(BACKLIGHT_PIN, 0);
+#endif
+    hw_helligkeit(einstellungen.helligkeit);
 
     // --- Touch -----------------------------------------------
     touch_spi.begin(TOUCH_CLK, TOUCH_MISO, TOUCH_MOSI, TOUCH_CS);
@@ -210,7 +319,7 @@ void setup()
 
 
 // ============================================================
-// 7. LOOP
+// 8. LOOP
 // ============================================================
 
 void loop()
@@ -218,6 +327,17 @@ void loop()
     // LVGL verarbeitet Touch, Buttons und Neuzeichnen und sagt
     // uns, wie lange es bis zum nächsten Mal Zeit hat.
     uint32_t wait_ms = lv_timer_handler();
+
+    // Bildschirm-Timeout: LVGL weiß, wie lange niemand mehr
+    // getippt hat. Ist das länger als eingestellt, Licht aus.
+    // Aufgeweckt wird in touch_read().
+    uint32_t timeout_ms = (uint32_t)einstellungen.timeout_minuten * 60UL * 1000UL;
+    if (timeout_ms > 0 && !bildschirm_aus &&
+        lv_display_get_inactive_time(nullptr) > timeout_ms)
+    {
+        bildschirm_aus = true;
+        hw_helligkeit(0);
+    }
 
     delay(wait_ms < 5 ? wait_ms : 5);
 }

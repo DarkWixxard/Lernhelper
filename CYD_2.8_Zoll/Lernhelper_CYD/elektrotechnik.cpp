@@ -491,3 +491,15 @@ void show_elektrotechnik()
     update_card();
     show_screen(screen);
 }
+
+
+// ============================================================
+// FÜR DIE EINSTELLUNGEN
+// ============================================================
+
+void elektro_fortschritt_zuruecksetzen()
+{
+    current = 0;
+}
+
+int anzahl_bauteile() { return ANZAHL; }

@@ -35,7 +35,7 @@ Das Gerät startet mit einem Hauptmenü und drei Bereichen:
 |---|---|---|
 | **Spanisch** | Untermenü: Vokabeln, Sätze, Grammatik | 310 Vokabeln, 44 Sätze, 17 Grammatik-Themen |
 | **Elektrotechnik** | Bauteilkarten mit Schaltzeichen, Einheit, Formel und Erklärung | 14 Bauteile |
-| **Einstellungen** | – | noch leer |
+| **Einstellungen** | Untermenü: Lernen und Gerät | Abfragerichtung, Mischen, Zurücksetzen, Helligkeit, Timeout, Button-Farbe, Touch kalibrieren, Info |
 
 Die Oberfläche wird mit **LVGL 9** gebaut, einer Grafikbibliothek für Mikrocontroller. Programmiert wird in **C++** mit der **Arduino IDE**.
 
@@ -181,6 +181,7 @@ CYD_2.8_Zoll/
     ├── menu.cpp            ← Hauptmenü und Hilfsfunktionen
     ├── spanisch.cpp        ← Spanisch: Untermenü, Vokabeln, Sätze, Grammatik
     ├── elektrotechnik.cpp  ← Seite "Elektrotechnik"
+    ├── einstellungen.cpp   ← Einstellungen: Lernen, Gerät, Kalibrieren, Info
     ├── lernfont_14.c       ← eigene Schrift 14 px mit ä ö ü ß á é ñ ¿ ¡ Ω
     ├── lernfont_20.c       ← dieselbe Schrift in 20 px
     └── User_Setup.h        ← Vorlage für TFT_eSPI (wird kopiert, siehe Schritt 3)
@@ -196,6 +197,7 @@ CYD_2.8_Zoll/
 | `spanisch.cpp` | Untermenü, Listen für Vokabeln, Sätze und Grammatik, Karteikarten- und Grammatik-Seite. |
 | `lernfont_14.c`, `lernfont_20.c` | Eigene Schriften. Sie werden automatisch mitkompiliert, man muss nichts installieren. |
 | `elektrotechnik.cpp` | Bauteilliste, Zeichnen der Schaltzeichen und Bauteil-Seite. |
+| `einstellungen.cpp` | Einstellungs-Seiten und die Standardwerte aller Einstellungen. Gespeichert wird über `hw_einstellungen_speichern()` in der `.ino`. |
 
 **Grundidee:** Nur die `.ino`-Datei weiß, welches Display verbaut ist. Alle Seiten benutzen ausschließlich LVGL. Deshalb sehen die Seiten im Waveshare-Projekt fast genauso aus, nur Größen und Schriften sind angepasst.
 
@@ -248,7 +250,7 @@ Finger drückt   →   XPT2046 liefert Rohwerte   →   touch_read() rechnet   �
 aufs Display        (ca. 0 bis 4095)               in Pixel um               Button an der Stelle
 ```
 
-Ein resistiver Touch liefert keine Pixel, sondern Messwerte. Diese werden mit `map()` und den Kalibrierwerten (`TOUCH_X_MIN` usw.) in Bildschirmkoordinaten umgerechnet.
+Ein resistiver Touch liefert keine Pixel, sondern Messwerte. Diese werden mit `map()` und den Kalibrierwerten (`einstellungen.touch_x_min` usw., eingemessen unter **Einstellungen → Gerät → Touch kalibrieren**) in Bildschirmkoordinaten umgerechnet.
 
 ### Wie ein Seitenwechsel funktioniert
 
@@ -280,7 +282,7 @@ Die Bilder wurden auf dem PC mit genau diesem Code und LVGL 9.2 gerendert. Auf d
 +--------------------------------+
 ```
 
-„Einstellungen“ schreibt zurzeit nur eine Meldung in den seriellen Monitor.
+„Einstellungen“ öffnet das Einstellungs-Menü, siehe unten.
 
 ### Spanisch: Untermenü
 
@@ -355,6 +357,25 @@ Themen: Artikel, ser, estar, ser oder estar, tener, ir, Verben auf -ar/-er/-ir, 
 - Das Schaltzeichen (nach DIN EN 60617) wird mit Linien gezeichnet, nicht als Bild geladen.
 - Vorhandene Bauteile (14): **Widerstand, Potentiometer, Kondensator, Spule, Diode, LED, Transistor (NPN), Lampe, Batterie, Schalter, Sicherung, Motor, Voltmeter, Amperemeter**.
 - Jede Erklärung darf höchstens **3 Zeilen** lang sein, sonst überlappt sie die Buttons.
+
+### Einstellungen
+
+![Einstellungen](bilder/8_einstellungen.png) ![Lernen](bilder/9_einstellungen_lernen.png)
+
+![Gerät](bilder/10_einstellungen_geraet.png) ![Kalibrieren](bilder/11_kalibrieren.png)
+
+| Bereich | Einstellung | Was sie macht |
+|---|---|---|
+| **Lernen** | Zuerst Deutsch zeigen | Karte zeigt das Deutsche, aufgedeckt wird das Spanische. Gilt für Vokabeln und Sätze. |
+| | Zufällige Reihenfolge | Karten werden gemischt. Nach jedem Neustart anders. |
+| | Fortschritt zurücksetzen | Alle Bereiche beginnen wieder bei Karte 1 (und werden neu gemischt). |
+| **Gerät** | Helligkeit | Hintergrundlicht 10 bis 100 % (PWM an Pin 21). |
+| | Bildschirm aus | Nach 1, 2, 5 oder 10 Minuten ohne Berührung wird das Licht abgeschaltet. Antippen weckt es wieder, ohne dabei einen Button auszulösen. |
+| | Button-Farbe | Rot, Blau, Grün, Orange, Lila oder Grau. |
+| | Touch kalibrieren | Zwei Kreuze antippen, das Gerät rechnet die Kalibrierung selbst aus. Funktioniert auch, wenn der Touch gerade völlig daneben liegt. |
+| | Info | Anzahl der Inhalte, freier Speicher, LVGL-Version. |
+
+**Gespeichert** wird jede Änderung sofort im Flash des ESP32 (Bibliothek `Preferences`, ist eingebaut). Die Einstellungen bleiben also nach dem Ausschalten erhalten. Wird die Struktur `Einstellungen` in `screens.h` geändert, muss `EINSTELLUNGEN_VERSION` erhöht werden. Dann werden alte gespeicherte Werte verworfen und die Standardwerte aus `einstellungen.cpp` genommen.
 
 ---
 
@@ -481,8 +502,8 @@ Jeder Button bekommt beim Erstellen seine eigene Callback-Funktion mitgegeben, z
 | Bildschirm bleibt **weiß oder schwarz** | `User_Setup.h` nicht in den TFT_eSPI-Ordner kopiert. Beim Board mit **zwei USB-Buchsen** in `User_Setup.h` `ST7789_DRIVER` statt `ILI9341_2_DRIVER` aktivieren. |
 | **Farben invertiert** (Hintergrund weiß statt dunkel, Schrift schwarz, rote Buttons türkis) | In `Lernhelper_CYD.ino` `DISPLAY_INVERTIEREN` umstellen (`true` ↔ `false`). Ab Werk steht es auf `true`, weil das CYD, mit dem getestet wurde, invertiert. |
 | **Rot und Blau vertauscht** | In `User_Setup.h` `#define TFT_RGB_ORDER TFT_BGR` aktivieren. |
-| **Touch trifft daneben** | Kalibrieren: In `Lernhelper_CYD.ino` `TOUCH_DEBUG = true` setzen, die vier Ecken antippen, die Rohwerte im seriellen Monitor ablesen und als `TOUCH_X_MIN/MAX` und `TOUCH_Y_MIN/MAX` eintragen. |
-| **Touch gespiegelt** (links ↔ rechts oder oben ↔ unten) | MIN- und MAX-Wert der betroffenen Achse vertauschen. |
+| **Touch trifft daneben** | **Einstellungen → Gerät → Touch kalibrieren** und die zwei Kreuze antippen. Kommt man wegen des Touchs nicht bis dorthin: Die Standardwerte stehen oben in `einstellungen.cpp` (`touch_x_min` usw.). |
+| **Touch gespiegelt** (links ↔ rechts oder oben ↔ unten) | Ebenfalls **Touch kalibrieren**, das erkennt gespiegelte Achsen automatisch. |
 | **Touch reagiert gar nicht** | Fester drücken, der Touch ist resistiv. Mit `TOUCH_DEBUG = true` prüfen, ob überhaupt Werte kommen. |
 | **Absturz direkt beim Start** (Neustart-Schleife) | TFT_eSPI hat mit manchen Versionen des esp32-Boardpakets 3.x Probleme. Version **2.0.17** installieren. |
 | `lv_font_montserrat_20` **nicht gefunden** | Die `lv_conf.h` aus `Gemeinsam/` verwenden, oder in deiner `lv_conf.h` `LV_FONT_MONTSERRAT_20` auf `1` setzen. |
@@ -522,9 +543,9 @@ Die allererste Version des Codes war für das Waveshare-Board geschrieben. Darin
 - [x] Mehr Bauteile: Diode, LED, Spule, Transistor, Batterie u. a.
 - [ ] Weitere Bauteile: Relais, Lautsprecher, Masse/Erde, Z-Diode, PNP-Transistor
 - [ ] Quiz-Modus: Bauteil oder Vokabel erkennen, mit mehreren Antworten zur Auswahl
-- [ ] Lernfortschritt merken („gewusst“ / „nicht gewusst“), z. B. im Flash-Speicher (`Preferences`)
+- [ ] Lernfortschritt merken („gewusst“ / „nicht gewusst“), im Flash-Speicher wie die Einstellungen
 - [ ] Vokabeln von der **SD-Karte** laden statt im Code
-- [ ] Einstellungsseite: Helligkeit, Touch-Kalibrierung per Antippen
+- [x] Einstellungsseite: Helligkeit, Touch-Kalibrierung per Antippen
 - [ ] RGB-LED als Feedback: grün für richtig, rot für falsch
 
 ---
@@ -543,5 +564,6 @@ Die allererste Version des Codes war für das Waveshare-Board geschrieben. Darin
 | 8 | Auf dem echten CYD getestet: Farben waren invertiert. Schalter `DISPLAY_INVERTIEREN` in `Lernhelper_CYD.ino` ergänzt. |
 | 9 | 12 neue Bauteile mit Schaltzeichen und Erklärung, Seite umgeordnet (Formel über der Erklärung, bis zu 3 Zeilen Text). |
 | 10 | Spanisch-Untermenü mit Vokabeln, 44 Sätzen und 17 Grammatik-Themen. Eigene Schrift mit Umlauten, spanischen Zeichen und Ω. Elektrotechnik-Texte mit echten Umlauten. |
+| 11 | Einstellungen mit Untermenü Lernen (Abfragerichtung, Mischen, Zurücksetzen) und Gerät (Helligkeit, Timeout, Button-Farbe, Touch kalibrieren, Info). Speichern im Flash. Schrift um Pfeil-Symbole für Auswahllisten ergänzt. |
 
 **Noch offen:** Der Code ist noch nicht auf dem echten Board getestet. Die Oberfläche läuft in der PC-Simulation. Display- und Touch-Ansteuerung konnten aber nur mit Platzhaltern geprüft werden.

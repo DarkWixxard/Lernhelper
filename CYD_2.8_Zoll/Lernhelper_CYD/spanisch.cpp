@@ -23,6 +23,7 @@
 // ============================================================
 
 #include <stdio.h>
+#include <stdlib.h>
 #include "screens.h"
 
 #define ANZAHL_VON(arr) ((int)(sizeof(arr) / sizeof(arr[0])))
@@ -678,16 +679,61 @@ void show_spanisch()
 
 // Ein Stapel merkt sich, bei welcher Karte man zuletzt war.
 // So geht der Platz nicht verloren, wenn man ins Menü wechselt.
+//
+// "reihenfolge" enthält die Nummern der Karten. Normal ist das
+// 0, 1, 2, ... - bei "Zufällige Reihenfolge" wird sie gemischt.
+// Die Karten selbst bleiben unverändert.
 struct Stapel
 {
     const char  *titel;
     const Karte *karten;
     int          anzahl;
+    uint16_t    *reihenfolge;
     int          current;
+    bool         bereit;     // Reihenfolge schon erstellt?
+    bool         gemischt;   // Reihenfolge ist zufällig
 };
 
-static Stapel vokabel_stapel = { "VOKABELN", VOKABELN, ANZAHL_VON(VOKABELN), 0 };
-static Stapel satz_stapel    = { "SÄTZE",    SAETZE,   ANZAHL_VON(SAETZE),   0 };
+static uint16_t vokabel_reihenfolge[ANZAHL_VON(VOKABELN)];
+static uint16_t satz_reihenfolge[ANZAHL_VON(SAETZE)];
+
+static Stapel vokabel_stapel = { "VOKABELN", VOKABELN, ANZAHL_VON(VOKABELN),
+                                 vokabel_reihenfolge, 0, false, false };
+static Stapel satz_stapel    = { "SÄTZE",    SAETZE,   ANZAHL_VON(SAETZE),
+                                 satz_reihenfolge,    0, false, false };
+
+
+// Erstellt die Reihenfolge neu, wenn sie noch fehlt oder wenn
+// "Zufällige Reihenfolge" inzwischen umgestellt wurde.
+static void stapel_vorbereiten(Stapel &s)
+{
+    if (s.bereit && s.gemischt == einstellungen.zufall)
+    {
+        return;
+    }
+
+    for (int i = 0; i < s.anzahl; i++)
+    {
+        s.reihenfolge[i] = i;
+    }
+
+    if (einstellungen.zufall)
+    {
+        // Mischen nach Fisher-Yates: von hinten nach vorne jede
+        // Karte mit einer zufälligen davor tauschen
+        for (int i = s.anzahl - 1; i > 0; i--)
+        {
+            int j = rand() % (i + 1);
+            uint16_t tmp = s.reihenfolge[i];
+            s.reihenfolge[i] = s.reihenfolge[j];
+            s.reihenfolge[j] = tmp;
+        }
+    }
+
+    s.current  = 0;
+    s.gemischt = einstellungen.zufall;
+    s.bereit   = true;
+}
 
 // Der Stapel, der gerade angezeigt wird
 static Stapel *stapel = nullptr;
@@ -700,10 +746,19 @@ static lv_obj_t *label_counter  = nullptr;
 
 static void update_card()
 {
-    const Karte &karte = stapel->karten[stapel->current];
+    const Karte &karte = stapel->karten[stapel->reihenfolge[stapel->current]];
 
-    lv_label_set_text(label_spanisch, karte.spanisch);
-    lv_label_set_text(label_deutsch, karte.deutsch);
+    // Abfragerichtung: Was steht vorne, was ist verdeckt?
+    if (einstellungen.deutsch_zuerst)
+    {
+        lv_label_set_text(label_spanisch, karte.deutsch);
+        lv_label_set_text(label_deutsch, karte.spanisch);
+    }
+    else
+    {
+        lv_label_set_text(label_spanisch, karte.spanisch);
+        lv_label_set_text(label_deutsch, karte.deutsch);
+    }
 
     // Übersetzung verstecken, Hinweis zeigen
     lv_obj_add_flag(label_deutsch, LV_OBJ_FLAG_HIDDEN);
@@ -738,7 +793,9 @@ static void card_prev_clicked(lv_event_t *event)
 }
 
 
-// Label für die Karte: mittig, bricht lange Sätze um
+// Label für die Karte: mittig, bricht lange Sätze um.
+// label_spanisch ist immer die Vorderseite, label_deutsch die
+// verdeckte Rückseite - auch wenn "Zuerst Deutsch" eingestellt ist.
 static lv_obj_t *create_card_label(lv_obj_t *card, const lv_font_t *font, int y)
 {
     lv_obj_t *label = lv_label_create(card);
@@ -753,6 +810,7 @@ static lv_obj_t *create_card_label(lv_obj_t *card, const lv_font_t *font, int y)
 
 static void show_karten(Stapel &s)
 {
+    stapel_vorbereiten(s);
     stapel = &s;
 
     lv_obj_t *screen = create_page(s.titel, back_to_spanisch);
@@ -866,3 +924,21 @@ static void show_grammatik()
     update_grammatik();
     show_screen(screen);
 }
+
+
+// ============================================================
+// FÜR DIE EINSTELLUNGEN
+// ============================================================
+
+void spanisch_fortschritt_zuruecksetzen()
+{
+    // Beim nächsten Öffnen wird neu sortiert bzw. neu gemischt
+    // und wieder bei Karte 1 begonnen.
+    vokabel_stapel.bereit = false;
+    satz_stapel.bereit    = false;
+    grammatik_current     = 0;
+}
+
+int anzahl_vokabeln()  { return ANZAHL_VON(VOKABELN); }
+int anzahl_saetze()    { return ANZAHL_VON(SAETZE); }
+int anzahl_grammatik() { return ANZAHL_VON(GRAMMATIK); }
