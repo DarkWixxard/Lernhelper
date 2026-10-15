@@ -367,6 +367,7 @@ Themen: Artikel, ser, estar, ser oder estar, tener, ir, Verben auf -ar/-er/-ir, 
   | Schalten und Schützen | Schalter, Taster, Relais, Sicherung |
   | Messen und Bezug | Voltmeter, Amperemeter, Masse / Erde |
 - Jede Erklärung darf höchstens **3 Zeilen** lang sein, sonst überlappt sie die Buttons.
+- Der **Name** darf höchstens etwa **13 Zeichen** lang sein, sonst ragt er ins Schaltzeichen. Deshalb heißt die Wechselspannungsquelle „AC-Quelle“.
 
 ### Einstellungen
 
