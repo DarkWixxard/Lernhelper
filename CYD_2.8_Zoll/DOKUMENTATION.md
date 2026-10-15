@@ -34,7 +34,7 @@ Das Gerät startet mit einem Hauptmenü und drei Bereichen:
 | Bereich | Inhalt | Stand |
 |---|---|---|
 | **Spanisch** | Untermenü: Vokabeln, Sätze, Grammatik | 310 Vokabeln, 44 Sätze, 17 Grammatik-Themen |
-| **Elektrotechnik** | Bauteilkarten mit Schaltzeichen, Einheit, Formel und Erklärung | 14 Bauteile |
+| **Elektrotechnik** | Bauteilkarten mit Schaltzeichen, Einheit, Formel und Erklärung | 28 Bauteile |
 | **Einstellungen** | Untermenü: Lernen und Gerät | Abfragerichtung, Mischen, Zurücksetzen, Helligkeit, Timeout, Button-Farbe, Touch kalibrieren, Info |
 
 Die Oberfläche wird mit **LVGL 9** gebaut, einer Grafikbibliothek für Mikrocontroller. Programmiert wird in **C++** mit der **Arduino IDE**.
@@ -355,7 +355,17 @@ Themen: Artikel, ser, estar, ser oder estar, tener, ir, Verben auf -ar/-er/-ir, 
 ```
 
 - Das Schaltzeichen (nach DIN EN 60617) wird mit Linien gezeichnet, nicht als Bild geladen.
-- Vorhandene Bauteile (14): **Widerstand, Potentiometer, Kondensator, Spule, Diode, LED, Transistor (NPN), Lampe, Batterie, Schalter, Sicherung, Motor, Voltmeter, Amperemeter**.
+- Vorhandene Bauteile (28):
+
+  | Gruppe | Bauteile |
+  |---|---|
+  | Widerstände | Widerstand, Potentiometer, NTC (Heißleiter), PTC (Kaltleiter), LDR (Fotowiderstand) |
+  | Kondensatoren und Spulen | Kondensator, Elko, Spule |
+  | Dioden | Diode, Z-Diode, Freilaufdiode, LED |
+  | Transistoren | NPN-Transistor, PNP-Transistor |
+  | Quellen und Verbraucher | Lampe, Batterie, AC-Quelle, Motor, Generator, Transformator, Lautsprecher |
+  | Schalten und Schützen | Schalter, Taster, Relais, Sicherung |
+  | Messen und Bezug | Voltmeter, Amperemeter, Masse / Erde |
 - Jede Erklärung darf höchstens **3 Zeilen** lang sein, sonst überlappt sie die Buttons.
 
 ### Einstellungen
@@ -541,7 +551,8 @@ Die allererste Version des Codes war für das Waveshare-Board geschrieben. Darin
 - [ ] Vokabeln mit Akzenten ergänzen, die bisher fehlen (adiós, el niño, el café …)
 - [ ] Mehr Vokabeln, sortiert nach Themen (Tiere, Essen, Farben …)
 - [x] Mehr Bauteile: Diode, LED, Spule, Transistor, Batterie u. a.
-- [ ] Weitere Bauteile: Relais, Lautsprecher, Masse/Erde, Z-Diode, PNP-Transistor
+- [x] Weitere Bauteile: Relais, Lautsprecher, Masse/Erde, Z-Diode, PNP-Transistor, Freilaufdiode u. a.
+- [ ] Noch mehr Bauteile: Thyristor, MOSFET, Optokoppler, Quarz, Spannungsregler
 - [ ] Quiz-Modus: Bauteil oder Vokabel erkennen, mit mehreren Antworten zur Auswahl
 - [ ] Lernfortschritt merken („gewusst“ / „nicht gewusst“), im Flash-Speicher wie die Einstellungen
 - [ ] Vokabeln von der **SD-Karte** laden statt im Code
@@ -565,5 +576,6 @@ Die allererste Version des Codes war für das Waveshare-Board geschrieben. Darin
 | 9 | 12 neue Bauteile mit Schaltzeichen und Erklärung, Seite umgeordnet (Formel über der Erklärung, bis zu 3 Zeilen Text). |
 | 10 | Spanisch-Untermenü mit Vokabeln, 44 Sätzen und 17 Grammatik-Themen. Eigene Schrift mit Umlauten, spanischen Zeichen und Ω. Elektrotechnik-Texte mit echten Umlauten. |
 | 11 | Einstellungen mit Untermenü Lernen (Abfragerichtung, Mischen, Zurücksetzen) und Gerät (Helligkeit, Timeout, Button-Farbe, Touch kalibrieren, Info). Speichern im Flash. Schrift um Pfeil-Symbole für Auswahllisten ergänzt. |
+| 12 | 14 weitere Bauteile (u. a. Freilaufdiode, Z-Diode, Relais, PNP, NTC/PTC/LDR, Trafo), jetzt 28. Neue Zeichenhilfen für gestrichelte Linien, Beschriftungen und Sinuskurve. Namen, Formeln und Erklärungen ausgemessen. |
 
 **Noch offen:** Der Code ist noch nicht auf dem echten Board getestet. Die Oberfläche läuft in der PC-Simulation. Display- und Touch-Ansteuerung konnten aber nur mit Platzhaltern geprüft werden.

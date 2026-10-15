@@ -12,7 +12,7 @@
 //   |  U = R * I                     |
 //   |  Begrenzt den Strom im         |
 //   |  Stromkreis. ...               |
-//   | [< Zurück]   1 / 14 [Weiter >] |
+//   | [< Zurück]   1 / 28 [Weiter >] |
 //   +--------------------------------+
 // ============================================================
 
@@ -29,18 +29,32 @@ enum class Symbol
 {
     Widerstand,
     Potentiometer,
+    NTC,
+    PTC,
+    LDR,
     Kondensator,
+    Elko,
     Spule,
     Diode,
+    ZDiode,
+    Freilaufdiode,
     LED,
     Transistor,
+    PNP,
     Lampe,
     Batterie,
+    Wechselspannung,
     Schalter,
+    Taster,
+    Relais,
     Sicherung,
     Motor,
+    Generator,
+    Transformator,
+    Lautsprecher,
     Voltmeter,
-    Amperemeter
+    Amperemeter,
+    Masse
 };
 
 struct Bauteil
@@ -73,11 +87,39 @@ static const Bauteil BAUTEILE[] =
         "man eine Teilspannung abgreifen, z. B. für Lautstärke."
     },
     {
+        "NTC", Symbol::NTC,
+        "R", "Ohm (Ω)",
+        "warm: R kleiner",
+        "Heißleiter: Sein Widerstand sinkt, wenn er wärmer "
+        "wird. Wird oft als Temperatursensor verwendet."
+    },
+    {
+        "PTC", Symbol::PTC,
+        "R", "Ohm (Ω)",
+        "warm: R größer",
+        "Kaltleiter: Sein Widerstand steigt mit der Temperatur. "
+        "Dient z. B. als selbst rückstellende Sicherung."
+    },
+    {
+        "LDR", Symbol::LDR,
+        "R", "Ohm (Ω)",
+        "hell: R kleiner",
+        "Fotowiderstand: Je mehr Licht auf ihn fällt, desto "
+        "kleiner ist sein Widerstand."
+    },
+    {
         "Kondensator", Symbol::Kondensator,
         "C", "Farad (F)",
         "Q = C * U",
         "Speichert Ladung zwischen zwei Platten. Gleichstrom "
         "sperrt er, Wechselstrom lässt er durch."
+    },
+    {
+        "Elko", Symbol::Elko,
+        "C", "Farad (F)",
+        "Q = C * U",
+        "Elektrolytkondensator mit großer Kapazität. Er ist "
+        "gepolt: Plus an Plus, sonst kann er platzen."
     },
     {
         "Spule", Symbol::Spule,
@@ -94,6 +136,20 @@ static const Bauteil BAUTEILE[] =
         "fallen in Durchlassrichtung etwa 0,7 V ab."
     },
     {
+        "Z-Diode", Symbol::ZDiode,
+        "UZ", "Volt (V)",
+        "Rv = (U - UZ) / I",
+        "Wird in Sperrrichtung betrieben. Ab der Z-Spannung UZ "
+        "leitet sie und hält die Spannung fast konstant."
+    },
+    {
+        "Freilaufdiode", Symbol::Freilaufdiode,
+        "D", "-",
+        "U = -L * dI/dt",
+        "Parallel zu Spule oder Relais, Strich an Plus. Fängt "
+        "beim Abschalten die hohe Induktionsspannung ab."
+    },
+    {
         "LED", Symbol::LED,
         "D", "-",
         "Rv = (U - UF) / I",
@@ -101,11 +157,18 @@ static const Bauteil BAUTEILE[] =
         "fließt. Braucht immer einen Vorwiderstand Rv."
     },
     {
-        "Transistor", Symbol::Transistor,
+        "NPN-Transistor", Symbol::Transistor,
         "T", "-",
         "IC = B * IB",
         "Verstärker und Schalter. Ein kleiner Basisstrom IB "
         "steuert einen großen Kollektorstrom IC (hier NPN)."
+    },
+    {
+        "PNP-Transistor", Symbol::PNP,
+        "T", "-",
+        "IC = B * IB",
+        "Wie NPN, aber umgekehrt gepolt: Emitter an Plus, "
+        "der Pfeil zeigt hinein. Leitet bei negativer Basis."
     },
     {
         "Lampe", Symbol::Lampe,
@@ -122,11 +185,32 @@ static const Bauteil BAUTEILE[] =
         "Strich = Pluspol, kurzer dicker Strich = Minuspol."
     },
     {
+        "AC-Quelle", Symbol::Wechselspannung,
+        "U", "Volt (V)",
+        "f = 1 / T",
+        "Wechselspannungsquelle: Die Spannung wechselt ständig "
+        "die Richtung. Steckdose: 230 V mit 50 Hz."
+    },
+    {
         "Schalter", Symbol::Schalter,
         "S", "-",
         "offen: I = 0",
         "Öffnet oder schließt den Stromkreis. Er wird immer "
         "im Ruhezustand gezeichnet, hier also offen."
+    },
+    {
+        "Taster", Symbol::Taster,
+        "S", "-",
+        "nur gedrückt: zu",
+        "Schließt nur, solange man drückt. Beim Loslassen "
+        "öffnet eine Feder den Kontakt wieder."
+    },
+    {
+        "Relais", Symbol::Relais,
+        "K", "-",
+        "Spule an: Kontakt zu",
+        "Ein Elektromagnet betätigt den Schalter. Ein kleiner "
+        "Steuerstrom schaltet einen getrennten Laststrom."
     },
     {
         "Sicherung", Symbol::Sicherung,
@@ -143,6 +227,27 @@ static const Bauteil BAUTEILE[] =
         "Kraft auf einen Leiter mit Strom im Magnetfeld."
     },
     {
+        "Generator", Symbol::Generator,
+        "G", "Watt (W)",
+        "P = U * I",
+        "Wandelt Bewegung in elektrische Energie um: Eine Spule "
+        "dreht sich im Magnetfeld (Induktion)."
+    },
+    {
+        "Transformator", Symbol::Transformator,
+        "T", "-",
+        "U1 / U2 = N1 / N2",
+        "Wandelt Wechselspannung um, z. B. 230 V in 12 V. "
+        "Die Windungszahlen N geben das Verhältnis vor."
+    },
+    {
+        "Lautsprecher", Symbol::Lautsprecher,
+        "B", "Ohm (Ω)",
+        "P = U * I",
+        "Wandelt elektrische Schwingungen in Schall um. Eine "
+        "Spule im Magnetfeld bewegt die Membran."
+    },
+    {
         "Voltmeter", Symbol::Voltmeter,
         "U", "Volt (V)",
         "parallel messen",
@@ -155,6 +260,13 @@ static const Bauteil BAUTEILE[] =
         "in Reihe messen",
         "Misst den Strom. Wird in Reihe geschaltet und hat "
         "einen sehr kleinen Innenwiderstand."
+    },
+    {
+        "Masse / Erde", Symbol::Masse,
+        "-", "Volt (V)",
+        "U = 0 V",
+        "Bezugspunkt mit 0 V für alle Spannungen. Alle "
+        "Masse-Zeichen im Schaltplan sind verbunden."
     },
 };
 
@@ -231,6 +343,70 @@ static const lv_point_precise_t BAT_WIRE_R[] = { { 64, 30 }, { 120, 30 } };
 // Schalter (Schliesser), im Ruhezustand offen
 static const lv_point_precise_t SCHALTER_HEBEL[] = { { 40, 30 }, { 76, 12 } };
 
+// NTC / PTC: Schräger Strich durch den Widerstand mit Knick
+static const lv_point_precise_t THERMO_STRICH[] = { { 14, 52 }, { 26, 52 }, { 96, 8 } };
+
+// LDR: zwei Pfeile, die auf den Widerstand zeigen (Licht fällt ein)
+static const lv_point_precise_t LDR_PFEIL1[]  = { { 36,  0 }, { 48, 14 } };
+static const lv_point_precise_t LDR_SPITZE1[] = { { 42, 11 }, { 48, 14 }, { 46,  7 } };
+static const lv_point_precise_t LDR_PFEIL2[]  = { { 50,  0 }, { 62, 14 } };
+static const lv_point_precise_t LDR_SPITZE2[] = { { 56, 11 }, { 62, 14 }, { 60,  7 } };
+
+// Elko: Plus-Platte als Rechteck, Minus-Platte gefüllt
+static const lv_point_precise_t ELKO_WIRE_L[] = { {  0, 30 }, {  48, 30 } };
+static const lv_point_precise_t ELKO_MINUS[]  = { { 68,  8 }, {  68, 52 } };
+
+// Z-Diode: Kathodenstrich mit abgeknickten Enden
+static const lv_point_precise_t ZDIODE_STRICH[] = { { 63, 12 }, { 68, 16 }, { 68, 44 }, { 73, 48 } };
+
+// Freilaufdiode: Spule oben, Diode (Strich links = Plus) unten
+static lv_point_precise_t FREILAUF_BOEGEN[4 * 9];
+static const lv_point_precise_t FL_WIRE_L[]   = { {   0, 30 }, {  16, 30 } };
+static const lv_point_precise_t FL_WIRE_R[]   = { { 104, 30 }, { 120, 30 } };
+static const lv_point_precise_t FL_LINKS[]    = { {  16, 14 }, {  16, 46 } };
+static const lv_point_precise_t FL_RECHTS[]   = { { 104, 14 }, { 104, 46 } };
+static const lv_point_precise_t FL_OBEN_L[]   = { {  16, 14 }, {  36, 14 } };
+static const lv_point_precise_t FL_OBEN_R[]   = { {  84, 14 }, { 104, 14 } };
+static const lv_point_precise_t FL_UNTEN_L[]  = { {  16, 46 }, {  52, 46 } };
+static const lv_point_precise_t FL_UNTEN_R[]  = { {  68, 46 }, { 104, 46 } };
+static const lv_point_precise_t FL_DREIECK[]  = { {  68, 37 }, {  68, 55 }, { 52, 46 }, { 68, 37 } };
+static const lv_point_precise_t FL_STRICH[]   = { {  52, 37 }, {  52, 55 } };
+
+// PNP: Emitter oben, Pfeil zeigt zur Basis hin
+static const lv_point_precise_t PNP_EMITTER[]   = { { 48, 22 }, { 72,  8 }, { 72,  0 } };
+static const lv_point_precise_t PNP_PFEIL[]     = { { 64, 17 }, { 55, 18 }, { 60, 10 } };
+static const lv_point_precise_t PNP_KOLLEKTOR[] = { { 48, 38 }, { 72, 52 }, { 72, 60 } };
+
+// Wechselspannungsquelle: Sinuskurve im Kreis (wird berechnet)
+static lv_point_precise_t SINUS[13];
+
+// Taster: Hebel wie beim Schalter, dazu der Druckknopf
+static const lv_point_precise_t TASTER_STOESSEL[] = { { 58, 21 }, { 58,  4 } };
+static const lv_point_precise_t TASTER_KNOPF[]    = { { 50,  4 }, { 66,  4 } };
+
+// Relais: Spule links (eigener Steuerkreis), Kontakt rechts
+static const lv_point_precise_t REL_SPULE_O[]  = { { 15,  0 }, {  15, 16 } };
+static const lv_point_precise_t REL_SPULE_U[]  = { { 15, 44 }, {  15, 60 } };
+static const lv_point_precise_t REL_WIRKLINIE[]= { { 26, 30 }, {  83, 38 } };
+static const lv_point_precise_t REL_WIRE_L[]   = { { 50, 46 }, {  66, 46 } };
+static const lv_point_precise_t REL_HEBEL[]    = { { 66, 46 }, { 100, 30 } };
+static const lv_point_precise_t REL_WIRE_R[]   = { { 102, 46 }, { 120, 46 } };
+
+// Transformator: zwei sich überlappende Kreise
+static const lv_point_precise_t TRAFO_WIRE_L[] = { {  0, 30 }, {  36, 30 } };
+static const lv_point_precise_t TRAFO_WIRE_R[] = { { 84, 30 }, { 120, 30 } };
+
+// Lautsprecher: Rechteck mit Trichter (Membran)
+static const lv_point_precise_t LS_WIRE_O[]   = { {  0, 24 }, { 42, 24 } };
+static const lv_point_precise_t LS_WIRE_U[]   = { {  0, 36 }, { 42, 36 } };
+static const lv_point_precise_t LS_TRICHTER[] = { { 52, 18 }, { 68,  4 }, { 68, 56 }, { 52, 42 } };
+
+// Masse / Erde: senkrechter Strich und drei kürzer werdende Striche
+static const lv_point_precise_t MASSE_STIEL[] = { { 60,  0 }, { 60, 30 } };
+static const lv_point_precise_t MASSE_1[]     = { { 40, 30 }, { 80, 30 } };
+static const lv_point_precise_t MASSE_2[]     = { { 47, 39 }, { 73, 39 } };
+static const lv_point_precise_t MASSE_3[]     = { { 54, 48 }, { 66, 48 } };
+
 
 static void add_line(lv_obj_t *parent, const lv_point_precise_t *points,
                      uint32_t count, int width = 3)
@@ -254,14 +430,35 @@ static void add_rect(lv_obj_t *parent, int x, int y, int w, int h)
 }
 
 
-// Kreis um den Mittelpunkt (60, 30), optional mit Buchstabe
-// (M = Motor, V = Voltmeter, A = Amperemeter)
-static void add_circle(lv_obj_t *parent, int radius, const char *letter)
+// Gestrichelte Linie (mechanische Verbindung bei Relais und Taster)
+static void add_dashed_line(lv_obj_t *parent, const lv_point_precise_t *points)
+{
+    lv_obj_t *line = lv_line_create(parent);
+    lv_line_set_points(line, points, 2);
+    lv_obj_set_style_line_width(line, 2, 0);
+    lv_obj_set_style_line_color(line, lv_color_white(), 0);
+    lv_obj_set_style_line_dash_width(line, 4, 0);
+    lv_obj_set_style_line_dash_gap(line, 3, 0);
+}
+
+
+// Kleine Beschriftung im Schaltzeichen, z. B. "+" oder "-t°"
+static void add_small_text(lv_obj_t *parent, const char *text, int x, int y)
+{
+    lv_obj_t *label = lv_label_create(parent);
+    lv_label_set_text(label, text);
+    lv_obj_set_pos(label, x, y);
+}
+
+
+// Kreis um den Mittelpunkt (cx, 30), optional mit Buchstabe
+// (M = Motor, G = Generator, V = Voltmeter, A = Amperemeter)
+static void add_circle(lv_obj_t *parent, int radius, const char *letter, int cx = 60)
 {
     lv_obj_t *circle = lv_obj_create(parent);
     lv_obj_remove_style_all(circle);
     lv_obj_set_size(circle, 2 * radius, 2 * radius);
-    lv_obj_set_pos(circle, 60 - radius, 30 - radius);
+    lv_obj_set_pos(circle, cx - radius, 30 - radius);
     lv_obj_set_style_radius(circle, LV_RADIUS_CIRCLE, 0);
     lv_obj_set_style_border_width(circle, 3, 0);
     lv_obj_set_style_border_color(circle, lv_color_white(), 0);
@@ -276,24 +473,41 @@ static void add_circle(lv_obj_t *parent, int radius, const char *letter)
 }
 
 
-// Berechnet die vier Halbkreise der Spule (einmalig)
-static void berechne_spule()
+static const float PI_F = 3.14159265f;
+
+// Berechnet 4 Halbkreise (Spule) ab x_start auf Höhe y.
+// Jeder Bogen besteht aus 9 Punkten.
+static void berechne_boegen(lv_point_precise_t *punkte, float x_start, float y, float radius)
+{
+    int i = 0;
+    for (int bogen = 0; bogen < 4; bogen++)
+    {
+        float mitte_x = x_start + radius + 2 * radius * bogen;
+        for (int schritt = 0; schritt <= 8; schritt++)
+        {
+            float winkel = PI_F * schritt / 8;
+            punkte[i].x = (lv_value_precise_t)(mitte_x - radius * cosf(winkel));
+            punkte[i].y = (lv_value_precise_t)(y - radius * sinf(winkel));
+            i++;
+        }
+    }
+}
+
+
+// Alle berechneten Punkte einmalig beim ersten Gebrauch anlegen
+static void berechne_kurven()
 {
     static bool fertig = false;
     if (fertig) return;
 
-    const float PI_F = 3.14159265f;
-    int i = 0;
-    for (int bogen = 0; bogen < 4; bogen++)
+    berechne_boegen(SPULE_BOEGEN, 24, 30, 9);      // Spule: 72 px breit
+    berechne_boegen(FREILAUF_BOEGEN, 36, 14, 6);   // kleine Spule oben
+
+    // Eine volle Sinus-Schwingung von x = 48 bis 72
+    for (int i = 0; i < 13; i++)
     {
-        float mitte_x = 24 + 9 + 18 * bogen;
-        for (int schritt = 0; schritt <= 8; schritt++)
-        {
-            float winkel = PI_F * schritt / 8;
-            SPULE_BOEGEN[i].x = (lv_value_precise_t)(mitte_x - 9 * cosf(winkel));
-            SPULE_BOEGEN[i].y = (lv_value_precise_t)(30 - 9 * sinf(winkel));
-            i++;
-        }
+        SINUS[i].x = (lv_value_precise_t)(48 + 2 * i);
+        SINUS[i].y = (lv_value_precise_t)(30 - 7 * sinf(2 * PI_F * i / 12));
     }
     fertig = true;
 }
@@ -303,6 +517,7 @@ static void draw_symbol(lv_obj_t *canvas, Symbol symbol)
 {
     // Altes Schaltzeichen entfernen
     lv_obj_clean(canvas);
+    berechne_kurven();
 
     switch (symbol)
     {
@@ -328,7 +543,6 @@ static void draw_symbol(lv_obj_t *canvas, Symbol symbol)
             break;
 
         case Symbol::Spule:
-            berechne_spule();
             add_line(canvas, SPULE_WIRE_L, PUNKTE(SPULE_WIRE_L));
             add_line(canvas, SPULE_BOEGEN, PUNKTE(SPULE_BOEGEN));
             add_line(canvas, SPULE_WIRE_R, PUNKTE(SPULE_WIRE_R));
@@ -383,11 +597,116 @@ static void draw_symbol(lv_obj_t *canvas, Symbol symbol)
             add_rect(canvas, 38, 21, 44, 18);
             break;
 
+        case Symbol::NTC:
+        case Symbol::PTC:
+            add_line(canvas, WIRE_L_30, PUNKTE(WIRE_L_30));
+            add_line(canvas, WIRE_R_90, PUNKTE(WIRE_R_90));
+            add_rect(canvas, 30, 18, 60, 24);
+            add_line(canvas, THERMO_STRICH, PUNKTE(THERMO_STRICH), 2);
+            add_small_text(canvas, symbol == Symbol::NTC ? "-t°" : "+t°", 92, 40);
+            break;
+
+        case Symbol::LDR:
+            add_line(canvas, WIRE_L_30, PUNKTE(WIRE_L_30));
+            add_line(canvas, WIRE_R_90, PUNKTE(WIRE_R_90));
+            add_rect(canvas, 30, 18, 60, 24);
+            add_line(canvas, LDR_PFEIL1, PUNKTE(LDR_PFEIL1), 2);
+            add_line(canvas, LDR_SPITZE1, PUNKTE(LDR_SPITZE1), 2);
+            add_line(canvas, LDR_PFEIL2, PUNKTE(LDR_PFEIL2), 2);
+            add_line(canvas, LDR_SPITZE2, PUNKTE(LDR_SPITZE2), 2);
+            break;
+
+        case Symbol::Elko:
+            add_line(canvas, ELKO_WIRE_L, PUNKTE(ELKO_WIRE_L));
+            add_rect(canvas, 48, 8, 9, 44);
+            add_line(canvas, ELKO_MINUS, PUNKTE(ELKO_MINUS), 6);
+            add_line(canvas, C_WIRE_RIGHT, PUNKTE(C_WIRE_RIGHT));
+            add_small_text(canvas, "+", 34, 0);
+            break;
+
+        case Symbol::ZDiode:
+            add_line(canvas, WIRE_L_44, PUNKTE(WIRE_L_44));
+            add_line(canvas, DIODE_DREIECK, PUNKTE(DIODE_DREIECK));
+            add_line(canvas, ZDIODE_STRICH, PUNKTE(ZDIODE_STRICH));
+            add_line(canvas, WIRE_R_68, PUNKTE(WIRE_R_68));
+            break;
+
+        case Symbol::Freilaufdiode:
+            add_line(canvas, FL_WIRE_L, PUNKTE(FL_WIRE_L));
+            add_line(canvas, FL_WIRE_R, PUNKTE(FL_WIRE_R));
+            add_line(canvas, FL_LINKS, PUNKTE(FL_LINKS));
+            add_line(canvas, FL_RECHTS, PUNKTE(FL_RECHTS));
+            add_line(canvas, FL_OBEN_L, PUNKTE(FL_OBEN_L));
+            add_line(canvas, FREILAUF_BOEGEN, PUNKTE(FREILAUF_BOEGEN));
+            add_line(canvas, FL_OBEN_R, PUNKTE(FL_OBEN_R));
+            add_line(canvas, FL_UNTEN_L, PUNKTE(FL_UNTEN_L));
+            add_line(canvas, FL_DREIECK, PUNKTE(FL_DREIECK));
+            add_line(canvas, FL_STRICH, PUNKTE(FL_STRICH));
+            add_line(canvas, FL_UNTEN_R, PUNKTE(FL_UNTEN_R));
+            add_small_text(canvas, "+", 2, 6);
+            break;
+
+        case Symbol::PNP:
+            add_line(canvas, T_BASIS, PUNKTE(T_BASIS));
+            add_line(canvas, T_BALKEN, PUNKTE(T_BALKEN), 5);
+            add_line(canvas, PNP_EMITTER, PUNKTE(PNP_EMITTER));
+            add_line(canvas, PNP_PFEIL, PUNKTE(PNP_PFEIL));
+            add_line(canvas, PNP_KOLLEKTOR, PUNKTE(PNP_KOLLEKTOR));
+            break;
+
+        case Symbol::Wechselspannung:
+            add_line(canvas, LAMPE_WIRE_L, PUNKTE(LAMPE_WIRE_L));
+            add_line(canvas, LAMPE_WIRE_R, PUNKTE(LAMPE_WIRE_R));
+            add_circle(canvas, 18, nullptr);
+            add_line(canvas, SINUS, PUNKTE(SINUS), 2);
+            break;
+
+        case Symbol::Taster:
+            add_line(canvas, WIRE_L_40, PUNKTE(WIRE_L_40));
+            add_line(canvas, SCHALTER_HEBEL, PUNKTE(SCHALTER_HEBEL));
+            add_line(canvas, WIRE_R_80, PUNKTE(WIRE_R_80));
+            add_dashed_line(canvas, TASTER_STOESSEL);
+            add_line(canvas, TASTER_KNOPF, PUNKTE(TASTER_KNOPF));
+            break;
+
+        case Symbol::Relais:
+            add_rect(canvas, 4, 16, 22, 28);
+            add_line(canvas, REL_SPULE_O, PUNKTE(REL_SPULE_O));
+            add_line(canvas, REL_SPULE_U, PUNKTE(REL_SPULE_U));
+            add_dashed_line(canvas, REL_WIRKLINIE);
+            add_line(canvas, REL_WIRE_L, PUNKTE(REL_WIRE_L));
+            add_line(canvas, REL_HEBEL, PUNKTE(REL_HEBEL));
+            add_line(canvas, REL_WIRE_R, PUNKTE(REL_WIRE_R));
+            break;
+
+        case Symbol::Transformator:
+            add_line(canvas, TRAFO_WIRE_L, PUNKTE(TRAFO_WIRE_L));
+            add_line(canvas, TRAFO_WIRE_R, PUNKTE(TRAFO_WIRE_R));
+            add_circle(canvas, 14, nullptr, 50);
+            add_circle(canvas, 14, nullptr, 70);
+            break;
+
+        case Symbol::Lautsprecher:
+            add_line(canvas, LS_WIRE_O, PUNKTE(LS_WIRE_O));
+            add_line(canvas, LS_WIRE_U, PUNKTE(LS_WIRE_U));
+            add_rect(canvas, 42, 18, 10, 24);
+            add_line(canvas, LS_TRICHTER, PUNKTE(LS_TRICHTER));
+            break;
+
+        case Symbol::Masse:
+            add_line(canvas, MASSE_STIEL, PUNKTE(MASSE_STIEL));
+            add_line(canvas, MASSE_1, PUNKTE(MASSE_1));
+            add_line(canvas, MASSE_2, PUNKTE(MASSE_2));
+            add_line(canvas, MASSE_3, PUNKTE(MASSE_3));
+            break;
+
         case Symbol::Motor:
+        case Symbol::Generator:
         case Symbol::Voltmeter:
         case Symbol::Amperemeter:
         {
             const char *letter = (symbol == Symbol::Motor)     ? "M"
+                               : (symbol == Symbol::Generator) ? "G"
                                : (symbol == Symbol::Voltmeter) ? "V"
                                                                : "A";
             add_line(canvas, WIRE_L_40, PUNKTE(WIRE_L_40));
