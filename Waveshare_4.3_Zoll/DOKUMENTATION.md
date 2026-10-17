@@ -49,7 +49,7 @@ Inhalt und Aufbau sind dieselben wie im CYD-Projekt. Nur Größen und Schriften 
 
 | Eigenschaft | Wert |
 |---|---|
-| Chip | ESP32-S3 (Modul ESP32-S3-WROOM-1-N16R8), 16 MB Flash, **8 MB PSRAM** |
+| Chip | ESP32-S3, **8 MB oder 16 MB Flash** (je nach Lieferung, siehe [Schritt 5](#schritt-5-einstellungen-in-der-arduino-ide)), **8 MB PSRAM** |
 | Display | 4,3 Zoll, Controller ST7262, **RGB-Schnittstelle** (16 Datenleitungen) |
 | Auflösung | 800 × 480 Pixel (Querformat) |
 | Touch | **kapazitiv** (wie beim Handy), Controller GT911, bis zu 5 Finger |
@@ -144,9 +144,14 @@ Unter **Werkzeuge**:
 |---|---|
 | Board | **ESP32S3 Dev Module** |
 | PSRAM | **OPI PSRAM** ← wichtig, sonst bleibt der Bildschirm schwarz |
-| Flash Size | **16MB (128Mb)** |
-| Partition Scheme | **Huge APP (3MB No OTA/1MB SPIFFS)** |
+| Flash Size | **8MB (64Mb)** oder **16MB (128Mb)**, passend zum Board (siehe unten) |
+| Partition Scheme | bei 8 MB: **8M with spiffs (3MB APP/1.5MB SPIFFS)**, bei 16 MB: **16M Flash (3MB APP/9.9MB FATFS)** |
 | USB CDC On Boot | **Enabled**, wenn das Kabel an der Buchse „USB“ steckt. **Disabled** bei der Buchse „UART“. |
+
+> **Wie viel Flash hat mein Board?** Waveshare liefert das Board mit 8 MB oder 16 MB Flash aus. Beim Hochladen steht im Ausgabefenster eine Zeile wie `Detected flash size: 8MB`.
+> Stimmt die Einstellung nicht, startet das Board ständig neu und der serielle Monitor zeigt:
+> `partition ... exceeds flash chip size 0x800000` und `load partition table error!`
+> Dann **Flash Size** und **Partition Scheme** wie oben anpassen, einmalig **Erase All Flash Before Sketch Upload** auf **Enabled** stellen und neu hochladen.
 
 ### Schritt 6: Hochladen
 
@@ -401,6 +406,7 @@ Beim CYD (SPI) müssen die zwei Bytes jedes Pixels vertauscht werden. Beim RGB-D
 | Problem | Mögliche Ursache und Lösung |
 |---|---|
 | **Bildschirm bleibt schwarz** | **PSRAM** nicht auf **OPI PSRAM** gestellt, siehe [Schritt 5](#schritt-5-einstellungen-in-der-arduino-ide). Im seriellen Monitor auf „FEHLER: Board konnte nicht gestartet werden“ achten. |
+| **Display bleibt dunkel**, serieller Monitor zeigt immer wieder `load partition table error!` und `exceeds flash chip size` | Flash Size bzw. Partition Scheme passen nicht zum Board, siehe [Schritt 5](#schritt-5-einstellungen-in-der-arduino-ide). Bei `0x800000` hat das Board 8 MB. |
 | **Bild verrutscht oder flackert** | Bounce Buffer prüfen: In der Board-Konfiguration der Bibliothek muss `ESP_PANEL_BOARD_LCD_RGB_BOUNCE_BUF_SIZE` gesetzt sein, das ist ab Werk so. Hilft auch bei WLAN-Nutzung. |
 | **Touch reagiert nicht** oder **Bild falsch** | Falsche Board-Variante ausgewählt. 4.3 und 4.3B sind verschieden, siehe [Schritt 4](#schritt-4-board-auswahl-prüfen). |
 | **Kein Text im seriellen Monitor** | **USB CDC On Boot** passt nicht zur verwendeten Buchse, siehe [Schritt 5](#schritt-5-einstellungen-in-der-arduino-ide). |
@@ -458,5 +464,6 @@ Die Seiten (`menu.cpp`, `spanisch.cpp`, `elektrotechnik.cpp`) sind gleich aufgeb
 | 2 | Zunächst auf das CYD 2,8" gewechselt, dafür ein eigenes Projekt erstellt (siehe `CYD_2.8_Zoll/`). |
 | 3 | Eigenes Projekt für das Waveshare 4,3" angelegt. Grundlage ist die echte Bibliothek ESP32_Display_Panel v1.0.5: Board-API, `drawBitmap()`, `readPoints()` und die Board-Konfiguration wurden im Quellcode der Bibliothek nachgelesen. Seiten aus dem CYD-Projekt übernommen und für 800 × 480 vergrößert. |
 | 4 | Alle Seiten auf dem PC mit LVGL 9.2 gerendert und die Bedienung per simuliertem Antippen geprüft: Menü → Spanisch → Aufdecken → Weiter → Zurück → Elektrotechnik → Weiter → Zurück. Keine Fehler oder Warnungen beim Kompilieren. |
+| 5 | Erster Test auf echter Hardware: Das Board hatte 8 MB statt 16 MB Flash. Einstellungen für Flash Size und Partition Scheme korrigiert. |
 
 **Noch offen:** Der Code ist noch nicht auf dem echten Board getestet. Die Oberfläche läuft in der PC-Simulation. Die Hardware-Funktionen (`drawBitmap`, `readPoints`, `Board`) wurden gegen die Signaturen der Bibliothek geprüft, aber nicht auf echter Hardware ausgeführt.
