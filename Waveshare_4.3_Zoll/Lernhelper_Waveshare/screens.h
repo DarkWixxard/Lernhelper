@@ -1,52 +1,87 @@
 // ============================================================
-// BILDSCHIRME (Waveshare 4,3", 800 x 480)
+// BILDSCHIRME
 //
 // Gemeinsame Konstanten und Funktionen für alle Seiten.
-// Jede Seite (Menü, Spanisch, Elektrotechnik) steckt in einer
-// eigenen .cpp-Datei.
+// Jede Seite (Menü, Spanisch, Elektrotechnik, Python,
+// Einstellungen) steckt in einer eigenen .cpp-Datei.
+//
+// Diese Datei und alle .cpp-Dateien sind beim CYD und beim
+// Waveshare GLEICH. Was sich unterscheidet, steht in board.h.
 // ============================================================
 
 #pragma once
 
 #include <lvgl.h>
+#include "board.h"
 
 
-// Bildschirm im Querformat
-constexpr int SCREEN_W = 800;
-constexpr int SCREEN_H = 480;
+// ------------------------------------------------------------
+// Koordinaten
+// ------------------------------------------------------------
+//
+// Die Seiten rechnen nicht in echten Pixeln, sondern in
+// "Punkten". Die Seite ist immer 240 Punkte hoch. Beim CYD ist
+// ein Punkt 1 Pixel, beim Waveshare 2 x 2 Pixel (SKALIERUNG in
+// board.h). So passt dieselbe Seite auf beide Displays.
 
+constexpr int BREITE = SCREEN_W / SKALIERUNG;  // CYD: 320, Waveshare: 400
+constexpr int HOEHE  = SCREEN_H / SKALIERUNG;  // beide: 240
+
+// Punkte in Pixel umrechnen
+constexpr int px(int punkte) { return punkte * SKALIERUNG; }
+
+// Wie lv_obj_set_pos & Co., nur in Punkten
+void setze_pos(lv_obj_t *obj, int x, int y);
+void setze_groesse(lv_obj_t *obj, int w, int h);
+void setze_breite(lv_obj_t *obj, int w);
+void setze_ausrichtung(lv_obj_t *obj, lv_align_t align, int x, int y);
+
+
+// ------------------------------------------------------------
 // Farben
+// ------------------------------------------------------------
+
 constexpr uint32_t COLOR_BACKGROUND = 0x101820;
 constexpr uint32_t COLOR_CARD       = 0x1E3A5F;
+constexpr uint32_t COLOR_CODE       = 0x0B1118;  // Kasten für Programmcode
 constexpr uint32_t COLOR_HIGHLIGHT  = 0xFFD166;
 constexpr uint32_t COLOR_HINT       = 0x8899AA;
+// Die Button-Farbe ist einstellbar, siehe button_farbe() unten.
 
-// Schriften. Auf dem großen Display sind die Standardgrößen
-// zu klein, deshalb gibt es hier drei Stufen.
-// Alle drei müssen in lv_conf.h aktiviert sein.
-static const lv_font_t *const FONT_NORMAL = &lv_font_montserrat_20;
-static const lv_font_t *const FONT_GROSS  = &lv_font_montserrat_28;
-static const lv_font_t *const FONT_RIESIG = &lv_font_montserrat_40;
+#define ANZAHL_VON(arr) ((int)(sizeof(arr) / sizeof(arr[0])))
 
 
-// --- Seiten (jeweils in eigener Datei) ----------------------
+// ------------------------------------------------------------
+// Seiten (jeweils in eigener Datei)
+// ------------------------------------------------------------
 
-void show_menu();            // menu.cpp
-void show_spanisch();        // spanisch.cpp
-void show_elektrotechnik();  // elektrotechnik.cpp
+void show_menu();              // menu.cpp
+void show_spanisch();          // spanisch.cpp
+void show_elektrotechnik();    // elektrotechnik.cpp (Untermenü)
+void show_bauteile();          // bauteile.cpp
+void show_schnittstellen();    // schnittstellen.cpp
+void show_schaltungen();       // schaltungen.cpp
+void show_python();            // python.cpp
+void show_einstellungen();     // einstellungen.cpp
 
 
-// --- Hilfsfunktionen (menu.cpp) -----------------------------
+// ------------------------------------------------------------
+// Bausteine für Seiten (menu.cpp)
+// ------------------------------------------------------------
 
-// Erstellt eine leere Seite mit Titel und Zurück-Button,
-// der ins Hauptmenü führt.
-lv_obj_t *create_page(const char *title);
+// Erstellt eine leere Seite mit Titel und Zurück-Button.
+// Ohne "on_back" führt der Zurück-Button ins Hauptmenü.
+lv_obj_t *create_page(const char *title, lv_event_cb_t on_back = nullptr);
+
+// Das Titel-Label einer Seite aus create_page, z. B. um den
+// Titel zu ändern
+lv_obj_t *page_title(lv_obj_t *screen);
 
 // Zeigt eine fertig aufgebaute Seite an und löscht die vorherige.
 void show_screen(lv_obj_t *screen);
 
 // Erstellt einen Button mit Text, der beim Antippen
-// die Funktion "on_click" aufruft.
+// die Funktion "on_click" aufruft. Angaben in Punkten.
 lv_obj_t *create_button(
     lv_obj_t *parent,
     const char *text,
@@ -54,3 +89,158 @@ lv_obj_t *create_button(
     int w, int h,
     lv_event_cb_t on_click
 );
+
+// Untermenü: Buttons untereinander, gleichmäßig verteilt
+struct MenuEintrag
+{
+    const char   *text;
+    lv_event_cb_t on_click;
+};
+void create_menu_buttons(lv_obj_t *screen, const MenuEintrag *eintraege, int anzahl);
+
+// Die Leiste unten: [< Zurück]  3 / 40  [Weiter >]
+// Gibt das Label für den Zähler in der Mitte zurück.
+lv_obj_t *create_nav_bar(lv_obj_t *screen, lv_event_cb_t on_prev, lv_event_cb_t on_next);
+
+
+// ------------------------------------------------------------
+// Karteikarten (karten.cpp)
+// ------------------------------------------------------------
+//
+// Vorne steht etwas, Antippen deckt die Rückseite auf.
+// Für Vokabeln, Sätze und Python-Befehle.
+
+struct Karte
+{
+    const char *vorne;    // z. B. Spanisch
+    const char *hinten;   // z. B. Deutsch
+};
+
+// Ein Stapel merkt sich, bei welcher Karte man zuletzt war.
+struct Stapel
+{
+    const char  *titel;
+    const Karte *karten;
+    int          anzahl;
+    uint16_t    *reihenfolge;   // Platz für "anzahl" Nummern
+    bool         umkehrbar;     // "Zuerst Deutsch" gilt für diesen Stapel
+    bool         vorne_code;    // Vorderseite in der Code-Schrift
+    int          current;
+    bool         bereit;        // Reihenfolge schon erstellt?
+    bool         gemischt;      // Reihenfolge ist zufällig
+};
+
+void show_karten(Stapel &stapel, lv_event_cb_t on_back);
+void stapel_zuruecksetzen(Stapel &stapel);
+
+
+// ------------------------------------------------------------
+// Lernkarten (lernkarten.cpp)
+// ------------------------------------------------------------
+//
+// Eine Seite mit Überschrift und Inhalt zum Durchblättern.
+// Für Grammatik, Schnittstellen, Schaltungen und Python.
+// Ist der Inhalt zu lang, kann man ihn mit dem Finger
+// nach oben schieben (scrollen).
+//
+//   +--------------------------------+
+//   | <    LED mit Vorwiderstand     |
+//   |  (Zeichnung, optional)         |
+//   |  (Code, optional)              |
+//   |  Text ...                      |
+//   |  Lösung (erst nach Antippen)   |
+//   | [< Zurück]  3 / 15  [Weiter >] |
+//   +--------------------------------+
+
+struct Lernkarte
+{
+    const char *titel;
+    const char *code;      // nullptr = kein Code-Kasten
+    const char *text;      // nullptr = kein Text
+    const char *loesung;   // nullptr = nichts aufzudecken
+};
+
+// Liefert die Karte Nummer "index"
+typedef Lernkarte (*KartenGeber)(int index);
+
+// Zeichnet das Bild zur Karte Nummer "index"
+typedef void (*Zeichner)(lv_obj_t *flaeche, int index);
+
+struct Lernstapel
+{
+    const char  *titel;           // wird nicht angezeigt, nur zur Übersicht
+    int          anzahl;
+    KartenGeber  karte;
+    Zeichner     zeichner;        // nullptr = keine Bilder
+    int          bild_hoehe;      // in Punkten
+    const char  *aufdecken_text;  // Hinweis, z. B. "Tippen für die Lösung"
+    int          current;
+};
+
+void show_lernkarten(Lernstapel &stapel, lv_event_cb_t on_back);
+
+
+// ------------------------------------------------------------
+// Einstellungen (einstellungen.cpp)
+// ------------------------------------------------------------
+//
+// Alle Einstellungen in einer Struktur. Sie wird als Ganzes im
+// Flash-Speicher gesichert und beim Start wieder geladen.
+// Wenn sich die Struktur ändert, EINSTELLUNGEN_VERSION erhöhen,
+// dann werden alte gespeicherte Werte verworfen.
+
+constexpr uint8_t EINSTELLUNGEN_VERSION = 1;
+
+struct Einstellungen
+{
+    uint8_t version;
+
+    // Lernen
+    bool    deutsch_zuerst;   // Karte zeigt zuerst Deutsch
+    bool    zufall;           // Karten gemischt
+
+    // Gerät
+    uint8_t helligkeit;       // 10 bis 100 Prozent
+    uint8_t timeout_minuten;  // 0 = Bildschirm bleibt an
+    uint8_t button_farbe;     // Nummer in der Farbliste
+
+    // Touch-Kalibrierung (nur CYD): Rohwerte am linken/rechten
+    // und oberen/unteren Bildschirmrand
+    int16_t touch_x_min, touch_x_max;
+    int16_t touch_y_min, touch_y_max;
+};
+
+extern Einstellungen einstellungen;
+
+// Aktuelle Button-Farbe als Hex-Wert, z. B. 0xE53935
+uint32_t button_farbe();
+
+
+// ------------------------------------------------------------
+// Fortschritt und Anzahl (für Einstellungen > Lernen und Info)
+// ------------------------------------------------------------
+
+void spanisch_fortschritt_zuruecksetzen();
+void elektro_fortschritt_zuruecksetzen();
+void python_fortschritt_zuruecksetzen();
+
+int anzahl_vokabeln();
+int anzahl_saetze();
+int anzahl_grammatik();
+int anzahl_bauteile();
+int anzahl_schnittstellen();
+int anzahl_schaltungen();
+int anzahl_python();       // Befehle + Themen + Quiz
+
+
+// ------------------------------------------------------------
+// Hardware (in der .ino-Datei)
+// ------------------------------------------------------------
+//
+// Nur die .ino-Datei kennt die Hardware. Die Seiten rufen
+// diese Funktionen auf, wenn sie etwas am Gerät ändern.
+
+void     hw_helligkeit(uint8_t prozent);       // Hintergrundlicht
+bool     hw_touch_roh(int &x, int &y);         // Rohwerte, true = gedrückt
+uint32_t hw_freier_speicher();                 // in Byte
+void     hw_einstellungen_speichern();         // in den Flash

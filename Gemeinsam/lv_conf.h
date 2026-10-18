@@ -38,12 +38,15 @@
    SCHRIFTEN
  *====================*/
 
-/* Jede Größe, die im Code benutzt wird, muss hier auf 1 stehen.
- * Nicht benutzte Größen auf 0 lassen, sie kosten nur Speicher. */
-#define LV_FONT_MONTSERRAT_14 1   /* Standardschrift (CYD)                      */
-#define LV_FONT_MONTSERRAT_20 1   /* Titel (CYD), normaler Text (Waveshare)     */
-#define LV_FONT_MONTSERRAT_28 1   /* Buttons, Überschriften (Waveshare)         */
-#define LV_FONT_MONTSERRAT_40 1   /* große Wörter, Formeln (Waveshare)          */
+/* Die Seiten benutzen eigene Schriften (lernfont_*.c, lerncode_*.c im
+ * Sketch-Ordner), weil die eingebauten keine Umlaute und Akzente haben.
+ * Von den eingebauten wird nur die Standardschrift gebraucht.
+ * Eine ältere lv_conf.h, in der 20, 28 und 40 noch auf 1 stehen,
+ * funktioniert genauso, sie kostet nur etwas mehr Kompilierzeit. */
+#define LV_FONT_MONTSERRAT_14 1   /* Standardschrift */
+#define LV_FONT_MONTSERRAT_20 0
+#define LV_FONT_MONTSERRAT_28 0
+#define LV_FONT_MONTSERRAT_40 0
 
 /* Schrift, die verwendet wird, wenn nichts anderes eingestellt ist */
 #define LV_FONT_DEFAULT &lv_font_montserrat_14

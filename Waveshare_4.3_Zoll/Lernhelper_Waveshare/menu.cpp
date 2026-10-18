@@ -2,12 +2,36 @@
 // HAUPTMENÜ UND GEMEINSAME HILFSFUNKTIONEN
 // ============================================================
 
-#include <Arduino.h>
 #include "screens.h"
 
 
 // ------------------------------------------------------------
-// Hilfsfunktionen
+// Koordinaten in Punkten (siehe screens.h)
+// ------------------------------------------------------------
+
+void setze_pos(lv_obj_t *obj, int x, int y)
+{
+    lv_obj_set_pos(obj, px(x), px(y));
+}
+
+void setze_groesse(lv_obj_t *obj, int w, int h)
+{
+    lv_obj_set_size(obj, px(w), px(h));
+}
+
+void setze_breite(lv_obj_t *obj, int w)
+{
+    lv_obj_set_width(obj, px(w));
+}
+
+void setze_ausrichtung(lv_obj_t *obj, lv_align_t align, int x, int y)
+{
+    lv_obj_align(obj, align, px(x), px(y));
+}
+
+
+// ------------------------------------------------------------
+// Seiten und Buttons
 // ------------------------------------------------------------
 
 static lv_obj_t *create_screen()
@@ -18,8 +42,8 @@ static lv_obj_t *create_screen()
 
     lv_obj_set_style_bg_color(screen, lv_color_hex(COLOR_BACKGROUND), 0);
 
-    // Textfarbe und Schrift werden an alle Labels auf der
-    // Seite vererbt, auch an die Texte in Buttons.
+    // Textfarbe und Schrift werden an alle Labels auf der Seite
+    // vererbt, auch an die Texte in Buttons.
     lv_obj_set_style_text_color(screen, lv_color_white(), 0);
     lv_obj_set_style_text_font(screen, FONT_NORMAL, 0);
 
@@ -55,12 +79,17 @@ lv_obj_t *create_button(
 )
 {
     lv_obj_t *button = lv_button_create(parent);
-    lv_obj_set_size(button, w, h);
-    lv_obj_set_pos(button, x, y);
+    setze_groesse(button, w, h);
+    setze_pos(button, x, y);
+    lv_obj_set_style_radius(button, px(6), 0);
+
+    // Farbe für alle Buttons, einstellbar unter Einstellungen > Gerät.
+    // Beim Drücken dunkelt LVGL sie automatisch ab.
+    lv_obj_set_style_bg_color(button, lv_color_hex(button_farbe()), 0);
 
     lv_obj_t *label = lv_label_create(button);
     lv_label_set_text(label, text);
-    lv_obj_set_style_text_font(label, FONT_GROSS, 0);
+    lv_obj_set_style_text_align(label, LV_TEXT_ALIGN_CENTER, 0);
     lv_obj_center(label);
 
     lv_obj_add_event_cb(button, on_click, LV_EVENT_CLICKED, nullptr);
@@ -75,18 +104,70 @@ static void back_clicked(lv_event_t *event)
 }
 
 
-lv_obj_t *create_page(const char *title)
+lv_obj_t *create_page(const char *title, lv_event_cb_t on_back)
 {
     lv_obj_t *screen = create_screen();
 
-    create_button(screen, LV_SYMBOL_LEFT, 15, 15, 90, 60, back_clicked);
+    create_button(screen, LV_SYMBOL_LEFT, 5, 5, 44, 32,
+                  on_back != nullptr ? on_back : back_clicked);
 
+    // Titel mittig. Zu lange Titel enden mit "...", damit sie
+    // nicht unter den Zurück-Button laufen.
     lv_obj_t *label = lv_label_create(screen);
     lv_label_set_text(label, title);
     lv_obj_set_style_text_font(label, FONT_GROSS, 0);
-    lv_obj_align(label, LV_ALIGN_TOP_MID, 0, 28);
+    lv_label_set_long_mode(label, LV_LABEL_LONG_DOT);
+    lv_obj_set_style_text_align(label, LV_TEXT_ALIGN_CENTER, 0);
+    setze_breite(label, BREITE - 110);
+    setze_ausrichtung(label, LV_ALIGN_TOP_MID, 0, 10);
+
+    // Damit Seiten den Titel später ändern können (page_title)
+    lv_obj_set_user_data(screen, label);
 
     return screen;
+}
+
+
+lv_obj_t *page_title(lv_obj_t *screen)
+{
+    return (lv_obj_t *)lv_obj_get_user_data(screen);
+}
+
+
+void create_menu_buttons(lv_obj_t *screen, const MenuEintrag *eintraege, int anzahl)
+{
+    // Platz zwischen Titelzeile (bis y = 45) und unterem Rand
+    constexpr int OBEN   = 50;
+    constexpr int UNTEN  = HOEHE - 12;
+    constexpr int ABSTAND = 10;
+
+    int h = (UNTEN - OBEN - (anzahl - 1) * ABSTAND) / anzahl;
+    if (h > 60) h = 60;
+
+    // Die Buttons zusammen mittig in den freien Platz setzen
+    int gesamt = anzahl * h + (anzahl - 1) * ABSTAND;
+    int y = OBEN + (UNTEN - OBEN - gesamt) / 2;
+
+    for (int i = 0; i < anzahl; i++)
+    {
+        create_button(screen, eintraege[i].text, 30, y, BREITE - 60, h,
+                      eintraege[i].on_click);
+        y += h + ABSTAND;
+    }
+}
+
+
+lv_obj_t *create_nav_bar(lv_obj_t *screen, lv_event_cb_t on_prev, lv_event_cb_t on_next)
+{
+    create_button(screen, LV_SYMBOL_LEFT " Zurück",
+                  10, HOEHE - 46, 110, 38, on_prev);
+
+    create_button(screen, "Weiter " LV_SYMBOL_RIGHT,
+                  BREITE - 120, HOEHE - 46, 110, 38, on_next);
+
+    lv_obj_t *counter = lv_label_create(screen);
+    setze_ausrichtung(counter, LV_ALIGN_BOTTOM_MID, 0, -19);
+    return counter;
 }
 
 
@@ -94,62 +175,52 @@ lv_obj_t *create_page(const char *title)
 // Hauptmenü
 // ------------------------------------------------------------
 
-static void spanisch_clicked(lv_event_t *event)
-{
-    show_spanisch();
-}
-
-static void elektrotechnik_clicked(lv_event_t *event)
-{
-    show_elektrotechnik();
-}
-
-static void einstellungen_clicked(lv_event_t *event)
-{
-    Serial.println("Einstellungen: kommt noch");
-}
+static void spanisch_clicked(lv_event_t *event)       { show_spanisch(); }
+static void elektrotechnik_clicked(lv_event_t *event) { show_elektrotechnik(); }
+static void python_clicked(lv_event_t *event)         { show_python(); }
+static void einstellungen_clicked(lv_event_t *event)  { show_einstellungen(); }
 
 
-// Aufteilung (800 x 480):
+// Aufteilung (CYD 320 x 240, Waveshare 400 x 240 Punkte):
 //
-//   +------------------------------------------------+
-//   |                MEIN LERNGERAET                 |
-//   |                                                |
-//   |   +------------------+  +------------------+   |
-//   |   |                  |  |                  |   |
-//   |   |     SPANISCH     |  |  ELEKTROTECHNIK  |   |
-//   |   |                  |  |                  |   |
-//   |   +------------------+  +------------------+   |
-//   |                                                |
-//   |           +------------------------+           |
-//   |           |     EINSTELLUNGEN      |           |
-//   |           +------------------------+           |
-//   +------------------------------------------------+
-//
-// Die Umlaute fehlen absichtlich: Die eingebauten LVGL-Schriften
-// enthalten kein ä, ö, ü.
+//   +--------------------------------+
+//   |        MEIN LERNGERÄT          |
+//   |  +-----------+ +-----------+   |
+//   |  | SPANISCH  | | ELEKTRO-  |   |
+//   |  |           | | TECHNIK   |   |
+//   |  +-----------+ +-----------+   |
+//   |  +-----------+ +-----------+   |
+//   |  |  PYTHON   | | EINSTEL-  |   |
+//   |  |           | | LUNGEN    |   |
+//   |  +-----------+ +-----------+   |
+//   +--------------------------------+
 void show_menu()
 {
     lv_obj_t *screen = create_screen();
 
     lv_obj_t *title = lv_label_create(screen);
-    lv_label_set_text(title, "MEIN LERNGERAET");
-    lv_obj_set_style_text_font(title, FONT_RIESIG, 0);
-    lv_obj_align(title, LV_ALIGN_TOP_MID, 0, 30);
+    lv_label_set_text(title, "MEIN LERNGERÄT");
+    lv_obj_set_style_text_font(title, FONT_GROSS, 0);
+    setze_ausrichtung(title, LV_ALIGN_TOP_MID, 0, 12);
 
-    constexpr int MARGIN = 40;
-    constexpr int GAP    = 40;
-    constexpr int BTN_W  = (SCREEN_W - 2 * MARGIN - GAP) / 2;  // 340
-    constexpr int BTN_H  = 150;
+    constexpr int MARGIN = 10;
+    constexpr int GAP    = 10;
+    constexpr int BTN_W  = (BREITE - 2 * MARGIN - GAP) / 2;
+    constexpr int BTN_H  = 80;
+    constexpr int ZEILE1 = 50;
+    constexpr int ZEILE2 = ZEILE1 + BTN_H + GAP;
 
     create_button(screen, "SPANISCH",
-                  MARGIN, 115, BTN_W, BTN_H, spanisch_clicked);
+                  MARGIN, ZEILE1, BTN_W, BTN_H, spanisch_clicked);
 
-    create_button(screen, "ELEKTROTECHNIK",
-                  MARGIN + BTN_W + GAP, 115, BTN_W, BTN_H, elektrotechnik_clicked);
+    create_button(screen, "ELEKTRO-\nTECHNIK",
+                  MARGIN + BTN_W + GAP, ZEILE1, BTN_W, BTN_H, elektrotechnik_clicked);
+
+    create_button(screen, "PYTHON",
+                  MARGIN, ZEILE2, BTN_W, BTN_H, python_clicked);
 
     create_button(screen, "EINSTELLUNGEN",
-                  (SCREEN_W - 400) / 2, 315, 400, 100, einstellungen_clicked);
+                  MARGIN + BTN_W + GAP, ZEILE2, BTN_W, BTN_H, einstellungen_clicked);
 
     show_screen(screen);
 }

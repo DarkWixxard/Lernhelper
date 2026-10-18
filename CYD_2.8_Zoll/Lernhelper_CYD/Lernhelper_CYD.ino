@@ -12,8 +12,10 @@
 // Einrichtung: siehe README.md
 //
 // Diese Datei kümmert sich nur um die Hardware.
-// Die Seiten stehen in menu.cpp, spanisch.cpp,
-// elektrotechnik.cpp und einstellungen.cpp.
+// Die Seiten stehen in den .cpp-Dateien (menu.cpp, spanisch.cpp,
+// elektrotechnik.cpp, python.cpp, einstellungen.cpp, ...).
+// Diese .cpp-Dateien sind beim Waveshare-Projekt genau gleich,
+// nur board.h und diese .ino-Datei sind anders.
 // ============================================================
 
 #include <Arduino.h>
@@ -23,7 +25,7 @@
 #include <XPT2046_Touchscreen.h>  // Touch-Controller
 #include <Preferences.h>          // Einstellungen im Flash speichern (eingebaut)
 
-#include "screens.h"               // Menü, Spanisch, Elektrotechnik
+#include "screens.h"               // alle Seiten
 
 
 // ------------------------------------------------------------

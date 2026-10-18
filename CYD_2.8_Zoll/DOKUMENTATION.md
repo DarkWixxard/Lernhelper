@@ -1,9 +1,11 @@
 # Lernhelper – Dokumentation: CYD 2,8"
 
-Ein selbstgebautes Lerngerät mit Touch-Display für **Spanisch** und **Elektrotechnik**.
+Ein selbstgebautes Lerngerät mit Touch-Display für **Spanisch**, **Elektrotechnik** und **Python**.
 
 > Diese Dokumentation gilt für das **ESP32-2432S028R („Cheap Yellow Display“, 2,8")**.
 > Für das Waveshare 4,3" gibt es eine eigene: [../Waveshare_4.3_Zoll/DOKUMENTATION.md](../Waveshare_4.3_Zoll/DOKUMENTATION.md)
+>
+> **Die Seiten, den Code und wie man Inhalte einträgt** beschreibt eine gemeinsame Datei für beide Boards: [../Gemeinsam/SEITEN_UND_CODE.md](../Gemeinsam/SEITEN_UND_CODE.md)
 
 **Stand:** Oktober 2026
 
@@ -17,25 +19,27 @@ Ein selbstgebautes Lerngerät mit Touch-Display für **Spanisch** und **Elektrot
 4. [Einrichtung Schritt für Schritt](#4-einrichtung-schritt-für-schritt)
 5. [Aufbau des Codes](#5-aufbau-des-codes)
 6. [Wie das Programm funktioniert](#6-wie-das-programm-funktioniert)
-7. [Die Seiten](#7-die-seiten)
-8. [Neue Inhalte hinzufügen](#8-neue-inhalte-hinzufügen)
-9. [Wichtige Entscheidungen und Stolperfallen](#9-wichtige-entscheidungen-und-stolperfallen)
-10. [Fehlersuche](#10-fehlersuche)
-11. [Späterer Umstieg auf das Waveshare-Display](#11-späterer-umstieg-auf-das-waveshare-display)
-12. [Ideen für später](#12-ideen-für-später)
-13. [Verlauf](#13-verlauf)
+7. [Seiten und Inhalte](#7-seiten-und-inhalte)
+8. [Besonderheiten des CYD](#8-besonderheiten-des-cyd)
+9. [Fehlersuche](#9-fehlersuche)
+10. [Unterschiede zum Waveshare-Projekt](#10-unterschiede-zum-waveshare-projekt)
+11. [Ideen für später](#11-ideen-für-später)
+12. [Verlauf](#12-verlauf)
 
 ---
 
 ## 1. Überblick
 
-Das Gerät startet mit einem Hauptmenü und drei Bereichen:
+Das Gerät startet mit einem Hauptmenü und vier Bereichen:
 
-| Bereich | Inhalt | Stand |
-|---|---|---|
-| **Spanisch** | Untermenü: Vokabeln, Sätze, Grammatik | 310 Vokabeln, 44 Sätze, 17 Grammatik-Themen |
-| **Elektrotechnik** | Bauteilkarten mit Schaltzeichen, Einheit, Formel und Erklärung | 28 Bauteile |
-| **Einstellungen** | Untermenü: Lernen und Gerät | Abfragerichtung, Mischen, Zurücksetzen, Helligkeit, Timeout, Button-Farbe, Touch kalibrieren, Info |
+| Bereich | Inhalt |
+|---|---|
+| **Spanisch** | 693 Vokabeln, 123 Sätze, 40 Grammatik-Themen |
+| **Elektrotechnik** | 44 Bauteile, 23 Schnittstellen (UART, I2C, SPI, CAN, USB, WLAN ...), 18 Übungsschaltungen mit Lösung |
+| **Python** | 89 Befehle, 34 Themen mit Beispielcode, 44 Quizfragen |
+| **Einstellungen** | Abfragerichtung, Mischen, Zurücksetzen, Helligkeit, Bildschirm aus, Button-Farbe, Touch kalibrieren, Info |
+
+![Hauptmenü](bilder/01_menu.png)
 
 Die Oberfläche wird mit **LVGL 9** gebaut, einer Grafikbibliothek für Mikrocontroller. Programmiert wird in **C++** mit der **Arduino IDE**.
 
@@ -80,7 +84,7 @@ Die Pins sind fest auf der Platine verdrahtet und müssen nicht angeschlossen we
 | CS | 33 |
 | IRQ | 36 |
 
-> **Achtung:** Es gibt eine Variante des Boards mit **zwei USB-Buchsen**. Sie hat oft einen **ST7789** statt eines ILI9341 als Display-Chip. Siehe [Fehlersuche](#10-fehlersuche).
+> **Achtung:** Es gibt eine Variante des Boards mit **zwei USB-Buchsen**. Sie hat oft einen **ST7789** statt eines ILI9341 als Display-Chip. Siehe [Fehlersuche](#9-fehlersuche).
 
 ### Zum Vergleich: Waveshare ESP32-S3-Touch-LCD-4.3
 
@@ -156,15 +160,15 @@ Arduino/libraries/
 └── lv_conf.h      ← hierhin
 ```
 
-Mehr ist nicht nötig. Die Datei enthält nur die Einstellungen, die vom Standard abweichen: Speichergröße und die Schriften 14, 20, 28 und 40. Alles andere setzt LVGL automatisch. Sie funktioniert für **beide** Projekte und für alle LVGL-Versionen 9.x (getestet mit 9.2 und 9.6).
+Mehr ist nicht nötig. Die Datei enthält nur die Einstellungen, die vom Standard abweichen. Alles andere setzt LVGL automatisch. Sie funktioniert für **beide** Projekte und für alle LVGL-Versionen 9.x (getestet mit 9.2 und 9.6). Eine ältere Kopie der Datei funktioniert auch, sie muss nicht ersetzt werden.
 
-> **Lieber die große Vorlage?** Dann `Arduino/libraries/lvgl/lv_conf_template.h` als `lv_conf.h` neben den `lvgl`-Ordner kopieren, ganz oben `#if 0` in `#if 1` ändern und `LV_FONT_MONTSERRAT_20`, `_28` und `_40` auf `1` setzen.
+> **Lieber die große Vorlage?** Dann `Arduino/libraries/lvgl/lv_conf_template.h` als `lv_conf.h` neben den `lvgl`-Ordner kopieren und ganz oben `#if 0` in `#if 1` ändern. Mehr braucht es nicht, die Schriften bringt das Projekt selbst mit.
 
 ### Schritt 5: Hochladen
 
 1. `Lernhelper_CYD/Lernhelper_CYD.ino` öffnen. Die anderen Dateien erscheinen automatisch als Tabs.
 2. Board per USB anschließen und den richtigen Port wählen.
-3. Hochladen.
+3. Hochladen. Meldet die IDE „Sketch zu groß“, unter **Werkzeuge → Partition Scheme** „**Huge APP (3MB No OTA/1MB SPIFFS)**“ wählen.
 4. **Seriellen Monitor** mit **115200 Baud** öffnen und die Startmeldungen prüfen.
 
 ---
@@ -174,32 +178,22 @@ Mehr ist nicht nötig. Die Datei enthält nur die Einstellungen, die vom Standar
 ```
 CYD_2.8_Zoll/
 ├── DOKUMENTATION.md          ← diese Datei
-├── bilder/                   ← Screenshots der Seiten
+├── bilder/                   ← Bilder der Seiten (aus der PC-Simulation)
 └── Lernhelper_CYD/           ← der Arduino-Sketch
-    ├── Lernhelper_CYD.ino    ← Hardware: Display, Touch, LVGL-Start, loop()
-    ├── screens.h           ← gemeinsame Konstanten und Funktionsliste
-    ├── menu.cpp            ← Hauptmenü und Hilfsfunktionen
-    ├── spanisch.cpp        ← Spanisch: Untermenü, Vokabeln, Sätze, Grammatik
-    ├── elektrotechnik.cpp  ← Seite "Elektrotechnik"
-    ├── einstellungen.cpp   ← Einstellungen: Lernen, Gerät, Kalibrieren, Info
-    ├── lernfont_14.c       ← eigene Schrift 14 px mit ä ö ü ß á é ñ ¿ ¡ Ω
-    ├── lernfont_20.c       ← dieselbe Schrift in 20 px
-    └── User_Setup.h        ← Vorlage für TFT_eSPI (wird kopiert, siehe Schritt 3)
+    ├── Lernhelper_CYD.ino    ← Hardware: Display, Touch, Helligkeit, Speichern, setup(), loop()
+    ├── board.h               ← 320 × 240, SKALIERUNG 1, Schriften 14 / 20 px
+    ├── User_Setup.h          ← Vorlage für TFT_eSPI (wird kopiert, siehe Schritt 3)
+    ├── lernfont_14.c         ← Schrift 14 px mit ä ö ü ß á é ñ ¿ ¡ Ω
+    ├── lernfont_20.c         ← dieselbe Schrift in 20 px
+    ├── lerncode_14.c         ← Schrift für Programmcode, alle Zeichen gleich breit
+    └── screens.h, *.cpp      ← alle Seiten, beim Waveshare genau gleich
 ```
 
-### Aufgaben der Dateien
+Was in den Seiten-Dateien steht, erklärt [SEITEN_UND_CODE.md](../Gemeinsam/SEITEN_UND_CODE.md#3-die-dateien).
 
-| Datei | Aufgabe |
-|---|---|
-| `Lernhelper_CYD.ino` | Kennt die **Hardware**: Pins, Display-Ausgabe (`display_flush`), Touch-Abfrage (`touch_read`), Kalibrierung, `setup()` und `loop()`. |
-| `screens.h` | **Gemeinsame Werte** für alle Seiten: Bildschirmgröße (`SCREEN_W`, `SCREEN_H`), Farben und die Liste aller Seitenfunktionen. |
-| `menu.cpp` | **Hauptmenü** und Bausteine, die jede Seite nutzt: `create_page()`, `create_button()`, `show_screen()`. |
-| `spanisch.cpp` | Untermenü, Listen für Vokabeln, Sätze und Grammatik, Karteikarten- und Grammatik-Seite. |
-| `lernfont_14.c`, `lernfont_20.c` | Eigene Schriften. Sie werden automatisch mitkompiliert, man muss nichts installieren. |
-| `elektrotechnik.cpp` | Bauteilliste, Zeichnen der Schaltzeichen und Bauteil-Seite. |
-| `einstellungen.cpp` | Einstellungs-Seiten und die Standardwerte aller Einstellungen. Gespeichert wird über `hw_einstellungen_speichern()` in der `.ino`. |
+**Grundidee:** Nur `Lernhelper_CYD.ino` und `board.h` wissen, welches Display verbaut ist. Alle Seiten benutzen ausschließlich LVGL und die Funktionen `hw_...()` aus der `.ino`. Deshalb laufen dieselben Seiten-Dateien auch auf dem Waveshare.
 
-**Grundidee:** Nur die `.ino`-Datei weiß, welches Display verbaut ist. Alle Seiten benutzen ausschließlich LVGL. Deshalb sehen die Seiten im Waveshare-Projekt fast genauso aus, nur Größen und Schriften sind angepasst.
+> **Wichtig:** Wer eine Seiten-Datei ändert (z. B. eine Vokabel in `spanisch.cpp` einträgt), kopiert sie danach auch in den Ordner `Waveshare_4.3_Zoll/Lernhelper_Waveshare/`.
 
 ---
 
@@ -210,7 +204,11 @@ CYD_2.8_Zoll/
 ```
 Serial starten
      ↓
-Display starten (TFT_eSPI), Querformat, Hintergrundlicht an
+Display starten (TFT_eSPI), Querformat, Farben umkehren
+     ↓
+Einstellungen aus dem Flash laden, Zufall starten
+     ↓
+Hintergrundlicht per PWM auf die gespeicherte Helligkeit
      ↓
 Touch starten (eigener SPI-Bus)
      ↓
@@ -232,6 +230,8 @@ Hauptmenü anzeigen (show_menu)
 - Touch abfragen
 - Klicks auf Buttons erkennen und die passende Funktion aufrufen
 - geänderte Bereiche neu zeichnen
+
+Danach prüft `loop()`, ob „Bildschirm aus“ abgelaufen ist, und schaltet dann das Licht ab.
 
 ### Wie ein Bild auf den Bildschirm kommt
 
@@ -261,210 +261,23 @@ Ein resistiver Touch liefert keine Pixel, sondern Messwerte. Diese werden mit `m
 
 ---
 
-## 7. Die Seiten
+## 7. Seiten und Inhalte
 
-Die Bilder wurden auf dem PC mit genau diesem Code und LVGL 9.2 gerendert. Auf dem echten Display sehen sie gleich aus, nur kleiner.
+Alle Seiten mit Bildern, die Liste aller Inhalte und die Anleitung zum Eintragen neuer Vokabeln, Bauteile, Schaltungen und Python-Karten stehen in **[SEITEN_UND_CODE.md](../Gemeinsam/SEITEN_UND_CODE.md)**.
 
-### Hauptmenü
+| | |
+|---|---|
+| ![Vokabel](bilder/03_vokabel.png) | ![Bauteil](bilder/07_bauteil_transistor.png) |
+| ![Schaltung](bilder/13_schaltung_led.png) | ![Python](bilder/17_python_thema.png) |
 
-![Hauptmenü](bilder/1_menu.png)
+Speziell beim CYD:
 
-```
-+--------------------------------+
-|        MEIN LERNGERÄT          |
-|  +-----------+ +-----------+   |
-|  | SPANISCH  | | ELEKTRO-  |   |
-|  |           | | TECHNIK   |   |
-|  +-----------+ +-----------+   |
-|      +------------------+      |
-|      |  EINSTELLUNGEN   |      |
-|      +------------------+      |
-+--------------------------------+
-```
-
-„Einstellungen“ öffnet das Einstellungs-Menü, siehe unten.
-
-### Spanisch: Untermenü
-
-![Spanisch-Menü](bilder/2_spanisch.png)
-
-```
-+--------------------------------+
-| <          SPANISCH            |
-|   +------------------------+   |
-|   |    VOKABELN (310)      |   |
-|   |    SÄTZE (44)          |   |
-|   |    GRAMMATIK (17)      |   |
-|   +------------------------+   |
-+--------------------------------+
-```
-
-Die Zahlen in Klammern zählt der Code selbst. `<` führt ins Hauptmenü, auf den Unterseiten führt `<` zurück in dieses Menü.
-
-### Vokabeln und Sätze: Karteikarten
-
-![Satz aufgedeckt](bilder/3_spanisch_aufgedeckt.png)
-
-```
-+--------------------------------+
-| <           SÄTZE              |
-|  +--------------------------+  |
-|  |      ¿Cómo estás?        |  |
-|  |    Wie geht es dir?      |  |
-|  +--------------------------+  |
-| [< Zurück]  1 / 44  [Weiter >] |
-+--------------------------------+
-```
-
-- **Karte antippen:** zeigt die deutsche Übersetzung (gelb).
-- **Weiter / Zurück:** nächste bzw. vorherige Karte. Nach der letzten geht es von vorne los.
-- Sätze dürfen auf der Karte **höchstens 2 Zeilen** lang sein.
-- Vokabeln und Sätze merken sich **getrennt**, bei welcher Karte man war.
-
-### Grammatik
-
-![Grammatik](bilder/7_grammatik.png)
-
-```
-+--------------------------------+
-| <          GRAMMATIK           |
-|  ser = sein (dauerhaft)        |
-|  yo soy = ich bin              |
-|  tú eres = du bist             |
-|  ...                           |
-| [< Zurück]  2 / 17  [Weiter >] |
-+--------------------------------+
-```
-
-Themen: Artikel, ser, estar, ser oder estar, tener, ir, Verben auf -ar/-er/-ir, Plural, Adjektive, Verneinung, Fragen, gustar, Possessivbegleiter, hay, Uhrzeit. Jedes Thema darf **höchstens 6 Zeilen** haben.
-
-### Elektrotechnik: Bauteilkarten
-
-![Widerstand](bilder/5_elektro_widerstand.png) ![Kondensator](bilder/6_elektro_kondensator.png)
-
-```
-+--------------------------------+
-| <       ELEKTROTECHNIK         |
-|  Widerstand         ──[▭]──    |
-|  Formelzeichen: R              |
-|  Einheit: Ohm (Ω)              |
-|  U = R * I                     |
-|  Begrenzt den Strom ...        |
-| [< Zurück]  1 / 14  [Weiter >] |
-+--------------------------------+
-```
-
-- Das Schaltzeichen (nach DIN EN 60617) wird mit Linien gezeichnet, nicht als Bild geladen.
-- Vorhandene Bauteile (28):
-
-  | Gruppe | Bauteile |
-  |---|---|
-  | Widerstände | Widerstand, Potentiometer, NTC (Heißleiter), PTC (Kaltleiter), LDR (Fotowiderstand) |
-  | Kondensatoren und Spulen | Kondensator, Elko, Spule |
-  | Dioden | Diode, Z-Diode, Freilaufdiode, LED |
-  | Transistoren | NPN-Transistor, PNP-Transistor |
-  | Quellen und Verbraucher | Lampe, Batterie, AC-Quelle, Motor, Generator, Transformator, Lautsprecher |
-  | Schalten und Schützen | Schalter, Taster, Relais, Sicherung |
-  | Messen und Bezug | Voltmeter, Amperemeter, Masse / Erde |
-- Jede Erklärung darf höchstens **3 Zeilen** lang sein, sonst überlappt sie die Buttons.
-- Der **Name** darf höchstens etwa **13 Zeichen** lang sein, sonst ragt er ins Schaltzeichen. Deshalb heißt die Wechselspannungsquelle „AC-Quelle“.
-
-### Einstellungen
-
-![Einstellungen](bilder/8_einstellungen.png) ![Lernen](bilder/9_einstellungen_lernen.png)
-
-![Gerät](bilder/10_einstellungen_geraet.png) ![Kalibrieren](bilder/11_kalibrieren.png)
-
-| Bereich | Einstellung | Was sie macht |
-|---|---|---|
-| **Lernen** | Zuerst Deutsch zeigen | Karte zeigt das Deutsche, aufgedeckt wird das Spanische. Gilt für Vokabeln und Sätze. |
-| | Zufällige Reihenfolge | Karten werden gemischt. Nach jedem Neustart anders. |
-| | Fortschritt zurücksetzen | Alle Bereiche beginnen wieder bei Karte 1 (und werden neu gemischt). |
-| **Gerät** | Helligkeit | Hintergrundlicht 10 bis 100 % (PWM an Pin 21). |
-| | Bildschirm aus | Nach 1, 2, 5 oder 10 Minuten ohne Berührung wird das Licht abgeschaltet. Antippen weckt es wieder, ohne dabei einen Button auszulösen. |
-| | Button-Farbe | Rot, Blau, Grün, Orange, Lila oder Grau. |
-| | Touch kalibrieren | Zwei Kreuze antippen, das Gerät rechnet die Kalibrierung selbst aus. Funktioniert auch, wenn der Touch gerade völlig daneben liegt. |
-| | Info | Anzahl der Inhalte, freier Speicher, LVGL-Version. |
-
-**Gespeichert** wird jede Änderung sofort im Flash des ESP32 (Bibliothek `Preferences`, ist eingebaut). Die Einstellungen bleiben also nach dem Ausschalten erhalten. Wird die Struktur `Einstellungen` in `screens.h` geändert, muss `EINSTELLUNGEN_VERSION` erhöht werden. Dann werden alte gespeicherte Werte verworfen und die Standardwerte aus `einstellungen.cpp` genommen.
+- **Helligkeit** (Einstellungen → Gerät): Das Hintergrundlicht an Pin 21 wird per PWM 10 bis 100 % hell geschaltet.
+- **Touch kalibrieren** (Einstellungen → Gerät): Zwei Kreuze antippen, das Gerät rechnet die Kalibrierung selbst aus. Funktioniert auch, wenn der Touch gerade völlig daneben liegt oder eine Achse gespiegelt ist.
 
 ---
 
-## 8. Neue Inhalte hinzufügen
-
-### Neue Vokabel oder neuer Satz
-
-In `spanisch.cpp` eine Zeile in `VOKABELN[]` oder `SAETZE[]` ergänzen:
-
-```cpp
-    { "el agua",  "das Wasser" },
-    { "¿Dónde vives?",  "Wo wohnst du?" },
-```
-
-Akzente, ñ, ¿ ¡ und Umlaute sind erlaubt. Die Anzahl wird automatisch berechnet.
-
-### Neues Grammatik-Thema
-
-In `GRAMMATIK[]` einen Eintrag ergänzen. `\n` beginnt eine neue Zeile, höchstens 6 Zeilen:
-
-```cpp
-    {
-        "querer = wollen",
-        "yo quiero = ich will\n"
-        "tú quieres = du willst\n"
-        "él / ella quiere = er / sie will\n"
-        "nosotros queremos = wir wollen\n"
-        "vosotros queréis = ihr wollt\n"
-        "ellos / ellas quieren = sie wollen"
-    },
-```
-
-### Neues Bauteil mit vorhandenem Schaltzeichen
-
-In `elektrotechnik.cpp` einen Eintrag in `BAUTEILE[]` ergänzen:
-
-```cpp
-{
-    "Lastwiderstand",       // Name
-    Symbol::Widerstand,     // Schaltzeichen
-    "R",                    // Formelzeichen
-    "Ohm",                  // Einheit
-    "Wandelt Energie in Waerme um.",   // Erklärung
-    "P = U * I"             // Formel
-},
-```
-
-### Neues Bauteil mit neuem Schaltzeichen
-
-Beispiel Diode:
-
-1. In `enum class Symbol` einen neuen Wert eintragen: `Diode`.
-2. Die Punkte der Linien als `static const lv_point_precise_t` anlegen. Die Zeichenfläche ist 120 × 60 Pixel groß, die Leitung liegt bei y = 30.
-3. In `draw_symbol()` einen neuen `case Symbol::Diode:` mit den `add_line()`-Aufrufen ergänzen.
-4. Das Bauteil in `BAUTEILE[]` eintragen.
-
-### Neue Seite
-
-1. Neue Datei anlegen, z. B. `mathe.cpp`, mit einer Funktion `void show_mathe()`. Als Vorlage eignet sich `spanisch.cpp`.
-2. Die Funktion in `screens.h` eintragen.
-3. In `menu.cpp` einen Button mit Callback ergänzen, der `show_mathe()` aufruft.
-
----
-
-## 9. Wichtige Entscheidungen und Stolperfallen
-
-### Eigene Schrift für Umlaute und Akzente
-
-Die in LVGL eingebauten Schriften enthalten nur A–Z. Für **ä ö ü ß**, **á é í ó ú ñ ¿ ¡** und **Ω µ °** gibt es deshalb eigene Schriften: `lernfont_14.c` und `lernfont_20.c`.
-
-- Sie sind aus derselben Schrift (Montserrat) erzeugt wie die LVGL-Schriften, sehen also gleich aus.
-- Sie enthalten alle Zeichen von Latin-1 (westeuropäische Sprachen), Ω und die Pfeile für die Buttons.
-- In `screens.h` heißen sie `FONT_NORMAL` (14 px) und `FONT_GROSS` (20 px).
-- Erzeugt mit [lv_font_conv](https://github.com/lvgl/lv_font_conv). Die genauen Einstellungen stehen oben in den Dateien.
-
-Die Zeilen der eigenen Schrift sind 2 Pixel höher als bei der eingebauten (18 statt 16 px), weil Großbuchstaben mit Akzent wie „Á“ Platz brauchen. Deshalb gelten die Grenzen „3 Zeilen“ (Elektrotechnik) und „6 Zeilen“ (Grammatik).
-
-**Nicht enthalten** sind z. B. „–“ (langer Strich), „→“ und „·“. Dafür im Text `-`, `->` und `*` verwenden.
+## 8. Besonderheiten des CYD
 
 ### LVGL braucht eine Zeitquelle
 
@@ -472,7 +285,7 @@ Die Zeilen der eigenen Schrift sind 2 Pixel höher als bei der eingebauten (18 s
 lv_tick_set_cb([]() -> uint32_t { return millis(); });
 ```
 
-Ohne diese Zeile weiß LVGL nicht, wie viel Zeit vergeht. Dann funktionieren Touch, Timer und Neuzeichnen nicht, und der Bildschirm bleibt oft leer. Diese Zeile fehlte in der allerersten Version des Codes.
+Ohne diese Zeile weiß LVGL nicht, wie viel Zeit vergeht. Dann funktionieren Touch, Timer und Neuzeichnen nicht, und der Bildschirm bleibt oft leer.
 
 ### Der Buffer ist ein Byte-Array
 
@@ -488,25 +301,17 @@ tft.pushColors((uint16_t *)px_map, w * h, true);   // true = Bytes tauschen
 
 Falls die Farben „verrauscht“ oder falsch aussehen, ist das die erste Stelle zum Prüfen.
 
-### Alte Seiten werden verzögert gelöscht
+### Farben umkehren
 
-`show_screen()` löscht die alte Seite mit `lv_obj_delete_async()` statt sofort. Der Grund: Der Seitenwechsel passiert innerhalb des Klick-Callbacks eines Buttons, der **auf der alten Seite** liegt. Sofortiges Löschen würde den Button entfernen, während LVGL ihn noch verarbeitet.
+Manche CYD-Boards zeigen ab Werk alle Farben invertiert an. Deshalb gibt es in `Lernhelper_CYD.ino` den Schalter `DISPLAY_INVERTIEREN`. Er steht auf `true`, weil das getestete Board invertiert.
 
-### Schaltzeichen-Punkte müssen `static` sein
+### Aufwecken ohne Klick
 
-`lv_line_set_points()` speichert nur einen Zeiger auf die Punkte, keine Kopie. Deshalb müssen die Punkt-Arrays dauerhaft im Speicher bleiben, also `static`.
-
-### Button-Farbe an einer Stelle
-
-Alle Buttons bekommen ihre Farbe in `create_button()` aus der Konstante `COLOR_BUTTON` in `screens.h`, zurzeit Rot (`0xE53935`). Wer die Farbe ändern will, ändert nur diese eine Zeile. Die Vokabelkarte hat ihre eigene Farbe `COLOR_CARD`.
-
-### Jeder Button hat seine eigene Funktion
-
-Jeder Button bekommt beim Erstellen seine eigene Callback-Funktion mitgegeben, z. B. `spanisch_clicked` oder `next_clicked`. So bleibt jede Funktion kurz und eindeutig.
+Ist der Bildschirm wegen „Bildschirm aus“ dunkel, schaltet die erste Berührung nur das Licht an. `touch_read()` meldet LVGL so lange „nicht gedrückt“, bis der Finger losgelassen wird. Sonst würde das Aufwecken gleich einen Button auslösen.
 
 ---
 
-## 10. Fehlersuche
+## 9. Fehlersuche
 
 | Problem | Mögliche Ursache und Lösung |
 |---|---|
@@ -517,52 +322,49 @@ Jeder Button bekommt beim Erstellen seine eigene Callback-Funktion mitgegeben, z
 | **Touch gespiegelt** (links ↔ rechts oder oben ↔ unten) | Ebenfalls **Touch kalibrieren**, das erkennt gespiegelte Achsen automatisch. |
 | **Touch reagiert gar nicht** | Fester drücken, der Touch ist resistiv. Mit `TOUCH_DEBUG = true` prüfen, ob überhaupt Werte kommen. |
 | **Absturz direkt beim Start** (Neustart-Schleife) | TFT_eSPI hat mit manchen Versionen des esp32-Boardpakets 3.x Probleme. Version **2.0.17** installieren. |
-| `lv_font_montserrat_20` **nicht gefunden** | Die `lv_conf.h` aus `Gemeinsam/` verwenden, oder in deiner `lv_conf.h` `LV_FONT_MONTSERRAT_20` auf `1` setzen. |
+| `lernfont_14`, `lerncode_14` oder `board.h` **nicht gefunden** | Nicht alle Dateien im Sketch-Ordner. Den ganzen Ordner `Lernhelper_CYD` aus dem Repository nehmen, nicht nur die `.ino`. |
+| **„Sketch zu groß“** / „text section exceeds available space“ | **Werkzeuge → Partition Scheme → Huge APP (3MB No OTA/1MB SPIFFS)** wählen. |
 | `XPT2046_Touchscreen.h`, `TFT_eSPI.h` oder `lvgl.h` **nicht gefunden** | Bibliothek nicht installiert, oder sie liegt nicht im `libraries`-Ordner des aktuellen Sketchbook-Speicherorts (**Datei → Einstellungen**). Bei der Touch-Bibliothek genau **XPT2046_Touchscreen von Paul Stoffregen** nehmen. `XPT2046_Touchscreen_TT` passt nicht, weil ihre Datei anders heißt. Findet der Bibliotheksverwalter das Original nicht: auf [github.com/PaulStoffregen/XPT2046_Touchscreen](https://github.com/PaulStoffregen/XPT2046_Touchscreen) unter **Code → Download ZIP** herunterladen und mit **Sketch → Bibliothek einbinden → .ZIP-Bibliothek hinzufügen** installieren. |
 | `lv_conf.h` **nicht gefunden** | Die Datei muss in `Arduino/libraries/` liegen, **neben** dem Ordner `lvgl`. Am einfachsten `Gemeinsam/lv_conf.h` dorthin kopieren. Bei neueren LVGL-Versionen steht in der Fehlermeldung `../../../../lv_conf.h`, gemeint ist derselbe Ort. |
 | Warnung **„deprecated“** bei `lv_obj_add_flag` oder `lv_obj_remove_flag` | Harmlos. Ab LVGL 9.6 gibt es dafür neue Funktionen. Die alten funktionieren weiter und werden absichtlich verwendet, damit der Code auch mit älteren 9.x-Versionen läuft. |
-| **Kästchen statt Buchstaben** | Zeichen, das nicht in der eigenen Schrift ist, z. B. „–“ oder „→“. Siehe [Kapitel 9](#eigene-schrift-für-umlaute-und-akzente). |
+| **Kästchen statt Buchstaben** | Zeichen, das nicht in der eigenen Schrift ist. Welche Zeichen es gibt, steht in [SEITEN_UND_CODE.md](../Gemeinsam/SEITEN_UND_CODE.md#eigene-schriften). |
+| **Inhalte auf CYD und Waveshare verschieden** | Eine Seiten-Datei wurde nur in einem Ordner geändert. Die Datei in den anderen Sketch-Ordner kopieren. |
 
 ---
 
-## 11. Späterer Umstieg auf das Waveshare-Display
+## 10. Unterschiede zum Waveshare-Projekt
 
-Für das Waveshare ESP32-S3-Touch-LCD-4.3 gibt es ein **fertiges eigenes Projekt** im Ordner [`../Waveshare_4.3_Zoll/`](../Waveshare_4.3_Zoll/), mit eigener Dokumentation.
-
-Was sich gegenüber dem CYD unterscheidet:
+Für das Waveshare ESP32-S3-Touch-LCD-4.3 gibt es ein eigenes Projekt im Ordner [`../Waveshare_4.3_Zoll/`](../Waveshare_4.3_Zoll/), mit eigener Dokumentation. Die Seiten sind dieselben.
 
 | | CYD (dieser Ordner) | Waveshare |
 |---|---|---|
 | Display-Bibliothek | TFT_eSPI + XPT2046_Touchscreen | ESP32_Display_Panel |
 | Pins einstellen | `User_Setup.h` in den Bibliotheksordner kopieren | Board-Auswahl in `esp_panel_board_supported_conf.h`, liegt im Sketch-Ordner |
-| Touch-Kalibrierung | nötig | entfällt |
+| Touch-Kalibrierung | ja | entfällt (kapazitiv) |
+| Helligkeit | 10 bis 100 % | nur an / aus |
 | Bytes tauschen in `display_flush()` | ja | nein |
-| Seiten (`menu.cpp` usw.) | 320 × 240 | gleicher Aufbau, für 800 × 480 vergrößert |
-| LVGL und `lv_conf.h` | dieselben | dieselben |
-
-### Hinweis aus der ersten Code-Version
-
-Die allererste Version des Codes war für das Waveshare-Board geschrieben. Darin waren einige Funktionen der Display-Bibliothek geraten, z. B. `getTouchPoint()`. Diese gibt es in der echten Bibliothek nicht. Das neue Waveshare-Projekt verwendet die echten Funktionen der Bibliothek.
+| `board.h` | 320 × 240, Schriften 14 / 20 px | 800 × 480, Schriften 28 / 40 px |
+| Seiten-Dateien, LVGL, `lv_conf.h` | dieselben | dieselben |
 
 ---
 
-## 12. Ideen für später
+## 11. Ideen für später
 
 - [x] Eigene Schrift mit Umlauten und spanischen Zeichen (ä ö ü ß ñ á ¿ Ω)
-- [ ] Vokabeln mit Akzenten ergänzen, die bisher fehlen (adiós, el niño, el café …)
-- [ ] Mehr Vokabeln, sortiert nach Themen (Tiere, Essen, Farben …)
-- [x] Mehr Bauteile: Diode, LED, Spule, Transistor, Batterie u. a.
-- [x] Weitere Bauteile: Relais, Lautsprecher, Masse/Erde, Z-Diode, PNP-Transistor, Freilaufdiode u. a.
-- [ ] Noch mehr Bauteile: Thyristor, MOSFET, Optokoppler, Quarz, Spannungsregler
-- [ ] Quiz-Modus: Bauteil oder Vokabel erkennen, mit mehreren Antworten zur Auswahl
+- [x] Vokabeln mit Akzenten (adiós, el niño, el café …), jetzt 693
+- [x] Mehr Bauteile: Thyristor, MOSFET, Optokoppler, Quarz, Spannungsregler, Logikgatter u. a., jetzt 44
+- [x] Schnittstellen (UART, I2C, SPI, CAN, USB, WLAN …) mit Bildern
+- [x] Übungsschaltungen mit Aufgabe und Lösung
+- [x] Python: Befehle, Themen, Quiz
+- [x] Einstellungsseite: Helligkeit, Touch-Kalibrierung per Antippen
+- [ ] Quiz-Modus mit mehreren Antworten zur Auswahl
 - [ ] Lernfortschritt merken („gewusst“ / „nicht gewusst“), im Flash-Speicher wie die Einstellungen
 - [ ] Vokabeln von der **SD-Karte** laden statt im Code
-- [x] Einstellungsseite: Helligkeit, Touch-Kalibrierung per Antippen
 - [ ] RGB-LED als Feedback: grün für richtig, rot für falsch
 
 ---
 
-## 13. Verlauf
+## 12. Verlauf
 
 | Schritt | Was passiert ist |
 |---|---|
@@ -578,5 +380,6 @@ Die allererste Version des Codes war für das Waveshare-Board geschrieben. Darin
 | 10 | Spanisch-Untermenü mit Vokabeln, 44 Sätzen und 17 Grammatik-Themen. Eigene Schrift mit Umlauten, spanischen Zeichen und Ω. Elektrotechnik-Texte mit echten Umlauten. |
 | 11 | Einstellungen mit Untermenü Lernen (Abfragerichtung, Mischen, Zurücksetzen) und Gerät (Helligkeit, Timeout, Button-Farbe, Touch kalibrieren, Info). Speichern im Flash. Schrift um Pfeil-Symbole für Auswahllisten ergänzt. |
 | 12 | 14 weitere Bauteile (u. a. Freilaufdiode, Z-Diode, Relais, PNP, NTC/PTC/LDR, Trafo), jetzt 28. Neue Zeichenhilfen für gestrichelte Linien, Beschriftungen und Sinuskurve. Namen, Formeln und Erklärungen ausgemessen. |
+| 13 | **Ein Code für beide Boards:** Seiten rechnen in Punkten, nur `board.h` und `.ino` sind je Board verschieden. Neu: **Python** (Befehle, Themen, Quiz), **Schnittstellen**, **Übungsschaltungen**, 16 weitere Bauteile (44), 383 weitere Vokabeln (693), 79 Sätze (123), 23 Grammatik-Themen (40). Lernkarten mit Scrollen, Code-Schrift. Jede Karte in der Simulation automatisch auf Überlappungen geprüft. |
 
-**Noch offen:** Der Code ist noch nicht auf dem echten Board getestet. Die Oberfläche läuft in der PC-Simulation. Display- und Touch-Ansteuerung konnten aber nur mit Platzhaltern geprüft werden.
+**Stand der Tests:** Bis Schritt 12 auf dem echten CYD getestet. Der Stand aus Schritt 13 läuft fehlerfrei in der PC-Simulation, auf dem echten Board aber noch nicht ausprobiert.

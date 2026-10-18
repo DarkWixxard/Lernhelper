@@ -15,8 +15,11 @@
 // GERÄT:  Helligkeit, Bildschirm-Timeout, Button-Farbe,
 //         Touch kalibrieren, Info
 //
+// Helligkeit und Touch kalibrieren gibt es nur, wenn das Board
+// es kann (HAT_HELLIGKEIT_REGLER, HAT_TOUCH_KALIBRIERUNG in board.h).
+//
 // Jede Änderung wird sofort im Flash gespeichert
-// (hw_einstellungen_speichern in Lernhelper_CYD.ino).
+// (hw_einstellungen_speichern in der .ino-Datei).
 // ============================================================
 
 #include <stdio.h>
@@ -24,15 +27,14 @@
 #include <lvgl.h>
 #include "screens.h"
 
-#define ANZAHL_VON(arr) ((int)(sizeof(arr) / sizeof(arr[0])))
-
 
 // ------------------------------------------------------------
 // Standardwerte und Auswahllisten
 // ------------------------------------------------------------
 
 // So ist das Gerät eingestellt, solange noch nichts gespeichert
-// wurde. Die Touch-Werte passen für die meisten CYD-Boards.
+// wurde. Die Touch-Werte passen für die meisten CYD-Boards
+// (beim Waveshare werden sie nicht gebraucht).
 Einstellungen einstellungen =
 {
     EINSTELLUNGEN_VERSION,
@@ -90,7 +92,7 @@ static lv_obj_t *add_text(lv_obj_t *screen, const char *text, int y)
 {
     lv_obj_t *label = lv_label_create(screen);
     lv_label_set_text(label, text);
-    lv_obj_set_pos(label, 15, y);
+    setze_pos(label, 15, y);
     return label;
 }
 
@@ -99,8 +101,8 @@ static lv_obj_t *add_text(lv_obj_t *screen, const char *text, int y)
 static lv_obj_t *add_switch(lv_obj_t *screen, int y, bool an, lv_event_cb_t on_change)
 {
     lv_obj_t *sw = lv_switch_create(screen);
-    lv_obj_set_size(sw, 50, 26);
-    lv_obj_set_pos(sw, SCREEN_W - 65, y - 4);
+    setze_groesse(sw, 50, 26);
+    setze_pos(sw, BREITE - 65, y - 4);
     lv_obj_set_style_bg_color(sw, lv_color_hex(button_farbe()),
                               LV_PART_INDICATOR | LV_STATE_CHECKED);
     if (an)
@@ -119,12 +121,15 @@ static lv_obj_t *add_dropdown(lv_obj_t *screen, int y, const char *optionen,
     lv_obj_t *dd = lv_dropdown_create(screen);
     lv_dropdown_set_options(dd, optionen);
     lv_dropdown_set_selected(dd, ausgewaehlt);
-    lv_obj_set_width(dd, 130);
-    lv_obj_set_pos(dd, SCREEN_W - 145, y - 8);
+    setze_breite(dd, 130);
+    setze_pos(dd, BREITE - 145, y - 8);
     lv_obj_add_event_cb(dd, on_change, LV_EVENT_VALUE_CHANGED, nullptr);
 
-    // Ausgewählter Eintrag in der aufgeklappten Liste in Button-Farbe
-    lv_obj_set_style_bg_color(lv_dropdown_get_list(dd), lv_color_hex(button_farbe()),
+    // Die aufgeklappte Liste bekommt dieselbe Schrift wie die Seite,
+    // der ausgewählte Eintrag die Button-Farbe
+    lv_obj_t *liste = lv_dropdown_get_list(dd);
+    lv_obj_set_style_text_font(liste, FONT_NORMAL, 0);
+    lv_obj_set_style_bg_color(liste, lv_color_hex(button_farbe()),
                               LV_PART_SELECTED | LV_STATE_CHECKED);
     return dd;
 }
@@ -148,8 +153,12 @@ void show_einstellungen()
 {
     lv_obj_t *screen = create_page("EINSTELLUNGEN");
 
-    create_button(screen, "LERNEN", 30, 60, SCREEN_W - 60, 60, lernen_clicked);
-    create_button(screen, "GERÄT",  30, 140, SCREEN_W - 60, 60, geraet_clicked);
+    const MenuEintrag eintraege[] =
+    {
+        { "LERNEN", lernen_clicked },
+        { "GERÄT",  geraet_clicked },
+    };
+    create_menu_buttons(screen, eintraege, ANZAHL_VON(eintraege));
 
     show_screen(screen);
 }
@@ -185,6 +194,7 @@ static void zuruecksetzen_clicked(lv_event_t *event)
 {
     spanisch_fortschritt_zuruecksetzen();
     elektro_fortschritt_zuruecksetzen();
+    python_fortschritt_zuruecksetzen();
 
     // Rückmeldung direkt auf dem Button
     lv_obj_t *button = (lv_obj_t *)lv_event_get_target(event);
@@ -202,14 +212,15 @@ static void show_lernen()
     add_switch(screen, 100, einstellungen.zufall, zufall_changed);
 
     lv_obj_t *hinweis = add_text(screen,
-        "Gilt für Vokabeln und Sätze.\n"
-        "Zurücksetzen: alles wieder ab Karte 1.", 134);
-    lv_obj_set_width(hinweis, SCREEN_W - 30);
+        "Gilt für Vokabeln und Sätze (Zufall auch\n"
+        "für Python-Befehle). Zurücksetzen: alles\n"
+        "wieder ab Karte 1.", 130);
+    setze_breite(hinweis, BREITE - 30);
     lv_label_set_long_mode(hinweis, LV_LABEL_LONG_WRAP);
     lv_obj_set_style_text_color(hinweis, lv_color_hex(COLOR_HINT), 0);
 
     create_button(screen, "Fortschritt zurücksetzen",
-                  30, SCREEN_H - 55, SCREEN_W - 60, 45, zuruecksetzen_clicked);
+                  30, HOEHE - 52, BREITE - 60, 42, zuruecksetzen_clicked);
 
     show_screen(screen);
 }
@@ -266,17 +277,24 @@ static void show_geraet()
 {
     lv_obj_t *screen = create_page("GERÄT", back_to_einstellungen);
 
-    // Helligkeit
-    add_text(screen, "Helligkeit", 58);
-    lv_obj_t *slider = lv_slider_create(screen);
-    lv_obj_set_width(slider, 150);
-    lv_obj_set_pos(slider, SCREEN_W - 170, 62);
-    lv_slider_set_range(slider, 10, 100);
-    lv_slider_set_value(slider, einstellungen.helligkeit, LV_ANIM_OFF);
-    lv_obj_set_style_bg_color(slider, lv_color_hex(button_farbe()), LV_PART_INDICATOR);
-    lv_obj_set_style_bg_color(slider, lv_color_hex(button_farbe()), LV_PART_KNOB);
-    lv_obj_add_event_cb(slider, helligkeit_changed, LV_EVENT_VALUE_CHANGED, nullptr);
-    lv_obj_add_event_cb(slider, helligkeit_released, LV_EVENT_RELEASED, nullptr);
+    // Zeilen von oben nach unten, je nachdem was das Board kann
+    int y = 58;
+
+    // Helligkeit (nur mit PWM am Hintergrundlicht)
+    if (HAT_HELLIGKEIT_REGLER)
+    {
+        add_text(screen, "Helligkeit", y);
+        lv_obj_t *slider = lv_slider_create(screen);
+        setze_breite(slider, 150);
+        setze_pos(slider, BREITE - 170, y + 4);
+        lv_slider_set_range(slider, 10, 100);
+        lv_slider_set_value(slider, einstellungen.helligkeit, LV_ANIM_OFF);
+        lv_obj_set_style_bg_color(slider, lv_color_hex(button_farbe()), LV_PART_INDICATOR);
+        lv_obj_set_style_bg_color(slider, lv_color_hex(button_farbe()), LV_PART_KNOB);
+        lv_obj_add_event_cb(slider, helligkeit_changed, LV_EVENT_VALUE_CHANGED, nullptr);
+        lv_obj_add_event_cb(slider, helligkeit_released, LV_EVENT_RELEASED, nullptr);
+        y += 42;
+    }
 
     // Bildschirm-Timeout
     int timeout_index = 0;
@@ -287,8 +305,9 @@ static void show_geraet()
             timeout_index = i;
         }
     }
-    add_text(screen, "Bildschirm aus", 100);
-    add_dropdown(screen, 100, TIMEOUT_TEXTE, timeout_index, timeout_changed);
+    add_text(screen, "Bildschirm aus", y);
+    add_dropdown(screen, y, TIMEOUT_TEXTE, timeout_index, timeout_changed);
+    y += 42;
 
     // Button-Farbe: Auswahlliste aus den Farbnamen zusammenbauen
     static char farb_texte[100];
@@ -298,12 +317,20 @@ static void show_geraet()
         if (i > 0) strncat(farb_texte, "\n", sizeof(farb_texte) - strlen(farb_texte) - 1);
         strncat(farb_texte, BUTTON_FARBEN[i].name, sizeof(farb_texte) - strlen(farb_texte) - 1);
     }
-    add_text(screen, "Button-Farbe", 142);
-    add_dropdown(screen, 142, farb_texte,
+    add_text(screen, "Button-Farbe", y);
+    add_dropdown(screen, y, farb_texte,
                  einstellungen.button_farbe % ANZAHL_VON(BUTTON_FARBEN), farbe_changed);
 
-    create_button(screen, "Touch kalibrieren", 10, SCREEN_H - 55, 175, 45, kalibrieren_clicked);
-    create_button(screen, "Info", 195, SCREEN_H - 55, 115, 45, info_clicked);
+    // Unten: Touch kalibrieren (nur resistiver Touch) und Info
+    if (HAT_TOUCH_KALIBRIERUNG)
+    {
+        create_button(screen, "Touch kalibrieren", 10, HOEHE - 52, 175, 42, kalibrieren_clicked);
+        create_button(screen, "Info", BREITE - 125, HOEHE - 52, 115, 42, info_clicked);
+    }
+    else
+    {
+        create_button(screen, "Info", (BREITE - 160) / 2, HOEHE - 52, 160, 42, info_clicked);
+    }
 
     show_screen(screen);
 }
@@ -320,6 +347,9 @@ static void show_geraet()
 // Das funktioniert auch, wenn der Touch gerade völlig daneben
 // liegt, weil die Rohwerte direkt vom Touch-Controller kommen
 // (hw_touch_roh) und nicht über die alte Umrechnung.
+//
+// Nur für den resistiven Touch des CYD. Die Kreuze stehen
+// deshalb in echten Pixeln, nicht in Punkten.
 
 static const int ZIEL_X[2] = { 60, 260 };
 static const int ZIEL_Y[2] = { 70, 180 };
@@ -375,7 +405,7 @@ static void kal_auswerten()
     lv_label_set_text(kal_text, "Fertig! Der Touch ist kalibriert.");
 
     lv_obj_t *screen = lv_obj_get_screen(kal_text);
-    create_button(screen, "OK", (SCREEN_W - 120) / 2, SCREEN_H - 60, 120, 45,
+    create_button(screen, "OK", (BREITE - 120) / 2, HOEHE - 60, 120, 45,
                   kal_fertig_clicked);
 }
 
@@ -484,22 +514,27 @@ static void show_info()
 {
     lv_obj_t *screen = create_page("INFO", back_to_geraet);
 
-    char text[320];
+    char text[400];
     snprintf(text, sizeof(text),
-             "Vokabeln:  %d\n"
-             "Sätze:  %d\n"
-             "Grammatik-Themen:  %d\n"
-             "Bauteile:  %d\n"
+             "Spanisch: %d Vokabeln, %d Sätze,\n"
+             "   %d Grammatik-Themen\n"
+             "Elektro: %d Bauteile, %d Schnittstellen,\n"
+             "   %d Schaltungen\n"
+             "Python: %d Karten\n"
              "\n"
-             "Freier Speicher:  %lu KB\n"
-             "LVGL-Version:  %d.%d.%d",
-             anzahl_vokabeln(), anzahl_saetze(), anzahl_grammatik(), anzahl_bauteile(),
+             "Board: %s\n"
+             "Freier Speicher: %lu KB\n"
+             "LVGL-Version: %d.%d.%d",
+             anzahl_vokabeln(), anzahl_saetze(), anzahl_grammatik(),
+             anzahl_bauteile(), anzahl_schnittstellen(), anzahl_schaltungen(),
+             anzahl_python(),
+             BOARD_NAME,
              (unsigned long)(hw_freier_speicher() / 1024),
              LVGL_VERSION_MAJOR, LVGL_VERSION_MINOR, LVGL_VERSION_PATCH);
 
     lv_obj_t *label = lv_label_create(screen);
     lv_label_set_text(label, text);
-    lv_obj_set_pos(label, 15, 50);
+    setze_pos(label, 15, 48);
 
     show_screen(screen);
 }

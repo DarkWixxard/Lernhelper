@@ -6,42 +6,36 @@
 //   +--------------------------------+
 //   | <          SPANISCH            |
 //   |   +------------------------+   |
-//   |   |    VOKABELN (310)      |   |
+//   |   |    VOKABELN (693)      |   |
 //   |   +------------------------+   |
-//   |   |    SÄTZE (44)          |   |
+//   |   |    SÄTZE (123)         |   |
 //   |   +------------------------+   |
-//   |   |    GRAMMATIK (17)      |   |
+//   |   |    GRAMMATIK (40)      |   |
 //   |   +------------------------+   |
 //   +--------------------------------+
 //
 // Vokabeln und Sätze sind Karteikarten: Die Karte zeigt das
-// Spanische, Antippen deckt das Deutsche auf.
+// Spanische, Antippen deckt das Deutsche auf (karten.cpp).
 //
-// Grammatik zeigt pro Karte ein Thema, z. B. eine Konjugation.
+// Grammatik zeigt pro Karte ein Thema, z. B. eine Konjugation
+// (lernkarten.cpp).
 //
 // Die eigene Schrift (lernfont) kann á é í ó ú ñ ¿ ¡ und ä ö ü ß.
 // ============================================================
 
 #include <stdio.h>
-#include <stdlib.h>
 #include "screens.h"
-
-#define ANZAHL_VON(arr) ((int)(sizeof(arr) / sizeof(arr[0])))
 
 
 // ------------------------------------------------------------
 // Inhalte: Vokabeln
 // ------------------------------------------------------------
-
-struct Karte
-{
-    const char *spanisch;
-    const char *deutsch;
-};
+//
+// { "Spanisch", "Deutsch" }, neue Vokabeln einfach dazuschreiben.
 
 static const Karte VOKABELN[] =
 {
-    // --- Begruessung und Hoeflichkeit ----------------------
+    // --- Begrüßung und Höflichkeit ------------------------
     { "hola",           "hallo" },
     { "gracias",        "danke" },
     { "buenas tardes",  "guten Tag" },
@@ -154,7 +148,7 @@ static const Karte VOKABELN[] =
     { "el pastel",      "der Kuchen" },
     { "el helado",      "das Eis" },
 
-    // --- Koerper -------------------------------------------
+    // --- Körper --------------------------------------------
     { "la cabeza",  "der Kopf" },
     { "el pelo",    "die Haare" },
     { "la cara",    "das Gesicht" },
@@ -361,7 +355,7 @@ static const Karte VOKABELN[] =
     { "cerca",          "nah" },
     { "lejos",          "weit weg" },
 
-    // --- Kleine Woerter ------------------------------------
+    // --- Kleine Wörter -------------------------------------
     { "y",      "und" },
     { "o",      "oder" },
     { "pero",   "aber" },
@@ -375,7 +369,7 @@ static const Karte VOKABELN[] =
     { "nada",   "nichts" },
     { "algo",   "etwas" },
 
-    // --- Nuetzliche Saetze ---------------------------------
+    // --- Nützliche Sätze -----------------------------------
     { "tengo hambre",  "ich habe Hunger" },
     { "tengo sed",     "ich habe Durst" },
     { "me gusta",      "ich mag das" },
@@ -384,6 +378,431 @@ static const Karte VOKABELN[] =
     { "buen provecho", "guten Appetit" },
     { "vale",          "okay" },
     { "claro",         "klar" },
+
+    // --- Begrüßung und Höflichkeit (mit Akzenten) ----------
+    { "adiós",              "tschüss" },
+    { "buenos días",        "guten Morgen" },
+    { "sí",                 "ja" },
+    { "hasta mañana",       "bis morgen" },
+    { "¿qué tal?",          "wie geht's?" },
+    { "perdón",             "Entschuldigung" },
+    { "con permiso",        "darf ich mal vorbei?" },
+    { "el señor",           "der Herr" },
+    { "la señora",          "die Frau (Anrede)" },
+
+    // --- Zahlen --------------------------------------------
+    { "cinco",              "fünf" },
+    { "doce",               "zwölf" },
+    { "catorce",            "vierzehn" },
+    { "quince",             "fünfzehn" },
+    { "dieciséis",          "sechzehn" },
+    { "diecisiete",         "siebzehn" },
+    { "dieciocho",          "achtzehn" },
+    { "diecinueve",         "neunzehn" },
+    { "veintiuno",          "einundzwanzig" },
+    { "treinta",            "dreißig" },
+    { "cuarenta",           "vierzig" },
+    { "cincuenta",          "fünfzig" },
+    { "sesenta",            "sechzig" },
+    { "setenta",            "siebzig" },
+    { "ochenta",            "achtzig" },
+    { "noventa",            "neunzig" },
+    { "doscientos",         "zweihundert" },
+    { "quinientos",         "fünfhundert" },
+    { "un millón",          "eine Million" },
+    { "primero",            "erster" },
+    { "segundo",            "zweiter" },
+    { "tercero",            "dritter" },
+    { "último",             "letzter" },
+    { "la mitad",           "die Hälfte" },
+    { "el número",          "die Zahl, die Nummer" },
+
+    // --- Farben --------------------------------------------
+    { "verde",              "grün" },
+    { "blanco",             "weiß" },
+    { "marrón",             "braun" },
+    { "oscuro",             "dunkel" },
+
+    // --- Familie und Menschen ------------------------------
+    { "el tío",             "der Onkel" },
+    { "la tía",             "die Tante" },
+    { "el nieto",           "der Enkel" },
+    { "la nieta",           "die Enkelin" },
+    { "el bebé",            "das Baby" },
+    { "el niño",            "das Kind, der Junge" },
+    { "la niña",            "das Mädchen (Kind)" },
+    { "el chico",           "der Junge" },
+    { "la chica",           "das Mädchen" },
+    { "el hombre",          "der Mann" },
+    { "la mujer",           "die Frau" },
+    { "el novio",           "der feste Freund" },
+    { "la novia",           "die feste Freundin" },
+    { "los hermanos",       "die Geschwister" },
+    { "el vecino",          "der Nachbar" },
+    { "la gente",           "die Leute" },
+
+    // --- Tiere ---------------------------------------------
+    { "el pájaro",          "der Vogel" },
+    { "el ratón",           "die Maus" },
+    { "el oso",             "der Bär" },
+    { "el león",            "der Löwe" },
+    { "la jirafa",          "die Giraffe" },
+    { "la tortuga",         "die Schildkröte" },
+    { "la araña",           "die Spinne" },
+    { "la mosca",           "die Fliege" },
+    { "el delfín",          "der Delfin" },
+    { "el tiburón",         "der Hai" },
+    { "la hormiga",         "die Ameise" },
+    { "el águila",          "der Adler" },
+    { "el toro",            "der Stier" },
+    { "la cabra",           "die Ziege" },
+
+    // --- Essen und Trinken ---------------------------------
+    { "el desayuno",        "das Frühstück" },
+    { "el almuerzo",        "das Mittagessen" },
+    { "la fruta",           "das Obst" },
+    { "la verdura",         "das Gemüse" },
+    { "el queso",           "der Käse" },
+    { "el jamón",           "der Schinken" },
+    { "el pollo",           "das Hähnchen" },
+    { "la zanahoria",       "die Karotte" },
+    { "el plátano",         "die Banane" },
+    { "el limón",           "die Zitrone" },
+    { "el azúcar",          "der Zucker" },
+    { "el aceite",          "das Öl" },
+    { "el chocolate",       "die Schokolade" },
+    { "el café",            "der Kaffee" },
+    { "el té",              "der Tee" },
+    { "el refresco",        "die Limo" },
+    { "la galleta",         "der Keks" },
+    { "el bocadillo",       "das belegte Brötchen" },
+    { "las patatas fritas", "die Pommes" },
+    { "la cuchara",         "der Löffel" },
+    { "la botella",         "die Flasche" },
+    { "delicioso",          "lecker" },
+    { "dulce",              "süß" },
+    { "picante",            "scharf" },
+
+    // --- Körper und Gesundheit -----------------------------
+    { "el pie",             "der Fuß" },
+    { "la espalda",         "der Rücken" },
+    { "el estómago",        "der Magen" },
+    { "el corazón",         "das Herz" },
+    { "la piel",            "die Haut" },
+    { "la garganta",        "der Hals (innen)" },
+    { "la lengua",          "die Zunge, die Sprache" },
+    { "el labio",           "die Lippe" },
+    { "el médico",          "der Arzt" },
+    { "la médica",          "die Ärztin" },
+    { "la medicina",        "das Medikament" },
+    { "el dolor",           "der Schmerz" },
+    { "me duele la cabeza", "ich habe Kopfschmerzen" },
+
+    // --- Kleidung ------------------------------------------
+    { "la camiseta",        "das T-Shirt" },
+    { "la camisa",          "das Hemd" },
+    { "los pantalones",     "die Hose" },
+    { "la falda",           "der Rock" },
+    { "el vestido",         "das Kleid" },
+    { "la chaqueta",        "die Jacke" },
+    { "el abrigo",          "der Mantel" },
+    { "los zapatos",        "die Schuhe" },
+    { "los calcetines",     "die Socken" },
+    { "la gorra",           "die Mütze, die Kappe" },
+    { "la bufanda",         "der Schal" },
+    { "los guantes",        "die Handschuhe" },
+    { "las gafas",          "die Brille" },
+    { "el bolso",           "die Tasche" },
+
+    // --- Zu Hause ------------------------------------------
+    { "la cocina",          "die Küche" },
+    { "el baño",            "das Bad" },
+    { "el salón",           "das Wohnzimmer" },
+    { "la habitación",      "das Zimmer" },
+    { "la puerta",          "die Tür" },
+    { "el suelo",           "der Boden" },
+    { "la pared",           "die Wand" },
+    { "la escalera",        "die Treppe" },
+    { "el jardín",          "der Garten" },
+    { "la llave",           "der Schlüssel" },
+    { "la lámpara",         "die Lampe" },
+    { "el sofá",            "das Sofa" },
+    { "la nevera",          "der Kühlschrank" },
+    { "el armario",         "der Schrank" },
+    { "la ducha",           "die Dusche" },
+    { "el piso",            "die Wohnung, das Stockwerk" },
+
+    // --- Schule --------------------------------------------
+    { "el lápiz",           "der Bleistift" },
+    { "el bolígrafo",       "der Kuli" },
+    { "la regla",           "das Lineal" },
+    { "las tijeras",        "die Schere" },
+    { "el diccionario",     "das Wörterbuch" },
+    { "la asignatura",      "das Schulfach" },
+    { "las matemáticas",    "Mathe" },
+    { "la física",          "Physik" },
+    { "la historia",        "Geschichte" },
+    { "el inglés",          "Englisch" },
+    { "el recreo",          "die Pause" },
+    { "el alumno",          "der Schüler" },
+    { "la alumna",          "die Schülerin" },
+    { "la nota",            "die Note" },
+    { "el horario",         "der Stundenplan" },
+    { "aprender",           "lernen" },
+    { "enseñar",            "lehren, zeigen" },
+
+    // --- Verben --------------------------------------------
+    { "abrir",              "öffnen" },
+    { "cerrar",             "schließen" },
+    { "empezar",            "anfangen" },
+    { "terminar",           "beenden" },
+    { "poder",              "können" },
+    { "deber",              "müssen, sollen" },
+    { "necesitar",          "brauchen" },
+    { "decir",              "sagen" },
+    { "dar",                "geben" },
+    { "poner",              "stellen, legen" },
+    { "traer",              "bringen" },
+    { "llevar",             "tragen, mitnehmen" },
+    { "volver",             "zurückkommen" },
+    { "conocer",            "kennen" },
+    { "entender",           "verstehen" },
+    { "olvidar",            "vergessen" },
+    { "recordar",           "sich erinnern" },
+    { "perder",             "verlieren" },
+    { "ganar",              "gewinnen, verdienen" },
+    { "vender",             "verkaufen" },
+    { "usar",               "benutzen" },
+    { "cambiar",            "ändern, tauschen" },
+    { "creer",              "glauben" },
+    { "oír",                "hören" },
+    { "escuchar",           "zuhören" },
+    { "tocar",              "berühren, spielen (Instrument)" },
+    { "caminar",            "gehen, laufen" },
+    { "subir",              "hinaufgehen" },
+    { "bajar",              "hinuntergehen" },
+    { "llamarse",           "heißen" },
+    { "levantarse",         "aufstehen" },
+    { "ducharse",           "duschen" },
+    { "acostarse",          "ins Bett gehen" },
+    { "despertarse",        "aufwachen" },
+    { "sentarse",           "sich setzen" },
+    { "encantar",           "sehr gefallen" },
+    { "preferir",           "lieber mögen" },
+    { "pedir",              "bestellen, bitten" },
+    { "probar",             "probieren" },
+    { "enviar",             "schicken" },
+    { "recibir",            "bekommen" },
+    { "contar",             "zählen, erzählen" },
+    { "explicar",           "erklären" },
+    { "descansar",          "sich ausruhen" },
+    { "celebrar",           "feiern" },
+    { "invitar",            "einladen" },
+    { "conducir",           "Auto fahren" },
+    { "volar",              "fliegen" },
+    { "regalar",            "schenken" },
+
+    // --- Adjektive -----------------------------------------
+    { "grande",             "groß" },
+    { "pequeño",            "klein" },
+    { "bonito",             "schön" },
+    { "feo",                "hässlich" },
+    { "guapo",              "hübsch, gutaussehend" },
+    { "fácil",              "leicht, einfach" },
+    { "difícil",            "schwierig" },
+    { "rápido",             "schnell" },
+    { "caliente",           "heiß, warm" },
+    { "frío",               "kalt" },
+    { "cansado",            "müde" },
+    { "nervioso",           "nervös" },
+    { "feliz",              "glücklich" },
+    { "simpático",          "nett" },
+    { "inteligente",        "klug" },
+    { "amable",             "freundlich" },
+    { "tímido",             "schüchtern" },
+    { "delgado",            "schlank, dünn" },
+    { "mayor",              "älter" },
+    { "menor",              "jünger" },
+    { "mejor",              "besser" },
+    { "peor",               "schlechter" },
+    { "libre",              "frei" },
+    { "ocupado",            "beschäftigt, besetzt" },
+    { "listo",              "fertig, schlau" },
+    { "seguro",             "sicher" },
+    { "peligroso",          "gefährlich" },
+    { "interesante",        "interessant" },
+    { "famoso",             "berühmt" },
+    { "moderno",            "modern" },
+    { "antiguo",            "alt, antik" },
+    { "pesado",             "schwer" },
+    { "ligero",             "leicht (Gewicht)" },
+    { "mojado",             "nass" },
+    { "seco",               "trocken" },
+
+    // --- Zeit ----------------------------------------------
+    { "mañana",             "morgen" },
+    { "la mañana",          "der Morgen" },
+    { "la tarde",           "der Nachmittag" },
+    { "el día",             "der Tag" },
+    { "el año",             "das Jahr" },
+    { "temprano",           "früh" },
+    { "tarde",              "spät" },
+    { "pronto",             "bald" },
+    { "todavía",            "noch" },
+    { "ya",                 "schon" },
+    { "después",            "danach" },
+    { "antes",              "vorher" },
+    { "anoche",             "gestern Abend" },
+    { "pasado mañana",      "übermorgen" },
+    { "miércoles",          "Mittwoch" },
+    { "sábado",             "Samstag" },
+    { "marzo",              "März" },
+    { "la primavera",       "der Frühling" },
+    { "el verano",          "der Sommer" },
+    { "el otoño",           "der Herbst" },
+    { "el invierno",        "der Winter" },
+    { "el cumpleaños",      "der Geburtstag" },
+    { "las vacaciones",     "die Ferien" },
+    { "la fiesta",          "die Party, das Fest" },
+
+    // --- Wetter und Natur ----------------------------------
+    { "hace frío",          "es ist kalt" },
+    { "hace viento",        "es ist windig" },
+    { "hace buen tiempo",   "das Wetter ist schön" },
+    { "está nublado",       "es ist bewölkt" },
+    { "la tormenta",        "das Gewitter" },
+    { "el arco iris",       "der Regenbogen" },
+    { "el río",             "der Fluss" },
+    { "la montaña",         "der Berg" },
+    { "el árbol",           "der Baum" },
+    { "la hoja",            "das Blatt" },
+    { "el campo",           "das Feld, das Land" },
+    { "la arena",           "der Sand" },
+    { "el hielo",           "das Eis (gefroren)" },
+
+    // --- Stadt und Reisen ----------------------------------
+    { "la calle",           "die Straße" },
+    { "la plaza",           "der Platz" },
+    { "el semáforo",        "die Ampel" },
+    { "la estación",        "der Bahnhof" },
+    { "el autobús",         "der Bus" },
+    { "el metro",           "die U-Bahn" },
+    { "el billete",         "die Fahrkarte" },
+    { "la maleta",          "der Koffer" },
+    { "el pasaporte",       "der Reisepass" },
+    { "el mapa",            "die Landkarte" },
+    { "la entrada",         "der Eingang" },
+    { "la salida",          "der Ausgang" },
+    { "el puente",          "die Brücke" },
+    { "el castillo",        "die Burg, das Schloss" },
+    { "la panadería",       "die Bäckerei" },
+    { "el supermercado",    "der Supermarkt" },
+    { "el cine",            "das Kino" },
+    { "la policía",         "die Polizei" },
+    { "el avión",           "das Flugzeug" },
+
+    // --- Freizeit ------------------------------------------
+    { "el fútbol",          "der Fußball" },
+    { "el baloncesto",      "der Basketball" },
+    { "el deporte",         "der Sport" },
+    { "la música",          "die Musik" },
+    { "la película",        "der Film" },
+    { "la canción",         "das Lied" },
+    { "el juego",           "das Spiel" },
+    { "el videojuego",      "das Videospiel" },
+    { "la foto",            "das Foto" },
+    { "el móvil",           "das Handy" },
+    { "la televisión",      "das Fernsehen" },
+    { "la guitarra",        "die Gitarre" },
+    { "el partido",         "das Spiel (Sport)" },
+    { "el equipo",          "die Mannschaft" },
+    { "la piscina",         "das Schwimmbad" },
+    { "ir de compras",      "einkaufen gehen" },
+
+    // --- Berufe --------------------------------------------
+    { "el trabajo",         "die Arbeit" },
+    { "el electricista",    "der Elektriker" },
+    { "el ingeniero",       "der Ingenieur" },
+    { "el mecánico",        "der Mechaniker" },
+    { "el cocinero",        "der Koch" },
+    { "el camarero",        "der Kellner" },
+    { "el bombero",         "der Feuerwehrmann" },
+    { "el policía",         "der Polizist" },
+    { "el informático",     "der Informatiker" },
+    { "el jefe",            "der Chef" },
+    { "la empresa",         "die Firma" },
+
+    // --- Technik -------------------------------------------
+    { "la electricidad",    "der Strom, die Elektrizität" },
+    { "la corriente",       "der Strom (Stärke)" },
+    { "la tensión",         "die Spannung" },
+    { "la resistencia",     "der Widerstand" },
+    { "el cable",           "das Kabel" },
+    { "el enchufe",         "die Steckdose, der Stecker" },
+    { "la pila",            "die Batterie" },
+    { "el interruptor",     "der Schalter" },
+    { "la bombilla",        "die Glühbirne" },
+    { "el circuito",        "der Schaltkreis" },
+    { "la pantalla",        "der Bildschirm" },
+    { "el teclado",         "die Tastatur" },
+    { "la contraseña",      "das Passwort" },
+    { "el archivo",         "die Datei" },
+    { "el programa",        "das Programm" },
+    { "programar",          "programmieren" },
+    { "descargar",          "herunterladen" },
+    { "guardar",            "speichern, aufbewahren" },
+    { "borrar",             "löschen" },
+    { "encender",           "einschalten" },
+    { "apagar",             "ausschalten" },
+    { "cargar",             "laden, aufladen" },
+
+    // --- Fragewörter ---------------------------------------
+    { "¿qué?",              "was?" },
+    { "¿quién?",            "wer?" },
+    { "¿dónde?",            "wo?" },
+    { "¿adónde?",           "wohin?" },
+    { "¿de dónde?",         "woher?" },
+    { "¿cuándo?",           "wann?" },
+    { "¿cómo?",             "wie?" },
+    { "¿por qué?",          "warum?" },
+    { "¿cuánto?",           "wie viel?" },
+    { "¿cuál?",             "welcher, welche?" },
+
+    // --- Kleine Wörter -------------------------------------
+    { "también",            "auch" },
+    { "tampoco",            "auch nicht" },
+    { "aquí",               "hier" },
+    { "allí",               "dort" },
+    { "encima de",          "auf, über" },
+    { "debajo de",          "unter" },
+    { "delante de",         "vor" },
+    { "detrás de",          "hinter" },
+    { "al lado de",         "neben" },
+    { "entre",              "zwischen" },
+    { "para",               "für" },
+    { "desde",              "seit, von" },
+    { "otra vez",           "noch einmal" },
+    { "quizás",             "vielleicht" },
+    { "más",                "mehr" },
+    { "menos",              "weniger" },
+    { "demasiado",          "zu viel" },
+    { "casi",               "fast" },
+    { "solo",               "nur, allein" },
+    { "juntos",             "zusammen" },
+    { "cada",               "jeder, jede" },
+    { "otro",               "ein anderer" },
+
+    // --- Gefühle -------------------------------------------
+    { "el amor",            "die Liebe" },
+    { "la alegría",         "die Freude" },
+    { "el miedo",           "die Angst" },
+    { "tener miedo",        "Angst haben" },
+    { "tener sueño",        "müde sein" },
+    { "tener frío",         "frieren" },
+    { "tener razón",        "recht haben" },
+    { "tener prisa",        "es eilig haben" },
+    { "estar enfadado",     "wütend sein" },
+    { "estar preocupado",   "besorgt sein" },
 };
 
 
@@ -391,7 +810,7 @@ static const Karte VOKABELN[] =
 // Inhalte: Sätze
 // ------------------------------------------------------------
 //
-// Jeder Satz darf auf der Karte höchstens 2 Zeilen lang sein.
+// Jeder Satz sollte auf der Karte höchstens 2 Zeilen lang sein.
 
 static const Karte SAETZE[] =
 {
@@ -452,6 +871,111 @@ static const Karte SAETZE[] =
     { "¡Buen fin de semana!",        "Schönes Wochenende!" },
     { "¡Feliz cumpleaños!",          "Alles Gute zum Geburtstag!" },
     { "¡Buena suerte!",              "Viel Glück!" },
+
+    // --- Kennenlernen --------------------------------------
+    { "¿Qué tal?",                    "Wie geht's?" },
+    { "Mucho gusto.",                 "Freut mich." },
+    { "Este es mi amigo Pablo.",      "Das ist mein Freund Pablo." },
+    { "¿Dónde vives?",                "Wo wohnst du?" },
+    { "Tengo dos hermanas.",          "Ich habe zwei Schwestern." },
+    { "¿Cuál es tu número de teléfono?", "Wie ist deine Telefonnummer?" },
+    { "Soy estudiante.",              "Ich bin Schüler." },
+    { "Mi cumpleaños es en mayo.",    "Mein Geburtstag ist im Mai." },
+
+    // --- Schule --------------------------------------------
+    { "¿Qué asignatura te gusta más?", "Welches Fach magst du am liebsten?" },
+    { "Me gustan las matemáticas.",   "Ich mag Mathe." },
+    { "No tengo los deberes.",        "Ich habe die Hausaufgaben nicht." },
+    { "¿Puedo ir al baño?",           "Darf ich auf die Toilette gehen?" },
+    { "¿Cómo se dice ... en español?", "Wie sagt man ... auf Spanisch?" },
+    { "¿Cómo se escribe?",            "Wie schreibt man das?" },
+    { "Más despacio, por favor.",     "Langsamer, bitte." },
+    { "He sacado una buena nota.",    "Ich habe eine gute Note bekommen." },
+
+    // --- Essen und Trinken ---------------------------------
+    { "¿Qué quieres comer?",          "Was willst du essen?" },
+    { "Para mí, una pizza.",          "Für mich eine Pizza." },
+    { "¿Tienen una mesa libre?",      "Haben Sie einen freien Tisch?" },
+    { "La carta, por favor.",         "Die Speisekarte, bitte." },
+    { "Está muy rico.",               "Das schmeckt sehr gut." },
+    { "Soy vegetariano.",             "Ich bin Vegetarier." },
+    { "¿Me pasas la sal?",            "Gibst du mir das Salz?" },
+
+    // --- Einkaufen -----------------------------------------
+    { "¿Puedo pagar con tarjeta?",    "Kann ich mit Karte zahlen?" },
+    { "Es demasiado caro.",           "Das ist zu teuer." },
+    { "Busco una camiseta.",          "Ich suche ein T-Shirt." },
+    { "¿Tiene otra talla?",           "Haben Sie eine andere Größe?" },
+    { "Solo estoy mirando.",          "Ich schaue mich nur um." },
+    { "Me lo llevo.",                 "Ich nehme es." },
+
+    // --- Unterwegs -----------------------------------------
+    { "¿Cómo llego al centro?",       "Wie komme ich ins Zentrum?" },
+    { "Está cerca de aquí.",          "Es ist hier in der Nähe." },
+    { "Está lejos.",                  "Es ist weit weg." },
+    { "Un billete para Madrid, por favor.", "Eine Fahrkarte nach Madrid, bitte." },
+    { "¿A qué hora sale el tren?",    "Um wie viel Uhr fährt der Zug ab?" },
+    { "Me he perdido.",               "Ich habe mich verlaufen." },
+    { "Tome la segunda calle a la izquierda.", "Nehmen Sie die zweite Straße links." },
+
+    // --- Wetter --------------------------------------------
+    { "¿Qué tiempo hace?",            "Wie ist das Wetter?" },
+    { "Hace mucho frío hoy.",         "Heute ist es sehr kalt." },
+    { "Mañana va a llover.",          "Morgen wird es regnen." },
+    { "Hace sol y no hace viento.",   "Es ist sonnig und nicht windig." },
+
+    // --- Freizeit ------------------------------------------
+    { "¿Qué haces en tu tiempo libre?", "Was machst du in deiner Freizeit?" },
+    { "Juego al fútbol los sábados.", "Ich spiele samstags Fußball." },
+    { "Me gusta leer y escuchar música.", "Ich lese gern und höre gern Musik." },
+    { "Toco la guitarra.",            "Ich spiele Gitarre." },
+    { "¿Vamos a la piscina?",         "Gehen wir ins Schwimmbad?" },
+    { "Prefiero quedarme en casa.",   "Ich bleibe lieber zu Hause." },
+
+    // --- Gesundheit ----------------------------------------
+    { "No me siento bien.",           "Ich fühle mich nicht gut." },
+    { "Me duele el estómago.",        "Ich habe Bauchschmerzen." },
+    { "Tengo fiebre.",                "Ich habe Fieber." },
+    { "Necesito un médico.",          "Ich brauche einen Arzt." },
+    { "¡Que te mejores!",             "Gute Besserung!" },
+
+    // --- Tagesablauf ---------------------------------------
+    { "Me levanto a las siete.",      "Ich stehe um sieben auf." },
+    { "Desayuno con mi familia.",     "Ich frühstücke mit meiner Familie." },
+    { "Voy al colegio en autobús.",   "Ich fahre mit dem Bus zur Schule." },
+    { "Por la tarde hago los deberes.", "Nachmittags mache ich die Hausaufgaben." },
+    { "Me acuesto a las diez.",       "Ich gehe um zehn ins Bett." },
+
+    // --- Technik -------------------------------------------
+    { "Mi móvil no tiene batería.",   "Mein Handy hat keinen Akku mehr." },
+    { "¿Cuál es la contraseña del wifi?", "Wie ist das WLAN-Passwort?" },
+    { "El ordenador no funciona.",    "Der Computer funktioniert nicht." },
+    { "Estoy programando un juego.",  "Ich programmiere gerade ein Spiel." },
+    { "Hay que encender el interruptor.", "Man muss den Schalter einschalten." },
+    { "La pila está vacía.",          "Die Batterie ist leer." },
+
+    // --- Vergangenheit -------------------------------------
+    { "Ayer fui al cine.",            "Gestern bin ich ins Kino gegangen." },
+    { "El sábado visité a mis abuelos.", "Am Samstag besuchte ich Oma und Opa." },
+    { "¿Qué hiciste ayer?",           "Was hast du gestern gemacht?" },
+    { "He comido demasiado.",         "Ich habe zu viel gegessen." },
+    { "Cuando era pequeño, vivía en Hamburgo.", "Als ich klein war, wohnte ich in Hamburg." },
+
+    // --- Zukunft und Pläne ---------------------------------
+    { "Voy a estudiar mucho.",        "Ich werde viel lernen." },
+    { "¿Qué vas a hacer mañana?",     "Was machst du morgen?" },
+    { "En verano vamos a ir a España.", "Im Sommer fahren wir nach Spanien." },
+    { "Quiero ser ingeniero.",        "Ich will Ingenieur werden." },
+
+    // --- Meinung -------------------------------------------
+    { "Creo que sí.",                 "Ich glaube schon." },
+    { "Creo que no.",                 "Ich glaube nicht." },
+    { "Tienes razón.",                "Du hast recht." },
+    { "Estoy de acuerdo.",            "Ich bin einverstanden." },
+    { "No me importa.",               "Das ist mir egal." },
+    { "¡Qué bien!",                   "Wie schön!" },
+    { "¡Qué pena!",                   "Wie schade!" },
+    { "¡No pasa nada!",               "Kein Problem!" },
 };
 
 
@@ -459,8 +983,9 @@ static const Karte SAETZE[] =
 // Inhalte: Grammatik
 // ------------------------------------------------------------
 //
-// Jedes Thema hat einen Titel und einen Text mit höchstens
-// 6 Zeilen. "\n" beginnt eine neue Zeile.
+// Jedes Thema hat einen kurzen Titel (er steht oben in der
+// Titelzeile) und einen Text. "\n" beginnt eine neue Zeile.
+// Ist der Text länger als der Bildschirm, kann man scrollen.
 
 struct Grammatik
 {
@@ -489,7 +1014,7 @@ static const Grammatik GRAMMATIK[] =
         "ellos / ellas son = sie sind"
     },
     {
-        "estar = sein (Zustand, Ort)",
+        "estar = sein (Zustand)",
         "yo estoy = ich bin\n"
         "tú estás = du bist\n"
         "él / ella está = er / sie ist\n"
@@ -597,7 +1122,7 @@ static const Grammatik GRAMMATIK[] =
         "Me gustan los perros."
     },
     {
-        "mein, dein, sein ...",
+        "mein, dein, sein",
         "mi libro = mein Buch\n"
         "tu libro = dein Buch\n"
         "su libro = sein / ihr Buch\n"
@@ -623,23 +1148,266 @@ static const Grammatik GRAMMATIK[] =
         "y cuarto = Viertel nach\n"
         "menos cuarto = Viertel vor"
     },
+    {
+        "Zahlen bis 100",
+        "16 bis 19: dieciséis, diecisiete ...\n"
+        "21 bis 29 in einem Wort:\n"
+        "veintiuno, veintidós, veintitrés\n"
+        "Ab 31 mit \"y\" (und):\n"
+        "31 = treinta y uno\n"
+        "45 = cuarenta y cinco\n"
+        "99 = noventa y nueve"
+    },
+    {
+        "Reflexive Verben",
+        "Sie haben ein \"se\": llamarse\n"
+        "me llamo = ich heiße\n"
+        "te llamas = du heißt\n"
+        "se llama = er / sie heißt\n"
+        "nos llamamos = wir heißen\n"
+        "os llamáis = ihr heißt\n"
+        "se llaman = sie heißen\n"
+        "Genauso: levantarse, ducharse"
+    },
+    {
+        "e wird zu ie",
+        "querer (wollen):\n"
+        "quiero, quieres, quiere,\n"
+        "queremos, queréis, quieren\n"
+        "Bei wir und ihr bleibt das e!\n"
+        "Genauso: pensar, empezar,\n"
+        "entender, preferir, cerrar"
+    },
+    {
+        "o wird zu ue",
+        "poder (können):\n"
+        "puedo, puedes, puede,\n"
+        "podemos, podéis, pueden\n"
+        "Bei wir und ihr bleibt das o!\n"
+        "Genauso: dormir, volver,\n"
+        "recordar, encontrar, contar\n"
+        "jugar: juego, juegas (u zu ue)"
+    },
+    {
+        "e wird zu i",
+        "pedir (bitten, bestellen):\n"
+        "pido, pides, pide,\n"
+        "pedimos, pedís, piden\n"
+        "Genauso: repetir, servir,\n"
+        "vestirse"
+    },
+    {
+        "Besondere yo-Form",
+        "Nur \"ich\" ist unregelmäßig:\n"
+        "hacer: hago (ich mache)\n"
+        "poner: pongo, salir: salgo\n"
+        "traer: traigo, saber: sé\n"
+        "conocer: conozco, ver: veo\n"
+        "dar: doy\n"
+        "tener: tengo, venir: vengo\n"
+        "(tener und venir: auch e zu ie)"
+    },
+    {
+        "Zukunft mit ir a",
+        "ir a + Grundform =\n"
+        "etwas tun werden:\n"
+        "Voy a comer. = Ich werde essen.\n"
+        "Vas a ver. = Du wirst sehen.\n"
+        "Vamos a jugar. = Wir werden spielen.\n"
+        "So spricht man im Alltag\n"
+        "meistens über die Zukunft."
+    },
+    {
+        "Gerade dabei sein",
+        "estar + Gerundium:\n"
+        "-ar wird -ando: hablando\n"
+        "-er / -ir wird -iendo: comiendo\n"
+        "Estoy comiendo.\n"
+        "= Ich esse gerade.\n"
+        "¿Qué estás haciendo?\n"
+        "= Was machst du gerade?"
+    },
+    {
+        "Perfekt",
+        "haber + Partizip:\n"
+        "he, has, ha, hemos, habéis, han\n"
+        "-ar wird -ado: hablado\n"
+        "-er / -ir wird -ido: comido\n"
+        "He comido. = Ich habe gegessen.\n"
+        "Unregelmäßig: hecho (gemacht),\n"
+        "visto (gesehen), escrito,\n"
+        "dicho (gesagt), abierto"
+    },
+    {
+        "Indefinido -ar",
+        "Abgeschlossene Vergangenheit:\n"
+        "hablar:\n"
+        "hablé, hablaste, habló,\n"
+        "hablamos, hablasteis, hablaron\n"
+        "Ayer hablé con Ana.\n"
+        "= Gestern sprach ich mit Ana."
+    },
+    {
+        "Indefinido -er / -ir",
+        "comer und vivir gleich:\n"
+        "comí, comiste, comió,\n"
+        "comimos, comisteis, comieron\n"
+        "viví, viviste, vivió ...\n"
+        "Anoche comí pizza.\n"
+        "= Gestern Abend aß ich Pizza."
+    },
+    {
+        "Indefinido: Ausnahmen",
+        "ir und ser sind gleich:\n"
+        "fui, fuiste, fue,\n"
+        "fuimos, fuisteis, fueron\n"
+        "tener: tuve, tuviste, tuvo\n"
+        "hacer: hice, hiciste, hizo\n"
+        "estar: estuve, estuviste, estuvo\n"
+        "poder: pude, querer: quise"
+    },
+    {
+        "Imperfecto",
+        "Für Gewohnheiten und\n"
+        "Beschreibungen in der Vergangenheit:\n"
+        "-ar: hablaba, hablabas, hablaba,\n"
+        "hablábamos, hablabais, hablaban\n"
+        "-er / -ir: comía, comías, comía,\n"
+        "comíamos, comíais, comían\n"
+        "Unregelmäßig: era, iba, veía"
+    },
+    {
+        "Indefinido / Imperfecto",
+        "Indefinido: einmal, abgeschlossen\n"
+        "Ayer fui al cine.\n"
+        "Imperfecto: Hintergrund, immer\n"
+        "Antes iba al cine cada semana.\n"
+        "Beides zusammen:\n"
+        "Leía cuando sonó el teléfono.\n"
+        "= Ich las, als das Telefon klingelte."
+    },
+    {
+        "Objektpronomen",
+        "Wen? (direkt):\n"
+        "me, te, lo / la, nos, os, los / las\n"
+        "Lo veo. = Ich sehe ihn.\n"
+        "Wem? (indirekt):\n"
+        "me, te, le, nos, os, les\n"
+        "Le doy el libro.\n"
+        "= Ich gebe ihm das Buch.\n"
+        "Das Pronomen steht vor dem Verb."
+    },
+    {
+        "Imperativ (du)",
+        "Wie die er-Form im Präsens:\n"
+        "habla = sprich, come = iss\n"
+        "escribe = schreib\n"
+        "Unregelmäßig:\n"
+        "ven (komm), ten (hab), haz (mach),\n"
+        "pon (stell), sal (geh raus),\n"
+        "di (sag), ve (geh), sé (sei)"
+    },
+    {
+        "Vergleiche",
+        "más ... que = mehr ... als\n"
+        "Ana es más alta que Pablo.\n"
+        "menos ... que = weniger ... als\n"
+        "tan ... como = so ... wie\n"
+        "Unregelmäßig:\n"
+        "mejor = besser, peor = schlechter\n"
+        "mayor = älter, menor = jünger"
+    },
+    {
+        "muy oder mucho?",
+        "muy vor Adjektiven:\n"
+        "muy grande = sehr groß\n"
+        "mucho nach Verben:\n"
+        "Trabajo mucho. = Ich arbeite viel.\n"
+        "mucho vor Nomen (passt sich an):\n"
+        "mucha agua, muchos libros"
+    },
+    {
+        "por oder para?",
+        "para = für, um zu, Ziel:\n"
+        "Es para ti. = Das ist für dich.\n"
+        "Estudio para aprender.\n"
+        "por = wegen, durch, pro:\n"
+        "Gracias por la ayuda.\n"
+        "Paseo por el parque.\n"
+        "dos veces por semana"
+    },
+    {
+        "Dieser, jener",
+        "este libro = dieses Buch (hier)\n"
+        "ese libro = das Buch da\n"
+        "aquel libro = jenes Buch (weit weg)\n"
+        "weiblich: esta, esa, aquella\n"
+        "Mehrzahl: estos, esos, aquellos,\n"
+        "estas, esas, aquellas"
+    },
+    {
+        "Datum",
+        "¿Qué día es hoy?\n"
+        "Hoy es lunes.\n"
+        "Es el cinco de mayo.\n"
+        "el uno / primero de enero\n"
+        "Wochentage und Monate\n"
+        "schreibt man klein!\n"
+        "el lunes = am Montag\n"
+        "los lunes = montags"
+    },
+    {
+        "doler = wehtun",
+        "Wie gustar gebaut:\n"
+        "Me duele la cabeza.\n"
+        "= Mir tut der Kopf weh.\n"
+        "Me duelen los pies.\n"
+        "= Mir tun die Füße weh.\n"
+        "¿Te duele algo?"
+    },
+    {
+        "Aussprache",
+        "ñ wie nj: España\n"
+        "ll wie j: llamar\n"
+        "j und g vor e / i wie ch: jamón\n"
+        "h ist stumm: hola = ola\n"
+        "z und c vor e / i wie engl. th\n"
+        "Betonung: Wörter auf Vokal, n, s\n"
+        "auf der vorletzten Silbe, sonst\n"
+        "auf der letzten. Sonst Akzent: café"
+    },
 };
 
 
 // ============================================================
-// UNTERMENÜ
+// UNTERMENÜ UND SEITEN
 // ============================================================
 
-static void show_vokabeln();
-static void show_saetze();
-static void show_grammatik();
+// Platz für die Reihenfolge der Karten (für das Mischen)
+static uint16_t vokabel_reihenfolge[ANZAHL_VON(VOKABELN)];
+static uint16_t satz_reihenfolge[ANZAHL_VON(SAETZE)];
 
-static void vokabeln_clicked(lv_event_t *event)  { show_vokabeln(); }
-static void saetze_clicked(lv_event_t *event)    { show_saetze(); }
-static void grammatik_clicked(lv_event_t *event) { show_grammatik(); }
+// Titel, Karten, Anzahl, Reihenfolge, umkehrbar, Vorderseite als Code
+static Stapel vokabel_stapel = { "VOKABELN", VOKABELN, ANZAHL_VON(VOKABELN),
+                                 vokabel_reihenfolge, true, false, 0, false, false };
+static Stapel satz_stapel    = { "SÄTZE", SAETZE, ANZAHL_VON(SAETZE),
+                                 satz_reihenfolge, true, false, 0, false, false };
+
+static Lernkarte grammatik_karte(int i)
+{
+    return Lernkarte{ GRAMMATIK[i].titel, nullptr, GRAMMATIK[i].text, nullptr };
+}
+
+static Lernstapel grammatik_stapel = { "GRAMMATIK", ANZAHL_VON(GRAMMATIK), grammatik_karte,
+                                       nullptr, 0, nullptr, 0 };
+
 
 // Zurück-Button der Unterseiten: zurück ins Spanisch-Menü
-static void back_to_spanisch(lv_event_t *event)  { show_spanisch(); }
+static void back_to_spanisch(lv_event_t *event) { show_spanisch(); }
+
+static void vokabeln_clicked(lv_event_t *event)  { show_karten(vokabel_stapel, back_to_spanisch); }
+static void saetze_clicked(lv_event_t *event)    { show_karten(satz_stapel, back_to_spanisch); }
+static void grammatik_clicked(lv_event_t *event) { show_lernkarten(grammatik_stapel, back_to_spanisch); }
 
 
 void show_spanisch()
@@ -647,281 +1415,21 @@ void show_spanisch()
     // Ohne zweiten Parameter führt "<" ins Hauptmenü
     lv_obj_t *screen = create_page("SPANISCH");
 
-    // lv_label_set_text kopiert den Text, deshalb reicht ein
-    // kurzlebiger Puffer für die Beschriftung mit Anzahl.
-    char text[32];
+    // lv_label_set_text kopiert den Text, deshalb reichen
+    // kurzlebige Puffer für die Beschriftung mit Anzahl.
+    char text[3][32];
+    snprintf(text[0], sizeof(text[0]), "VOKABELN (%d)", ANZAHL_VON(VOKABELN));
+    snprintf(text[1], sizeof(text[1]), "SÄTZE (%d)", ANZAHL_VON(SAETZE));
+    snprintf(text[2], sizeof(text[2]), "GRAMMATIK (%d)", ANZAHL_VON(GRAMMATIK));
 
-    snprintf(text, sizeof(text), "VOKABELN (%d)", ANZAHL_VON(VOKABELN));
-    create_button(screen, text, 30, 50, SCREEN_W - 60, 50, vokabeln_clicked);
-
-    snprintf(text, sizeof(text), "SÄTZE (%d)", ANZAHL_VON(SAETZE));
-    create_button(screen, text, 30, 112, SCREEN_W - 60, 50, saetze_clicked);
-
-    snprintf(text, sizeof(text), "GRAMMATIK (%d)", ANZAHL_VON(GRAMMATIK));
-    create_button(screen, text, 30, 174, SCREEN_W - 60, 50, grammatik_clicked);
-
-    show_screen(screen);
-}
-
-
-// ============================================================
-// KARTEIKARTEN (für Vokabeln und Sätze)
-// ============================================================
-//
-//   +--------------------------------+
-//   | <          VOKABELN            |
-//   |  +--------------------------+  |
-//   |  |         el perro         |  |
-//   |  |   Tippen zum Aufdecken   |  |
-//   |  +--------------------------+  |
-//   | [< Zurück]  1 / 310 [Weiter >] |
-//   +--------------------------------+
-
-// Ein Stapel merkt sich, bei welcher Karte man zuletzt war.
-// So geht der Platz nicht verloren, wenn man ins Menü wechselt.
-//
-// "reihenfolge" enthält die Nummern der Karten. Normal ist das
-// 0, 1, 2, ... - bei "Zufällige Reihenfolge" wird sie gemischt.
-// Die Karten selbst bleiben unverändert.
-struct Stapel
-{
-    const char  *titel;
-    const Karte *karten;
-    int          anzahl;
-    uint16_t    *reihenfolge;
-    int          current;
-    bool         bereit;     // Reihenfolge schon erstellt?
-    bool         gemischt;   // Reihenfolge ist zufällig
-};
-
-static uint16_t vokabel_reihenfolge[ANZAHL_VON(VOKABELN)];
-static uint16_t satz_reihenfolge[ANZAHL_VON(SAETZE)];
-
-static Stapel vokabel_stapel = { "VOKABELN", VOKABELN, ANZAHL_VON(VOKABELN),
-                                 vokabel_reihenfolge, 0, false, false };
-static Stapel satz_stapel    = { "SÄTZE",    SAETZE,   ANZAHL_VON(SAETZE),
-                                 satz_reihenfolge,    0, false, false };
-
-
-// Erstellt die Reihenfolge neu, wenn sie noch fehlt oder wenn
-// "Zufällige Reihenfolge" inzwischen umgestellt wurde.
-static void stapel_vorbereiten(Stapel &s)
-{
-    if (s.bereit && s.gemischt == einstellungen.zufall)
+    const MenuEintrag eintraege[] =
     {
-        return;
-    }
+        { text[0], vokabeln_clicked },
+        { text[1], saetze_clicked },
+        { text[2], grammatik_clicked },
+    };
+    create_menu_buttons(screen, eintraege, ANZAHL_VON(eintraege));
 
-    for (int i = 0; i < s.anzahl; i++)
-    {
-        s.reihenfolge[i] = i;
-    }
-
-    if (einstellungen.zufall)
-    {
-        // Mischen nach Fisher-Yates: von hinten nach vorne jede
-        // Karte mit einer zufälligen davor tauschen
-        for (int i = s.anzahl - 1; i > 0; i--)
-        {
-            int j = rand() % (i + 1);
-            uint16_t tmp = s.reihenfolge[i];
-            s.reihenfolge[i] = s.reihenfolge[j];
-            s.reihenfolge[j] = tmp;
-        }
-    }
-
-    s.current  = 0;
-    s.gemischt = einstellungen.zufall;
-    s.bereit   = true;
-}
-
-// Der Stapel, der gerade angezeigt wird
-static Stapel *stapel = nullptr;
-
-static lv_obj_t *label_spanisch = nullptr;
-static lv_obj_t *label_deutsch  = nullptr;
-static lv_obj_t *label_hint     = nullptr;
-static lv_obj_t *label_counter  = nullptr;
-
-
-static void update_card()
-{
-    const Karte &karte = stapel->karten[stapel->reihenfolge[stapel->current]];
-
-    // Abfragerichtung: Was steht vorne, was ist verdeckt?
-    if (einstellungen.deutsch_zuerst)
-    {
-        lv_label_set_text(label_spanisch, karte.deutsch);
-        lv_label_set_text(label_deutsch, karte.spanisch);
-    }
-    else
-    {
-        lv_label_set_text(label_spanisch, karte.spanisch);
-        lv_label_set_text(label_deutsch, karte.deutsch);
-    }
-
-    // Übersetzung verstecken, Hinweis zeigen
-    lv_obj_add_flag(label_deutsch, LV_OBJ_FLAG_HIDDEN);
-    lv_obj_remove_flag(label_hint, LV_OBJ_FLAG_HIDDEN);
-
-    lv_label_set_text_fmt(label_counter, "%d / %d",
-                          stapel->current + 1, stapel->anzahl);
-}
-
-
-static void card_clicked(lv_event_t *event)
-{
-    // Übersetzung zeigen, Hinweis verstecken
-    lv_obj_remove_flag(label_deutsch, LV_OBJ_FLAG_HIDDEN);
-    lv_obj_add_flag(label_hint, LV_OBJ_FLAG_HIDDEN);
-}
-
-
-static void card_next_clicked(lv_event_t *event)
-{
-    // Nach der letzten Karte wieder von vorne anfangen
-    stapel->current = (stapel->current + 1) % stapel->anzahl;
-    update_card();
-}
-
-static void card_prev_clicked(lv_event_t *event)
-{
-    // Vor der ersten Karte zur letzten springen.
-    // "+ anzahl" verhindert, dass current negativ wird.
-    stapel->current = (stapel->current - 1 + stapel->anzahl) % stapel->anzahl;
-    update_card();
-}
-
-
-// Label für die Karte: mittig, bricht lange Sätze um.
-// label_spanisch ist immer die Vorderseite, label_deutsch die
-// verdeckte Rückseite - auch wenn "Zuerst Deutsch" eingestellt ist.
-static lv_obj_t *create_card_label(lv_obj_t *card, const lv_font_t *font, int y)
-{
-    lv_obj_t *label = lv_label_create(card);
-    lv_obj_set_width(label, 250);
-    lv_label_set_long_mode(label, LV_LABEL_LONG_WRAP);
-    lv_obj_set_style_text_align(label, LV_TEXT_ALIGN_CENTER, 0);
-    lv_obj_set_style_text_font(label, font, 0);
-    lv_obj_align(label, LV_ALIGN_CENTER, 0, y);
-    return label;
-}
-
-
-static void show_karten(Stapel &s)
-{
-    stapel_vorbereiten(s);
-    stapel = &s;
-
-    lv_obj_t *screen = create_page(s.titel, back_to_spanisch);
-
-    // Die Karte ist ein großer Button, damit man sie antippen kann.
-    lv_obj_t *card = lv_button_create(screen);
-    lv_obj_set_size(card, 280, 138);
-    lv_obj_align(card, LV_ALIGN_TOP_MID, 0, 44);
-    lv_obj_set_style_bg_color(card, lv_color_hex(COLOR_CARD), 0);
-    lv_obj_set_style_pad_all(card, 6, 0);
-    lv_obj_add_event_cb(card, card_clicked, LV_EVENT_CLICKED, nullptr);
-
-    label_spanisch = create_card_label(card, FONT_GROSS, -28);
-
-    // Übersetzung und Hinweis liegen an derselben Stelle,
-    // es ist immer nur eins von beiden sichtbar.
-    label_deutsch = create_card_label(card, FONT_GROSS, 32);
-    lv_obj_set_style_text_color(label_deutsch, lv_color_hex(COLOR_HIGHLIGHT), 0);
-
-    label_hint = create_card_label(card, FONT_NORMAL, 32);
-    lv_label_set_text(label_hint, "Tippen zum Aufdecken");
-    lv_obj_set_style_text_color(label_hint, lv_color_hex(COLOR_HINT), 0);
-
-    // Zähler in der Mitte, links "Zurück", rechts "Weiter"
-    label_counter = lv_label_create(screen);
-    lv_obj_align(label_counter, LV_ALIGN_BOTTOM_MID, 0, -22);
-
-    create_button(screen, LV_SYMBOL_LEFT " Zurück",
-                  10, SCREEN_H - 50, 110, 40, card_prev_clicked);
-
-    create_button(screen, "Weiter " LV_SYMBOL_RIGHT,
-                  SCREEN_W - 120, SCREEN_H - 50, 110, 40, card_next_clicked);
-
-    update_card();
-    show_screen(screen);
-}
-
-
-static void show_vokabeln() { show_karten(vokabel_stapel); }
-static void show_saetze()   { show_karten(satz_stapel); }
-
-
-// ============================================================
-// GRAMMATIK
-// ============================================================
-//
-//   +--------------------------------+
-//   | <          GRAMMATIK           |
-//   |  ser = sein (dauerhaft)        |
-//   |  yo soy = ich bin              |
-//   |  tú eres = du bist             |
-//   |  ...                           |
-//   | [< Zurück]  2 / 17  [Weiter >] |
-//   +--------------------------------+
-
-static int grammatik_current = 0;
-
-static lv_obj_t *label_g_titel   = nullptr;
-static lv_obj_t *label_g_text    = nullptr;
-static lv_obj_t *label_g_counter = nullptr;
-
-
-static void update_grammatik()
-{
-    const Grammatik &g = GRAMMATIK[grammatik_current];
-
-    lv_label_set_text(label_g_titel, g.titel);
-    lv_label_set_text(label_g_text, g.text);
-    lv_label_set_text_fmt(label_g_counter, "%d / %d",
-                          grammatik_current + 1, ANZAHL_VON(GRAMMATIK));
-}
-
-
-static void grammatik_next_clicked(lv_event_t *event)
-{
-    grammatik_current = (grammatik_current + 1) % ANZAHL_VON(GRAMMATIK);
-    update_grammatik();
-}
-
-static void grammatik_prev_clicked(lv_event_t *event)
-{
-    grammatik_current = (grammatik_current - 1 + ANZAHL_VON(GRAMMATIK))
-                        % ANZAHL_VON(GRAMMATIK);
-    update_grammatik();
-}
-
-
-static void show_grammatik()
-{
-    lv_obj_t *screen = create_page("GRAMMATIK", back_to_spanisch);
-
-    label_g_titel = lv_label_create(screen);
-    lv_obj_set_style_text_font(label_g_titel, FONT_GROSS, 0);
-    lv_obj_set_style_text_color(label_g_titel, lv_color_hex(COLOR_HIGHLIGHT), 0);
-    lv_obj_set_pos(label_g_titel, 15, 44);
-
-    label_g_text = lv_label_create(screen);
-    lv_label_set_long_mode(label_g_text, LV_LABEL_LONG_WRAP);
-    lv_obj_set_width(label_g_text, SCREEN_W - 30);
-    lv_obj_set_pos(label_g_text, 15, 72);
-
-    label_g_counter = lv_label_create(screen);
-    lv_obj_align(label_g_counter, LV_ALIGN_BOTTOM_MID, 0, -22);
-
-    create_button(screen, LV_SYMBOL_LEFT " Zurück",
-                  10, SCREEN_H - 50, 110, 40, grammatik_prev_clicked);
-
-    create_button(screen, "Weiter " LV_SYMBOL_RIGHT,
-                  SCREEN_W - 120, SCREEN_H - 50, 110, 40, grammatik_next_clicked);
-
-    update_grammatik();
     show_screen(screen);
 }
 
@@ -934,9 +1442,9 @@ void spanisch_fortschritt_zuruecksetzen()
 {
     // Beim nächsten Öffnen wird neu sortiert bzw. neu gemischt
     // und wieder bei Karte 1 begonnen.
-    vokabel_stapel.bereit = false;
-    satz_stapel.bereit    = false;
-    grammatik_current     = 0;
+    stapel_zuruecksetzen(vokabel_stapel);
+    stapel_zuruecksetzen(satz_stapel);
+    grammatik_stapel.current = 0;
 }
 
 int anzahl_vokabeln()  { return ANZAHL_VON(VOKABELN); }

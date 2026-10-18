@@ -1,9 +1,11 @@
 # Lernhelper – Dokumentation: Waveshare 4,3"
 
-Ein selbstgebautes Lerngerät mit Touch-Display für **Spanisch** und **Elektrotechnik**.
+Ein selbstgebautes Lerngerät mit Touch-Display für **Spanisch**, **Elektrotechnik** und **Python**.
 
 > Diese Dokumentation gilt für das **Waveshare ESP32-S3-Touch-LCD-4.3**.
 > Für das CYD 2,8" gibt es eine eigene: [../CYD_2.8_Zoll/DOKUMENTATION.md](../CYD_2.8_Zoll/DOKUMENTATION.md)
+>
+> **Die Seiten, den Code und wie man Inhalte einträgt** beschreibt eine gemeinsame Datei für beide Boards: [../Gemeinsam/SEITEN_UND_CODE.md](../Gemeinsam/SEITEN_UND_CODE.md)
 
 **Stand:** Oktober 2026
 
@@ -17,29 +19,31 @@ Ein selbstgebautes Lerngerät mit Touch-Display für **Spanisch** und **Elektrot
 4. [Einrichtung Schritt für Schritt](#4-einrichtung-schritt-für-schritt)
 5. [Aufbau des Codes](#5-aufbau-des-codes)
 6. [Wie das Programm funktioniert](#6-wie-das-programm-funktioniert)
-7. [Die Seiten](#7-die-seiten)
-8. [Neue Inhalte hinzufügen](#8-neue-inhalte-hinzufügen)
-9. [Wichtige Entscheidungen und Stolperfallen](#9-wichtige-entscheidungen-und-stolperfallen)
-10. [Fehlersuche](#10-fehlersuche)
-11. [Unterschiede zum CYD-Projekt](#11-unterschiede-zum-cyd-projekt)
-12. [Ideen für später](#12-ideen-für-später)
-13. [Verlauf](#13-verlauf)
+7. [Seiten und Inhalte](#7-seiten-und-inhalte)
+8. [Besonderheiten des Waveshare](#8-besonderheiten-des-waveshare)
+9. [Fehlersuche](#9-fehlersuche)
+10. [Unterschiede zum CYD-Projekt](#10-unterschiede-zum-cyd-projekt)
+11. [Ideen für später](#11-ideen-für-später)
+12. [Verlauf](#12-verlauf)
 
 ---
 
 ## 1. Überblick
 
-Das Gerät startet mit einem Hauptmenü und drei Bereichen:
+Das Gerät startet mit einem Hauptmenü und vier Bereichen:
 
-| Bereich | Inhalt | Stand |
-|---|---|---|
-| **Spanisch** | Vokabel-Karteikarten zum Aufdecken | Beispiel mit 6 Vokabeln |
-| **Elektrotechnik** | Bauteilkarten mit Schaltzeichen, Einheit und Formel | Beispiel mit 2 Bauteilen |
-| **Einstellungen** | – | noch leer |
+| Bereich | Inhalt |
+|---|---|
+| **Spanisch** | 693 Vokabeln, 123 Sätze, 40 Grammatik-Themen |
+| **Elektrotechnik** | 44 Bauteile, 23 Schnittstellen (UART, I2C, SPI, CAN, USB, WLAN ...), 18 Übungsschaltungen mit Lösung |
+| **Python** | 89 Befehle, 34 Themen mit Beispielcode, 44 Quizfragen |
+| **Einstellungen** | Abfragerichtung, Mischen, Zurücksetzen, Bildschirm aus, Button-Farbe, Info |
+
+![Hauptmenü](bilder/01_menu.png)
 
 Die Oberfläche wird mit **LVGL 9** gebaut, einer Grafikbibliothek für Mikrocontroller. Programmiert wird in **C++** mit der **Arduino IDE**.
 
-Inhalt und Aufbau sind dieselben wie im CYD-Projekt. Nur Größen und Schriften sind an das größere Display angepasst.
+Die Seiten sind **dieselben Dateien** wie im CYD-Projekt. Nur `board.h`, die `.ino` und die Schriften sind an das größere Display angepasst.
 
 ---
 
@@ -117,9 +121,9 @@ Arduino/libraries/
 └── lv_conf.h      ← hierhin
 ```
 
-Mehr ist nicht nötig. Die Datei enthält nur die Einstellungen, die vom Standard abweichen: Speichergröße und die Schriften 14, 20, 28 und 40. Alles andere setzt LVGL automatisch. Sie funktioniert für **beide** Projekte und für alle LVGL-Versionen 9.x (getestet mit 9.2 und 9.6).
+Mehr ist nicht nötig. Die Datei enthält nur die Einstellungen, die vom Standard abweichen. Alles andere setzt LVGL automatisch. Sie funktioniert für **beide** Projekte und für alle LVGL-Versionen 9.x (getestet mit 9.2 und 9.6). Eine ältere Kopie der Datei funktioniert auch, sie muss nicht ersetzt werden.
 
-> **Lieber die große Vorlage?** Dann `Arduino/libraries/lvgl/lv_conf_template.h` als `lv_conf.h` neben den `lvgl`-Ordner kopieren, ganz oben `#if 0` in `#if 1` ändern und `LV_FONT_MONTSERRAT_20`, `_28` und `_40` auf `1` setzen.
+> **Lieber die große Vorlage?** Dann `Arduino/libraries/lvgl/lv_conf_template.h` als `lv_conf.h` neben den `lvgl`-Ordner kopieren und ganz oben `#if 0` in `#if 1` ändern. Mehr braucht es nicht, die Schriften bringt das Projekt selbst mit.
 
 ### Schritt 4: Board-Auswahl prüfen
 
@@ -173,28 +177,24 @@ Dann unter **Werkzeuge**:
 ```
 Waveshare_4.3_Zoll/
 ├── DOKUMENTATION.md                       ← diese Datei
-├── bilder/                                ← Screenshots der Seiten
+├── bilder/                                ← Bilder der Seiten (aus der PC-Simulation)
 └── Lernhelper_Waveshare/                  ← der Arduino-Sketch
-    ├── Lernhelper_Waveshare.ino           ← Hardware: Board, Display, Touch, LVGL-Start, loop()
+    ├── Lernhelper_Waveshare.ino           ← Hardware: Board, Display, Touch, Licht, Speichern, setup(), loop()
     ├── esp_panel_board_supported_conf.h   ← Board-Auswahl für die Display-Bibliothek
-    ├── screens.h                          ← gemeinsame Konstanten, Schriften, Funktionsliste
-    ├── menu.cpp                           ← Hauptmenü und Hilfsfunktionen
-    ├── spanisch.cpp                       ← Seite "Spanisch"
-    └── elektrotechnik.cpp                 ← Seite "Elektrotechnik"
+    ├── board.h                            ← 800 × 480, SKALIERUNG 2, Schriften 28 / 40 px
+    ├── lernfont_28.c                      ← Schrift 28 px mit ä ö ü ß á é ñ ¿ ¡ Ω
+    ├── lernfont_40.c                      ← dieselbe Schrift in 40 px
+    ├── lerncode_28.c                      ← Schrift für Programmcode, alle Zeichen gleich breit
+    └── screens.h, *.cpp                   ← alle Seiten, beim CYD genau gleich
 ```
 
-### Aufgaben der Dateien
+Was in den Seiten-Dateien steht, erklärt [SEITEN_UND_CODE.md](../Gemeinsam/SEITEN_UND_CODE.md#3-die-dateien).
 
-| Datei | Aufgabe |
-|---|---|
-| `Lernhelper_Waveshare.ino` | Kennt die **Hardware**: startet das Board, gibt Bilder aus (`display_flush`), fragt den Touch ab (`touch_read`), `setup()` und `loop()`. |
-| `esp_panel_board_supported_conf.h` | Sagt der Bibliothek, **welches Board** verbaut ist. Original aus ESP32_Display_Panel v1.0.5, nur zwei Zeilen geändert. |
-| `screens.h` | **Gemeinsame Werte** für alle Seiten: Bildschirmgröße (800 × 480), Farben, drei Schriftgrößen (`FONT_NORMAL`, `FONT_GROSS`, `FONT_RIESIG`) und die Liste aller Seitenfunktionen. |
-| `menu.cpp` | **Hauptmenü** und Bausteine, die jede Seite nutzt: `create_page()`, `create_button()`, `show_screen()`. |
-| `spanisch.cpp` | Vokabelliste und Karteikarten-Seite. |
-| `elektrotechnik.cpp` | Bauteilliste, Zeichnen der Schaltzeichen und Bauteil-Seite. |
+**Grundidee:** Nur `Lernhelper_Waveshare.ino` und `board.h` wissen, welches Display verbaut ist. Alle Seiten benutzen ausschließlich LVGL und die Funktionen `hw_...()` aus der `.ino`.
 
-**Grundidee:** Nur die `.ino`-Datei weiß, welches Display verbaut ist. Alle Seiten benutzen ausschließlich LVGL.
+Die Seiten sind für eine Höhe von 240 **Punkten** geplant. Beim Waveshare ist ein Punkt 2 × 2 Pixel groß (`SKALIERUNG = 2`), alles wird also doppelt so groß gezeichnet. Die Seite ist dadurch 400 Punkte breit, etwas breiter als beim CYD (320).
+
+> **Wichtig:** Wer eine Seiten-Datei ändert (z. B. eine Vokabel in `spanisch.cpp` einträgt), kopiert sie danach auch in den Ordner `CYD_2.8_Zoll/Lernhelper_CYD/`.
 
 ---
 
@@ -205,17 +205,21 @@ Waveshare_4.3_Zoll/
 ```
 Serial starten
      ↓
+Einstellungen aus dem Flash laden, Zufall starten
+     ↓
 Board-Objekt erstellen
      ↓
 board->init()    liest die Board-Konfiguration
      ↓
 board->begin()   startet Display, Touch, IO-Erweiterung, Hintergrundlicht
      ↓
-LCD- und Touch-Objekt vom Board holen
+LCD-, Touch- und Licht-Objekt vom Board holen
      ↓
 LVGL starten, Zeitquelle setzen (millis)
      ↓
 Display bei LVGL anmelden (Buffer + display_flush)
+     ↓
+Punktdichte verdoppeln, Theme neu erzeugen
      ↓
 Touch bei LVGL anmelden (touch_read)
      ↓
@@ -231,6 +235,8 @@ Wenn `init()` oder `begin()` fehlschlägt, bleibt das Programm stehen und schrei
 - Touch abfragen
 - Klicks auf Buttons erkennen und die passende Funktion aufrufen
 - geänderte Bereiche neu zeichnen
+
+Danach prüft `loop()`, ob „Bildschirm aus“ abgelaufen ist, und schaltet dann das Licht ab.
 
 ### Wie ein Bild auf den Bildschirm kommt
 
@@ -264,122 +270,56 @@ Der kapazitive Touch liefert direkt Pixel-Koordinaten. Eine Kalibrierung ist nic
 
 ---
 
-## 7. Die Seiten
+## 7. Seiten und Inhalte
 
-Die Bilder wurden auf dem PC mit genau diesem Code und LVGL 9.2 gerendert. Auf dem echten Display sehen sie gleich aus.
+Alle Seiten mit Bildern, die Liste aller Inhalte und die Anleitung zum Eintragen neuer Vokabeln, Bauteile, Schaltungen und Python-Karten stehen in **[SEITEN_UND_CODE.md](../Gemeinsam/SEITEN_UND_CODE.md)**.
 
-### Hauptmenü
+So sehen die Seiten auf dem Waveshare aus (800 × 480):
 
-![Hauptmenü](bilder/1_menu.png)
+![Vokabel](bilder/03_vokabel.png)
 
-„Einstellungen“ schreibt zurzeit nur eine Meldung in den seriellen Monitor.
+![Bauteil](bilder/07_bauteil_transistor.png)
 
-### Spanisch: Vokabelkarten
+![Schnittstelle](bilder/09_schnittstelle_uart.png)
 
-![Spanisch](bilder/2_spanisch.png)
+![Schaltung](bilder/13_schaltung_led.png)
 
-![Spanisch aufgedeckt](bilder/3_spanisch_aufgedeckt.png)
+![Python-Thema](bilder/17_python_thema.png)
 
-- **Karte antippen:** zeigt die deutsche Übersetzung (gelb).
-- **Weiter:** nächste Karte, die Übersetzung ist wieder verdeckt.
-- Nach der letzten Karte geht es von vorne los.
-- Die aktuelle Karte bleibt erhalten, auch wenn man zwischendurch ins Menü geht.
+![Gerät](bilder/21_geraet.png)
 
-### Elektrotechnik: Bauteilkarten
+Speziell beim Waveshare:
 
-![Widerstand](bilder/5_elektro_widerstand.png)
-
-![Kondensator](bilder/6_elektro_kondensator.png)
-
-- Das Schaltzeichen (nach DIN EN 60617) wird mit Linien gezeichnet, nicht als Bild geladen.
-- Vorhandene Bauteile: **Widerstand**, **Kondensator**.
+- Unter **Einstellungen → Gerät** gibt es **keine Helligkeit** und **kein Touch kalibrieren**. Das Hintergrundlicht hängt am IO-Expander CH422G und kann nur an und aus. Der kapazitive Touch muss nicht kalibriert werden.
+- **Bildschirm aus** funktioniert: Das Licht geht nach der eingestellten Zeit aus, Antippen schaltet es wieder an.
 
 ---
 
-## 8. Neue Inhalte hinzufügen
-
-### Neue Vokabel
-
-In `spanisch.cpp` eine Zeile in `VOKABELN[]` ergänzen:
-
-```cpp
-static const Vokabel VOKABELN[] =
-{
-    { "hola",     "hallo"      },
-    // ...
-    { "el agua",  "das Wasser" },   // ← neu
-};
-```
-
-Die Anzahl wird automatisch berechnet.
-
-### Neues Bauteil mit vorhandenem Schaltzeichen
-
-In `elektrotechnik.cpp` einen Eintrag in `BAUTEILE[]` ergänzen:
-
-```cpp
-{
-    "Lastwiderstand",       // Name
-    Symbol::Widerstand,     // Schaltzeichen
-    "R",                    // Formelzeichen
-    "Ohm",                  // Einheit
-    "Wandelt Energie in Waerme um.",   // Erklärung
-    "P = U * I"             // Formel
-},
-```
-
-### Neues Bauteil mit neuem Schaltzeichen
-
-Beispiel Diode:
-
-1. In `enum class Symbol` einen neuen Wert eintragen: `Diode`.
-2. Die Punkte der Linien als `static const lv_point_precise_t` anlegen. Die Zeichenfläche ist **240 × 120** Pixel groß, die Leitung liegt bei **y = 60**.
-3. In `draw_symbol()` einen neuen `case Symbol::Diode:` mit den `add_line()`-Aufrufen ergänzen.
-4. Das Bauteil in `BAUTEILE[]` eintragen.
-
-### Neue Seite
-
-1. Neue Datei anlegen, z. B. `mathe.cpp`, mit einer Funktion `void show_mathe()`. Als Vorlage eignet sich `spanisch.cpp`.
-2. Die Funktion in `screens.h` eintragen.
-3. In `menu.cpp` einen Button mit Callback ergänzen, der `show_mathe()` aufruft.
-
-> **Tipp:** Wenn eine Vokabel oder ein Bauteil in **beiden** Projekten auftauchen soll, muss sie in beiden Ordnern eingetragen werden. Die Listen sind in beiden Projekten gleich aufgebaut, man kann die Zeilen einfach kopieren.
-
----
-
-## 9. Wichtige Entscheidungen und Stolperfallen
+## 8. Besonderheiten des Waveshare
 
 ### LVGL 9 statt LVGL 8
 
 Die Bibliothek ESP32_Display_Panel bringt nur ein fertiges Beispiel für **LVGL 8** mit. Dieses Projekt verwendet trotzdem **LVGL 9**:
 
 - In der Arduino IDE kann nur **eine** LVGL-Version gleichzeitig installiert sein. Mit LVGL 9 laufen CYD- und Waveshare-Projekt mit derselben Installation.
-- Die Seiten (`menu.cpp` usw.) können zwischen beiden Projekten fast unverändert kopiert werden.
+- Die Seiten-Dateien sind in beiden Projekten gleich.
 
 Die Verbindung zwischen LVGL und dem Board ist deshalb selbst geschrieben (`display_flush` und `touch_read` in der `.ino`). Sie nutzt dieselben Bibliotheksfunktionen wie das offizielle LVGL-8-Beispiel: `drawBitmap()` und `readPoints()`.
 
-### Keine Umlaute, Akzente und Sonderzeichen
+### Doppelte Punktdichte für das Theme
 
-Die in LVGL eingebauten Schriften (Montserrat) enthalten nur die Grundbuchstaben A–Z. Folgende Zeichen fehlen und erscheinen als Kästchen:
+LVGL berechnet Abstände, Schalter und Schieberegler aus der Punktdichte (DPI) des Displays. In `setup()` wird sie verdoppelt und das Theme neu erzeugt:
 
-- deutsch: **ä ö ü ß**
-- spanisch: **ñ á é í ó ú ¿ ¡**
-- Elektrotechnik: **Ω µ ·**
+```cpp
+lv_display_set_dpi(display, LV_DPI_DEF * SKALIERUNG);
+lv_display_set_theme(display, lv_theme_default_init(...));
+```
 
-Deshalb steht im Code vorerst „GERAET“, „Ohm“ und `*` statt `·`.
-**Lösung für später:** Mit dem [LVGL Font Converter](https://lvgl.io/tools/fontconverter) eine eigene Schrift erzeugen, die diese Zeichen enthält.
+Ohne das wären Schalter und Auswahllisten im Verhältnis zur doppelt großen Schrift zu klein.
 
-### Drei Schriftgrößen
+### Hintergrundlicht nur an oder aus
 
-Auf 800 × 480 Pixeln wäre die LVGL-Standardschrift (14 Pixel) winzig. Deshalb gibt es in `screens.h` drei Stufen:
-
-| Name | Größe | Wofür |
-|---|---|---|
-| `FONT_NORMAL` | 20 px | Hinweise, Grundschrift |
-| `FONT_GROSS` | 28 px | Buttons, Überschriften, Erklärungen |
-| `FONT_RIESIG` | 40 px | Titel, Vokabel, Bauteilname, Formel |
-
-Jede verwendete Größe muss in `lv_conf.h` aktiviert sein.
+`hw_helligkeit()` schaltet das Licht über `board->getBacklight()` mit `on()` bzw. `off()`. Jeder Wert über 0 % heißt „an“. Deshalb blendet `board.h` den Helligkeitsregler aus (`HAT_HELLIGKEIT_REGLER = false`).
 
 ### LVGL braucht eine Zeitquelle
 
@@ -397,17 +337,9 @@ In LVGL 9 ist `lv_color_t` immer 3 Byte groß, auch wenn das Display nur 2 Byte 
 
 Beim CYD (SPI) müssen die zwei Bytes jedes Pixels vertauscht werden. Beim RGB-Display **nicht**: LVGL und Display verwenden dieselbe Reihenfolge. Deshalb gibt `display_flush()` die Pixel unverändert an `drawBitmap()` weiter.
 
-### Alte Seiten werden verzögert gelöscht
-
-`show_screen()` löscht die alte Seite mit `lv_obj_delete_async()` statt sofort. Der Grund: Der Seitenwechsel passiert innerhalb des Klick-Callbacks eines Buttons, der **auf der alten Seite** liegt. Sofortiges Löschen würde den Button entfernen, während LVGL ihn noch verarbeitet.
-
-### Schaltzeichen-Punkte müssen `static` sein
-
-`lv_line_set_points()` speichert nur einen Zeiger auf die Punkte, keine Kopie. Deshalb müssen die Punkt-Arrays dauerhaft im Speicher bleiben, also `static`.
-
 ---
 
-## 10. Fehlersuche
+## 9. Fehlersuche
 
 | Problem | Mögliche Ursache und Lösung |
 |---|---|
@@ -418,16 +350,18 @@ Beim CYD (SPI) müssen die zwei Bytes jedes Pixels vertauscht werden. Beim RGB-D
 | **Kein Text im seriellen Monitor** | **USB CDC On Boot** passt nicht zur verwendeten Buchse, siehe [Schritt 5](#schritt-5-einstellungen-in-der-arduino-ide). |
 | Kompilierfehler mit **„FILE_VERSION“** oder „configuration file version“ | Die Bibliothek ist neuer als `esp_panel_board_supported_conf.h`. Die Datei neu aus dem Bibliotheksordner `Arduino/libraries/ESP32_Display_Panel/` in den Sketch-Ordner kopieren und die zwei Änderungen aus [Schritt 4](#schritt-4-board-auswahl-prüfen) wiederholen. |
 | Kompilierfehler **„requires arduino-esp32 …“** oder fehlende `esp_lcd`-Dateien | Boardpaket esp32 ist älter als 3.1.0. Aktualisieren. |
-| `lv_font_montserrat_28` oder `_40` **nicht gefunden** | Die `lv_conf.h` aus `Gemeinsam/` verwenden, oder in deiner `lv_conf.h` `LV_FONT_MONTSERRAT_28` und `_40` auf `1` setzen. |
+| `lernfont_28`, `lerncode_28` oder `board.h` **nicht gefunden** | Nicht alle Dateien im Sketch-Ordner. Den ganzen Ordner `Lernhelper_Waveshare` aus dem Repository nehmen, nicht nur die `.ino`. |
+| **Hochladen bricht ab** mit „Failed to connect“ oder „No serial data received“ | Seriellen Monitor schließen. Board von Hand in den Hochlade-Modus bringen: **BOOT** gedrückt halten, **RESET** kurz drücken, BOOT loslassen. Unter **Werkzeuge → Port** prüfen, ob sich die COM-Nummer geändert hat. Nach dem Hochladen einmal RESET drücken. |
+| Hochladen klappt, aber die Meldung `exceeds flash chip size` bleibt | Bei `partitions.bin` steht im Ausgabefenster „No changed sectors found“: Die IDE baut immer noch eine Aufteilung für 16 MB. **Partition Scheme** auf „Huge APP“ oder „8M with spiffs“ stellen, nichts mit „16M“. |
 | `lv_conf.h` **nicht gefunden** | Die Datei muss in `Arduino/libraries/` liegen, **neben** dem Ordner `lvgl`. Am einfachsten `Gemeinsam/lv_conf.h` dorthin kopieren. Bei neueren LVGL-Versionen steht in der Fehlermeldung `../../../../lv_conf.h`, gemeint ist derselbe Ort. |
 | Warnung **„deprecated“** bei `lv_obj_add_flag` oder `lv_obj_remove_flag` | Harmlos. Ab LVGL 9.6 gibt es dafür neue Funktionen. Die alten funktionieren weiter und werden absichtlich verwendet, damit der Code auch mit älteren 9.x-Versionen läuft. |
 | Kompilierfehler wie `lv_button_create` **nicht gefunden** | LVGL 8 statt 9 installiert. Im Bibliotheksverwalter eine Version 9.x wählen. |
-| **Hochladen schlägt fehl** | Taste **BOOT** gedrückt halten, kurz **RESET** drücken, BOOT loslassen, dann erneut hochladen. |
-| **Kästchen statt Buchstaben** | Umlaut oder Sonderzeichen verwendet, siehe [Kapitel 9](#keine-umlaute-akzente-und-sonderzeichen). |
+| **Kästchen statt Buchstaben** | Zeichen, das nicht in der eigenen Schrift ist. Welche Zeichen es gibt, steht in [SEITEN_UND_CODE.md](../Gemeinsam/SEITEN_UND_CODE.md#eigene-schriften). |
+| **Inhalte auf CYD und Waveshare verschieden** | Eine Seiten-Datei wurde nur in einem Ordner geändert. Die Datei in den anderen Sketch-Ordner kopieren. |
 
 ---
 
-## 11. Unterschiede zum CYD-Projekt
+## 10. Unterschiede zum CYD-Projekt
 
 | | CYD 2,8" | **Waveshare 4,3"** (dieser Ordner) |
 |---|---|---|
@@ -437,32 +371,30 @@ Beim CYD (SPI) müssen die zwei Bytes jedes Pixels vertauscht werden. Beim RGB-D
 | Display-Bibliothek | TFT_eSPI + XPT2046_Touchscreen | ESP32_Display_Panel |
 | Pins einstellen | `User_Setup.h` in den **Bibliotheksordner** kopieren | `esp_panel_board_supported_conf.h` liegt im **Sketch-Ordner** |
 | Touch | resistiv, muss kalibriert werden | kapazitiv, keine Kalibrierung |
+| Helligkeit | 10 bis 100 % | nur an / aus |
 | Bytes tauschen in `display_flush()` | ja | nein |
 | Boardpaket | esp32 (bei Problemen 2.0.17) | esp32 **ab 3.1.0** |
 | Board in der IDE | ESP32 Dev Module | Waveshare ESP32-S3-Touch-LCD-4.3 (oder ESP32S3 Dev Module + OPI PSRAM) |
-| Bildschirm in `screens.h` | 320 × 240 | 800 × 480 |
-| Schriften | 14 und 20 px | 20, 28 und 40 px |
-| LVGL und `lv_conf.h` | dieselben | dieselben |
-
-Die Seiten (`menu.cpp`, `spanisch.cpp`, `elektrotechnik.cpp`) sind gleich aufgebaut. Unterschiedlich sind nur Positionen, Größen und Schriften.
+| `board.h` | 320 × 240, Schriften 14 / 20 px | 800 × 480, Schriften 28 / 40 px |
+| Seiten-Dateien, LVGL, `lv_conf.h` | dieselben | dieselben |
 
 ---
 
-## 12. Ideen für später
+## 11. Ideen für später
 
-- [ ] Eigene Schrift mit Umlauten und spanischen Zeichen (ä ö ü ß ñ á ¿ Ω)
-- [ ] Mehr Vokabeln, sortiert nach Themen (Tiere, Essen, Farben …)
-- [ ] Mehr Bauteile: Diode, LED, Spule, Transistor, Spannungsquelle
-- [ ] Quiz-Modus: Bauteil oder Vokabel erkennen, mit mehreren Antworten zur Auswahl
-- [ ] Lernfortschritt merken („gewusst“ / „nicht gewusst“), z. B. im Flash-Speicher (`Preferences`)
+- [x] Eigene Schrift mit Umlauten und spanischen Zeichen (ä ö ü ß ñ á ¿ Ω)
+- [x] Alle Inhalte und Einstellungen vom CYD übernommen
+- [x] Ganze Schaltpläne anzeigen (Übungsschaltungen)
+- [x] Python, Schnittstellen, mehr Bauteile und Vokabeln
+- [ ] Quiz-Modus mit mehreren Antworten zur Auswahl
+- [ ] Lernfortschritt merken („gewusst“ / „nicht gewusst“)
 - [ ] Vokabeln von der **SD-Karte** laden statt im Code
-- [ ] Einstellungsseite: Helligkeit
-- [ ] Ganze Schaltpläne anzeigen. Dafür bietet sich das große Display an.
 - [ ] Wischen statt „Weiter“-Button, mit dem kapazitiven Touch gut möglich
+- [ ] Die größere Breite nutzen, z. B. Schaltplan und Lösung nebeneinander
 
 ---
 
-## 13. Verlauf
+## 12. Verlauf
 
 | Schritt | Was passiert ist |
 |---|---|
@@ -471,5 +403,7 @@ Die Seiten (`menu.cpp`, `spanisch.cpp`, `elektrotechnik.cpp`) sind gleich aufgeb
 | 3 | Eigenes Projekt für das Waveshare 4,3" angelegt. Grundlage ist die echte Bibliothek ESP32_Display_Panel v1.0.5: Board-API, `drawBitmap()`, `readPoints()` und die Board-Konfiguration wurden im Quellcode der Bibliothek nachgelesen. Seiten aus dem CYD-Projekt übernommen und für 800 × 480 vergrößert. |
 | 4 | Alle Seiten auf dem PC mit LVGL 9.2 gerendert und die Bedienung per simuliertem Antippen geprüft: Menü → Spanisch → Aufdecken → Weiter → Zurück → Elektrotechnik → Weiter → Zurück. Keine Fehler oder Warnungen beim Kompilieren. |
 | 5 | Erster Test auf echter Hardware: Das Board hatte 8 MB statt 16 MB Flash. Einstellungen für Flash Size und Partition Scheme korrigiert. |
+| 6 | Hochladen klappte zunächst nicht: Das Partition Scheme stand noch auf 16 MB („No changed sectors found“), danach „No serial data received“ wegen der Neustart-Schleife. Mit 8-MB-Aufteilung und BOOT/RESET-Hochlademodus läuft das Board. |
+| 7 | **Gleicher Code wie beim CYD:** Seiten rechnen in Punkten, `board.h` mit `SKALIERUNG = 2`. Damit hat das Waveshare jetzt alles: eigene Schriften mit Umlauten (28 / 40 px), Spanisch-Untermenü, 44 Bauteile, Schnittstellen, Übungsschaltungen, Python, Einstellungen mit Speichern im Flash und Bildschirm-Timeout. Jede Karte in der Simulation automatisch auf Überlappungen geprüft. |
 
-**Noch offen:** Der Code ist noch nicht auf dem echten Board getestet. Die Oberfläche läuft in der PC-Simulation. Die Hardware-Funktionen (`drawBitmap`, `readPoints`, `Board`) wurden gegen die Signaturen der Bibliothek geprüft, aber nicht auf echter Hardware ausgeführt.
+**Stand der Tests:** Der Stand aus Schritt 5 lief auf dem echten Board. Der Stand aus Schritt 7 läuft fehlerfrei in der PC-Simulation, auf dem echten Board aber noch nicht ausprobiert. Neu für die Hardware sind nur das Hintergrundlicht (`getBacklight()`, `on()`, `off()`) und das Speichern mit `Preferences`. Beides wurde gegen den Quellcode der Bibliothek geprüft.
