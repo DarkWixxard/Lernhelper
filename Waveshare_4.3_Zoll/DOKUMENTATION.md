@@ -138,15 +138,21 @@ Darin ist das Board schon ausgewählt:
 
 ### Schritt 5: Einstellungen in der Arduino IDE
 
-Unter **Werkzeuge**:
+**Board:** Das Boardpaket esp32 hat einen eigenen Eintrag für dieses Display:
+**Werkzeuge → Board → esp32 → Waveshare ESP32-S3-Touch-LCD-4.3** (beim B-Modell „…-4.3B“). Im Board-Fenster nach „waveshare“ suchen.
+
+Dann unter **Werkzeuge**:
 
 | Einstellung | Wert |
 |---|---|
-| Board | **ESP32S3 Dev Module** |
-| PSRAM | **OPI PSRAM** ← wichtig, sonst bleibt der Bildschirm schwarz |
-| Flash Size | **8MB (64Mb)** oder **16MB (128Mb)**, passend zum Board (siehe unten) |
-| Partition Scheme | bei 8 MB: **8M with spiffs (3MB APP/1.5MB SPIFFS)**, bei 16 MB: **16M Flash (3MB APP/9.9MB FATFS)** |
+| Flash Size | **8MB (64Mb)** (bei einem 16-MB-Board: 16MB) |
+| Partition Scheme | **Huge APP (3MB No OTA/1MB SPIFFS)**, passt auf 8 und 16 MB |
+| PSRAM | **Enabled** (bei diesem Eintrag automatisch OPI) |
 | USB CDC On Boot | **Enabled**, wenn das Kabel an der Buchse „USB“ steckt. **Disabled** bei der Buchse „UART“. |
+
+**Kein Waveshare-Eintrag in der Liste?** Dann ist das Boardpaket zu alt. Aktualisieren oder **ESP32S3 Dev Module** nehmen mit Flash Size **8MB**, Partition Scheme **8M with spiffs (3MB APP/1.5MB SPIFFS)** und PSRAM **OPI PSRAM**.
+
+**Nie** ein Partition Scheme mit „16M“ wählen, wenn das Board 8 MB hat. Dann startet es ständig neu (siehe unten).
 
 > **Wie viel Flash hat mein Board?** Waveshare liefert das Board mit 8 MB oder 16 MB Flash aus. Beim Hochladen steht im Ausgabefenster eine Zeile wie `Detected flash size: 8MB`.
 > Stimmt die Einstellung nicht, startet das Board ständig neu und der serielle Monitor zeigt:
@@ -433,7 +439,7 @@ Beim CYD (SPI) müssen die zwei Bytes jedes Pixels vertauscht werden. Beim RGB-D
 | Touch | resistiv, muss kalibriert werden | kapazitiv, keine Kalibrierung |
 | Bytes tauschen in `display_flush()` | ja | nein |
 | Boardpaket | esp32 (bei Problemen 2.0.17) | esp32 **ab 3.1.0** |
-| Board in der IDE | ESP32 Dev Module | ESP32S3 Dev Module + OPI PSRAM |
+| Board in der IDE | ESP32 Dev Module | Waveshare ESP32-S3-Touch-LCD-4.3 (oder ESP32S3 Dev Module + OPI PSRAM) |
 | Bildschirm in `screens.h` | 320 × 240 | 800 × 480 |
 | Schriften | 14 und 20 px | 20, 28 und 40 px |
 | LVGL und `lv_conf.h` | dieselben | dieselben |
