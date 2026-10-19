@@ -35,3 +35,13 @@ constexpr bool HAT_HELLIGKEIT_REGLER = true;   // PWM am Hintergrundlicht
 constexpr bool HAT_TOUCH_KALIBRIERUNG = true;  // resistiver Touch
 
 constexpr const char *BOARD_NAME = "CYD 2,8\"";
+
+// Akkuanzeige
+//
+// Die Akkuspannung wird über einen Spannungsteiler aus zwei gleichen
+// Widerständen (z. B. 2 x 100 kOhm) gemessen. Am Pin kommt also die
+// halbe Spannung an. GPIO 35 liegt an der Buchse P3 und kann nur
+// messen, nicht schalten - genau richtig dafür.
+// Ohne Akku: AKKU_PIN auf -1 setzen, dann ist die Anzeige aus.
+constexpr int   AKKU_PIN    = 35;
+constexpr float AKKU_TEILER = 2.0f;   // (R1 + R2) / R2

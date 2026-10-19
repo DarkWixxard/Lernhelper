@@ -175,6 +175,26 @@ bool hw_touch_roh(int &x, int &y)
 }
 
 
+// Akkuspannung in Millivolt. Gemessen wird über den Spannungsteiler
+// an AKKU_PIN (siehe board.h), deshalb mal AKKU_TEILER.
+// 16 Messungen werden gemittelt, sonst springt die Anzeige.
+// analogReadMilliVolts rechnet die Kalibrierung des ESP32 schon ein.
+uint32_t hw_akku_millivolt()
+{
+    if (AKKU_PIN < 0)
+    {
+        return 0;
+    }
+
+    uint32_t summe = 0;
+    for (int i = 0; i < 16; i++)
+    {
+        summe += analogReadMilliVolts(AKKU_PIN);
+    }
+    return (uint32_t)(summe / 16 * AKKU_TEILER);
+}
+
+
 uint32_t hw_freier_speicher()
 {
     return ESP.getFreeHeap();

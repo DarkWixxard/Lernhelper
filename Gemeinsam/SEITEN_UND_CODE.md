@@ -80,6 +80,7 @@ Lernhelper_CYD/  bzw.  Lernhelper_Waveshare/
 ├── lernkarten.cpp      ← Lernkarten mit Bild, Code, Text und Lösung (scrollbar)
 ├── auswahl.cpp         ← Quiz mit vier Antworten zur Auswahl
 ├── liste.cpp           ← Suchliste mit Suchfeld und Bildschirmtastatur
+├── akku.cpp            ← Akkuanzeige (Spannung → Prozent, Anzeige im Hauptmenü)
 ├── zeichnen.h / .cpp   ← Linien, Kreise, Pfeile und Schaltzeichen
 ├── spanisch.cpp        ← Vokabeln, Sätze, Grammatik
 ├── elektrotechnik.cpp  ← Untermenü Elektrotechnik
@@ -115,6 +116,8 @@ Die Bilder stammen aus der PC-Simulation des CYD (320 × 240). Beim Waveshare si
 ### Hauptmenü
 
 ![Hauptmenü](../CYD_2.8_Zoll/bilder/01_menu.png)
+
+Oben rechts steht der **Akkustand**, wenn ein Akku angeschlossen und `AKKU_PIN` in `board.h` eingetragen ist. Unter 10 % wird er rot. Wie man den Akku anschließt, steht in [../Gehaeuse/ANLEITUNG.md](../Gehaeuse/ANLEITUNG.md).
 
 ### Spanisch
 
@@ -233,7 +236,7 @@ Unten links steht der Punktestand der aktuellen Runde. Jedes Öffnen beginnt ein
 | | Bildschirm aus | nach 1, 2, 5 oder 10 Minuten; Antippen weckt, ohne einen Button auszulösen |
 | | Button-Farbe | Rot, Blau, Grün, Orange, Lila, Grau |
 | | Touch kalibrieren | nur CYD |
-| | Info | Anzahl der Inhalte, wie viele Karten gewusst sind, Board, freier Speicher, LVGL-Version |
+| | Info | Anzahl der Inhalte, wie viele Karten gewusst sind, Akku, Board, freier Speicher, LVGL-Version |
 
 Was ein Board nicht kann, wird gar nicht erst angezeigt (`HAT_HELLIGKEIT_REGLER` und `HAT_TOUCH_KALIBRIERUNG` in `board.h`). Alles wird sofort im Flash gespeichert.
 

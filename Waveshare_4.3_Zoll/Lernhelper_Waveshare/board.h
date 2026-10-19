@@ -41,3 +41,15 @@ constexpr bool HAT_HELLIGKEIT_REGLER = false;
 constexpr bool HAT_TOUCH_KALIBRIERUNG = false;
 
 constexpr const char *BOARD_NAME = "Waveshare 4,3\"";
+
+// Akkuanzeige
+//
+// Die Akkuspannung wird über einen Spannungsteiler aus zwei gleichen
+// Widerständen (z. B. 2 x 100 kOhm) gemessen. Am Pin kommt also die
+// halbe Spannung an. Dafür braucht es einen freien Pin, der analog
+// messen kann (ADC1). Beim Waveshare sind fast alle Pins vom Display
+// belegt. Welcher frei ist, steht im Schaltplan von Waveshare
+// (Anschluss "Sensor" / "AD"). Den Pin hier eintragen.
+// -1 = keine Akkuanzeige.
+constexpr int   AKKU_PIN    = -1;
+constexpr float AKKU_TEILER = 2.0f;   // (R1 + R2) / R2

@@ -9,6 +9,8 @@ Das Projekt gibt es für **zwei verschiedene Displays**. Jedes hat seinen eigene
 | [`CYD_2.8_Zoll/`](CYD_2.8_Zoll/) | ESP32-2432S028R („Cheap Yellow Display“), 2,8" | 5,7 × 4,3 cm, 320 × 240 Pixel | [DOKUMENTATION.md](CYD_2.8_Zoll/DOKUMENTATION.md) |
 | [`Waveshare_4.3_Zoll/`](Waveshare_4.3_Zoll/) | Waveshare ESP32-S3-Touch-LCD-4.3, 4,3" | 9,4 × 5,6 cm, 800 × 480 Pixel | [DOKUMENTATION.md](Waveshare_4.3_Zoll/DOKUMENTATION.md) |
 
+Für das CYD gibt es ein **Gehäuse mit Akku** für die Hosentasche: 3D-Modell, Einkaufsliste und Bauanleitung im Ordner [`Gehaeuse/`](Gehaeuse/ANLEITUNG.md).
+
 Dazu gibt es den Ordner [`Gemeinsam/`](Gemeinsam/) mit der `lv_conf.h`, die beide Projekte brauchen, und der Beschreibung aller Seiten: [SEITEN_UND_CODE.md](Gemeinsam/SEITEN_UND_CODE.md).
 
 > **Wichtig:** Nur den Ordner des Boards öffnen, das du wirklich angeschlossen hast. Der Code des einen Boards läuft nicht auf dem anderen.
@@ -40,6 +42,7 @@ Dazu gibt es den Ordner [`Gemeinsam/`](Gemeinsam/) mit der `lv_conf.h`, die beid
   | Elektrotechnik | 44 Bauteile mit Schaltzeichen und Quiz, 23 Schnittstellen (UART, I2C, SPI, CAN, USB, WLAN …), 18 Übungsschaltungen mit Lösung |
   | Python | 89 Befehle, 34 Themen mit Beispielcode, 44 Quizfragen |
   | Suchen | Lupe in jedem Menü: Liste aller Einträge mit Suchfeld, Antippen öffnet die Karte |
+  | Akku | Akkustand im Hauptmenü (Spannungsteiler an einem Analog-Pin) |
   | Lernfortschritt | „Gewusst“ / „Nochmal“ auf jeder Karteikarte, im Flash gespeichert, gewusste Karten überspringen |
   | Einstellungen | Abfragerichtung, Mischen, Zurücksetzen, Helligkeit (nur CYD), Bildschirm aus, Button-Farbe, Touch kalibrieren (nur CYD), Info |
 

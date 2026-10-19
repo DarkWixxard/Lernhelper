@@ -258,6 +258,20 @@ void show_lernkarten(Lernstapel &stapel, lv_event_cb_t on_back);
 
 
 // ------------------------------------------------------------
+// Akku (akku.cpp)
+// ------------------------------------------------------------
+
+// Ladezustand in Prozent, -1 = kein Akku angeschlossen
+int akku_prozent();
+
+// Symbol und Prozent, z. B. LV_SYMBOL_BATTERY_3 " 78 %"
+void akku_text(char *text, int laenge);
+
+// Kleine Anzeige oben rechts, aktualisiert sich alle 10 Sekunden
+void create_akku_anzeige(lv_obj_t *screen);
+
+
+// ------------------------------------------------------------
 // Einstellungen (einstellungen.cpp)
 // ------------------------------------------------------------
 //
@@ -329,6 +343,7 @@ void     hw_helligkeit(uint8_t prozent);       // Hintergrundlicht
 bool     hw_touch_roh(int &x, int &y);         // Rohwerte, true = gedrückt
 uint32_t hw_freier_speicher();                 // in Byte
 void     hw_einstellungen_speichern();         // in den Flash
+uint32_t hw_akku_millivolt();                  // 0 = keine Akkuanzeige
 
 // Beliebige Daten unter einem Namen im Flash speichern bzw. laden
 // (z. B. welche Karten gewusst sind). Laden gibt false zurück,

@@ -311,6 +311,12 @@ Ist der Bildschirm wegen „Bildschirm aus“ dunkel, schaltet die erste Berühr
 
 ---
 
+### Akku und Gehäuse
+
+Für den Betrieb mit Akku gibt es eine eigene Anleitung mit Einkaufsliste, Schaltplan und 3D-Modell: **[../Gehaeuse/ANLEITUNG.md](../Gehaeuse/ANLEITUNG.md)**. Die Akkuspannung wird über einen Spannungsteiler an **GPIO 35** (Buchse P3) gemessen. Ohne Akku in `board.h` `AKKU_PIN = -1` setzen.
+
+---
+
 ## 9. Fehlersuche
 
 | Problem | Mögliche Ursache und Lösung |
@@ -385,5 +391,6 @@ Für das Waveshare ESP32-S3-Touch-LCD-4.3 gibt es ein eigenes Projekt im Ordner 
 | 13 | **Ein Code für beide Boards:** Seiten rechnen in Punkten, nur `board.h` und `.ino` sind je Board verschieden. Neu: **Python** (Befehle, Themen, Quiz), **Schnittstellen**, **Übungsschaltungen**, 16 weitere Bauteile (44), 383 weitere Vokabeln (693), 79 Sätze (123), 23 Grammatik-Themen (40). Lernkarten mit Scrollen, Code-Schrift. Jede Karte in der Simulation automatisch auf Überlappungen geprüft. |
 | 14 | **Gewusst / Nochmal** auf allen Karteikarten (im Flash gespeichert), „Gewusste überspringen“, „Gewusst löschen“. Aufgedeckte Karten und Lösungen lassen sich mit einem Klick wieder zudecken. Neu: **Vokabel-Quiz** und **Bauteil-Quiz** mit vier Antworten. Einstellungen-Version 2: gespeicherte Einstellungen werden einmal auf Standard zurückgesetzt. |
 | 15 | **Suchliste** mit Suchfeld und Bildschirmtastatur in Spanisch, Elektrotechnik und Python (Lupe oben rechts). Suche ohne Groß/klein und Akzente, Antippen öffnet die Karte, „<“ führt zurück zur Liste. |
+| 16 | **Akkuanzeige** im Hauptmenü und unter Info (GPIO 35 über Spannungsteiler 2 × 100 kΩ). **Gehäuse** für die Hosentasche mit Akku, Lademodul und Schalter: 3D-Modell, Einkaufsliste und Bauanleitung in `Gehaeuse/`. |
 
 **Stand der Tests:** Bis Schritt 12 auf dem echten CYD getestet. Der Stand ab Schritt 13 läuft fehlerfrei in der PC-Simulation, auf dem echten Board aber noch nicht ausprobiert.

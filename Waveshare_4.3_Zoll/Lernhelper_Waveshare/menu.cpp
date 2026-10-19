@@ -222,5 +222,8 @@ void show_menu()
     create_button(screen, "EINSTELLUNGEN",
                   MARGIN + BTN_W + GAP, ZEILE2, BTN_W, BTN_H, einstellungen_clicked);
 
+    // Akkustand oben rechts (nur wenn AKKU_PIN in board.h gesetzt ist)
+    create_akku_anzeige(screen);
+
     show_screen(screen);
 }

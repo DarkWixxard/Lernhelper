@@ -548,7 +548,15 @@ static void show_info()
 {
     lv_obj_t *screen = create_page("INFO", back_to_geraet);
 
-    char text[400];
+    char akku[48] = "kein Akku";
+    if (akku_prozent() >= 0)
+    {
+        uint32_t mv = hw_akku_millivolt();
+        snprintf(akku, sizeof(akku), "%d %%  (%lu,%02lu V)", akku_prozent(),
+                 (unsigned long)(mv / 1000), (unsigned long)(mv % 1000 / 10));
+    }
+
+    char text[460];
     snprintf(text, sizeof(text),
              "Spanisch: %d Vokabeln, %d Sätze,\n"
              "   %d Grammatik-Themen\n"
@@ -556,6 +564,7 @@ static void show_info()
              "   %d Schaltungen\n"
              "Python: %d Karten\n"
              "Gewusst: %d Karteikarten\n"
+             "Akku: %s\n"
              "Board: %s\n"
              "Freier Speicher: %lu KB\n"
              "LVGL-Version: %d.%d.%d",
@@ -563,6 +572,7 @@ static void show_info()
              anzahl_bauteile(), anzahl_schnittstellen(), anzahl_schaltungen(),
              anzahl_python(),
              spanisch_anzahl_gewusst() + python_anzahl_gewusst(),
+             akku,
              BOARD_NAME,
              (unsigned long)(hw_freier_speicher() / 1024),
              LVGL_VERSION_MAJOR, LVGL_VERSION_MINOR, LVGL_VERSION_PATCH);
