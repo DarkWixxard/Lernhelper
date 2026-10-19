@@ -16,6 +16,16 @@ Ein Gehäuse zum Mitnehmen für das **Waveshare ESP32-S3-Touch-LCD-4.3**: Displa
 
 **Das Gute am Waveshare:** Es hat schon eine **Akku-Buchse mit eingebauter Ladeelektronik** (Buchse „BAT“, Chip CS8501). Es lädt den Akku über USB-C und macht aus den 3,7 V selbst 5 V. Ein Lademodul und einen 5-V-Wandler wie beim CYD brauchst du also **nicht**.
 
+### So sitzt alles im Gehäuse
+
+![Fertig zusammengebaut](bilder/komponenten_zu_beschriftet.png)
+
+![Schnitt durch die Mitte](bilder/komponenten_schnitt_beschriftet.png)
+
+![Schale von oben mit Akku, Schalter und Kabeln](bilder/komponenten_offen_beschriftet.png)
+
+Die Bauteile auf der Rückseite des Boards und die Lage der Buchsen „BAT“ und „Sensor“ sind nur **angedeutet**, weil es dafür keine genaue Zeichnung gibt. Die Bilder kommen aus `ansicht_waveshare.scad` (in OpenSCAD öffnen, oben `ansicht` auf `"zu"`, `"schnitt"` oder `"offen"` stellen).
+
 ---
 
 ## Inhalt
@@ -195,6 +205,7 @@ constexpr float AKKU_TEILER = 2.0f;   // zwei gleiche Widerstände
 | `lernhelper_waveshare_hinten.stl` | Schale hinten (Vorgabe-Maße) |
 | `lernhelper_waveshare_test.stl` | Testplatte für die Lage des Fensters |
 | `lernhelper_cyd_*` | dasselbe für das CYD, siehe [ANLEITUNG_CYD.md](ANLEITUNG_CYD.md) |
+| `ansicht_waveshare.scad` | Ansicht mit allen Teilen im Gehäuse (nur zum Anschauen) |
 | `bilder/` | Ansichten der Modelle |
 | `step/lernhelper_waveshare_vorne.step`, `..._hinten.step` | Die Teile als **STEP** zum Öffnen in **SolidWorks**, Fusion 360, FreeCAD usw. |
 | `step/lernhelper_waveshare_zusammen.step` | Beide Teile zusammengebaut |

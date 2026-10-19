@@ -354,6 +354,10 @@ else if (teil == "hinten")
 {
     translate([0, 0, hoehe_hinten]) hinten();
 }
+else if (teil == "nichts")
+{
+    // nichts zeigen (wird von der Ansicht mit allen Teilen benutzt)
+}
 else if (teil == "test")
 {
     test();
