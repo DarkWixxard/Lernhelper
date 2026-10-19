@@ -117,7 +117,7 @@ Die Bilder stammen aus der PC-Simulation des CYD (320 × 240). Beim Waveshare si
 
 ![Hauptmenü](../CYD_2.8_Zoll/bilder/01_menu.png)
 
-Oben rechts steht der **Akkustand**, wenn ein Akku angeschlossen und `AKKU_PIN` in `board.h` eingetragen ist. Unter 10 % wird er rot. Wie man den Akku anschließt, steht in [../Gehaeuse/ANLEITUNG.md](../Gehaeuse/ANLEITUNG.md).
+Oben rechts steht der **Akkustand**, wenn ein Akku angeschlossen und `AKKU_PIN` in `board.h` eingetragen ist. Unter 10 % wird er rot. Wie man den Akku anschließt, steht in [../Gehaeuse/ANLEITUNG.md](../Gehaeuse/ANLEITUNG.md) (Waveshare) und [../Gehaeuse/ANLEITUNG_CYD.md](../Gehaeuse/ANLEITUNG_CYD.md) (CYD).
 
 ### Spanisch
 

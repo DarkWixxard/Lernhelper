@@ -313,7 +313,7 @@ Ist der Bildschirm wegen „Bildschirm aus“ dunkel, schaltet die erste Berühr
 
 ### Akku und Gehäuse
 
-Für den Betrieb mit Akku gibt es eine eigene Anleitung mit Einkaufsliste, Schaltplan und 3D-Modell: **[../Gehaeuse/ANLEITUNG.md](../Gehaeuse/ANLEITUNG.md)**. Die Akkuspannung wird über einen Spannungsteiler an **GPIO 35** (Buchse P3) gemessen. Ohne Akku in `board.h` `AKKU_PIN = -1` setzen.
+Für den Betrieb mit Akku gibt es eine eigene Anleitung mit Einkaufsliste, Schaltplan und 3D-Modell: **[../Gehaeuse/ANLEITUNG_CYD.md](../Gehaeuse/ANLEITUNG_CYD.md)**. Die Akkuspannung wird über einen Spannungsteiler an **GPIO 35** (Buchse P3) gemessen. Ohne Akku in `board.h` `AKKU_PIN = -1` setzen.
 
 ---
 

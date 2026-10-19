@@ -1,0 +1,337 @@
+// ============================================================
+// GEHÄUSE FÜR DEN LERNHELPER (WAVESHARE ESP32-S3-TOUCH-LCD-4.3)
+// MIT AKKU
+//
+// Das Waveshare-Board lädt den Akku selbst (Buchse "BAT") und
+// macht daraus 5 V. Im Gehäuse sind deshalb nur:
+//   - der Akku
+//   - ein Schiebeschalter in der Plus-Leitung des Akkus
+//   - zwei Widerstände für die Akkuanzeige
+//
+// Zwei Teile, mit 4 Schrauben M2 x 10 verbunden:
+//
+//   VORNE   Rahmen mit Fenster für das Display
+//   HINTEN  Schale mit Fach für den Akku und Halter für den Schalter
+//
+//        Seitenansicht (Schnitt):
+//
+//        ┌──────────── Fenster ───────────┐
+//   ═════╧════════════════════════════════╧═══  vorne (Deckel)
+//        [  Display mit Touch-Glas         ]
+//   ─────────── Platine ──────────────────────  ← Trennfuge
+//        [ Bauteile und Stecker hinten     ]
+//        [           Akku          ]  [Schalter]
+//   ══════════════════════════════════════════  hinten (Boden)
+//
+// Die Platine wird zwischen den beiden Teilen eingeklemmt:
+// Vorne drückt der Rahmen auf den Rand des Touch-Glases, hinten
+// drücken vier Stützen auf die Ecken der Platine. Die Bohrungen
+// der Platine werden nicht gebraucht.
+//
+// BENUTZUNG
+//   1. OpenSCAD installieren (kostenlos, openscad.org)
+//   2. Diese Datei öffnen
+//   3. Die Maße im Abschnitt "MASSE ZUM NACHMESSEN" prüfen
+//   4. Unten bei "teil" auswählen, was gezeigt werden soll
+//   5. F6 (Rendern), dann Datei > Exportieren > STL
+//
+// Alle Maße in Millimeter.
+// ============================================================
+
+// Was soll gezeigt bzw. exportiert werden?
+//   "alles"   beide Teile auseinandergezogen (zum Anschauen)
+//   "vorne"   Rahmen, liegt zum Drucken mit dem Fenster nach unten
+//   "hinten"  Schale, liegt zum Drucken mit dem Boden nach unten
+//   "test"    dünne Platte zum Prüfen, ob das Fenster über dem Bild liegt
+teil = "alles";
+
+
+// ------------------------------------------------------------
+// MASSE ZUM NACHMESSEN (mit Lineal oder Messschieber)
+// ------------------------------------------------------------
+//
+// Board so hinlegen, dass das Bild richtig herum ist.
+// "links" und "unten" beziehen sich auf diese Lage.
+
+// Board (Touch-Version laut Waveshare: 106,1 x 67,8 mm)
+platine_l = 106.1;
+platine_b = 67.8;
+platine_d = 1.6;
+
+// Wie hoch steht das Display mit Touch-Glas über der Vorderseite
+// der Platine?
+display_h = 4.8;
+
+// Höchstes Bauteil auf der Rückseite (Stecker, USB-C, Taster)
+bauteile_h = 6.0;
+
+// Leuchtendes Bild (4,3": 95,04 x 53,86 mm): Mitte, gemessen von
+// der linken bzw. unteren Kante des Boards
+bild_l       = 95.5;
+bild_b       = 54.5;
+bild_mitte_x = 53;
+bild_mitte_y = 33.9;
+
+// Öffnung für die USB-C-Buchse (zum Laden und Programmieren).
+// Seite: "links", "rechts", "oben" oder "unten".
+// Mitte: Abstand von der linken bzw. unteren Kante des Boards.
+usb_seite = "unten";
+usb_mitte = 20;
+usb_breite = 13;   // großzügig, falls die Lage nicht ganz stimmt
+
+
+// ------------------------------------------------------------
+// TEILE IM INNERN
+// ------------------------------------------------------------
+
+// Li-Po-Akku 3,7 V. Vorgabe: 605080 = 6 x 50 x 80 mm, ca. 3000 mAh.
+// Größter Akku, der mit Schalter passt: 6 x 60 x 90 mm.
+akku_l = 80;
+akku_b = 50;
+akku_d = 6;
+
+// Schiebeschalter SS12D00 (Körper 8,6 x 3,6 mm, Hebel 4 mm),
+// sitzt innen an der rechten Wand, mittig
+schalter_l = 8.8;
+schalter_b = 3.8;
+
+
+// ------------------------------------------------------------
+// GEHÄUSE
+// ------------------------------------------------------------
+
+rand    = 5.0;   // Wand außen herum (mit Platz für die Schrauben)
+deckel  = 1.6;   // Dicke der Vorderseite
+boden   = 1.6;   // Dicke der Rückseite
+spiel   = 0.4;   // Luft um das Board
+ecke_r  = 6;     // Rundung der Außenecken
+fase    = 1.2;   // Schräge am Fensterrand
+
+// Schrauben M2 x 10
+schraube_vor  = 1.7;   // Kernloch im vorderen Teil
+schraube_loch = 2.4;   // Durchgang im hinteren Teil
+schraube_kopf = 4.2;   // Senkung für den Kopf
+schraube_abst = 1.8;   // Abstand der Schraube von der Innenecke (schräg)
+
+$fn = 40;
+
+
+// ------------------------------------------------------------
+// ABGELEITETE MASSE (nicht ändern)
+// ------------------------------------------------------------
+
+innen_l = platine_l + 2 * spiel;
+innen_b = platine_b + 2 * spiel;
+aussen_l = innen_l + 2 * rand;
+aussen_b = innen_b + 2 * rand;
+
+hoehe_vorne  = platine_d + display_h + 0.2 + deckel;
+hoehe_hinten = boden + akku_d + 0.5 + bauteile_h;
+
+px = spiel;
+py = spiel;
+boden_z = -hoehe_hinten + boden;
+
+echo(str("Gehäuse: ", aussen_l, " x ", aussen_b, " x ",
+         hoehe_vorne + hoehe_hinten, " mm"));
+
+schrauben = [
+    [-schraube_abst, -schraube_abst],
+    [innen_l + schraube_abst, -schraube_abst],
+    [-schraube_abst, innen_b + schraube_abst],
+    [innen_l + schraube_abst, innen_b + schraube_abst],
+];
+
+// Akku links, damit rechts Platz für den Schalter bleibt
+akku_x = 2;
+akku_y = (innen_b - akku_b) / 2;
+schalter_y = innen_b / 2;
+
+if (akku_x + akku_l + 1 > innen_l - 4.5)
+    echo("ACHTUNG: Akku zu lang, er stößt an den Schalter!");
+
+
+// ------------------------------------------------------------
+// BAUSTEINE
+// ------------------------------------------------------------
+
+module abgerundet(l, b, h, r)
+{
+    translate([r, r, 0])
+        linear_extrude(h)
+            offset(r) square([l - 2 * r, b - 2 * r]);
+}
+
+module aussenform(z0, h)
+{
+    translate([-rand, -rand, z0])
+        abgerundet(aussen_l, aussen_b, h, ecke_r);
+}
+
+module fenster()
+{
+    mx = px + bild_mitte_x;
+    my = py + bild_mitte_y;
+    z0 = hoehe_vorne - deckel - 0.01;
+    hull()
+    {
+        translate([mx - bild_l / 2, my - bild_b / 2, z0])
+            cube([bild_l, bild_b, 0.01]);
+        translate([mx - bild_l / 2 - fase, my - bild_b / 2 - fase, hoehe_vorne])
+            cube([bild_l + 2 * fase, bild_b + 2 * fase, 0.02]);
+    }
+    translate([mx - bild_l / 2, my - bild_b / 2, z0])
+        cube([bild_l, bild_b, deckel + 0.1]);
+}
+
+// Niedrige Leisten, die den Akku auf dem Boden festhalten
+module halterung(x, y, l, b, h = 2)
+{
+    translate([x - 1, y - 1, boden_z])
+        difference()
+        {
+            cube([l + 2, b + 2, h]);
+            translate([1, 1, -0.1]) cube([l, b, h + 0.2]);
+            translate([-0.1, -0.1, -0.1]) cube([5, 5, h + 0.2]);
+            translate([l - 3, b - 3, -0.1]) cube([5.2, 5.2, h + 0.2]);
+        }
+}
+
+// Öffnung in einer Seitenwand, direkt hinter der Platine
+module wand_oeffnung(seite, mitte, breite, z_unten, z_oben)
+{
+    h = z_oben - z_unten;
+    if (seite == "unten")
+        translate([px + mitte - breite / 2, -rand - 0.1, z_unten]) cube([breite, rand + 0.2, h]);
+    else if (seite == "oben")
+        translate([px + mitte - breite / 2, innen_b - 0.1, z_unten]) cube([breite, rand + 0.2, h]);
+    else if (seite == "links")
+        translate([-rand - 0.1, py + mitte - breite / 2, z_unten]) cube([rand + 0.2, breite, h]);
+    else
+        translate([innen_l - 0.1, py + mitte - breite / 2, z_unten]) cube([rand + 0.2, breite, h]);
+}
+
+
+// ------------------------------------------------------------
+// VORNE
+// ------------------------------------------------------------
+
+module vorne()
+{
+    difference()
+    {
+        aussenform(0, hoehe_vorne);
+        translate([0, 0, -0.1])
+            cube([innen_l, innen_b, hoehe_vorne - deckel + 0.1]);
+        fenster();
+        for (s = schrauben)
+            translate([s[0], s[1], -0.1])
+                cylinder(d = schraube_vor, h = hoehe_vorne - 1);
+    }
+}
+
+
+// ------------------------------------------------------------
+// HINTEN
+// ------------------------------------------------------------
+
+module hinten()
+{
+    difference()
+    {
+        union()
+        {
+            difference()
+            {
+                aussenform(-hoehe_hinten, hoehe_hinten);
+                translate([0, 0, boden_z])
+                    cube([innen_l, innen_b, hoehe_hinten]);
+            }
+
+            // Stützen unter den vier Ecken des Boards
+            for (x = [px, px + platine_l - 3.5], y = [py, py + platine_b - 3.5])
+                translate([x, y, boden_z])
+                    cube([3.5, 3.5, -boden_z]);
+
+            halterung(akku_x, akku_y, akku_l, akku_b);
+
+            // Führung für den Schalter innen an der rechten Wand
+            translate([innen_l - 4.5, schalter_y - schalter_l / 2 - 1.5, boden_z])
+                difference()
+                {
+                    cube([4.5, schalter_l + 3, 6.5]);
+                    translate([-0.1, 1.5, 0])
+                        cube([4.2, schalter_l, 7]);
+                }
+        }
+
+        // Schrauben: Durchgang und Senkung für den Kopf
+        for (s = schrauben)
+        {
+            translate([s[0], s[1], -hoehe_hinten - 0.1])
+                cylinder(d = schraube_loch, h = hoehe_hinten + 0.2);
+            translate([s[0], s[1], -hoehe_hinten - 0.1])
+                cylinder(d = schraube_kopf, h = hoehe_hinten - 4 + 0.1);
+        }
+
+        // USB-C des Boards
+        wand_oeffnung(usb_seite, usb_mitte, usb_breite, -bauteile_h - 0.5, 0.1);
+
+        // Hebel des Schalters (rechte Wand)
+        translate([innen_l - 0.1, schalter_y - 3.5, boden_z + 4 - 1.5])
+            cube([rand + 0.2, 7, 3]);
+
+        // Beschriftung auf der Rückseite
+        translate([innen_l / 2, innen_b / 2, -hoehe_hinten - 0.1])
+            mirror([1, 0, 0])
+                linear_extrude(0.6)
+                    text("LERNHELPER", size = 8, halign = "center", valign = "center",
+                         font = "Liberation Sans:style=Bold");
+    }
+}
+
+
+// ------------------------------------------------------------
+// TEST: nur die Vorderseite, 1 mm dick
+// ------------------------------------------------------------
+
+module test()
+{
+    difference()
+    {
+        aussenform(0, 1);
+        translate([px + bild_mitte_x - bild_l / 2, py + bild_mitte_y - bild_b / 2, -0.1])
+            cube([bild_l, bild_b, 1.2]);
+        translate([px, py, 0.6])
+            difference()
+            {
+                cube([platine_l, platine_b, 1]);
+                translate([0.6, 0.6, -0.1]) cube([platine_l - 1.2, platine_b - 1.2, 1.2]);
+            }
+    }
+}
+
+
+// ------------------------------------------------------------
+// AUSGABE
+// ------------------------------------------------------------
+
+if (teil == "vorne")
+{
+    translate([0, innen_b, hoehe_vorne]) rotate([180, 0, 0]) vorne();
+}
+else if (teil == "hinten")
+{
+    translate([0, 0, hoehe_hinten]) hinten();
+}
+else if (teil == "test")
+{
+    test();
+}
+else
+{
+    color("SteelBlue") translate([0, 0, 16]) vorne();
+    color("LightGray") hinten();
+    color("Orange", 0.8) translate([akku_x, akku_y, boden_z + 0.2]) cube([akku_l, akku_b, akku_d]);
+    color("Gold", 0.6) translate([px, py, 8]) cube([platine_l, platine_b, platine_d]);
+}

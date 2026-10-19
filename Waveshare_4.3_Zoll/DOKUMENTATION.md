@@ -339,6 +339,14 @@ Beim CYD (SPI) müssen die zwei Bytes jedes Pixels vertauscht werden. Beim RGB-D
 
 ---
 
+### Akku und Gehäuse
+
+Das Board hat eine Akku-Buchse **„BAT“** (JST-PH 2.0) mit eingebauter Ladeelektronik. Es lädt den Akku über USB-C mit 580 mA und erzeugt daraus selbst 5 V. Die Akkuspannung wird über einen Spannungsteiler an **GPIO 6** (Anschluss „Sensor“) gemessen (`AKKU_PIN` in `board.h`, ohne Spannungsteiler auf `-1` setzen).
+
+Gehäuse, Einkaufsliste und Schaltplan: **[../Gehaeuse/ANLEITUNG.md](../Gehaeuse/ANLEITUNG.md)**.
+
+---
+
 ## 9. Fehlersuche
 
 | Problem | Mögliche Ursache und Lösung |
@@ -409,6 +417,6 @@ Beim CYD (SPI) müssen die zwei Bytes jedes Pixels vertauscht werden. Beim RGB-D
 | 7 | **Gleicher Code wie beim CYD:** Seiten rechnen in Punkten, `board.h` mit `SKALIERUNG = 2`. Damit hat das Waveshare jetzt alles: eigene Schriften mit Umlauten (28 / 40 px), Spanisch-Untermenü, 44 Bauteile, Schnittstellen, Übungsschaltungen, Python, Einstellungen mit Speichern im Flash und Bildschirm-Timeout. Jede Karte in der Simulation automatisch auf Überlappungen geprüft. |
 | 8 | **Gewusst / Nochmal** auf allen Karteikarten (im Flash gespeichert), „Gewusste überspringen“, „Gewusst löschen“. Aufgedeckte Karten und Lösungen lassen sich mit einem Klick wieder zudecken. Neu: **Vokabel-Quiz** und **Bauteil-Quiz** mit vier Antworten. Einstellungen-Version 2: gespeicherte Einstellungen werden einmal auf Standard zurückgesetzt. |
 | 9 | **Suchliste** mit Suchfeld und Bildschirmtastatur in Spanisch, Elektrotechnik und Python (Lupe oben rechts). Suche ohne Groß/klein und Akzente, Antippen öffnet die Karte, „<“ führt zurück zur Liste. |
-| 10 | **Akkuanzeige** vorbereitet: In `board.h` ist `AKKU_PIN = -1` (aus), bis ein freier Analog-Pin eingetragen wird. Siehe `Gehaeuse/ANLEITUNG.md`, Kapitel 5. |
+| 10 | **Akkuanzeige** an GPIO 6 (Anschluss „Sensor“) über Spannungsteiler 2 × 100 kΩ. **Gehäuse** mit Akku (das Board lädt selbst über die Buchse „BAT“): 3D-Modell, Einkaufsliste und Bauanleitung in `Gehaeuse/ANLEITUNG.md`. |
 
 **Stand der Tests:** Der Stand aus Schritt 5 lief auf dem echten Board. Der Stand ab Schritt 7 läuft fehlerfrei in der PC-Simulation, auf dem echten Board aber noch nicht ausprobiert. Neu für die Hardware sind nur das Hintergrundlicht (`getBacklight()`, `on()`, `off()`) und das Speichern mit `Preferences`. Beides wurde gegen den Quellcode der Bibliothek geprüft.

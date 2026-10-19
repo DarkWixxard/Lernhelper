@@ -9,7 +9,7 @@ Das Projekt gibt es für **zwei verschiedene Displays**. Jedes hat seinen eigene
 | [`CYD_2.8_Zoll/`](CYD_2.8_Zoll/) | ESP32-2432S028R („Cheap Yellow Display“), 2,8" | 5,7 × 4,3 cm, 320 × 240 Pixel | [DOKUMENTATION.md](CYD_2.8_Zoll/DOKUMENTATION.md) |
 | [`Waveshare_4.3_Zoll/`](Waveshare_4.3_Zoll/) | Waveshare ESP32-S3-Touch-LCD-4.3, 4,3" | 9,4 × 5,6 cm, 800 × 480 Pixel | [DOKUMENTATION.md](Waveshare_4.3_Zoll/DOKUMENTATION.md) |
 
-Für das CYD gibt es ein **Gehäuse mit Akku** für die Hosentasche: 3D-Modell, Einkaufsliste und Bauanleitung im Ordner [`Gehaeuse/`](Gehaeuse/ANLEITUNG.md).
+Für beide Boards gibt es ein **Gehäuse mit Akku** zum Mitnehmen: 3D-Modell, Einkaufsliste und Bauanleitung im Ordner `Gehaeuse/`, für das [Waveshare](Gehaeuse/ANLEITUNG.md) und das [CYD](Gehaeuse/ANLEITUNG_CYD.md).
 
 Dazu gibt es den Ordner [`Gemeinsam/`](Gemeinsam/) mit der `lv_conf.h`, die beide Projekte brauchen, und der Beschreibung aller Seiten: [SEITEN_UND_CODE.md](Gemeinsam/SEITEN_UND_CODE.md).
 
