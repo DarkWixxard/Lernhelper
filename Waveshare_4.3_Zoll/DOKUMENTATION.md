@@ -389,6 +389,7 @@ Beim CYD (SPI) müssen die zwei Bytes jedes Pixels vertauscht werden. Beim RGB-D
 - [x] Quiz-Modus mit mehreren Antworten zur Auswahl (Vokabeln, Bauteile)
 - [x] Lernfortschritt merken („gewusst“ / „nochmal“), im Flash-Speicher
 - [x] Aufgedeckte Karte mit einem Klick wieder zudecken
+- [x] Suchliste in jedem Menü (Lupe oben rechts)
 - [ ] Vokabeln von der **SD-Karte** laden statt im Code (Karte als **FAT32** formatieren; größer als 32 GB geht, dann aber mit einem Extra-Programm, weil Windows sie sonst als exFAT formatiert)
 - [ ] Wischen statt „Weiter“-Button, mit dem kapazitiven Touch gut möglich
 - [ ] Die größere Breite nutzen, z. B. Schaltplan und Lösung nebeneinander
@@ -407,5 +408,6 @@ Beim CYD (SPI) müssen die zwei Bytes jedes Pixels vertauscht werden. Beim RGB-D
 | 6 | Hochladen klappte zunächst nicht: Das Partition Scheme stand noch auf 16 MB („No changed sectors found“), danach „No serial data received“ wegen der Neustart-Schleife. Mit 8-MB-Aufteilung und BOOT/RESET-Hochlademodus läuft das Board. |
 | 7 | **Gleicher Code wie beim CYD:** Seiten rechnen in Punkten, `board.h` mit `SKALIERUNG = 2`. Damit hat das Waveshare jetzt alles: eigene Schriften mit Umlauten (28 / 40 px), Spanisch-Untermenü, 44 Bauteile, Schnittstellen, Übungsschaltungen, Python, Einstellungen mit Speichern im Flash und Bildschirm-Timeout. Jede Karte in der Simulation automatisch auf Überlappungen geprüft. |
 | 8 | **Gewusst / Nochmal** auf allen Karteikarten (im Flash gespeichert), „Gewusste überspringen“, „Gewusst löschen“. Aufgedeckte Karten und Lösungen lassen sich mit einem Klick wieder zudecken. Neu: **Vokabel-Quiz** und **Bauteil-Quiz** mit vier Antworten. Einstellungen-Version 2: gespeicherte Einstellungen werden einmal auf Standard zurückgesetzt. |
+| 9 | **Suchliste** mit Suchfeld und Bildschirmtastatur in Spanisch, Elektrotechnik und Python (Lupe oben rechts). Suche ohne Groß/klein und Akzente, Antippen öffnet die Karte, „<“ führt zurück zur Liste. |
 
 **Stand der Tests:** Der Stand aus Schritt 5 lief auf dem echten Board. Der Stand ab Schritt 7 läuft fehlerfrei in der PC-Simulation, auf dem echten Board aber noch nicht ausprobiert. Neu für die Hardware sind nur das Hintergrundlicht (`getBacklight()`, `on()`, `off()`) und das Speichern mit `Preferences`. Beides wurde gegen den Quellcode der Bibliothek geprüft.

@@ -22,6 +22,8 @@
 // alle Zeichen gleich breit sind. Eine Code-Zeile darf höchstens
 // 32 Zeichen lang sein, sonst wird sie auf dem CYD umgebrochen.
 // Alle Quiz-Ausgaben wurden mit echtem Python geprüft.
+//
+// Die Lupe oben rechts öffnet eine Suchliste über alle drei Bereiche.
 // ============================================================
 
 #include <stdio.h>
@@ -1120,6 +1122,58 @@ static Lernstapel quiz_stapel   = { "QUIZ", ANZAHL_VON(QUIZ), quiz_karte,
 static void back_to_python(lv_event_t *event) { show_python(); }
 
 static void befehle_clicked(lv_event_t *event) { show_karten(befehle_stapel, back_to_python); }
+
+
+// ------------------------------------------------------------
+// Suchliste: Befehle, Themen und Quiz
+// ------------------------------------------------------------
+
+static int  bef_anzahl() { return ANZAHL_VON(BEFEHLE); }
+static void bef_text(int i, const char **a, const char **b) { *a = BEFEHLE[i].vorne; *b = BEFEHLE[i].hinten; }
+static void bef_oeffnen(int i, lv_event_cb_t z) { show_karten_bei(befehle_stapel, i, z); }
+
+static int  thema_anzahl() { return ANZAHL_VON(THEMEN); }
+static void thema_text(int i, const char **a, const char **b) { *a = THEMEN[i].titel; *b = "Thema"; }
+static void thema_oeffnen(int i, lv_event_cb_t z)
+{
+    themen_stapel.current = i;
+    show_lernkarten(themen_stapel, z);
+}
+
+// Beim Quiz steht in der Liste die erste Zeile des Codes.
+// Die Liste benutzt den Text sofort, ein Puffer reicht also.
+static int  quiz_anzahl() { return ANZAHL_VON(QUIZ); }
+static void quiz_text(int i, const char **a, const char **b)
+{
+    static char zeile[48];
+    const char *code = QUIZ[i].code;
+    int n = 0;
+    while (code[n] != '\0' && code[n] != '\n' && n < (int)sizeof(zeile) - 1)
+    {
+        zeile[n] = code[n];
+        n++;
+    }
+    zeile[n] = '\0';
+    *a = zeile;
+    *b = "Quiz";
+}
+static void quiz_oeffnen(int i, lv_event_cb_t z)
+{
+    quiz_stapel.current = i;
+    show_lernkarten(quiz_stapel, z);
+}
+
+static const ListenQuelle PYTHON_QUELLEN[] =
+{
+    { bef_anzahl,   bef_text,   bef_oeffnen },
+    { thema_anzahl, thema_text, thema_oeffnen },
+    { quiz_anzahl,  quiz_text,  quiz_oeffnen },
+};
+
+static Liste python_liste = { "PYTHON", PYTHON_QUELLEN, ANZAHL_VON(PYTHON_QUELLEN),
+                              back_to_python, "", 0 };
+
+static void suche_clicked(lv_event_t *event) { show_liste(python_liste); }
 static void themen_clicked(lv_event_t *event)  { show_lernkarten(themen_stapel, back_to_python); }
 static void quiz_clicked(lv_event_t *event)    { show_lernkarten(quiz_stapel, back_to_python); }
 
@@ -1141,6 +1195,7 @@ void show_python()
         { text[2], quiz_clicked },
     };
     create_menu_buttons(screen, eintraege, ANZAHL_VON(eintraege));
+    create_such_button(screen, suche_clicked);
 
     show_screen(screen);
 }

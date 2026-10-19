@@ -18,6 +18,8 @@
 //   bauteile.cpp        Schaltzeichen mit Formel und Erklärung, Quiz
 //   schnittstellen.cpp  USB, UART, I2C, SPI, CAN, ...
 //   schaltungen.cpp     Übungsschaltungen mit Aufgabe und Lösung
+//
+// Die Lupe oben rechts öffnet eine Suchliste über alle drei.
 // ============================================================
 
 #include <stdio.h>
@@ -28,6 +30,26 @@
 void bauteile_fortschritt_zuruecksetzen();
 void schnittstellen_fortschritt_zuruecksetzen();
 void schaltungen_fortschritt_zuruecksetzen();
+extern const ListenQuelle BAUTEILE_QUELLE;
+extern const ListenQuelle SCHNITTSTELLEN_QUELLE;
+extern const ListenQuelle SCHALTUNGEN_QUELLE;
+
+
+// Suchliste über alle drei Bereiche. Die Quellen werden erst beim
+// Öffnen eingetragen, weil sie in anderen Dateien stehen.
+static ListenQuelle elektro_quellen[3];
+
+static void back_to_elektro(lv_event_t *event) { show_elektrotechnik(); }
+
+static Liste elektro_liste = { "ELEKTRO", elektro_quellen, 3, back_to_elektro, "", 0 };
+
+static void suche_clicked(lv_event_t *event)
+{
+    elektro_quellen[0] = BAUTEILE_QUELLE;
+    elektro_quellen[1] = SCHNITTSTELLEN_QUELLE;
+    elektro_quellen[2] = SCHALTUNGEN_QUELLE;
+    show_liste(elektro_liste);
+}
 
 
 static void bauteile_clicked(lv_event_t *event)       { show_bauteile(); }
@@ -56,6 +78,7 @@ void show_elektrotechnik()
         { text[2], schaltungen_clicked },
     };
     create_menu_buttons(screen, eintraege, ANZAHL_VON(eintraege));
+    create_such_button(screen, suche_clicked);
 
     show_screen(screen);
 }

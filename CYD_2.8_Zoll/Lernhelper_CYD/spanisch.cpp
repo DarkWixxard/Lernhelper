@@ -22,6 +22,9 @@
 // Das Vokabel-Quiz zeigt ein Wort und vier Übersetzungen zur
 // Auswahl (auswahl.cpp).
 //
+// Die Lupe oben rechts öffnet eine Suchliste mit allen Vokabeln,
+// Sätzen und Grammatik-Themen (liste.cpp).
+//
 // Grammatik zeigt pro Karte ein Thema, z. B. eine Konjugation
 // (lernkarten.cpp).
 //
@@ -1432,12 +1435,45 @@ static Lernstapel grammatik_stapel = { "GRAMMATIK", ANZAHL_VON(GRAMMATIK), gramm
                                        nullptr, 0, nullptr, 0 };
 
 
+// ------------------------------------------------------------
+// Suchliste: Vokabeln, Sätze und Grammatik
+// ------------------------------------------------------------
+
+static int  vok_anzahl() { return ANZAHL_VON(VOKABELN); }
+static void vok_text(int i, const char **a, const char **b) { *a = VOKABELN[i].vorne; *b = VOKABELN[i].hinten; }
+static void vok_oeffnen(int i, lv_event_cb_t z) { show_karten_bei(vokabel_stapel, i, z); }
+
+static int  satz_anzahl() { return ANZAHL_VON(SAETZE); }
+static void satz_text(int i, const char **a, const char **b) { *a = SAETZE[i].vorne; *b = SAETZE[i].hinten; }
+static void satz_oeffnen(int i, lv_event_cb_t z) { show_karten_bei(satz_stapel, i, z); }
+
+static int  gram_anzahl() { return ANZAHL_VON(GRAMMATIK); }
+static void gram_text(int i, const char **a, const char **b) { *a = GRAMMATIK[i].titel; *b = "Grammatik"; }
+static void gram_oeffnen(int i, lv_event_cb_t z)
+{
+    grammatik_stapel.current = i;
+    show_lernkarten(grammatik_stapel, z);
+}
+
+static const ListenQuelle SPANISCH_QUELLEN[] =
+{
+    { vok_anzahl,  vok_text,  vok_oeffnen },
+    { satz_anzahl, satz_text, satz_oeffnen },
+    { gram_anzahl, gram_text, gram_oeffnen },
+};
+
+
 // Zurück-Button der Unterseiten: zurück ins Spanisch-Menü
 static void back_to_spanisch(lv_event_t *event) { show_spanisch(); }
 
 static void vokabeln_clicked(lv_event_t *event)  { show_karten(vokabel_stapel, back_to_spanisch); }
 static void saetze_clicked(lv_event_t *event)    { show_karten(satz_stapel, back_to_spanisch); }
 static void grammatik_clicked(lv_event_t *event) { show_lernkarten(grammatik_stapel, back_to_spanisch); }
+static Liste spanisch_liste = { "SPANISCH", SPANISCH_QUELLEN, ANZAHL_VON(SPANISCH_QUELLEN),
+                                back_to_spanisch, "", 0 };
+
+static void suche_clicked(lv_event_t *event) { show_liste(spanisch_liste); }
+
 static void quiz_clicked(lv_event_t *event)
 {
     // Jedes Öffnen beginnt eine neue Runde
@@ -1467,6 +1503,7 @@ void show_spanisch()
         { "VOKABEL-QUIZ", quiz_clicked },
     };
     create_menu_buttons(screen, eintraege, ANZAHL_VON(eintraege));
+    create_such_button(screen, suche_clicked);
 
     show_screen(screen);
 }

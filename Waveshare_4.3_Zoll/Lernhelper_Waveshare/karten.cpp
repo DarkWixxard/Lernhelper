@@ -150,6 +150,7 @@ static lv_obj_t *button_rechts = nullptr;   // Weiter bzw. Gewusst
 
 static bool aufgedeckt   = false;
 static bool alle_gewusst = false;   // nichts mehr zu lernen (beim Überspringen)
+static bool direkt       = false;   // aus der Suchliste geöffnet: nicht überspringen
 
 
 static int aktuelle_karte()
@@ -356,7 +357,7 @@ void show_karten(Stapel &s, lv_event_cb_t on_back)
 
     // Ist die aktuelle Karte schon gewusst und soll übersprungen
     // werden, gleich zur nächsten ungewussten gehen
-    if (einstellungen.gewusste_ueberspringen && ist_gewusst(s, aktuelle_karte()))
+    if (!direkt && einstellungen.gewusste_ueberspringen && ist_gewusst(s, aktuelle_karte()))
     {
         gehe(+1);
     }
@@ -364,5 +365,21 @@ void show_karten(Stapel &s, lv_event_cb_t on_back)
     {
         update_card();
     }
+    direkt = false;
     show_screen(screen);
+}
+
+
+// Öffnet den Stapel bei einer bestimmten Karte (aus der Suchliste).
+// "karte" ist die Nummer in der Liste, nicht die Position in der
+// (vielleicht gemischten) Reihenfolge.
+void show_karten_bei(Stapel &s, int karte, lv_event_cb_t on_back)
+{
+    stapel_vorbereiten(s);
+    for (int pos = 0; pos < s.anzahl; pos++)
+    {
+        if (s.reihenfolge[pos] == karte) s.current = pos;
+    }
+    direkt = true;
+    show_karten(s, on_back);
 }

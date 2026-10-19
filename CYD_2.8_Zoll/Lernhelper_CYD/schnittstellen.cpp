@@ -537,3 +537,12 @@ void show_schnittstellen()
 void schnittstellen_fortschritt_zuruecksetzen() { stapel.current = 0; }
 
 int anzahl_schnittstellen() { return ANZAHL; }
+
+
+// Für die Suchliste (elektrotechnik.cpp)
+static int  liste_anzahl() { return ANZAHL; }
+static void liste_text(int i, const char **a, const char **b) { *a = karte(i).titel; *b = "Schnittstelle"; }
+static void liste_oeffnen(int i, lv_event_cb_t z) { stapel.current = i; show_lernkarten(stapel, z); }
+
+// "extern", weil "const" in C++ sonst nur in dieser Datei sichtbar wäre
+extern const ListenQuelle SCHNITTSTELLEN_QUELLE = { liste_anzahl, liste_text, liste_oeffnen };

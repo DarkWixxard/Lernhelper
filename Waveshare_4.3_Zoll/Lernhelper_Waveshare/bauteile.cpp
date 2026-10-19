@@ -1091,9 +1091,9 @@ static void back_to_elektro(lv_event_t *event) { show_elektrotechnik(); }
 // Seite aufbauen
 // ------------------------------------------------------------
 
-void show_bauteile()
+void show_bauteile(lv_event_cb_t on_back)
 {
-    lv_obj_t *screen = create_page("BAUTEILE", back_to_elektro);
+    lv_obj_t *screen = create_page("BAUTEILE", on_back != nullptr ? on_back : back_to_elektro);
 
     label_name = lv_label_create(screen);
     lv_obj_set_style_text_font(label_name, FONT_GROSS, 0);
@@ -1164,3 +1164,12 @@ void bauteile_fortschritt_zuruecksetzen()
 }
 
 int anzahl_bauteile() { return ANZAHL; }
+
+
+// Für die Suchliste (elektrotechnik.cpp)
+static int  liste_anzahl() { return ANZAHL; }
+static void liste_text(int i, const char **a, const char **b) { *a = BAUTEILE[i].name; *b = "Bauteil"; }
+static void liste_oeffnen(int i, lv_event_cb_t z) { current = i; show_bauteile(z); }
+
+// "extern", weil "const" in C++ sonst nur in dieser Datei sichtbar wäre
+extern const ListenQuelle BAUTEILE_QUELLE = { liste_anzahl, liste_text, liste_oeffnen };

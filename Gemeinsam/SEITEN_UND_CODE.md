@@ -32,6 +32,8 @@ Hardware, Einrichtung und Fehlersuche stehen in der Dokumentation des jeweiligen
 | **Python** | Befehle, Themen, Quiz | 89 Befehle, 34 Themen, 44 Quizfragen |
 | **Einstellungen** | Lernen, Gerät | Abfragerichtung, Mischen, Gewusste überspringen, Auf Karte 1, Gewusst löschen, Helligkeit, Bildschirm aus, Button-Farbe, Touch kalibrieren, Info |
 
+In den Menüs Spanisch, Elektrotechnik und Python öffnet die **Lupe oben rechts** eine Suchliste mit allen Einträgen des Bereichs.
+
 Bei allen Karteikarten (Vokabeln, Sätze, Python-Befehle) kann man nach dem Aufdecken **„Gewusst“** oder **„Nochmal“** antippen. Das wird im Flash gespeichert, bleibt also auch nach dem Ausschalten erhalten.
 
 Die Zahlen in den Menüs rechnet der Code selbst aus. Wer etwas einträgt, muss nirgends mitzählen.
@@ -77,6 +79,7 @@ Lernhelper_CYD/  bzw.  Lernhelper_Waveshare/
 ├── karten.cpp          ← Karteikarten zum Aufdecken (Vokabeln, Sätze, Python-Befehle)
 ├── lernkarten.cpp      ← Lernkarten mit Bild, Code, Text und Lösung (scrollbar)
 ├── auswahl.cpp         ← Quiz mit vier Antworten zur Auswahl
+├── liste.cpp           ← Suchliste mit Suchfeld und Bildschirmtastatur
 ├── zeichnen.h / .cpp   ← Linien, Kreise, Pfeile und Schaltzeichen
 ├── spanisch.cpp        ← Vokabeln, Sätze, Grammatik
 ├── elektrotechnik.cpp  ← Untermenü Elektrotechnik
@@ -97,6 +100,7 @@ Fast alle Inhalte laufen über drei Bausteine. So sieht jede Seite gleich aus, u
 | **Karteikarte** (`Stapel`) | `karten.cpp` | Große blaue Karte: vorne ein Wort, Antippen zeigt die Rückseite in Gelb, nochmal Antippen deckt sie wieder zu. Aufgedeckt gibt es „Nochmal“ und „Gewusst“. | Vokabeln, Sätze, Python-Befehle |
 | **Lernkarte** (`Lernstapel`) | `lernkarten.cpp` | Titel oben, darunter Bild, Code-Kasten, Text und eine Lösung, die man antippen muss (nochmal Antippen deckt sie wieder zu) | Grammatik, Schnittstellen, Schaltungen, Python-Themen, Python-Quiz |
 | **Auswahl-Quiz** (`AuswahlQuiz`) | `auswahl.cpp` | Eine Frage, vier Antworten zum Antippen. Richtig wird grün, falsch rot. | Vokabel-Quiz, Bauteil-Quiz |
+| **Suchliste** (`Liste`) | `liste.cpp` | Alle Einträge eines Bereichs, mit Suchfeld. Antippen öffnet den Eintrag. | Lupe in Spanisch, Elektrotechnik, Python |
 
 Ist eine Lernkarte länger als der Bildschirm, kann man den Inhalt mit dem Finger **nach oben schieben**. Rechts erscheint dann ein dünner grauer Balken.
 
@@ -188,6 +192,23 @@ Programmcode steht in einer eigenen Schrift, bei der alle Zeichen gleich breit s
 - „Nochmal“ nimmt die Markierung wieder weg.
 - Gespeichert wird 1 Bit pro Karte im Flash (`hw_daten_speichern` in der `.ino`), je Stapel unter einem eigenen Namen (`g_vokabeln`, `g_saetze`, `g_befehle`).
 - Kommen neue Vokabeln dazu, passt die gespeicherte Länge nicht mehr. Dann fängt dieser Stapel ohne Markierungen neu an.
+
+### Suchliste
+
+![Suchliste](../CYD_2.8_Zoll/bilder/28_liste.png) ![Suche nach „haus“](../CYD_2.8_Zoll/bilder/27_suche.png)
+
+- Die **Lupe** oben rechts in den Menüs Spanisch, Elektrotechnik und Python öffnet eine Liste aller Einträge des Bereichs:
+
+  | Menü | In der Liste |
+  |---|---|
+  | Spanisch | alle Vokabeln, Sätze und Grammatik-Themen |
+  | Elektrotechnik | alle Bauteile, Schnittstellen und Schaltungen |
+  | Python | alle Befehle, Themen und Quizfragen |
+
+- Links steht der Eintrag, rechts grau die Übersetzung bzw. die Art („Grammatik“, „Bauteil“, …).
+- **Suchfeld antippen:** Eine Tastatur erscheint, die Liste wird bei jedem Buchstaben gefiltert. Gesucht wird links und rechts, also auf Spanisch und auf Deutsch. Groß/klein und Akzente sind egal: „nino“ findet „el niño“, „uber“ findet „über“. Der Haken blendet die Tastatur aus.
+- **Eintrag antippen:** Die Karte öffnet sich genau dort, auch wenn die Karten gemischt sind. **„<“** führt zurück in die Liste, die Suche bleibt stehen.
+- Es werden immer 30 Einträge auf einmal angezeigt. Mit **<** und **>** unten blättert man weiter. Unten in der Mitte steht die Seite und in Klammern die Zahl der Treffer. Mehr auf einmal würde den Speicher von LVGL sprengen.
 
 ### Quiz mit vier Antworten
 
@@ -336,6 +357,24 @@ show_auswahl_quiz(mein_quiz, back_to_menue);
 
 Die Antworten sollten kurz sein (höchstens 2 Zeilen auf einem Button).
 
+### Neue Quelle für die Suchliste
+
+Eine Liste besteht aus Quellen. Jede Quelle braucht drei kleine Funktionen (Beispiel in `spanisch.cpp`):
+
+```cpp
+static int  vok_anzahl() { return ANZAHL_VON(VOKABELN); }
+static void vok_text(int i, const char **a, const char **b) { *a = VOKABELN[i].vorne; *b = VOKABELN[i].hinten; }
+static void vok_oeffnen(int i, lv_event_cb_t z) { show_karten_bei(vokabel_stapel, i, z); }
+
+static const ListenQuelle SPANISCH_QUELLEN[] =
+{
+    { vok_anzahl, vok_text, vok_oeffnen },
+    // ...
+};
+```
+
+`z` ist die Zurück-Funktion zur Liste, sie wird an die geöffnete Seite weitergegeben.
+
 ### Neuer Bereich im Hauptmenü
 
 1. Neue Datei, z. B. `mathe.cpp`, mit `void show_mathe()`. Als Vorlage eignet sich `python.cpp`: Untermenü mit `create_menu_buttons()`, Inhalte als `Stapel` oder `Lernstapel`.
@@ -384,8 +423,9 @@ Beide Projekte werden auf dem PC mit **LVGL 9.2** und einem Ersatz für die Hard
 2. deckt dabei jede Karte mit Lösung auf und wieder zu,
 3. markiert Karten als gewusst, schaltet „Gewusste überspringen“ ein, bis „Alles gewusst!“ erscheint, und löscht die Markierungen wieder,
 4. stellt 3000 Vokabel-Quizfragen und 600 Bauteil-Quizfragen,
-5. prüft auf jeder Karte, ob ein Text oder Button **aus seinem Bereich herausragt**, ob sich zwei Texte oder Buttons **überdecken** und ob eine Überschrift mit „...“ **abgeschnitten** wird,
-6. macht Bilder der Seiten.
+5. blättert durch alle Seiten der drei Suchlisten, sucht (auch ohne Treffer und ohne Akzente), öffnet Treffer und geht zurück,
+6. prüft auf jeder Karte, ob ein Text oder Button **aus seinem Bereich herausragt**, ob sich zwei Texte oder Buttons **überdecken** und ob eine Überschrift mit „...“ **abgeschnitten** wird,
+7. macht Bilder der Seiten.
 
 Ergebnis für beide Boards: **0 Fehler**. Die Bilder in dieser Datei stammen aus diesem Test.
 

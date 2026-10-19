@@ -360,6 +360,7 @@ Für das Waveshare ESP32-S3-Touch-LCD-4.3 gibt es ein eigenes Projekt im Ordner 
 - [x] Quiz-Modus mit mehreren Antworten zur Auswahl (Vokabeln, Bauteile)
 - [x] Lernfortschritt merken („gewusst“ / „nochmal“), im Flash-Speicher
 - [x] Aufgedeckte Karte mit einem Klick wieder zudecken
+- [x] Suchliste in jedem Menü (Lupe oben rechts)
 - [ ] Vokabeln von der **SD-Karte** laden statt im Code (Karte als **FAT32** formatieren; größer als 32 GB geht, dann aber mit einem Extra-Programm, weil Windows sie sonst als exFAT formatiert)
 - [ ] RGB-LED als Feedback: grün für richtig, rot für falsch
 
@@ -383,5 +384,6 @@ Für das Waveshare ESP32-S3-Touch-LCD-4.3 gibt es ein eigenes Projekt im Ordner 
 | 12 | 14 weitere Bauteile (u. a. Freilaufdiode, Z-Diode, Relais, PNP, NTC/PTC/LDR, Trafo), jetzt 28. Neue Zeichenhilfen für gestrichelte Linien, Beschriftungen und Sinuskurve. Namen, Formeln und Erklärungen ausgemessen. |
 | 13 | **Ein Code für beide Boards:** Seiten rechnen in Punkten, nur `board.h` und `.ino` sind je Board verschieden. Neu: **Python** (Befehle, Themen, Quiz), **Schnittstellen**, **Übungsschaltungen**, 16 weitere Bauteile (44), 383 weitere Vokabeln (693), 79 Sätze (123), 23 Grammatik-Themen (40). Lernkarten mit Scrollen, Code-Schrift. Jede Karte in der Simulation automatisch auf Überlappungen geprüft. |
 | 14 | **Gewusst / Nochmal** auf allen Karteikarten (im Flash gespeichert), „Gewusste überspringen“, „Gewusst löschen“. Aufgedeckte Karten und Lösungen lassen sich mit einem Klick wieder zudecken. Neu: **Vokabel-Quiz** und **Bauteil-Quiz** mit vier Antworten. Einstellungen-Version 2: gespeicherte Einstellungen werden einmal auf Standard zurückgesetzt. |
+| 15 | **Suchliste** mit Suchfeld und Bildschirmtastatur in Spanisch, Elektrotechnik und Python (Lupe oben rechts). Suche ohne Groß/klein und Akzente, Antippen öffnet die Karte, „<“ führt zurück zur Liste. |
 
 **Stand der Tests:** Bis Schritt 12 auf dem echten CYD getestet. Der Stand ab Schritt 13 läuft fehlerfrei in der PC-Simulation, auf dem echten Board aber noch nicht ausprobiert.

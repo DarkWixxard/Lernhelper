@@ -52,6 +52,9 @@ constexpr uint32_t COLOR_FALSCH     = 0xE53935;  // nochmal, falsche Antwort
 
 #define ANZAHL_VON(arr) ((int)(sizeof(arr) / sizeof(arr[0])))
 
+// Lupe (Font Awesome U+F002), steckt in der eigenen Schrift
+#define SYMBOL_SUCHEN "\xEF\x80\x82"
+
 
 // ------------------------------------------------------------
 // Seiten (jeweils in eigener Datei)
@@ -60,7 +63,7 @@ constexpr uint32_t COLOR_FALSCH     = 0xE53935;  // nochmal, falsche Antwort
 void show_menu();              // menu.cpp
 void show_spanisch();          // spanisch.cpp
 void show_elektrotechnik();    // elektrotechnik.cpp (Untermenü)
-void show_bauteile();          // bauteile.cpp
+void show_bauteile(lv_event_cb_t on_back = nullptr);  // bauteile.cpp
 void show_schnittstellen();    // schnittstellen.cpp
 void show_schaltungen();       // schaltungen.cpp
 void show_python();            // python.cpp
@@ -140,9 +143,51 @@ struct Stapel
 };
 
 void show_karten(Stapel &stapel, lv_event_cb_t on_back);
+void show_karten_bei(Stapel &stapel, int karte, lv_event_cb_t on_back);  // bestimmte Karte
 void stapel_zuruecksetzen(Stapel &stapel);       // wieder ab Karte 1
 void stapel_gewusst_loeschen(Stapel &stapel);    // alle "gewusst" löschen
 int  stapel_anzahl_gewusst(Stapel &stapel);
+
+
+// ------------------------------------------------------------
+// Suchliste (liste.cpp)
+// ------------------------------------------------------------
+//
+// Eine Liste aller Einträge eines Bereichs mit Suchfeld und
+// Bildschirmtastatur. Antippen öffnet den Eintrag, "<" auf der
+// Karte führt zurück zur Liste.
+//
+//   +--------------------------------+
+//   | <          SUCHEN              |
+//   |  [haus                     ]   |
+//   |  la casa          das Haus     |
+//   |  la casa de ...   ...          |
+//   +--------------------------------+
+//
+// Eine Liste besteht aus mehreren Quellen, z. B. Vokabeln, Sätze
+// und Grammatik.
+
+struct ListenQuelle
+{
+    int  (*anzahl)();
+    void (*text)(int i, const char **links, const char **rechts);  // was in der Zeile steht
+    void (*oeffnen)(int i, lv_event_cb_t zurueck);                  // Eintrag i anzeigen
+};
+
+struct Liste
+{
+    const char         *titel;
+    const ListenQuelle *quellen;
+    int                 anzahl_quellen;
+    lv_event_cb_t       zurueck;      // "<" in der Liste
+    char                suche[32];    // bleibt erhalten, wenn man zurückkommt
+    int                 seite;
+};
+
+void show_liste(Liste &liste);
+
+// Lupen-Button oben rechts auf einer Seite
+void create_such_button(lv_obj_t *screen, lv_event_cb_t on_click);
 
 
 // ------------------------------------------------------------
