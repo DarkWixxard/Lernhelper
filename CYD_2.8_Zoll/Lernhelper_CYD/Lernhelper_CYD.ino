@@ -225,6 +225,28 @@ void hw_einstellungen_speichern()
 }
 
 
+// Beliebige Daten (z. B. welche Karten gewusst sind) unter einem
+// Namen speichern. Die Namen dürfen höchstens 15 Zeichen lang sein.
+void hw_daten_speichern(const char *name, const void *daten, size_t laenge)
+{
+    preferences.begin("lernhelper", false);
+    preferences.putBytes(name, daten, laenge);
+    preferences.end();
+}
+
+// Nur laden, wenn die gespeicherte Länge passt. Sonst (z. B.
+// nachdem neue Vokabeln dazugekommen sind) false zurückgeben,
+// dann fängt der Stapel ohne Markierungen an.
+bool hw_daten_laden(const char *name, void *daten, size_t laenge)
+{
+    preferences.begin("lernhelper", true);  // true = nur lesen
+    bool ok = preferences.getBytesLength(name) == laenge &&
+              preferences.getBytes(name, daten, laenge) == laenge;
+    preferences.end();
+    return ok;
+}
+
+
 // Gespeicherte Einstellungen laden. Passt die Größe oder die
 // Version nicht (z. B. nach einem Update), bleiben die
 // Standardwerte aus einstellungen.cpp.

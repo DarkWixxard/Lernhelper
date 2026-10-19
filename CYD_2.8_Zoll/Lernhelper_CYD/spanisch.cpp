@@ -12,10 +12,15 @@
 //   |   +------------------------+   |
 //   |   |    GRAMMATIK (40)      |   |
 //   |   +------------------------+   |
+//   |   |    VOKABEL-QUIZ        |   |
+//   |   +------------------------+   |
 //   +--------------------------------+
 //
 // Vokabeln und Sätze sind Karteikarten: Die Karte zeigt das
 // Spanische, Antippen deckt das Deutsche auf (karten.cpp).
+//
+// Das Vokabel-Quiz zeigt ein Wort und vier Übersetzungen zur
+// Auswahl (auswahl.cpp).
 //
 // Grammatik zeigt pro Karte ein Thema, z. B. eine Konjugation
 // (lernkarten.cpp).
@@ -1383,15 +1388,40 @@ static const Grammatik GRAMMATIK[] =
 // UNTERMENÜ UND SEITEN
 // ============================================================
 
-// Platz für die Reihenfolge der Karten (für das Mischen)
+// Platz für die Reihenfolge der Karten (für das Mischen) und
+// für die Gewusst-Markierungen (1 Bit pro Karte)
 static uint16_t vokabel_reihenfolge[ANZAHL_VON(VOKABELN)];
 static uint16_t satz_reihenfolge[ANZAHL_VON(SAETZE)];
+static uint8_t  vokabel_gewusst[(ANZAHL_VON(VOKABELN) + 7) / 8];
+static uint8_t  satz_gewusst[(ANZAHL_VON(SAETZE) + 7) / 8];
 
-// Titel, Karten, Anzahl, Reihenfolge, umkehrbar, Vorderseite als Code
+// Titel, Karten, Anzahl, Reihenfolge, Gewusst, Name im Flash,
+// umkehrbar, Vorderseite als Code, dann Startwerte
 static Stapel vokabel_stapel = { "VOKABELN", VOKABELN, ANZAHL_VON(VOKABELN),
-                                 vokabel_reihenfolge, true, false, 0, false, false };
+                                 vokabel_reihenfolge, vokabel_gewusst, "g_vokabeln",
+                                 true, false, 0, false, false, false };
 static Stapel satz_stapel    = { "SÄTZE", SAETZE, ANZAHL_VON(SAETZE),
-                                 satz_reihenfolge, true, false, 0, false, false };
+                                 satz_reihenfolge, satz_gewusst, "g_saetze",
+                                 true, false, 0, false, false, false };
+
+
+// Vokabel-Quiz: Frage ist das Wort, Antworten sind Übersetzungen.
+// "Zuerst Deutsch" dreht das um.
+static void vokabel_frage(lv_obj_t *bereich, int i)
+{
+    lv_obj_t *label = lv_label_create(bereich);
+    lv_label_set_text(label, einstellungen.deutsch_zuerst ? VOKABELN[i].hinten : VOKABELN[i].vorne);
+    lv_obj_set_style_text_font(label, FONT_GROSS, 0);
+    lv_obj_center(label);
+}
+
+static const char *vokabel_antwort(int i)
+{
+    return einstellungen.deutsch_zuerst ? VOKABELN[i].vorne : VOKABELN[i].hinten;
+}
+
+static AuswahlQuiz vokabel_quiz = { "VOKABEL-QUIZ", ANZAHL_VON(VOKABELN),
+                                    vokabel_frage, vokabel_antwort, 0, 0 };
 
 static Lernkarte grammatik_karte(int i)
 {
@@ -1408,6 +1438,13 @@ static void back_to_spanisch(lv_event_t *event) { show_spanisch(); }
 static void vokabeln_clicked(lv_event_t *event)  { show_karten(vokabel_stapel, back_to_spanisch); }
 static void saetze_clicked(lv_event_t *event)    { show_karten(satz_stapel, back_to_spanisch); }
 static void grammatik_clicked(lv_event_t *event) { show_lernkarten(grammatik_stapel, back_to_spanisch); }
+static void quiz_clicked(lv_event_t *event)
+{
+    // Jedes Öffnen beginnt eine neue Runde
+    vokabel_quiz.richtige = 0;
+    vokabel_quiz.gestellt = 0;
+    show_auswahl_quiz(vokabel_quiz, back_to_spanisch);
+}
 
 
 void show_spanisch()
@@ -1427,6 +1464,7 @@ void show_spanisch()
         { text[0], vokabeln_clicked },
         { text[1], saetze_clicked },
         { text[2], grammatik_clicked },
+        { "VOKABEL-QUIZ", quiz_clicked },
     };
     create_menu_buttons(screen, eintraege, ANZAHL_VON(eintraege));
 
@@ -1445,6 +1483,17 @@ void spanisch_fortschritt_zuruecksetzen()
     stapel_zuruecksetzen(vokabel_stapel);
     stapel_zuruecksetzen(satz_stapel);
     grammatik_stapel.current = 0;
+}
+
+void spanisch_gewusst_loeschen()
+{
+    stapel_gewusst_loeschen(vokabel_stapel);
+    stapel_gewusst_loeschen(satz_stapel);
+}
+
+int spanisch_anzahl_gewusst()
+{
+    return stapel_anzahl_gewusst(vokabel_stapel) + stapel_anzahl_gewusst(satz_stapel);
 }
 
 int anzahl_vokabeln()  { return ANZAHL_VON(VOKABELN); }

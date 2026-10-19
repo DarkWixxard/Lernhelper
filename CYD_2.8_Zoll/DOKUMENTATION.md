@@ -34,10 +34,10 @@ Das Gerät startet mit einem Hauptmenü und vier Bereichen:
 
 | Bereich | Inhalt |
 |---|---|
-| **Spanisch** | 693 Vokabeln, 123 Sätze, 40 Grammatik-Themen |
-| **Elektrotechnik** | 44 Bauteile, 23 Schnittstellen (UART, I2C, SPI, CAN, USB, WLAN ...), 18 Übungsschaltungen mit Lösung |
+| **Spanisch** | 693 Vokabeln, 123 Sätze, 40 Grammatik-Themen, Vokabel-Quiz |
+| **Elektrotechnik** | 44 Bauteile mit Quiz, 23 Schnittstellen (UART, I2C, SPI, CAN, USB, WLAN ...), 18 Übungsschaltungen mit Lösung |
 | **Python** | 89 Befehle, 34 Themen mit Beispielcode, 44 Quizfragen |
-| **Einstellungen** | Abfragerichtung, Mischen, Zurücksetzen, Helligkeit, Bildschirm aus, Button-Farbe, Touch kalibrieren, Info |
+| **Einstellungen** | Abfragerichtung, Mischen, Gewusste überspringen, Zurücksetzen, Helligkeit, Bildschirm aus, Button-Farbe, Touch kalibrieren, Info |
 
 ![Hauptmenü](bilder/01_menu.png)
 
@@ -357,9 +357,10 @@ Für das Waveshare ESP32-S3-Touch-LCD-4.3 gibt es ein eigenes Projekt im Ordner 
 - [x] Übungsschaltungen mit Aufgabe und Lösung
 - [x] Python: Befehle, Themen, Quiz
 - [x] Einstellungsseite: Helligkeit, Touch-Kalibrierung per Antippen
-- [ ] Quiz-Modus mit mehreren Antworten zur Auswahl
-- [ ] Lernfortschritt merken („gewusst“ / „nicht gewusst“), im Flash-Speicher wie die Einstellungen
-- [ ] Vokabeln von der **SD-Karte** laden statt im Code
+- [x] Quiz-Modus mit mehreren Antworten zur Auswahl (Vokabeln, Bauteile)
+- [x] Lernfortschritt merken („gewusst“ / „nochmal“), im Flash-Speicher
+- [x] Aufgedeckte Karte mit einem Klick wieder zudecken
+- [ ] Vokabeln von der **SD-Karte** laden statt im Code (Karte als **FAT32** formatieren; größer als 32 GB geht, dann aber mit einem Extra-Programm, weil Windows sie sonst als exFAT formatiert)
 - [ ] RGB-LED als Feedback: grün für richtig, rot für falsch
 
 ---
@@ -381,5 +382,6 @@ Für das Waveshare ESP32-S3-Touch-LCD-4.3 gibt es ein eigenes Projekt im Ordner 
 | 11 | Einstellungen mit Untermenü Lernen (Abfragerichtung, Mischen, Zurücksetzen) und Gerät (Helligkeit, Timeout, Button-Farbe, Touch kalibrieren, Info). Speichern im Flash. Schrift um Pfeil-Symbole für Auswahllisten ergänzt. |
 | 12 | 14 weitere Bauteile (u. a. Freilaufdiode, Z-Diode, Relais, PNP, NTC/PTC/LDR, Trafo), jetzt 28. Neue Zeichenhilfen für gestrichelte Linien, Beschriftungen und Sinuskurve. Namen, Formeln und Erklärungen ausgemessen. |
 | 13 | **Ein Code für beide Boards:** Seiten rechnen in Punkten, nur `board.h` und `.ino` sind je Board verschieden. Neu: **Python** (Befehle, Themen, Quiz), **Schnittstellen**, **Übungsschaltungen**, 16 weitere Bauteile (44), 383 weitere Vokabeln (693), 79 Sätze (123), 23 Grammatik-Themen (40). Lernkarten mit Scrollen, Code-Schrift. Jede Karte in der Simulation automatisch auf Überlappungen geprüft. |
+| 14 | **Gewusst / Nochmal** auf allen Karteikarten (im Flash gespeichert), „Gewusste überspringen“, „Gewusst löschen“. Aufgedeckte Karten und Lösungen lassen sich mit einem Klick wieder zudecken. Neu: **Vokabel-Quiz** und **Bauteil-Quiz** mit vier Antworten. Einstellungen-Version 2: gespeicherte Einstellungen werden einmal auf Standard zurückgesetzt. |
 
-**Stand der Tests:** Bis Schritt 12 auf dem echten CYD getestet. Der Stand aus Schritt 13 läuft fehlerfrei in der PC-Simulation, auf dem echten Board aber noch nicht ausprobiert.
+**Stand der Tests:** Bis Schritt 12 auf dem echten CYD getestet. Der Stand ab Schritt 13 läuft fehlerfrei in der PC-Simulation, auf dem echten Board aber noch nicht ausprobiert.

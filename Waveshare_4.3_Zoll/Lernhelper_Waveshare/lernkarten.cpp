@@ -96,9 +96,9 @@ static void update_card()
 }
 
 
-// Antippen des Bereichs deckt die Lösung auf.
-// Nach dem Schieben mit dem Finger meldet LVGL keinen Klick,
-// Scrollen deckt also nicht aus Versehen auf.
+// Antippen des Bereichs deckt die Lösung auf, nochmal Antippen
+// deckt sie wieder zu. Nach dem Schieben mit dem Finger meldet
+// LVGL keinen Klick, Scrollen deckt also nicht aus Versehen auf.
 static void bereich_clicked(lv_event_t *event)
 {
     if (label_loesung == nullptr)
@@ -106,12 +106,20 @@ static void bereich_clicked(lv_event_t *event)
         return;
     }
 
-    lv_obj_remove_flag(label_loesung, LV_OBJ_FLAG_HIDDEN);
-    lv_obj_add_flag(label_hint, LV_OBJ_FLAG_HIDDEN);
+    if (lv_obj_has_flag(label_loesung, LV_OBJ_FLAG_HIDDEN))
+    {
+        lv_obj_remove_flag(label_loesung, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_add_flag(label_hint, LV_OBJ_FLAG_HIDDEN);
 
-    // Damit man die Lösung auch sieht, wenn sie unten ist
-    lv_obj_update_layout(bereich);
-    lv_obj_scroll_to_view(label_loesung, LV_ANIM_ON);
+        // Damit man die Lösung auch sieht, wenn sie unten ist
+        lv_obj_update_layout(bereich);
+        lv_obj_scroll_to_view(label_loesung, LV_ANIM_ON);
+    }
+    else
+    {
+        lv_obj_add_flag(label_loesung, LV_OBJ_FLAG_HIDDEN);
+        lv_obj_remove_flag(label_hint, LV_OBJ_FLAG_HIDDEN);
+    }
 }
 
 

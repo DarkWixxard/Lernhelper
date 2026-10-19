@@ -34,10 +34,10 @@ Das Gerät startet mit einem Hauptmenü und vier Bereichen:
 
 | Bereich | Inhalt |
 |---|---|
-| **Spanisch** | 693 Vokabeln, 123 Sätze, 40 Grammatik-Themen |
-| **Elektrotechnik** | 44 Bauteile, 23 Schnittstellen (UART, I2C, SPI, CAN, USB, WLAN ...), 18 Übungsschaltungen mit Lösung |
+| **Spanisch** | 693 Vokabeln, 123 Sätze, 40 Grammatik-Themen, Vokabel-Quiz |
+| **Elektrotechnik** | 44 Bauteile mit Quiz, 23 Schnittstellen (UART, I2C, SPI, CAN, USB, WLAN ...), 18 Übungsschaltungen mit Lösung |
 | **Python** | 89 Befehle, 34 Themen mit Beispielcode, 44 Quizfragen |
-| **Einstellungen** | Abfragerichtung, Mischen, Zurücksetzen, Bildschirm aus, Button-Farbe, Info |
+| **Einstellungen** | Abfragerichtung, Mischen, Gewusste überspringen, Zurücksetzen, Bildschirm aus, Button-Farbe, Info |
 
 ![Hauptmenü](bilder/01_menu.png)
 
@@ -386,9 +386,10 @@ Beim CYD (SPI) müssen die zwei Bytes jedes Pixels vertauscht werden. Beim RGB-D
 - [x] Alle Inhalte und Einstellungen vom CYD übernommen
 - [x] Ganze Schaltpläne anzeigen (Übungsschaltungen)
 - [x] Python, Schnittstellen, mehr Bauteile und Vokabeln
-- [ ] Quiz-Modus mit mehreren Antworten zur Auswahl
-- [ ] Lernfortschritt merken („gewusst“ / „nicht gewusst“)
-- [ ] Vokabeln von der **SD-Karte** laden statt im Code
+- [x] Quiz-Modus mit mehreren Antworten zur Auswahl (Vokabeln, Bauteile)
+- [x] Lernfortschritt merken („gewusst“ / „nochmal“), im Flash-Speicher
+- [x] Aufgedeckte Karte mit einem Klick wieder zudecken
+- [ ] Vokabeln von der **SD-Karte** laden statt im Code (Karte als **FAT32** formatieren; größer als 32 GB geht, dann aber mit einem Extra-Programm, weil Windows sie sonst als exFAT formatiert)
 - [ ] Wischen statt „Weiter“-Button, mit dem kapazitiven Touch gut möglich
 - [ ] Die größere Breite nutzen, z. B. Schaltplan und Lösung nebeneinander
 
@@ -405,5 +406,6 @@ Beim CYD (SPI) müssen die zwei Bytes jedes Pixels vertauscht werden. Beim RGB-D
 | 5 | Erster Test auf echter Hardware: Das Board hatte 8 MB statt 16 MB Flash. Einstellungen für Flash Size und Partition Scheme korrigiert. |
 | 6 | Hochladen klappte zunächst nicht: Das Partition Scheme stand noch auf 16 MB („No changed sectors found“), danach „No serial data received“ wegen der Neustart-Schleife. Mit 8-MB-Aufteilung und BOOT/RESET-Hochlademodus läuft das Board. |
 | 7 | **Gleicher Code wie beim CYD:** Seiten rechnen in Punkten, `board.h` mit `SKALIERUNG = 2`. Damit hat das Waveshare jetzt alles: eigene Schriften mit Umlauten (28 / 40 px), Spanisch-Untermenü, 44 Bauteile, Schnittstellen, Übungsschaltungen, Python, Einstellungen mit Speichern im Flash und Bildschirm-Timeout. Jede Karte in der Simulation automatisch auf Überlappungen geprüft. |
+| 8 | **Gewusst / Nochmal** auf allen Karteikarten (im Flash gespeichert), „Gewusste überspringen“, „Gewusst löschen“. Aufgedeckte Karten und Lösungen lassen sich mit einem Klick wieder zudecken. Neu: **Vokabel-Quiz** und **Bauteil-Quiz** mit vier Antworten. Einstellungen-Version 2: gespeicherte Einstellungen werden einmal auf Standard zurückgesetzt. |
 
-**Stand der Tests:** Der Stand aus Schritt 5 lief auf dem echten Board. Der Stand aus Schritt 7 läuft fehlerfrei in der PC-Simulation, auf dem echten Board aber noch nicht ausprobiert. Neu für die Hardware sind nur das Hintergrundlicht (`getBacklight()`, `on()`, `off()`) und das Speichern mit `Preferences`. Beides wurde gegen den Quellcode der Bibliothek geprüft.
+**Stand der Tests:** Der Stand aus Schritt 5 lief auf dem echten Board. Der Stand ab Schritt 7 läuft fehlerfrei in der PC-Simulation, auf dem echten Board aber noch nicht ausprobiert. Neu für die Hardware sind nur das Hintergrundlicht (`getBacklight()`, `on()`, `off()`) und das Speichern mit `Preferences`. Beides wurde gegen den Quellcode der Bibliothek geprüft.

@@ -1100,10 +1100,13 @@ static const Lernkarte QUIZ[] =
 // ============================================================
 
 static uint16_t befehle_reihenfolge[ANZAHL_VON(BEFEHLE)];
+static uint8_t  befehle_gewusst[(ANZAHL_VON(BEFEHLE) + 7) / 8];
 
-// Titel, Karten, Anzahl, Reihenfolge, umkehrbar, Vorderseite als Code
+// Titel, Karten, Anzahl, Reihenfolge, Gewusst, Name im Flash,
+// umkehrbar, Vorderseite als Code, dann Startwerte
 static Stapel befehle_stapel = { "BEFEHLE", BEFEHLE, ANZAHL_VON(BEFEHLE),
-                                 befehle_reihenfolge, false, true, 0, false, false };
+                                 befehle_reihenfolge, befehle_gewusst, "g_befehle",
+                                 false, true, 0, false, false, false };
 
 static Lernkarte themen_karte(int i) { return THEMEN[i]; }
 static Lernkarte quiz_karte(int i)   { return QUIZ[i]; }
@@ -1152,6 +1155,16 @@ void python_fortschritt_zuruecksetzen()
     stapel_zuruecksetzen(befehle_stapel);
     themen_stapel.current = 0;
     quiz_stapel.current   = 0;
+}
+
+void python_gewusst_loeschen()
+{
+    stapel_gewusst_loeschen(befehle_stapel);
+}
+
+int python_anzahl_gewusst()
+{
+    return stapel_anzahl_gewusst(befehle_stapel);
 }
 
 int anzahl_python()

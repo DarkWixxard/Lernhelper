@@ -1125,6 +1125,36 @@ void show_bauteile()
 
 
 // ============================================================
+// BAUTEIL-QUIZ
+// ============================================================
+//
+// Zeigt ein Schaltzeichen, man wählt aus vier Namen den richtigen
+// (auswahl.cpp).
+
+static void quiz_frage(lv_obj_t *bereich, int i)
+{
+    lv_obj_t *canvas = zeichenflaeche_erstellen(bereich, 120, 60);
+    lv_obj_center(canvas);
+    draw_symbol(canvas, BAUTEILE[i].symbol);
+}
+
+static const char *quiz_antwort(int i)
+{
+    return BAUTEILE[i].name;
+}
+
+static AuswahlQuiz quiz = { "BAUTEIL-QUIZ", ANZAHL, quiz_frage, quiz_antwort, 0, 0 };
+
+void show_bauteil_quiz()
+{
+    // Jedes Öffnen beginnt eine neue Runde
+    quiz.richtige = 0;
+    quiz.gestellt = 0;
+    show_auswahl_quiz(quiz, back_to_elektro);
+}
+
+
+// ============================================================
 // FÜR DIE EINSTELLUNGEN
 // ============================================================
 

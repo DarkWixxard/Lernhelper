@@ -10,8 +10,8 @@
 //   |   +------------------------+   |
 //   +--------------------------------+
 //
-// LERNEN: Abfragerichtung, zufällige Reihenfolge,
-//         Fortschritt zurücksetzen
+// LERNEN: Abfragerichtung, zufällige Reihenfolge, gewusste
+//         überspringen, auf Karte 1, Gewusst löschen
 // GERÄT:  Helligkeit, Bildschirm-Timeout, Button-Farbe,
 //         Touch kalibrieren, Info
 //
@@ -44,7 +44,8 @@ Einstellungen einstellungen =
     0,          // timeout_minuten (0 = nie)
     0,          // button_farbe (Rot)
     200, 3700,  // touch_x_min, touch_x_max
-    240, 3800   // touch_y_min, touch_y_max
+    240, 3800,  // touch_y_min, touch_y_max
+    false       // gewusste_ueberspringen
 };
 
 struct Farbe
@@ -172,8 +173,9 @@ void show_einstellungen()
 //   | <           LERNEN             |
 //   |  Zuerst Deutsch zeigen   [ o]  |
 //   |  Zufällige Reihenfolge   [ o]  |
+//   |  Gewusste überspringen   [ o]  |
 //   |  (Erklärung)                   |
-//   |  [ Fortschritt zurücksetzen ]  |
+//   |  [Auf Karte 1] [Gewusst löschen]|
 //   +--------------------------------+
 
 static void deutsch_zuerst_changed(lv_event_t *event)
@@ -185,8 +187,14 @@ static void deutsch_zuerst_changed(lv_event_t *event)
 static void zufall_changed(lv_event_t *event)
 {
     // Die Stapel werden beim nächsten Öffnen neu gemischt bzw.
-    // wieder sortiert (siehe stapel_vorbereiten in spanisch.cpp)
+    // wieder sortiert (siehe stapel_vorbereiten in karten.cpp)
     einstellungen.zufall = ist_an(event);
+    hw_einstellungen_speichern();
+}
+
+static void ueberspringen_changed(lv_event_t *event)
+{
+    einstellungen.gewusste_ueberspringen = ist_an(event);
     hw_einstellungen_speichern();
 }
 
@@ -198,29 +206,55 @@ static void zuruecksetzen_clicked(lv_event_t *event)
 
     // Rückmeldung direkt auf dem Button
     lv_obj_t *button = (lv_obj_t *)lv_event_get_target(event);
-    lv_label_set_text(lv_obj_get_child(button, 0), LV_SYMBOL_OK " Zurückgesetzt");
+    lv_label_set_text(lv_obj_get_child(button, 0), LV_SYMBOL_OK " Erledigt");
+}
+
+// Gewusst löschen braucht zwei Klicks, damit man den
+// Lernfortschritt nicht aus Versehen verliert
+static bool loeschen_gefragt = false;
+
+static void gewusst_loeschen_clicked(lv_event_t *event)
+{
+    lv_obj_t *button = (lv_obj_t *)lv_event_get_target(event);
+    lv_obj_t *text = lv_obj_get_child(button, 0);
+
+    if (!loeschen_gefragt)
+    {
+        loeschen_gefragt = true;
+        lv_label_set_text(text, "Wirklich?");
+        lv_obj_set_style_bg_color(button, lv_color_hex(COLOR_FALSCH), 0);
+        return;
+    }
+
+    spanisch_gewusst_loeschen();
+    python_gewusst_loeschen();
+    loeschen_gefragt = false;
+    lv_label_set_text(text, LV_SYMBOL_OK " Gelöscht");
 }
 
 static void show_lernen()
 {
     lv_obj_t *screen = create_page("LERNEN", back_to_einstellungen);
+    loeschen_gefragt = false;
 
-    add_text(screen, "Zuerst Deutsch zeigen", 58);
-    add_switch(screen, 58, einstellungen.deutsch_zuerst, deutsch_zuerst_changed);
+    add_text(screen, "Zuerst Deutsch zeigen", 54);
+    add_switch(screen, 54, einstellungen.deutsch_zuerst, deutsch_zuerst_changed);
 
-    add_text(screen, "Zufällige Reihenfolge", 100);
-    add_switch(screen, 100, einstellungen.zufall, zufall_changed);
+    add_text(screen, "Zufällige Reihenfolge", 88);
+    add_switch(screen, 88, einstellungen.zufall, zufall_changed);
+
+    add_text(screen, "Gewusste überspringen", 122);
+    add_switch(screen, 122, einstellungen.gewusste_ueberspringen, ueberspringen_changed);
 
     lv_obj_t *hinweis = add_text(screen,
-        "Gilt für Vokabeln und Sätze (Zufall auch\n"
-        "für Python-Befehle). Zurücksetzen: alles\n"
-        "wieder ab Karte 1.", 130);
+        "Gilt für alle Karteikarten.", 152);
     setze_breite(hinweis, BREITE - 30);
     lv_label_set_long_mode(hinweis, LV_LABEL_LONG_WRAP);
     lv_obj_set_style_text_color(hinweis, lv_color_hex(COLOR_HINT), 0);
 
-    create_button(screen, "Fortschritt zurücksetzen",
-                  30, HOEHE - 52, BREITE - 60, 42, zuruecksetzen_clicked);
+    constexpr int W = (BREITE - 30) / 2;
+    create_button(screen, "Auf Karte 1", 10, HOEHE - 52, W, 42, zuruecksetzen_clicked);
+    create_button(screen, "Gewusst löschen", 20 + W, HOEHE - 52, W, 42, gewusst_loeschen_clicked);
 
     show_screen(screen);
 }
@@ -521,13 +555,14 @@ static void show_info()
              "Elektro: %d Bauteile, %d Schnittstellen,\n"
              "   %d Schaltungen\n"
              "Python: %d Karten\n"
-             "\n"
+             "Gewusst: %d Karteikarten\n"
              "Board: %s\n"
              "Freier Speicher: %lu KB\n"
              "LVGL-Version: %d.%d.%d",
              anzahl_vokabeln(), anzahl_saetze(), anzahl_grammatik(),
              anzahl_bauteile(), anzahl_schnittstellen(), anzahl_schaltungen(),
              anzahl_python(),
+             spanisch_anzahl_gewusst() + python_anzahl_gewusst(),
              BOARD_NAME,
              (unsigned long)(hw_freier_speicher() / 1024),
              LVGL_VERSION_MAJOR, LVGL_VERSION_MINOR, LVGL_VERSION_PATCH);

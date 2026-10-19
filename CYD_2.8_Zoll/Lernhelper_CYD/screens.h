@@ -46,6 +46,8 @@ constexpr uint32_t COLOR_CARD       = 0x1E3A5F;
 constexpr uint32_t COLOR_CODE       = 0x0B1118;  // Kasten für Programmcode
 constexpr uint32_t COLOR_HIGHLIGHT  = 0xFFD166;
 constexpr uint32_t COLOR_HINT       = 0x8899AA;
+constexpr uint32_t COLOR_RICHTIG    = 0x43A047;  // gewusst, richtige Antwort
+constexpr uint32_t COLOR_FALSCH     = 0xE53935;  // nochmal, falsche Antwort
 // Die Button-Farbe ist einstellbar, siehe button_farbe() unten.
 
 #define ANZAHL_VON(arr) ((int)(sizeof(arr) / sizeof(arr[0])))
@@ -63,6 +65,7 @@ void show_schnittstellen();    // schnittstellen.cpp
 void show_schaltungen();       // schaltungen.cpp
 void show_python();            // python.cpp
 void show_einstellungen();     // einstellungen.cpp
+void show_bauteil_quiz();      // bauteile.cpp
 
 
 // ------------------------------------------------------------
@@ -107,7 +110,10 @@ lv_obj_t *create_nav_bar(lv_obj_t *screen, lv_event_cb_t on_prev, lv_event_cb_t 
 // Karteikarten (karten.cpp)
 // ------------------------------------------------------------
 //
-// Vorne steht etwas, Antippen deckt die Rückseite auf.
+// Vorne steht etwas, Antippen deckt die Rückseite auf, nochmal
+// Antippen deckt sie wieder zu. Ist die Karte aufgedeckt, werden
+// die Buttons unten zu "Nochmal" und "Gewusst". Was man gewusst
+// hat, wird im Flash gespeichert (Lernfortschritt).
 // Für Vokabeln, Sätze und Python-Befehle.
 
 struct Karte
@@ -123,15 +129,41 @@ struct Stapel
     const Karte *karten;
     int          anzahl;
     uint16_t    *reihenfolge;   // Platz für "anzahl" Nummern
+    uint8_t     *gewusst;       // 1 Bit pro Karte, Platz für (anzahl + 7) / 8 Byte
+    const char  *speicher_name; // Name im Flash, höchstens 15 Zeichen
     bool         umkehrbar;     // "Zuerst Deutsch" gilt für diesen Stapel
     bool         vorne_code;    // Vorderseite in der Code-Schrift
     int          current;
     bool         bereit;        // Reihenfolge schon erstellt?
     bool         gemischt;      // Reihenfolge ist zufällig
+    bool         geladen;       // "gewusst" schon aus dem Flash geladen?
 };
 
 void show_karten(Stapel &stapel, lv_event_cb_t on_back);
-void stapel_zuruecksetzen(Stapel &stapel);
+void stapel_zuruecksetzen(Stapel &stapel);       // wieder ab Karte 1
+void stapel_gewusst_loeschen(Stapel &stapel);    // alle "gewusst" löschen
+int  stapel_anzahl_gewusst(Stapel &stapel);
+
+
+// ------------------------------------------------------------
+// Auswahl-Quiz (auswahl.cpp)
+// ------------------------------------------------------------
+//
+// Oben eine Frage, darunter vier Antworten zum Antippen. Eine ist
+// richtig, die anderen drei sind andere Einträge aus derselben
+// Liste. Richtig wird grün, falsch rot.
+
+struct AuswahlQuiz
+{
+    const char *titel;
+    int         anzahl;                                  // Einträge in der Liste
+    void      (*frage_zeigen)(lv_obj_t *bereich, int i); // Frage zu Eintrag i aufbauen
+    const char *(*antwort)(int i);                       // richtige Antwort zu Eintrag i
+    int         richtige;                                // Punktestand dieser Runde
+    int         gestellt;
+};
+
+void show_auswahl_quiz(AuswahlQuiz &quiz, lv_event_cb_t on_back);
 
 
 // ------------------------------------------------------------
@@ -148,7 +180,7 @@ void stapel_zuruecksetzen(Stapel &stapel);
 //   |  (Zeichnung, optional)         |
 //   |  (Code, optional)              |
 //   |  Text ...                      |
-//   |  Lösung (erst nach Antippen)   |
+//   |  Lösung (Antippen: auf / zu)   |
 //   | [< Zurück]  3 / 15  [Weiter >] |
 //   +--------------------------------+
 
@@ -189,7 +221,7 @@ void show_lernkarten(Lernstapel &stapel, lv_event_cb_t on_back);
 // Wenn sich die Struktur ändert, EINSTELLUNGEN_VERSION erhöhen,
 // dann werden alte gespeicherte Werte verworfen.
 
-constexpr uint8_t EINSTELLUNGEN_VERSION = 1;
+constexpr uint8_t EINSTELLUNGEN_VERSION = 2;
 
 struct Einstellungen
 {
@@ -208,6 +240,9 @@ struct Einstellungen
     // und oberen/unteren Bildschirmrand
     int16_t touch_x_min, touch_x_max;
     int16_t touch_y_min, touch_y_max;
+
+    // Lernen (seit Version 2)
+    bool    gewusste_ueberspringen;   // Weiter/Zurück lässt gewusste Karten aus
 };
 
 extern Einstellungen einstellungen;
@@ -223,6 +258,11 @@ uint32_t button_farbe();
 void spanisch_fortschritt_zuruecksetzen();
 void elektro_fortschritt_zuruecksetzen();
 void python_fortschritt_zuruecksetzen();
+
+void spanisch_gewusst_loeschen();
+void python_gewusst_loeschen();
+int  spanisch_anzahl_gewusst();
+int  python_anzahl_gewusst();
 
 int anzahl_vokabeln();
 int anzahl_saetze();
@@ -244,3 +284,9 @@ void     hw_helligkeit(uint8_t prozent);       // Hintergrundlicht
 bool     hw_touch_roh(int &x, int &y);         // Rohwerte, true = gedrückt
 uint32_t hw_freier_speicher();                 // in Byte
 void     hw_einstellungen_speichern();         // in den Flash
+
+// Beliebige Daten unter einem Namen im Flash speichern bzw. laden
+// (z. B. welche Karten gewusst sind). Laden gibt false zurück,
+// wenn nichts Passendes gespeichert ist.
+void     hw_daten_speichern(const char *name, const void *daten, size_t laenge);
+bool     hw_daten_laden(const char *name, void *daten, size_t laenge);

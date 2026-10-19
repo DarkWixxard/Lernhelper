@@ -6,14 +6,16 @@
 //   |   +------------------------+   |
 //   |   |     BAUTEILE (44)      |   |
 //   |   +------------------------+   |
-//   |   |  SCHNITTSTELLEN (20)   |   |
+//   |   |     BAUTEIL-QUIZ       |   |
 //   |   +------------------------+   |
-//   |   |   SCHALTUNGEN (16)     |   |
+//   |   |  SCHNITTSTELLEN (23)   |   |
+//   |   +------------------------+   |
+//   |   |   SCHALTUNGEN (18)     |   |
 //   |   +------------------------+   |
 //   +--------------------------------+
 //
 // Die Bereiche stehen in eigenen Dateien:
-//   bauteile.cpp        Schaltzeichen mit Formel und Erklärung
+//   bauteile.cpp        Schaltzeichen mit Formel und Erklärung, Quiz
 //   schnittstellen.cpp  USB, UART, I2C, SPI, CAN, ...
 //   schaltungen.cpp     Übungsschaltungen mit Aufgabe und Lösung
 // ============================================================
@@ -29,6 +31,7 @@ void schaltungen_fortschritt_zuruecksetzen();
 
 
 static void bauteile_clicked(lv_event_t *event)       { show_bauteile(); }
+static void quiz_clicked(lv_event_t *event)           { show_bauteil_quiz(); }
 static void schnittstellen_clicked(lv_event_t *event) { show_schnittstellen(); }
 static void schaltungen_clicked(lv_event_t *event)    { show_schaltungen(); }
 
@@ -48,6 +51,7 @@ void show_elektrotechnik()
     const MenuEintrag eintraege[] =
     {
         { text[0], bauteile_clicked },
+        { "BAUTEIL-QUIZ", quiz_clicked },
         { text[1], schnittstellen_clicked },
         { text[2], schaltungen_clicked },
     };

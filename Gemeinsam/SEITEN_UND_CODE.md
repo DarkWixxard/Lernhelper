@@ -27,10 +27,12 @@ Hardware, Einrichtung und Fehlersuche stehen in der Dokumentation des jeweiligen
 
 | Bereich | Unterseiten | Anzahl |
 |---|---|---|
-| **Spanisch** | Vokabeln, Sätze, Grammatik | 693 Vokabeln, 123 Sätze, 40 Grammatik-Themen |
-| **Elektrotechnik** | Bauteile, Schnittstellen, Übungsschaltungen | 44 Bauteile, 23 Schnittstellen, 18 Schaltungen |
+| **Spanisch** | Vokabeln, Sätze, Grammatik, Vokabel-Quiz | 693 Vokabeln, 123 Sätze, 40 Grammatik-Themen |
+| **Elektrotechnik** | Bauteile, Bauteil-Quiz, Schnittstellen, Übungsschaltungen | 44 Bauteile, 23 Schnittstellen, 18 Schaltungen |
 | **Python** | Befehle, Themen, Quiz | 89 Befehle, 34 Themen, 44 Quizfragen |
-| **Einstellungen** | Lernen, Gerät | Abfragerichtung, Mischen, Zurücksetzen, Helligkeit, Bildschirm aus, Button-Farbe, Touch kalibrieren, Info |
+| **Einstellungen** | Lernen, Gerät | Abfragerichtung, Mischen, Gewusste überspringen, Auf Karte 1, Gewusst löschen, Helligkeit, Bildschirm aus, Button-Farbe, Touch kalibrieren, Info |
+
+Bei allen Karteikarten (Vokabeln, Sätze, Python-Befehle) kann man nach dem Aufdecken **„Gewusst“** oder **„Nochmal“** antippen. Das wird im Flash gespeichert, bleibt also auch nach dem Ausschalten erhalten.
 
 Die Zahlen in den Menüs rechnet der Code selbst aus. Wer etwas einträgt, muss nirgends mitzählen.
 
@@ -74,6 +76,7 @@ Lernhelper_CYD/  bzw.  Lernhelper_Waveshare/
 ├── menu.cpp            ← Hauptmenü und Bausteine: Seite, Button, Untermenü, Leiste unten
 ├── karten.cpp          ← Karteikarten zum Aufdecken (Vokabeln, Sätze, Python-Befehle)
 ├── lernkarten.cpp      ← Lernkarten mit Bild, Code, Text und Lösung (scrollbar)
+├── auswahl.cpp         ← Quiz mit vier Antworten zur Auswahl
 ├── zeichnen.h / .cpp   ← Linien, Kreise, Pfeile und Schaltzeichen
 ├── spanisch.cpp        ← Vokabeln, Sätze, Grammatik
 ├── elektrotechnik.cpp  ← Untermenü Elektrotechnik
@@ -85,14 +88,15 @@ Lernhelper_CYD/  bzw.  Lernhelper_Waveshare/
 └── lernfont_*.c, lerncode_*.c   ← Schriften (je Board verschieden)
 ```
 
-### Die zwei Kartenarten
+### Die drei Bausteine
 
-Fast alle Inhalte laufen über zwei Bausteine. So sieht jede Seite gleich aus, und neue Bereiche brauchen kaum eigenen Code.
+Fast alle Inhalte laufen über drei Bausteine. So sieht jede Seite gleich aus, und neue Bereiche brauchen kaum eigenen Code.
 
 | Baustein | Datei | Aussehen | Benutzt von |
 |---|---|---|---|
-| **Karteikarte** (`Stapel`) | `karten.cpp` | Große blaue Karte: vorne ein Wort, Antippen zeigt die Rückseite in Gelb | Vokabeln, Sätze, Python-Befehle |
-| **Lernkarte** (`Lernstapel`) | `lernkarten.cpp` | Titel oben, darunter Bild, Code-Kasten, Text und eine Lösung, die man erst antippen muss | Grammatik, Schnittstellen, Schaltungen, Python-Themen, Quiz |
+| **Karteikarte** (`Stapel`) | `karten.cpp` | Große blaue Karte: vorne ein Wort, Antippen zeigt die Rückseite in Gelb, nochmal Antippen deckt sie wieder zu. Aufgedeckt gibt es „Nochmal“ und „Gewusst“. | Vokabeln, Sätze, Python-Befehle |
+| **Lernkarte** (`Lernstapel`) | `lernkarten.cpp` | Titel oben, darunter Bild, Code-Kasten, Text und eine Lösung, die man antippen muss (nochmal Antippen deckt sie wieder zu) | Grammatik, Schnittstellen, Schaltungen, Python-Themen, Python-Quiz |
+| **Auswahl-Quiz** (`AuswahlQuiz`) | `auswahl.cpp` | Eine Frage, vier Antworten zum Antippen. Richtig wird grün, falsch rot. | Vokabel-Quiz, Bauteil-Quiz |
 
 Ist eine Lernkarte länger als der Bildschirm, kann man den Inhalt mit dem Finger **nach oben schieben**. Rechts erscheint dann ein dünner grauer Balken.
 
@@ -114,7 +118,8 @@ Die Bilder stammen aus der PC-Simulation des CYD (320 × 240). Beim Waveshare si
 
 ![Satz](../CYD_2.8_Zoll/bilder/04_satz.png) ![Grammatik](../CYD_2.8_Zoll/bilder/05_grammatik.png)
 
-- **Vokabeln** (693) und **Sätze** (123): Karte antippen deckt die Übersetzung auf. Mit Akzenten, ñ, ¿ und ¡.
+- **Vokabeln** (693) und **Sätze** (123): Karte antippen deckt die Übersetzung auf, nochmal antippen deckt sie wieder zu. Mit Akzenten, ñ, ¿ und ¡.
+- **Vokabel-Quiz:** ein Wort und vier Übersetzungen zur Auswahl. Die falschen Antworten stammen meist aus demselben Thema, damit es nicht zu leicht wird. Mit „Zuerst Deutsch“ wird umgekehrt gefragt.
 - Themen der Vokabeln: Begrüßung, Zahlen, Farben, Familie, Tiere, Essen, Körper, Kleidung, Zu Hause, Schule, Verben, Adjektive, Zeit, Wetter, Stadt und Reisen, Freizeit, Berufe, **Technik** (Strom, Spannung, Schalter, programmieren ...), Fragewörter, Gefühle.
 - **Grammatik** (40): Artikel, ser / estar, tener, ir, Verben auf -ar / -er / -ir, Plural, Adjektive, Verneinung, Fragen, gustar, Possessiv, hay, Uhrzeit, Zahlen bis 100, reflexive Verben, Stammwechsel (e → ie, o → ue, e → i), besondere yo-Formen, Zukunft mit ir a, estar + Gerundium, Perfekt, Indefinido (regelmäßig und Ausnahmen), Imperfecto, Indefinido oder Imperfecto, Objektpronomen, Imperativ, Vergleiche, muy / mucho, por / para, este / ese / aquel, Datum, doler, Aussprache.
 
@@ -123,6 +128,8 @@ Die Bilder stammen aus der PC-Simulation des CYD (320 × 240). Beim Waveshare si
 ![Elektrotechnik](../CYD_2.8_Zoll/bilder/06_elektro.png) ![Transistor](../CYD_2.8_Zoll/bilder/07_bauteil_transistor.png)
 
 **Bauteile (44):** Jede Karte zeigt Schaltzeichen (DIN EN 60617), Formelzeichen, Einheit, Formel und Erklärung.
+
+**Bauteil-Quiz:** Ein Schaltzeichen, vier Namen zur Auswahl.
 
 | Gruppe | Bauteile |
 |---|---|
@@ -154,7 +161,7 @@ Die Bilder stammen aus der PC-Simulation des CYD (320 × 240). Beim Waveshare si
 
 Es gibt vier Bildarten: **Punkt** (zwei Kästen mit Leitungen und Pfeilen für die Richtung), **Bus** (drei Geräte an gemeinsamen Leitungen), **Bus mit Abschlusswiderständen** (CAN, RS-485) und **Funk** (zwei Geräte mit Antennen).
 
-**Übungsschaltungen (18):** Schaltplan und Aufgabe. **Antippen** zeigt die Lösung mit Rechenweg.
+**Übungsschaltungen (18):** Schaltplan und Aufgabe. **Antippen** zeigt die Lösung mit Rechenweg, nochmal Antippen versteckt sie wieder.
 
 ![LED mit Vorwiderstand](../CYD_2.8_Zoll/bilder/13_schaltung_led.png) ![Transistor als Schalter](../CYD_2.8_Zoll/bilder/14_schaltung_transistor.png)
 
@@ -172,6 +179,22 @@ Ohmsches Gesetz, LED mit Vorwiderstand, Reihenschaltung, Parallelschaltung, Span
 
 Programmcode steht in einer eigenen Schrift, bei der alle Zeichen gleich breit sind (`FONT_CODE`). Nur so stimmen die Einrückungen.
 
+### Lernfortschritt: Gewusst und Nochmal
+
+![Gewusst und Nochmal](../CYD_2.8_Zoll/bilder/23_gewusst_nochmal.png) ![Alles gewusst](../CYD_2.8_Zoll/bilder/24_alles_gewusst.png)
+
+- Ist eine Karteikarte aufgedeckt, werden die Buttons unten zu **„✗ Nochmal“** (rot) und **„✓ Gewusst“** (grün). Beide gehen danach zur nächsten Karte.
+- Gewusste Karten haben einen **grünen Rahmen**. Oben rechts steht, wie viele Karten im Stapel schon gewusst sind.
+- „Nochmal“ nimmt die Markierung wieder weg.
+- Gespeichert wird 1 Bit pro Karte im Flash (`hw_daten_speichern` in der `.ino`), je Stapel unter einem eigenen Namen (`g_vokabeln`, `g_saetze`, `g_befehle`).
+- Kommen neue Vokabeln dazu, passt die gespeicherte Länge nicht mehr. Dann fängt dieser Stapel ohne Markierungen neu an.
+
+### Quiz mit vier Antworten
+
+![Vokabel-Quiz](../CYD_2.8_Zoll/bilder/25_vokabel_quiz.png) ![Bauteil-Quiz](../CYD_2.8_Zoll/bilder/26_bauteil_quiz.png)
+
+Unten links steht der Punktestand der aktuellen Runde. Jedes Öffnen beginnt eine neue Runde. Nach dem Antippen einer Antwort geht es mit „Weiter“ zur nächsten Frage.
+
 ### Einstellungen
 
 ![Einstellungen](../CYD_2.8_Zoll/bilder/19_einstellungen.png) ![Lernen](../CYD_2.8_Zoll/bilder/20_lernen.png)
@@ -180,14 +203,16 @@ Programmcode steht in einer eigenen Schrift, bei der alle Zeichen gleich breit s
 
 | Bereich | Einstellung | Was sie macht |
 |---|---|---|
-| **Lernen** | Zuerst Deutsch zeigen | Vokabeln und Sätze zeigen zuerst Deutsch |
+| **Lernen** | Zuerst Deutsch zeigen | Vokabeln, Sätze und Vokabel-Quiz zeigen zuerst Deutsch |
 | | Zufällige Reihenfolge | Vokabeln, Sätze und Python-Befehle gemischt |
-| | Fortschritt zurücksetzen | Alle Bereiche wieder ab Karte 1 |
+| | Gewusste überspringen | „Weiter“ und „Zurück“ lassen Karten aus, die als gewusst markiert sind. Sind alle gewusst, steht „Alles gewusst!“ da. |
+| | Auf Karte 1 | Alle Bereiche wieder ab Karte 1 (die Gewusst-Markierungen bleiben) |
+| | Gewusst löschen | Alle Gewusst-Markierungen löschen. Zur Sicherheit zweimal antippen („Wirklich?“). |
 | **Gerät** | Helligkeit | nur CYD, 10 bis 100 % |
 | | Bildschirm aus | nach 1, 2, 5 oder 10 Minuten; Antippen weckt, ohne einen Button auszulösen |
 | | Button-Farbe | Rot, Blau, Grün, Orange, Lila, Grau |
 | | Touch kalibrieren | nur CYD |
-| | Info | Anzahl der Inhalte, Board, freier Speicher, LVGL-Version |
+| | Info | Anzahl der Inhalte, wie viele Karten gewusst sind, Board, freier Speicher, LVGL-Version |
 
 Was ein Board nicht kann, wird gar nicht erst angezeigt (`HAT_HELLIGKEIT_REGLER` und `HAT_TOUCH_KALIBRIERUNG` in `board.h`). Alles wird sofort im Flash gespeichert.
 
@@ -285,6 +310,32 @@ Der Titel steht oben in der Titelzeile, er sollte also kurz sein (etwa 20 Zeiche
 
 Am einfachsten eine ähnliche Schaltung kopieren und ändern.
 
+### Neues Auswahl-Quiz
+
+Ein Quiz braucht nur zwei kleine Funktionen und einen Eintrag (Beispiel in `spanisch.cpp`, `vokabel_quiz`):
+
+```cpp
+static void meine_frage(lv_obj_t *bereich, int i)   // Frage zu Eintrag i aufbauen
+{
+    lv_obj_t *label = lv_label_create(bereich);
+    lv_label_set_text(label, LISTE[i].frage);
+    lv_obj_center(label);
+}
+
+static const char *meine_antwort(int i)              // richtige Antwort zu Eintrag i
+{
+    return LISTE[i].antwort;
+}
+
+static AuswahlQuiz mein_quiz = { "MEIN-QUIZ", ANZAHL_VON(LISTE),
+                                 meine_frage, meine_antwort, 0, 0 };
+
+// Öffnen:
+show_auswahl_quiz(mein_quiz, back_to_menue);
+```
+
+Die Antworten sollten kurz sein (höchstens 2 Zeilen auf einem Button).
+
 ### Neuer Bereich im Hauptmenü
 
 1. Neue Datei, z. B. `mathe.cpp`, mit `void show_mathe()`. Als Vorlage eignet sich `python.cpp`: Untermenü mit `create_menu_buttons()`, Inhalte als `Stapel` oder `Lernstapel`.
@@ -330,12 +381,14 @@ Jeder Button bekommt beim Erstellen seine eigene Callback-Funktion, z. B. `spani
 Beide Projekte werden auf dem PC mit **LVGL 9.2** und einem Ersatz für die Hardware übersetzt und ausgeführt. Ein Testprogramm
 
 1. öffnet jede Seite und blättert durch **jede einzelne Karte** (Vokabeln und Sätze in beiden Abfragerichtungen),
-2. deckt dabei jede Karte mit Lösung auf,
-3. prüft auf jeder Karte, ob ein Text oder Button **aus seinem Bereich herausragt**, ob sich zwei Texte oder Buttons **überdecken** und ob eine Überschrift mit „...“ **abgeschnitten** wird,
-4. macht Bilder der Seiten.
+2. deckt dabei jede Karte mit Lösung auf und wieder zu,
+3. markiert Karten als gewusst, schaltet „Gewusste überspringen“ ein, bis „Alles gewusst!“ erscheint, und löscht die Markierungen wieder,
+4. stellt 3000 Vokabel-Quizfragen und 600 Bauteil-Quizfragen,
+5. prüft auf jeder Karte, ob ein Text oder Button **aus seinem Bereich herausragt**, ob sich zwei Texte oder Buttons **überdecken** und ob eine Überschrift mit „...“ **abgeschnitten** wird,
+6. macht Bilder der Seiten.
 
 Ergebnis für beide Boards: **0 Fehler**. Die Bilder in dieser Datei stammen aus diesem Test.
 
 Die Python-Quizfragen wurden außerdem mit echtem Python ausgeführt. Jede angegebene Ausgabe stimmt.
 
-Nicht geprüft werden kann so die echte Hardware: Display-Ansteuerung, Touch und Speichern im Flash. Das zeigt erst der Test auf dem Gerät.
+Nicht geprüft werden kann so die echte Hardware: Display-Ansteuerung, Touch und Speichern im Flash (in der Simulation ersetzt durch einen Speicher im PC). Das zeigt erst der Test auf dem Gerät.

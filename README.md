@@ -36,9 +36,10 @@ Dazu gibt es den Ordner [`Gemeinsam/`](Gemeinsam/) mit der `lv_conf.h`, die beid
 
   | Bereich | Inhalt |
   |---|---|
-  | Spanisch | 693 Vokabeln, 123 Sätze, 40 Grammatik-Themen |
-  | Elektrotechnik | 44 Bauteile mit Schaltzeichen, 23 Schnittstellen (UART, I2C, SPI, CAN, USB, WLAN …), 18 Übungsschaltungen mit Lösung |
+  | Spanisch | 693 Vokabeln, 123 Sätze, 40 Grammatik-Themen, Vokabel-Quiz mit 4 Antworten |
+  | Elektrotechnik | 44 Bauteile mit Schaltzeichen und Quiz, 23 Schnittstellen (UART, I2C, SPI, CAN, USB, WLAN …), 18 Übungsschaltungen mit Lösung |
   | Python | 89 Befehle, 34 Themen mit Beispielcode, 44 Quizfragen |
+  | Lernfortschritt | „Gewusst“ / „Nochmal“ auf jeder Karteikarte, im Flash gespeichert, gewusste Karten überspringen |
   | Einstellungen | Abfragerichtung, Mischen, Zurücksetzen, Helligkeit (nur CYD), Bildschirm aus, Button-Farbe, Touch kalibrieren (nur CYD), Info |
 
 ## Vorschau
