@@ -196,5 +196,13 @@ constexpr float AKKU_TEILER = 2.0f;   // zwei gleiche Widerstände
 | `lernhelper_waveshare_test.stl` | Testplatte für die Lage des Fensters |
 | `lernhelper_cyd_*` | dasselbe für das CYD, siehe [ANLEITUNG_CYD.md](ANLEITUNG_CYD.md) |
 | `bilder/` | Ansichten der Modelle |
+| `step/lernhelper_waveshare_vorne.step`, `..._hinten.step` | Die Teile als **STEP** zum Öffnen in **SolidWorks**, Fusion 360, FreeCAD usw. |
+| `step/lernhelper_waveshare_zusammen.step` | Beide Teile zusammengebaut |
+
+### In SolidWorks öffnen
+
+**Datei → Öffnen**, als Dateityp „STEP (*.step; *.stp)“ wählen und die Datei öffnen. Die Teile kommen als echte Volumenkörper mit Flächen und Kanten. Man kann darin messen, Schnitte machen und sie mit **Datei → Speichern unter** als `.SLDPRT` bzw. die Baugruppe als `.SLDASM` speichern.
+
+Die STEP-Dateien haben die Vorgabe-Maße. Wenn du in der `.scad`-Datei Maße änderst, ändere sie auch in `step/gehaeuse_step.py` und starte es neu (`pip install cadquery`, dann `python gehaeuse_step.py`). Oder du änderst die Teile direkt in SolidWorks.
 
 > **Hinweis:** Das Gehäuse ist am Computer konstruiert, aber noch nicht gedruckt und an einem echten Board ausprobiert. Für einige Maße gibt es keine genaue Zeichnung von Waveshare. Deshalb gibt es das Testteil und die Maße zum Nachmessen. Wenn etwas nicht passt, schick mir deine Messwerte, dann passe ich das Modell an.
