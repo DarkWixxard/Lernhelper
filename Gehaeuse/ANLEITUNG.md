@@ -12,7 +12,7 @@ Ein Gehäuse zum Mitnehmen für das **Waveshare ESP32-S3-Touch-LCD-4.3**: Displa
 | **Gewicht** | ca. 200 g mit Akku |
 | **Laufzeit** | ca. 5–6 Stunden mit 3000 mAh, mit „Bildschirm aus“ länger |
 | **Laden** | über die USB-C-Buchse des Boards, ca. 6 Stunden bei 3000 mAh |
-| **Teile** | 2 Druckteile, 4 Schrauben |
+| **Teile** | 2 Druckteile, 4 Schrauben M2 und 4 Schrauben M2,5 |
 
 **Das Gute am Waveshare:** Es hat schon eine **Akku-Buchse mit eingebauter Ladeelektronik** (Buchse „BAT“, Chip CS8501). Es lädt den Akku über USB-C und macht aus den 3,7 V selbst 5 V. Ein Lademodul und einen 5-V-Wandler wie beim CYD brauchst du also **nicht**.
 
@@ -24,7 +24,7 @@ Ein Gehäuse zum Mitnehmen für das **Waveshare ESP32-S3-Touch-LCD-4.3**: Displa
 
 ![Schale von oben mit Akku, Schalter und Kabeln](bilder/komponenten_offen_beschriftet.png)
 
-Die Bauteile auf der Rückseite des Boards und die Lage der Buchsen „BAT“ und „Sensor“ sind nur **angedeutet**, weil es dafür keine genaue Zeichnung gibt. Die Bilder kommen aus `ansicht_waveshare.scad` (in OpenSCAD öffnen, oben `ansicht` auf `"zu"`, `"schnitt"` oder `"offen"` stellen).
+Die Bauteile auf der Rückseite des Boards und die Lage der Buchsen sind von einem Foto des Boards abgemessen und deshalb nur auf etwa 1 mm genau. Die Bilder kommen aus `ansicht_waveshare.scad` (in OpenSCAD öffnen, oben `ansicht` auf `"zu"`, `"schnitt"` oder `"offen"` stellen).
 
 ---
 
@@ -67,7 +67,8 @@ Die Werte trägst du oben in `lernhelper_waveshare_gehaeuse.scad` ein (`akku_l`,
 | 1 | Kondensator 100 nF (optional) | „Keramikkondensator 100nF“ | macht die Akkuanzeige ruhiger | Cent-Betrag |
 | 1 | Kabel für den Anschluss „Sensor“ | liegt dem Board meist bei | sonst passendes Kabel zur Buchse | – |
 | 1 | JST-PH-2.0-Kabel mit Stecker | „JST PH 2.0 2 Pin Kabel Stecker“ | falls die Polung am Akku falsch ist (siehe unten) | 3 € (Set) |
-| 4 | Schrauben **M2 × 10** | „M2x10 Zylinderkopf Edelstahl“ | schneiden ihr Gewinde selbst in den Kunststoff | 4 € (Sortiment) |
+| 4 | Schrauben **M2 × 10** | „M2x10 Zylinderkopf Edelstahl“ | halten den Rahmen, schneiden ihr Gewinde selbst in den Kunststoff | 4 € (Sortiment) |
+| 4 | Schrauben **M2,5 × 10** | „M2.5x10 Zylinderkopf Edelstahl“ | halten das Board an seinen Abstandshaltern (Länge siehe Schritt 1 unten) | 3 € (Sortiment) |
 | – | Litze 0,14 mm² (AWG 26), Schrumpfschlauch, doppelseitiges Schaumklebeband, Kaptonband | | | |
 
 **Werkzeug:** Lötkolben, **Multimeter** (für die Polung des Akkus unbedingt), Lineal oder Messschieber, 3D-Drucker oder ein Druckdienst.
@@ -126,15 +127,17 @@ Die Vorgaben stammen aus den Angaben von Waveshare (Board 106,1 × 67,8 mm, Bild
 |---|---|---|
 | `platine_l`, `platine_b` | Länge und Breite des Boards (Glas) | 106,1 × 67,8 |
 | `display_h` | Wie hoch steht das Display mit Touch-Glas über der Platine? | 4,8 |
-| `bauteile_h` | Höchstes Teil auf der Rückseite (Stecker, USB-C, Taster) | 6,0 |
+| **`stift_h`** | **Wie hoch stehen die vier Messing-Abstandshalter an den Ecken der Rückseite über der Platine?** (Wichtigster Wert!) | 6,0 |
+| `stift_abst` | Kante des Boards bis zur Mitte eines Abstandshalters | 3,7 |
+| `bauteile_h` | Höchstes Teil über dem Akku (Stecker, USB-C, Taster) | 6,0 |
 | `bild_mitte_x` | Linke Kante bis zur **Mitte des leuchtenden Bildes** | 53 |
 | `bild_mitte_y` | Untere Kante bis zur Mitte des Bildes | 33,9 |
-| `usb_seite`, `usb_mitte` | An welcher Seite sitzt die USB-C-Buchse, und wo ist ihre Mitte? | unten, 20 |
+| `usb_seite`, `usb_mitten` | An welcher Seite sitzen die USB-C-Buchsen, und wo sind ihre Mitten? | links, 13,8 und 35 |
 | `akku_l`, `akku_b`, `akku_d` | Maße deines Akkus | 80, 50, 6 |
 
-Das Board liegt dabei mit dem Bild richtig herum vor dir. „Links“ und „unten“ beziehen sich auf diese Lage.
+Das Board liegt dabei mit dem **Display nach vorne** vor dir, die beiden **USB-C-Buchsen an der linken Kante**. „Links“ und „unten“ beziehen sich auf diese Lage. Ob das Bild dabei richtig herum steht, ist egal, denn das Fenster sitzt in der Mitte.
 
-Das Board hat zwei USB-C-Buchsen („USB“ und „UART“). Für die Öffnung reicht die, mit der du lädst und programmierst. Ist die zweite an einer anderen Seite, kopierst du einfach die Zeile mit `wand_oeffnung(...)` in der Datei und trägst die zweite Buchse ein.
+**Abstandshalter:** Die Schale steht mit vier Säulen auf den Abstandshaltern und wird von hinten mit vier Schrauben M2,5 hineingeschraubt. Ist `stift_h` zu klein eingetragen, sind die Säulen zu hoch und das Gehäuse geht nicht zu. Ist er etwas zu groß, bleibt nur ein kleiner Spalt, und die Schrauben ziehen das Board an die Säulen. Im Zweifel also lieber 0,5 mm mehr eintragen. Die passende Schraubenlänge zeigt OpenSCAD unten im Fenster an („Schrauben fürs Board: M2,5 x …“).
 
 ### Schritt 2: Testteil drucken (10 Minuten)
 
@@ -160,10 +163,11 @@ Das Board hat zwei USB-C-Buchsen („USB“ und „UART“). Für die Öffnung r
 3. **Einbauen** in die Schale hinten:
    - Akku auf doppelseitiges Schaumklebeband in sein Fach.
    - **Kaptonband** über die Akku-Oberseite, damit keine Lötstelle oder spitze Kontakte des Boards den Akku berühren.
-   - Schalter von innen in die Führung an der rechten Wand, Hebel durch den Schlitz. Mit einem Tropfen Heißkleber sichern.
-   - Kabel so legen, dass sie nicht über den Ecken liegen. Dort drücken die Stützen auf das Board.
-4. **Board einlegen:** Display nach oben, USB-C-Buchse an ihre Öffnung.
-5. **Rahmen aufsetzen** und von hinten mit den 4 Schrauben M2 × 10 verschrauben. **Nicht zu fest**, sonst drückt der Rahmen auf das Glas.
+   - Schalter in die Führung an der **unteren Wand rechts** legen (flach auf den Boden), Hebel durch den Schlitz. Mit einem Tropfen Heißkleber sichern.
+   - Kabel und Widerstände in den freien Platz rechts neben dem Akku legen, nicht über die Säulen.
+4. **Board einlegen:** Display nach unten in den Rahmen vorne, dann die Schale so aufsetzen, dass die beiden USB-C-Buchsen vor ihren Öffnungen liegen. Die Säulen stehen jetzt auf den Abstandshaltern.
+5. **Board festschrauben:** Von hinten die 4 Schrauben **M2,5** durch die Säulen in die Abstandshalter drehen. **Nicht zu fest.**
+6. **Rahmen festschrauben:** Von hinten die 4 Schrauben **M2 × 10** in den Ecken eindrehen. Auch hier nicht zu fest, sonst drückt der Rahmen auf das Glas.
 
 ---
 

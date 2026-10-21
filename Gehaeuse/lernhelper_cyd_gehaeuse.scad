@@ -218,7 +218,7 @@ wandler_x = lader_x;
 wandler_y = innen_b - wandler_b - 8;
 
 schalter_y = innen_b - 11;           // Mitte des Schalters
-schalter_z = boden_z + 4;
+schalter_z = boden_z + 1.8;   // Mitte des Hebels (Schalter liegt auf dem Boden)
 
 
 // ------------------------------------------------------------

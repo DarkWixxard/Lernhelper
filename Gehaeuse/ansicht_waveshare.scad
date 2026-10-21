@@ -5,7 +5,7 @@
 // Schalter, Kabel und Widerstände im Gehäuse sitzen.
 //
 // Die Bauteile auf der Rückseite des Boards (ESP32-Modul, Stecker)
-// sind nur angedeutet. Ihre genaue Lage hängt vom Board ab.
+// sind nur angedeutet. Ihre Lage ist von einem Foto abgemessen.
 //
 //   ansicht = "zu"      Gehäuse geschlossen
 //   ansicht = "schnitt" Gehäuse in der Mitte aufgeschnitten
@@ -44,11 +44,9 @@ FARBE_KAPTON   = [0.95, 0.65, 0.15];
 // Lage der Teile (Mitte der Buchsen auf der Board-Rückseite)
 // ------------------------------------------------------------
 
-bat_x = 64;  bat_y = 58;     // Buchse "BAT" (angenommen)
-sen_x = 80;  sen_y = 58;     // Buchse "Sensor" (angenommen)
-sch_x = innen_l - 2.4;       // Schalter
-sch_z = boden_z + 2;
-kabel_z = boden_z + akku_d + 0.9;   // Kabel liegen auf dem Akku
+bat_x = px + 98;    bat_y = py + 47.8;     // Buchse "BAT"
+sen_x = px + 102;   sen_y = py + 14.3;     // Buchse "Sensor"
+sch_z = boden_z + 1.8;                     // Hebel des Schalters
 
 
 // ------------------------------------------------------------
@@ -141,13 +139,23 @@ module board()
     teil_in(FARBE_DISPLAY) translate([px, py, platine_d]) cube([platine_l, platine_b, display_h]);
     translate([0, 0, platine_d + display_h]) menue();
 
-    // Rückseite (angedeutet): ESP32-S3-Modul, USB-C, Stecker, Taster
-    teil_in(FARBE_MODUL) translate([px + 30, py + 22, -3.2]) cube([18, 25.5, 3.2]);
-    teil_in(FARBE_MODUL) translate([px + usb_mitte - 4.5, py - 0.4, -3.3]) cube([9, 7.5, 3.3]);
-    teil_in(FARBE_MODUL) translate([px + usb_mitte + 16, py - 0.4, -3.3]) cube([9, 7.5, 3.3]);
-    for (x = [12, 26, 40, bat_x - 4, sen_x - 4.5])
-        teil_in(FARBE_STECKER) translate([px + x, py + platine_b - 9, -5.8]) cube([x == sen_x - 4.5 ? 9 : 8, 5, 5.8]);
-    teil_in(FARBE_SCHALTER) for (x = [92, 99]) translate([px + x, py + 8, -2]) cube([4, 3, 2]);
+    // Rückseite (angedeutet): ESP32-S3-Modul, USB-C, SD-Karte, Taster
+    teil_in(FARBE_MODUL) translate([px + 20, py + 0.5, -3.2]) cube([18, 25.5, 3.2]);
+    for (m = usb_mitten)
+        teil_in(FARBE_MODUL) translate([px - 0.3, py + m - 4.5, -3.3]) cube([7.5, 9, 3.3]);
+    teil_in(FARBE_MODUL) translate([px + 73, py + 2.5, -2]) cube([15, 14, 2]);
+    teil_in(FARBE_SCHALTER) for (x = [44, 55]) translate([px + x, py + 0.5, -2]) cube([4, 3.5, 2]);
+    // Stecker an der rechten Kante: RS-485, I2C, CAN, Sensor
+    for (y = [[37, 6], [26, 10], [19, 6], [11, 7]])
+        teil_in(FARBE_STECKER) translate([px + 100, py + y[0], -5.8]) cube([5, y[1], 5.8]);
+    // Buchse BAT
+    teil_in(FARBE_STECKER) translate([bat_x - 3, bat_y - 4, -6]) cube([6, 8, 6]);
+    // Steckbrücken bei CAN und RS-485
+    for (x = [14, 44])
+        teil_in(FARBE_GELB) translate([px + x, py + platine_b - 6.3, -8.5]) cube([7.6, 4, 8.5]);
+    // Abstandshalter aus Messing
+    for (s = stifte)
+        teil_in([0.8, 0.65, 0.3]) translate([s[0], s[1], -stift_h]) cylinder(d = 5, h = stift_h);
 }
 
 module akku()
@@ -168,12 +176,23 @@ module schalter()
 {
     teil_in(FARBE_SCHALTER)
     {
-        translate([innen_l - 4.4, schalter_y - 4.3, boden_z + 0.5]) cube([3.6, 8.6, 3.5]);
-        translate([innen_l - 1, schalter_y - 0.9, sch_z + 0.3]) cube([rand + 1.5, 1.8, 1.4]);
+        translate([schalter_x - 4.3, 0, boden_z]) cube([8.6, 3.6, 3.5]);
+        translate([schalter_x - 0.9, -rand - 0.5, sch_z - 0.7]) cube([1.8, rand + 1, 1.4]);
     }
     // Anschlussbeinchen
     teil_in("silver") for (d = [-2.5, 0, 2.5])
-        translate([innen_l - 6, schalter_y + d - 0.3, boden_z + 1.8]) cube([1.8, 0.6, 0.6]);
+        translate([schalter_x + d - 0.3, 3.6, boden_z + 1.5]) cube([0.6, 1.8, 0.6]);
+}
+
+// Schrauben M2,5 von unten in die Abstandshalter
+module schrauben_board()
+{
+    teil_in("silver") for (s = stifte)
+        translate([s[0], s[1], -hoehe_hinten + 0.1])
+        {
+            cylinder(d = 4.5, h = 1);
+            cylinder(d = 2.4, h = hoehe_hinten - stift_h + 3);
+        }
 }
 
 module verkabelung()
@@ -181,37 +200,39 @@ module verkabelung()
     ende = akku_x + akku_l + 2.5;     // Kabel kommen aus der Schutzplatine
     my = akku_y + akku_b / 2;
     zk = boden_z + 2.5;
-    rx = innen_l - 9;                 // Spalte für die Widerstände
+    pin = [for (d = [-2.5, 0, 2.5]) [schalter_x + d, 5.4, boden_z + 1.8]];
+    hoch = -7;                        // Höhe unter dem Board, wo die Kabel zum Stecker gehen
+    rx = px + 93;                     // Spalte für die Widerstände
 
-    // Rot: Akku-Plus zum Schalter (unterer Anschluss)
-    kabel([[ende, my + 2, zk], [ende + 3, my + 2, zk], [innen_l - 6, schalter_y - 2.5, boden_z + 2.1]], FARBE_ROT);
+    // Rot: Akku-Plus zum Schalter (linker Anschluss)
+    kabel([[ende, my - 2, zk], [ende + 2, my - 2, zk], [pin[0][0], 12, zk], pin[0]], FARBE_ROT);
 
-    // Rot: Schalter (Mitte) nach oben zum Stecker BAT
-    plus = [rx, my + 8, zk];
-    kabel([[innen_l - 6, schalter_y, boden_z + 2.1], plus, [rx, bat_y - 2, kabel_z],
-           [bat_x, bat_y - 2, kabel_z], [bat_x, bat_y - 2, -6]], FARBE_ROT);
+    // Rot: Schalter (Mitte) zum Plus der Buchse BAT
+    plus = [rx, 40, zk];
+    kabel([pin[1], [pin[1][0], 10, zk], [rx - 4, 14, zk], [rx - 4, 40, zk], plus,
+           [bat_x, bat_y - 2.5, hoch], [bat_x, bat_y - 2.5, -6]], FARBE_ROT);
 
-    // Schwarz: Akku-Minus zum Stecker BAT
-    minus = [ende + 2, my - 2, zk];
-    kabel([[ende, my - 2, zk], minus, [ende + 2, my + 10, kabel_z - 1], [ende + 2, bat_y + 1, kabel_z],
-           [bat_x + 2, bat_y + 1, kabel_z], [bat_x + 2, bat_y, -6]], FARBE_SCHWARZ);
+    // Schwarz: Akku-Minus zum Minus der Buchse BAT
+    minus = [ende + 1, my + 8, zk];
+    kabel([[ende, my + 2, zk], minus, [bat_x - 6, bat_y + 2.5, zk],
+           [bat_x, bat_y + 2.5, hoch], [bat_x, bat_y + 2.5, -6]], FARBE_SCHWARZ);
 
     // Spannungsteiler: Plus -> 100k -> Mitte -> 100k -> Minus
-    mitte = [rx, my - 10, zk];
-    widerstand(plus + [0, -3, 0], mitte + [0, 4, 0]);
-    widerstand(mitte + [0, -4, 0], [rx, my - 20, zk]);
-    kabel([[rx, my - 20, zk], [rx - 4, my - 22, zk], [ende + 2, my - 22, zk], minus], FARBE_SCHWARZ, 0.8);
+    mitte = [rx, 27, zk];
+    unten = [rx, 14, zk];
+    widerstand(plus + [0, -2, 0], mitte + [0, 3, 0]);
+    widerstand(mitte + [0, -3, 0], unten + [0, 2, 0]);
 
     // Gelb: Mitte zum Anschluss "Sensor" (IO6)
-    kabel([mitte, mitte + [4, 0, 0], [innen_l - 5, sen_y - 3, kabel_z + 0.5],
-           [sen_x + 2, sen_y - 3, kabel_z + 0.5], [sen_x + 2, sen_y - 3, -6]], FARBE_GELB, 1.0);
-    // Schwarz dünn: GND zum Anschluss "Sensor"
-    kabel([[rx, my - 20, zk], [innen_l - 3, my - 20, zk + 1], [innen_l - 3, sen_y - 5, kabel_z + 1],
-           [sen_x - 2, sen_y - 5, kabel_z + 1], [sen_x - 2, sen_y - 5, -6]], FARBE_SCHWARZ, 1.0);
+    kabel([mitte, mitte + [5, 0, 1], [sen_x, sen_y - 2.5, hoch], [sen_x, sen_y - 2.5, -5.8]], FARBE_GELB, 1.0);
+    // Schwarz dünn: unteres Ende des Teilers an GND von "Sensor"
+    kabel([unten, unten + [5, 0, 1], [sen_x, sen_y, hoch], [sen_x, sen_y, -5.8]], FARBE_SCHWARZ, 1.0);
+    // Schwarz dünn: GND von "Sensor" zum Akku-Minus
+    kabel([unten, [ende + 1, 14, zk], minus], FARBE_SCHWARZ, 0.8);
 
     // Stecker in den Buchsen auf der Rückseite des Boards
-    teil_in(FARBE_STECKER) translate([bat_x - 3, bat_y - 4, -9]) cube([7, 6, 3.2]);
-    teil_in(FARBE_STECKER) translate([sen_x - 4, sen_y - 6.5, -9]) cube([8, 6, 3.2]);
+    teil_in(FARBE_STECKER) translate([bat_x - 2.5, bat_y - 4.5, -9.5]) cube([5, 9, 3.5]);
+    teil_in(FARBE_STECKER) translate([sen_x - 2, sen_y - 4, -8.5]) cube([4.5, 7, 2.7]);
 }
 
 module gehaeuse_hinten() { teil_in(FARBE_GEHAEUSE) hinten(); }
@@ -223,6 +244,7 @@ module alles(mit_vorne = true, mit_board = true)
     akku();
     schalter();
     verkabelung();
+    schrauben_board();
     if (mit_board) board();
     if (mit_vorne) gehaeuse_vorne();
 }

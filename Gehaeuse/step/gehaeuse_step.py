@@ -29,10 +29,12 @@ WAVESHARE = dict(
     platine_l=106.1, platine_b=67.8, platine_d=1.6,
     display_h=4.8, bauteile_h=6.0,
     bild_l=95.5, bild_b=54.5, bild_mitte_x=53, bild_mitte_y=33.9,
-    usb_seite="unten", usb_mitte=20, usb_breite=13,
+    usb_seite="links", usb_mitten=(13.8, 35.0), usb_breite=13,
     akku_l=80, akku_b=50, akku_d=6,
-    rand=5.0, extra=0, schraube_abst=1.8, stuetze=3.5,
-    schalter_wand="rechts",
+    rand=5.0, extra=0, schraube_abst=1.8,
+    # Abstandshalter aus Messing auf der Rückseite des Boards
+    stift_h=6.0, stift_abst=3.7, saeule_d=7.0, stift_loch=2.9, stift_kopf=5.2,
+    schalter_x=91,
     text_groesse=8,
 )
 
@@ -42,10 +44,9 @@ CYD = dict(
     platine_l=86, platine_b=50, platine_d=1.6,
     display_h=4.6, bauteile_h=4.5,
     bild_l=60, bild_b=45.5, bild_mitte_x=40, bild_mitte_y=25,
-    usb_seite="links", usb_mitte=25, usb_breite=13,
+    usb_seite="links", usb_mitten=(25,), usb_breite=13,
     akku_l=60, akku_b=40, akku_d=6,
     rand=5.6, extra=13, schraube_abst=1.9, stuetze=4.0,
-    schalter_wand="rechts",
     lader=(28, 17.5), wandler=(12, 11),
     text_groesse=6,
 )
@@ -119,6 +120,12 @@ def vorne(m):
 
     for (x, y) in m["schrauben"]:
         teil = teil.cut(zylinder(x, y, -0.1, m["schraube_vor"], m["h_vorne"] - 1))
+
+    # Platz für dicke USB-Stecker (nur Waveshare)
+    if "stift_h" in m:
+        for mitte in m["usb_mitten"]:
+            teil = teil.cut(wand_oeffnung(m, m["usb_seite"], mitte, m["usb_breite"],
+                                          -0.1, m["platine_d"] + 0.8))
     return teil
 
 
@@ -142,11 +149,21 @@ def hinten(m):
     teil = aussenform(m, -m["h_hinten"], m["h_hinten"])
     teil = teil.cut(quader(0, 0, m["boden_z"], m["innen_l"], m["innen_b"], m["h_hinten"]))
 
-    # Stützen unter den Ecken der Platine
-    s = m["stuetze"]
-    for x in (m["px"], m["px"] + m["platine_l"] - s):
-        for y in (m["py"], m["py"] + m["platine_b"] - s):
-            teil = teil.union(quader(x, y, m["boden_z"], s, s, -m["boden_z"]))
+    if "stift_h" in m:
+        # Säulen unter den Abstandshaltern des Boards (Waveshare)
+        a = m["stift_abst"]
+        stifte = [(m["px"] + x, m["py"] + y)
+                  for x in (a, m["platine_l"] - a) for y in (a, m["platine_b"] - a)]
+        saeule_h = -m["boden_z"] - m["stift_h"]
+        for (x, y) in stifte:
+            teil = teil.union(zylinder(x, y, m["boden_z"] - 0.1, m["saeule_d"], saeule_h + 0.1))
+    else:
+        # Stützen unter den Ecken der Platine (CYD)
+        stifte = []
+        s = m["stuetze"]
+        for x in (m["px"], m["px"] + m["platine_l"] - s):
+            for y in (m["py"], m["py"] + m["platine_b"] - s):
+                teil = teil.union(quader(x, y, m["boden_z"], s, s, -m["boden_z"]))
 
     # Akku
     if m["name"] == "cyd":
@@ -170,20 +187,33 @@ def hinten(m):
                 .extrude(m["rand"] + 0.2))
         teil = teil.cut(usbc)
         schalter_y = m["innen_b"] - 11
-    else:
-        schalter_y = m["innen_b"] / 2
 
-    # Führung für den Schalter innen an der rechten Wand
+    # Führung für den Schalter, der Hebel geht durch die Wand.
+    # Der Schalter liegt auf dem Boden, sein Hebel sitzt 1,8 mm darüber.
     sl = m["schalter_l"]
-    fuehrung = quader(m["innen_l"] - 4.5, schalter_y - sl / 2 - 1.5, m["boden_z"], 4.5, sl + 3, 6.5)
-    fuehrung = fuehrung.cut(quader(m["innen_l"] - 4.6, schalter_y - sl / 2, m["boden_z"], 4.2, sl, 7))
-    teil = teil.union(fuehrung)
-    # Hebel des Schalters
-    teil = teil.cut(quader(m["innen_l"] - 0.1, schalter_y - 3.5, m["boden_z"] + 2.5, m["rand"] + 0.2, 7, 3))
+    if "schalter_x" in m:
+        # Waveshare: untere Wand
+        sx = m["schalter_x"]
+        fuehrung = quader(sx - sl / 2 - 1.5, 0, m["boden_z"], sl + 3, 4.5, 6.5)
+        fuehrung = fuehrung.cut(quader(sx - sl / 2, -0.1, m["boden_z"], sl, 4.7, 7))
+        teil = teil.union(fuehrung)
+        teil = teil.cut(quader(sx - 3.5, -m["rand"] - 0.1, m["boden_z"] + 0.3, 7, m["rand"] + 0.2, 3))
+    else:
+        # CYD: rechte Wand
+        fuehrung = quader(m["innen_l"] - 4.5, schalter_y - sl / 2 - 1.5, m["boden_z"], 4.5, sl + 3, 6.5)
+        fuehrung = fuehrung.cut(quader(m["innen_l"] - 4.6, schalter_y - sl / 2, m["boden_z"], 4.2, sl, 7))
+        teil = teil.union(fuehrung)
+        teil = teil.cut(quader(m["innen_l"] - 0.1, schalter_y - 3.5, m["boden_z"] + 0.3, m["rand"] + 0.2, 7, 3))
 
-    # USB-Buchse des Displays
-    teil = teil.cut(wand_oeffnung(m, m["usb_seite"], m["usb_mitte"], m["usb_breite"],
-                                  -m["bauteile_h"] - 0.5, 0.1))
+    # USB-Buchsen des Displays
+    for mitte in m["usb_mitten"]:
+        teil = teil.cut(wand_oeffnung(m, m["usb_seite"], mitte, m["usb_breite"],
+                                      -m["bauteile_h"] - 0.5, 0.1))
+
+    # Schrauben M2,5 in die Abstandshalter (Waveshare)
+    for (x, y) in stifte:
+        teil = teil.cut(zylinder(x, y, -m["h_hinten"] - 0.1, m["stift_loch"], m["h_hinten"]))
+        teil = teil.cut(zylinder(x, y, -m["h_hinten"] - 0.1, m["stift_kopf"], 1.1))
 
     # Schrauben: Durchgang und Senkung
     for (x, y) in m["schrauben"]:

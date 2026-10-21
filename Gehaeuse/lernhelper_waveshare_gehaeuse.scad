@@ -23,10 +23,10 @@
 //        [           Akku          ]  [Schalter]
 //   ══════════════════════════════════════════  hinten (Boden)
 //
-// Die Platine wird zwischen den beiden Teilen eingeklemmt:
-// Vorne drückt der Rahmen auf den Rand des Touch-Glases, hinten
-// drücken vier Stützen auf die Ecken der Platine. Die Bohrungen
-// der Platine werden nicht gebraucht.
+// Das Board hat an den Ecken der Rückseite vier angelötete
+// Abstandshalter aus Messing mit Gewinde. Die Schale steht mit vier
+// Säulen darauf und wird mit 4 Schrauben M2,5 von außen daran
+// festgeschraubt. Vorne hält der Rahmen den Rand des Touch-Glases.
 //
 // BENUTZUNG
 //   1. OpenSCAD installieren (kostenlos, openscad.org)
@@ -50,8 +50,10 @@ teil = "alles";
 // MASSE ZUM NACHMESSEN (mit Lineal oder Messschieber)
 // ------------------------------------------------------------
 //
-// Board so hinlegen, dass das Bild richtig herum ist.
-// "links" und "unten" beziehen sich auf diese Lage.
+// Board mit dem Display nach vorne so hinlegen, dass die beiden
+// USB-C-Buchsen an der LINKEN Kante sind. "Links" und "unten"
+// beziehen sich auf diese Lage. (Ob das Bild dabei richtig herum
+// steht, ist egal: Das Fenster sitzt in der Mitte.)
 
 // Board (Touch-Version laut Waveshare: 106,1 x 67,8 mm)
 platine_l = 106.1;
@@ -62,8 +64,16 @@ platine_d = 1.6;
 // der Platine?
 display_h = 4.8;
 
-// Höchstes Bauteil auf der Rückseite (Stecker, USB-C, Taster)
+// Höchstes Bauteil über dem Akku (Stecker, USB-C, Taster).
+// Die Steckbrücken bei "CAN" und "RS-485" sind höher (8,5 mm),
+// liegen aber neben dem Akku und stören nicht.
 bauteile_h = 6.0;
+
+// Abstandshalter aus Messing an den Ecken der Rückseite:
+// Höhe von der Platine bis zum Ende (BITTE NACHMESSEN!) und
+// Abstand ihrer Mitte von den Kanten des Boards.
+stift_h    = 6.0;
+stift_abst = 3.7;
 
 // Leuchtendes Bild (4,3": 95,04 x 53,86 mm): Mitte, gemessen von
 // der linken bzw. unteren Kante des Boards
@@ -72,12 +82,12 @@ bild_b       = 54.5;
 bild_mitte_x = 53;
 bild_mitte_y = 33.9;
 
-// Öffnung für die USB-C-Buchse (zum Laden und Programmieren).
+// Öffnungen für die zwei USB-C-Buchsen "UART" und "USB".
 // Seite: "links", "rechts", "oben" oder "unten".
-// Mitte: Abstand von der linken bzw. unteren Kante des Boards.
-usb_seite = "unten";
-usb_mitte = 20;
-usb_breite = 13;   // großzügig, falls die Lage nicht ganz stimmt
+// Mitten: Abstand von der unteren (bzw. linken) Kante des Boards.
+usb_seite  = "links";
+usb_mitten = [13.8, 35.0];
+usb_breite = 13;   // großzügig, passt auch für dicke Stecker
 
 
 // ------------------------------------------------------------
@@ -91,9 +101,11 @@ akku_b = 50;
 akku_d = 6;
 
 // Schiebeschalter SS12D00 (Körper 8,6 x 3,6 mm, Hebel 4 mm),
-// sitzt innen an der rechten Wand, mittig
+// sitzt innen an der unteren Wand, rechts vom Akku.
+// schalter_x: Mitte, gemessen von der linken Kante.
 schalter_l = 8.8;
 schalter_b = 3.8;
+schalter_x = 91;
 
 
 // ------------------------------------------------------------
@@ -107,11 +119,16 @@ spiel   = 0.4;   // Luft um das Board
 ecke_r  = 6;     // Rundung der Außenecken
 fase    = 1.2;   // Schräge am Fensterrand
 
-// Schrauben M2 x 10
+// Schrauben M2 x 10 (Rahmen an Schale)
 schraube_vor  = 1.7;   // Kernloch im vorderen Teil
 schraube_loch = 2.4;   // Durchgang im hinteren Teil
 schraube_kopf = 4.2;   // Senkung für den Kopf
 schraube_abst = 1.8;   // Abstand der Schraube von der Innenecke (schräg)
+
+// Schrauben M2,5 (Schale an die Abstandshalter des Boards)
+saeule_d      = 7.0;   // Säule unter jedem Abstandshalter
+stift_loch    = 2.9;   // Durchgang für M2,5
+stift_kopf    = 5.2;   // Senkung für den Kopf
 
 $fn = 40;
 
@@ -135,6 +152,20 @@ boden_z = -hoehe_hinten + boden;
 echo(str("Gehäuse: ", aussen_l, " x ", aussen_b, " x ",
          hoehe_vorne + hoehe_hinten, " mm"));
 
+// Mitte der Abstandshalter (im Gehäuse gemessen)
+stifte = [
+    [px + stift_abst, py + stift_abst],
+    [px + platine_l - stift_abst, py + stift_abst],
+    [px + stift_abst, py + platine_b - stift_abst],
+    [px + platine_l - stift_abst, py + platine_b - stift_abst],
+];
+saeule_h = -boden_z - stift_h;    // vom Boden bis zum Abstandshalter
+
+// Länge der Schrauben M2,5: durch Boden und Säule, 3 mm ins Gewinde
+echo(str("Schrauben fürs Board: M2,5 x ", floor(boden + saeule_h - 1 + 3), " (oder die nächste Länge darunter)"));
+if (saeule_h < 2)
+    echo("ACHTUNG: Abstandshalter so hoch, dass keine Säule mehr passt!");
+
 schrauben = [
     [-schraube_abst, -schraube_abst],
     [innen_l + schraube_abst, -schraube_abst],
@@ -142,13 +173,15 @@ schrauben = [
     [innen_l + schraube_abst, innen_b + schraube_abst],
 ];
 
-// Akku links, damit rechts Platz für den Schalter bleibt
+// Akku links, damit rechts Platz für Schalter, Kabel und den
+// Stecker in "BAT" bleibt
 akku_x = 2;
 akku_y = (innen_b - akku_b) / 2;
-schalter_y = innen_b / 2;
 
-if (akku_x + akku_l + 1 > innen_l - 4.5)
-    echo("ACHTUNG: Akku zu lang, er stößt an den Schalter!");
+if (akku_x + akku_l + 1 > schalter_x - schalter_l / 2 - 1.5)
+    echo("ACHTUNG: Akku zu lang, er stößt an den Schalter und den Stecker BAT!");
+if (akku_y < 1 + stift_abst + saeule_d / 2)
+    echo("ACHTUNG: Akku zu breit, er stößt an die Säulen!");
 
 
 // ------------------------------------------------------------
@@ -227,6 +260,10 @@ module vorne()
         for (s = schrauben)
             translate([s[0], s[1], -0.1])
                 cylinder(d = schraube_vor, h = hoehe_vorne - 1);
+        // Der USB-Stecker ist dicker als die Buchse und ragt etwas
+        // über die Platine hinaus
+        for (m = usb_mitten)
+            wand_oeffnung(usb_seite, m, usb_breite, -0.1, platine_d + 0.8);
     }
 }
 
@@ -248,20 +285,20 @@ module hinten()
                     cube([innen_l, innen_b, hoehe_hinten]);
             }
 
-            // Stützen unter den vier Ecken des Boards
-            for (x = [px, px + platine_l - 3.5], y = [py, py + platine_b - 3.5])
-                translate([x, y, boden_z])
-                    cube([3.5, 3.5, -boden_z]);
+            // Säulen unter den Abstandshaltern des Boards
+            for (s = stifte)
+                translate([s[0], s[1], boden_z - 0.1])
+                    cylinder(d = saeule_d, h = saeule_h + 0.1);
 
             halterung(akku_x, akku_y, akku_l, akku_b);
 
-            // Führung für den Schalter innen an der rechten Wand
-            translate([innen_l - 4.5, schalter_y - schalter_l / 2 - 1.5, boden_z])
+            // Führung für den Schalter innen an der unteren Wand
+            translate([schalter_x - schalter_l / 2 - 1.5, 0, boden_z])
                 difference()
                 {
-                    cube([4.5, schalter_l + 3, 6.5]);
-                    translate([-0.1, 1.5, 0])
-                        cube([4.2, schalter_l, 7]);
+                    cube([schalter_l + 3, 4.5, 6.5]);
+                    translate([1.5, -0.1, 0])
+                        cube([schalter_l, 4.7, 7]);
                 }
         }
 
@@ -274,12 +311,23 @@ module hinten()
                 cylinder(d = schraube_kopf, h = hoehe_hinten - 4 + 0.1);
         }
 
-        // USB-C des Boards
-        wand_oeffnung(usb_seite, usb_mitte, usb_breite, -bauteile_h - 0.5, 0.1);
+        // Schrauben M2,5 durch Boden und Säulen in die Abstandshalter
+        for (s = stifte)
+        {
+            translate([s[0], s[1], -hoehe_hinten - 0.1])
+                cylinder(d = stift_loch, h = hoehe_hinten);
+            translate([s[0], s[1], -hoehe_hinten - 0.1])
+                cylinder(d = stift_kopf, h = 1.1);
+        }
 
-        // Hebel des Schalters (rechte Wand)
-        translate([innen_l - 0.1, schalter_y - 3.5, boden_z + 4 - 1.5])
-            cube([rand + 0.2, 7, 3]);
+        // Die zwei USB-C-Buchsen des Boards
+        for (m = usb_mitten)
+            wand_oeffnung(usb_seite, m, usb_breite, -bauteile_h - 0.5, 0.1);
+
+        // Hebel des Schalters (untere Wand). Der Schalter liegt auf
+        // dem Boden, sein Hebel sitzt 1,8 mm darüber.
+        translate([schalter_x - 3.5, -rand - 0.1, boden_z + 0.3])
+            cube([7, rand + 0.2, 3]);
 
         // Beschriftung auf der Rückseite
         translate([innen_l / 2, innen_b / 2, -hoehe_hinten - 0.1])
