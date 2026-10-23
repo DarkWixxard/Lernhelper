@@ -1,22 +1,28 @@
 // ============================================================
 // PYTHON
 //
-// Untermenü mit drei Bereichen:
+// Untermenü mit vier Bereichen:
 //
 //   +--------------------------------+
-//   | <           PYTHON             |
+//   | <           PYTHON        [Q]  |
 //   |   +------------------------+   |
-//   |   |     BEFEHLE (89)       |   |
+//   |   |     BEFEHLE (150)      |   |
 //   |   +------------------------+   |
-//   |   |     THEMEN (34)        |   |
+//   |   |     THEMEN (60)        |   |
 //   |   +------------------------+   |
 //   |   |       QUIZ (44)        |   |
 //   |   +------------------------+   |
+//   |   |  BIBLIOTHEKEN (35)     |   |
+//   |   +------------------------+   |
 //   +--------------------------------+
 //
-// BEFEHLE: Karteikarten, vorne der Befehl, hinten was er tut
-// THEMEN:  Lernkarten mit Beispielcode und Erklärung
-// QUIZ:    Was gibt das Programm aus? Antippen zeigt die Lösung.
+// BEFEHLE:      Karteikarten, vorne der Befehl, hinten was er tut
+// THEMEN:       Lernkarten mit Beispielcode und Erklärung
+// QUIZ:         Was gibt das Programm aus? Antippen zeigt die Lösung.
+// BIBLIOTHEKEN: häufig benutzte Module mit Beispiel
+//
+// Neue Befehle immer HINTEN anfügen: Gespeichert wird pro Karte
+// nur ein Bit "gewusst", in der Reihenfolge der Liste.
 //
 // Programmcode steht in der Code-Schrift (lerncode), bei der
 // alle Zeichen gleich breit sind. Eine Code-Zeile darf höchstens
@@ -214,6 +220,7 @@ static const Karte BEFEHLE[] =
       "MicroPython: Pin 2 als Ausgang" },
     { "led.value(1)",
       "MicroPython: Pin auf HIGH (an) setzen" },
+// INHALT-BEFEHLE-ENDE (neue Befehle direkt hier drüber anfügen)
 };
 
 
@@ -612,6 +619,7 @@ static const Lernkarte THEMEN[] =
         "ESP32 hängt an Pin 0.",
         nullptr
     },
+// INHALT-THEMEN-ENDE (neue Themen direkt hier drüber anfügen)
 };
 
 
@@ -1110,13 +1118,29 @@ static Stapel befehle_stapel = { "BEFEHLE", BEFEHLE, ANZAHL_VON(BEFEHLE),
                                  befehle_reihenfolge, befehle_gewusst, "g_befehle",
                                  false, true, 0, false, false, false };
 
+// Häufig verwendete Bibliotheken: Titel, Bild (keins), Code, Text, Lösung
+static const Thema BIBLIOTHEKEN[] =
+{
+// INHALT-BIBLIOTHEKEN-ANFANG
+    {
+        "math", nullptr,
+        "import math\n"
+        "print(math.sqrt(16))",
+        "Mathe-Funktionen wie Wurzel, Sinus und die Zahl pi.",
+        nullptr
+    },
+// INHALT-BIBLIOTHEKEN-ENDE
+};
+
 static Lernkarte themen_karte(int i) { return THEMEN[i]; }
 static Lernkarte quiz_karte(int i)   { return QUIZ[i]; }
 
 static Lernstapel themen_stapel = { "THEMEN", ANZAHL_VON(THEMEN), themen_karte,
-                                    nullptr, 0, nullptr, 0 };
+                                    nullptr, 0, nullptr, 0, nullptr };
 static Lernstapel quiz_stapel   = { "QUIZ", ANZAHL_VON(QUIZ), quiz_karte,
-                                    nullptr, 0, "Tippen für die Lösung", 0 };
+                                    nullptr, 0, "Tippen für die Lösung", 0, nullptr };
+static Lernstapel bib_stapel    = { "BIBLIOTHEKEN", ANZAHL_VON(BIBLIOTHEKEN), nullptr,
+                                    nullptr, 0, "Tippen für die Lösung", 0, BIBLIOTHEKEN };
 
 
 static void back_to_python(lv_event_t *event) { show_python(); }
@@ -1163,11 +1187,20 @@ static void quiz_oeffnen(int i, lv_event_cb_t z)
     show_lernkarten(quiz_stapel, z);
 }
 
+static int  bib_anzahl() { return ANZAHL_VON(BIBLIOTHEKEN); }
+static void bib_text(int i, const char **a, const char **b) { *a = BIBLIOTHEKEN[i].titel; *b = "Bibliothek"; }
+static void bib_oeffnen(int i, lv_event_cb_t z)
+{
+    bib_stapel.current = i;
+    show_lernkarten(bib_stapel, z);
+}
+
 static const ListenQuelle PYTHON_QUELLEN[] =
 {
     { bef_anzahl,   bef_text,   bef_oeffnen },
     { thema_anzahl, thema_text, thema_oeffnen },
     { quiz_anzahl,  quiz_text,  quiz_oeffnen },
+    { bib_anzahl,   bib_text,   bib_oeffnen },
 };
 
 static Liste python_liste = { "PYTHON", PYTHON_QUELLEN, ANZAHL_VON(PYTHON_QUELLEN),
@@ -1176,6 +1209,7 @@ static Liste python_liste = { "PYTHON", PYTHON_QUELLEN, ANZAHL_VON(PYTHON_QUELLE
 static void suche_clicked(lv_event_t *event) { show_liste(python_liste); }
 static void themen_clicked(lv_event_t *event)  { show_lernkarten(themen_stapel, back_to_python); }
 static void quiz_clicked(lv_event_t *event)    { show_lernkarten(quiz_stapel, back_to_python); }
+static void bib_clicked(lv_event_t *event)     { show_lernkarten(bib_stapel, back_to_python); }
 
 
 void show_python()
@@ -1183,16 +1217,18 @@ void show_python()
     // Ohne zweiten Parameter führt "<" ins Hauptmenü
     lv_obj_t *screen = create_page("PYTHON");
 
-    char text[3][32];
+    char text[4][32];
     snprintf(text[0], sizeof(text[0]), "BEFEHLE (%d)", ANZAHL_VON(BEFEHLE));
     snprintf(text[1], sizeof(text[1]), "THEMEN (%d)", ANZAHL_VON(THEMEN));
     snprintf(text[2], sizeof(text[2]), "QUIZ (%d)", ANZAHL_VON(QUIZ));
+    snprintf(text[3], sizeof(text[3]), "BIBLIOTHEKEN (%d)", ANZAHL_VON(BIBLIOTHEKEN));
 
     const MenuEintrag eintraege[] =
     {
         { text[0], befehle_clicked },
         { text[1], themen_clicked },
         { text[2], quiz_clicked },
+        { text[3], bib_clicked },
     };
     create_menu_buttons(screen, eintraege, ANZAHL_VON(eintraege));
     create_such_button(screen, suche_clicked);
@@ -1210,6 +1246,7 @@ void python_fortschritt_zuruecksetzen()
     stapel_zuruecksetzen(befehle_stapel);
     themen_stapel.current = 0;
     quiz_stapel.current   = 0;
+    bib_stapel.current    = 0;
 }
 
 void python_gewusst_loeschen()
@@ -1224,5 +1261,6 @@ int python_anzahl_gewusst()
 
 int anzahl_python()
 {
-    return ANZAHL_VON(BEFEHLE) + ANZAHL_VON(THEMEN) + ANZAHL_VON(QUIZ);
+    return ANZAHL_VON(BEFEHLE) + ANZAHL_VON(THEMEN) + ANZAHL_VON(QUIZ) +
+           ANZAHL_VON(BIBLIOTHEKEN);
 }

@@ -254,15 +254,22 @@ void hw_daten_speichern(const char *name, const void *daten, size_t laenge)
     preferences.end();
 }
 
-// Nur laden, wenn die gespeicherte Länge passt. Sonst (z. B.
-// nachdem neue Vokabeln dazugekommen sind) false zurückgeben,
-// dann fängt der Stapel ohne Markierungen an.
+// Sind seit dem Speichern neue Karten HINTEN dazugekommen, ist
+// das Gespeicherte kürzer: Dann wird es geladen und der Rest mit
+// 0 (nicht gewusst) aufgefüllt. So bleibt der Lernfortschritt
+// nach einem Update erhalten. Ist das Gespeicherte länger oder
+// fehlt es, wird false zurückgegeben.
 bool hw_daten_laden(const char *name, void *daten, size_t laenge)
 {
     preferences.begin("lernhelper", true);  // true = nur lesen
-    bool ok = preferences.getBytesLength(name) == laenge &&
-              preferences.getBytes(name, daten, laenge) == laenge;
+    size_t gespeichert = preferences.getBytesLength(name);
+    bool ok = gespeichert > 0 && gespeichert <= laenge &&
+              preferences.getBytes(name, daten, gespeichert) == gespeichert;
     preferences.end();
+    if (ok)
+    {
+        memset((uint8_t *)daten + gespeichert, 0, laenge - gespeichert);
+    }
     return ok;
 }
 

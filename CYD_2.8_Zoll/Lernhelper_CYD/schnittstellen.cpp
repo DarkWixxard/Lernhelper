@@ -319,7 +319,7 @@ static constexpr int ANZAHL = ANZAHL_VON(SCHNITTSTELLEN);
 // Höhe der Bilder. Bei "Punkt" hängt sie von der Anzahl der Leitungen
 // ab: Jede braucht 18 Punkte Platz, damit sich die Namen nicht
 // überdecken.
-constexpr int BILD_H = 84;
+constexpr int SST_BILD_H = 84;
 
 // Text mittig über x
 static void text_mitte(lv_obj_t *f, const char *text, int x, int y, uint32_t farbe = 0xFFFFFF)
@@ -410,7 +410,7 @@ static void zeichne_bus(lv_obj_t *f, int w, const Schnittstelle &s, bool abschlu
 {
     constexpr int START = 60;      // links davon stehen die Leitungsnamen
     constexpr int GERAET_Y = 48;
-    constexpr int GERAET_H = BILD_H - GERAET_Y;
+    constexpr int GERAET_H = SST_BILD_H - GERAET_Y;
 
     int anzahl = (s.leitungen[1].links != nullptr) ? 2 : 1;
     int y_leitung[2] = { 12, 30 };
@@ -469,7 +469,7 @@ static void zeichne_funk(lv_obj_t *f, int w, const Schnittstelle &s)
     for (int i = 0; i < 2; i++)
     {
         int16_t x = mitte[i];
-        rechteck(f, x - KASTEN_W / 2, KASTEN_Y, KASTEN_W, BILD_H - KASTEN_Y);
+        rechteck(f, x - KASTEN_W / 2, KASTEN_Y, KASTEN_W, SST_BILD_H - KASTEN_Y);
         text_mitte(f, namen[i], x, KASTEN_Y + 12);
 
         // Antenne
@@ -525,7 +525,7 @@ static Lernkarte karte(int index)
     return Lernkarte{ s.name, nullptr, s.text, nullptr };
 }
 
-static Lernstapel stapel = { "SCHNITTSTELLEN", ANZAHL, karte, zeichne, BILD_H, nullptr, 0 };
+static Lernstapel stapel = { "SCHNITTSTELLEN", ANZAHL, karte, zeichne, SST_BILD_H, nullptr, 0, nullptr };
 
 static void back_to_elektro(lv_event_t *event) { show_elektrotechnik(); }
 

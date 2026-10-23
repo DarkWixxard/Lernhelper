@@ -508,8 +508,7 @@ static constexpr int ANZAHL = ANZAHL_VON(SCHALTUNGEN);
 // Seite
 // ------------------------------------------------------------
 
-constexpr int BILD_W = 280;
-constexpr int BILD_H = 110;
+// Bildfläche: BILD_W x BILD_H (screens.h)
 
 static Lernkarte karte(int index)
 {
@@ -529,7 +528,7 @@ static void zeichne(lv_obj_t *flaeche, int index)
 }
 
 static Lernstapel stapel = { "SCHALTUNGEN", ANZAHL, karte, zeichne, BILD_H,
-                             "Tippen für die Lösung", 0 };
+                             "Tippen für die Lösung", 0, nullptr };
 
 static void back_to_elektro(lv_event_t *event) { show_elektrotechnik(); }
 

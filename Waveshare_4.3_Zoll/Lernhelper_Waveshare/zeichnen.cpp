@@ -84,14 +84,16 @@ void zeichnung_verschieben(int dx, int dy)
 // Grundformen
 // ------------------------------------------------------------
 
-static void linie_erstellen(lv_obj_t *f, lv_point_precise_t *p, int anzahl, int breite)
+static lv_obj_t *linie_erstellen(lv_obj_t *f, lv_point_precise_t *p, int anzahl, int breite,
+                                 uint32_t farbe = 0xFFFFFF)
 {
     lv_obj_t *line = lv_line_create(f);
     lv_line_set_points(line, p, anzahl);
     lv_obj_set_style_line_width(line, px(breite), 0);
-    lv_obj_set_style_line_color(line, lv_color_white(), 0);
+    lv_obj_set_style_line_color(line, lv_color_hex(farbe), 0);
     lv_obj_set_style_line_rounded(line, true, 0);
     lv_obj_remove_flag(line, LV_OBJ_FLAG_CLICKABLE);
+    return line;
 }
 
 void linie(lv_obj_t *f, std::initializer_list<Punkt> punkte, int breite)
@@ -476,4 +478,138 @@ void bt_npn(lv_obj_t *f, int x, int y, const char *name)
     {
         beschriftung(f, name, x + 13, y - 9);
     }
+}
+
+void bt_pnp(lv_obj_t *f, int x, int y, const char *name)
+{
+    auto P = [x, y](int dx, int dy) { return Punkt{ (int16_t)(x + dx), (int16_t)(y + dy) }; };
+
+    linie(f, { P(-20, 0), P(-4, 0) });
+    linie(f, { P(-4, -9), P(-4, 9) }, 3);
+    linie(f, { P(-4, -4), P(10, -12), P(10, -20) });
+    linie(f, { P(-4, 4), P(10, 12), P(10, 20) });
+    linie(f, { P(4, -12), P(-1, -7), P(5, -6) });   // Pfeil am Emitter, zeigt zur Basis
+    if (name != nullptr)
+    {
+        beschriftung(f, name, x + 13, y - 9);
+    }
+}
+
+void bt_mosfet(lv_obj_t *f, int x, int y, bool p_kanal, bool verarmung, const char *name)
+{
+    auto P = [x, y](int dx, int dy) { return Punkt{ (int16_t)(x + dx), (int16_t)(y + dy) }; };
+
+    // Gate: Anschluss und Platte, getrennt vom Kanal (isoliert)
+    linie(f, { P(-20, 0), P(-7, 0) });
+    linie(f, { P(-7, -10), P(-7, 10) }, 2);
+
+    // Kanal: gestrichelt = selbstsperrend, durchgehend = selbstleitend
+    if (verarmung)
+    {
+        linie(f, { P(-2, -12), P(-2, 12) }, 3);
+    }
+    else
+    {
+        linie(f, { P(-2, -12), P(-2, -6) }, 3);
+        linie(f, { P(-2, -3), P(-2, 3) }, 3);
+        linie(f, { P(-2, 6), P(-2, 12) }, 3);
+    }
+
+    // Anschlüsse oben und unten
+    linie(f, { P(-2, -9), P(10, -9), P(10, -20) });
+    linie(f, { P(-2, 9), P(10, 9), P(10, 20) });
+
+    // Substrat (Bulk) in der Mitte, verbunden mit Source
+    int s = p_kanal ? -9 : 9;
+    linie(f, { P(-2, 0), P(10, 0), P(10, s) });
+    if (p_kanal)
+        linie(f, { P(4, -4), P(9, 0), P(4, 4) });    // Pfeil vom Kanal weg
+    else
+        linie(f, { P(4, -4), P(-1, 0), P(4, 4) });   // Pfeil zum Kanal
+
+    if (name != nullptr)
+    {
+        beschriftung(f, name, x + 14, y - 9);
+    }
+}
+
+void bt_opv(lv_obj_t *f, int x, int y, bool minus_oben, const char *name)
+{
+    auto P = [x, y](int dx, int dy) { return Punkt{ (int16_t)(x + dx), (int16_t)(y + dy) }; };
+
+    linie(f, { P(-20, -20), P(-20, 20), P(20, 0), P(-20, -20) });
+    linie(f, { P(-30, -10), P(-20, -10) });
+    linie(f, { P(-30, 10), P(-20, 10) });
+    linie(f, { P(20, 0), P(30, 0) });
+
+    // Kleine Zeichen "-" und "+" innen an den Eingängen
+    int oben = minus_oben ? -10 : 10;
+    linie(f, { P(-16, oben), P(-10, oben) }, 1);
+    linie(f, { P(-16, -oben), P(-10, -oben) }, 1);
+    linie(f, { P(-13, -oben - 3), P(-13, -oben + 3) }, 1);
+
+    if (name != nullptr)
+    {
+        beschriftung(f, name, x + 4, y - 30);
+    }
+}
+
+
+// ------------------------------------------------------------
+// Oszilloskop
+// ------------------------------------------------------------
+
+void oszi_raster(lv_obj_t *f, int x, int y, int w, int h, int teile_x, int teile_y)
+{
+    constexpr uint32_t RASTER = 0x3A4A5A;
+    constexpr uint32_t MITTE  = 0x5A6E82;
+
+    for (int i = 1; i < teile_x; i++)
+    {
+        lv_point_precise_t *p = platz(2);
+        if (p == nullptr) return;
+        int xx = x + w * i / teile_x;
+        setze(p[0], xx, y);
+        setze(p[1], xx, y + h);
+        lv_obj_t *l = linie_erstellen(f, p, 2, 1, 2 * i == teile_x ? MITTE : RASTER);
+        lv_obj_set_style_line_dash_width(l, px(2), 0);
+        lv_obj_set_style_line_dash_gap(l, px(2), 0);
+    }
+    for (int i = 1; i < teile_y; i++)
+    {
+        lv_point_precise_t *p = platz(2);
+        if (p == nullptr) return;
+        int yy = y + h * i / teile_y;
+        setze(p[0], x, yy);
+        setze(p[1], x + w, yy);
+        lv_obj_t *l = linie_erstellen(f, p, 2, 1, 2 * i == teile_y ? MITTE : RASTER);
+        lv_obj_set_style_line_dash_width(l, px(2), 0);
+        lv_obj_set_style_line_dash_gap(l, px(2), 0);
+    }
+
+    // Rahmen
+    lv_point_precise_t *p = platz(5);
+    if (p == nullptr) return;
+    setze(p[0], x, y);
+    setze(p[1], x + w, y);
+    setze(p[2], x + w, y + h);
+    setze(p[3], x, y + h);
+    setze(p[4], x, y);
+    linie_erstellen(f, p, 5, 1, MITTE);
+}
+
+void kurve(lv_obj_t *f, int x, int y, int w, int h, float (*fn)(float t), int punkte, uint32_t farbe)
+{
+    lv_point_precise_t *p = platz(punkte);
+    if (p == nullptr || punkte < 2) return;
+
+    for (int i = 0; i < punkte; i++)
+    {
+        float t = (float)i / (punkte - 1);
+        float wert = fn(t);
+        if (wert > 1) wert = 1;
+        if (wert < -1) wert = -1;
+        setze(p[i], x + w * t, y + h / 2.0f - wert * h / 2.0f);
+    }
+    linie_erstellen(f, p, punkte, 2, farbe);
 }

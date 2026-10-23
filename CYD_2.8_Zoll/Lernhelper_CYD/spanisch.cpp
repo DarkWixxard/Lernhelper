@@ -811,6 +811,7 @@ static const Karte VOKABELN[] =
     { "tener prisa",        "es eilig haben" },
     { "estar enfadado",     "wütend sein" },
     { "estar preocupado",   "besorgt sein" },
+// INHALT-VOKABELN-ENDE (neue Vokabeln direkt hier drüber anfügen)
 };
 
 
@@ -984,6 +985,7 @@ static const Karte SAETZE[] =
     { "¡Qué bien!",                   "Wie schön!" },
     { "¡Qué pena!",                   "Wie schade!" },
     { "¡No pasa nada!",               "Kein Problem!" },
+// INHALT-SAETZE-ENDE (neue Sätze direkt hier drüber anfügen)
 };
 
 
@@ -1432,7 +1434,7 @@ static Lernkarte grammatik_karte(int i)
 }
 
 static Lernstapel grammatik_stapel = { "GRAMMATIK", ANZAHL_VON(GRAMMATIK), grammatik_karte,
-                                       nullptr, 0, nullptr, 0 };
+                                       nullptr, 0, nullptr, 0, nullptr };
 
 
 // ------------------------------------------------------------

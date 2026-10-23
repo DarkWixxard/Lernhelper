@@ -5,7 +5,8 @@
 // Zeichenfläche. Alle Angaben in Punkten (siehe screens.h),
 // beim Waveshare wird automatisch doppelt so groß gezeichnet.
 //
-// Genutzt von: bauteile.cpp, schnittstellen.cpp, schaltungen.cpp
+// Genutzt von: bauteile.cpp, schnittstellen.cpp, schaltungen.cpp,
+// opv.cpp, mosfet.cpp, oszi.cpp, informatik.cpp
 // ============================================================
 
 #pragma once
@@ -86,3 +87,33 @@ void bt_masse(lv_obj_t *f, int x, int y);                                       
 // NPN-Transistor: Basis bei (x - 20, y), Kollektor bei (x + 10, y - 20),
 // Emitter bei (x + 10, y + 20)
 void bt_npn(lv_obj_t *f, int x, int y, const char *name);
+
+// PNP-Transistor: Basis bei (x - 20, y), Emitter OBEN bei
+// (x + 10, y - 20), Kollektor unten bei (x + 10, y + 20)
+void bt_pnp(lv_obj_t *f, int x, int y, const char *name);
+
+// MOSFET: Gate bei (x - 20, y), oben (x + 10, y - 20), unten
+// (x + 10, y + 20).
+//   N-Kanal: Drain oben, Source unten, Pfeil zeigt zum Kanal
+//   P-Kanal: Source oben, Drain unten, Pfeil zeigt vom Kanal weg
+//   verarmung = false: selbstsperrend (Kanal gestrichelt)
+//   verarmung = true:  selbstleitend (Kanal durchgehend)
+void bt_mosfet(lv_obj_t *f, int x, int y, bool p_kanal, bool verarmung, const char *name);
+
+// Operationsverstärker (Dreieck): Eingänge bei (x - 30, y - 10)
+// und (x - 30, y + 10), Ausgang bei (x + 30, y).
+// minus_oben = true: oben "-" (invertierend), unten "+"
+void bt_opv(lv_obj_t *f, int x, int y, bool minus_oben, const char *name);
+
+
+// --- Oszilloskop ---------------------------------------------
+
+// Bildschirm mit Raster: w x h Punkte, geteilt in teile_x mal
+// teile_y Kästchen (DIV). Mittellinien etwas heller.
+void oszi_raster(lv_obj_t *f, int x, int y, int w, int h, int teile_x = 10, int teile_y = 8);
+
+// Kurve über die Breite w: fn(t) bekommt t von 0 bis 1 und
+// liefert einen Wert von -1 (unten) bis +1 (oben), bezogen auf
+// die Mitte bei y + h / 2. Gezeichnet in Gelb (wie ein Strahl).
+void kurve(lv_obj_t *f, int x, int y, int w, int h, float (*fn)(float t),
+           int punkte = 64, uint32_t farbe = 0xFFD166);

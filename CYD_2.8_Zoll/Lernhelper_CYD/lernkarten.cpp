@@ -55,7 +55,17 @@ static void add_code(const char *code)
 
 static void update_card()
 {
-    Lernkarte karte = stapel->karte(stapel->current);
+    Lernkarte karte;
+    const Thema *thema = nullptr;
+    if (stapel->themen != nullptr)
+    {
+        thema = &stapel->themen[stapel->current];
+        karte = Lernkarte{ thema->titel, thema->code, thema->text, thema->loesung };
+    }
+    else
+    {
+        karte = stapel->karte(stapel->current);
+    }
 
     lv_label_set_text(label_titel, karte.titel);
 
@@ -65,7 +75,14 @@ static void update_card()
     label_hint    = nullptr;
     label_loesung = nullptr;
 
-    if (stapel->zeichner != nullptr)
+    if (thema != nullptr && thema->bild != nullptr)
+    {
+        // Bild mittig (beim Waveshare ist die Fläche breiter)
+        lv_obj_t *flaeche = zeichenflaeche_erstellen(bereich, BREITE - 34, BILD_H);
+        zeichnung_verschieben((BREITE - 34 - BILD_W) / 2, 0);
+        thema->bild(flaeche);
+    }
+    else if (stapel->zeichner != nullptr)
     {
         lv_obj_t *flaeche = zeichenflaeche_erstellen(bereich, BREITE - 34, stapel->bild_hoehe);
         stapel->zeichner(flaeche, stapel->current);

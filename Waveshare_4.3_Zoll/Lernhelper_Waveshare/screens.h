@@ -2,8 +2,9 @@
 // BILDSCHIRME
 //
 // Gemeinsame Konstanten und Funktionen für alle Seiten.
-// Jede Seite (Menü, Spanisch, Elektrotechnik, Python,
-// Einstellungen) steckt in einer eigenen .cpp-Datei.
+// Jede Seite (Menü, Spanisch, Englisch, Elektrotechnik,
+// Informatik, Python, Einstellungen) steckt in einer eigenen
+// .cpp-Datei.
 //
 // Diese Datei und alle .cpp-Dateien sind beim CYD und beim
 // Waveshare GLEICH. Was sich unterscheidet, steht in board.h.
@@ -62,10 +63,15 @@ constexpr uint32_t COLOR_FALSCH     = 0xE53935;  // nochmal, falsche Antwort
 
 void show_menu();              // menu.cpp
 void show_spanisch();          // spanisch.cpp
+void show_englisch();          // englisch.cpp
 void show_elektrotechnik();    // elektrotechnik.cpp (Untermenü)
 void show_bauteile(lv_event_cb_t on_back = nullptr);  // bauteile.cpp
 void show_schnittstellen();    // schnittstellen.cpp
 void show_schaltungen();       // schaltungen.cpp
+void show_opv();               // opv.cpp
+void show_mosfet();            // mosfet.cpp
+void show_oszi();              // oszi.cpp (Untermenü)
+void show_informatik();        // informatik.cpp (Untermenü)
 void show_python();            // python.cpp
 void show_einstellungen();     // einstellungen.cpp
 void show_bauteil_quiz();      // bauteile.cpp
@@ -96,13 +102,18 @@ lv_obj_t *create_button(
     lv_event_cb_t on_click
 );
 
-// Untermenü: Buttons untereinander, gleichmäßig verteilt
+// Untermenü: Buttons untereinander, gleichmäßig verteilt.
+// Passen nicht alle auf die Seite, kann man die Liste mit dem
+// Finger nach oben schieben. Jeder Button merkt sich seine
+// Nummer (menu_nummer), so können sich mehrere Einträge eine
+// Klick-Funktion teilen.
 struct MenuEintrag
 {
     const char   *text;
     lv_event_cb_t on_click;
 };
 void create_menu_buttons(lv_obj_t *screen, const MenuEintrag *eintraege, int anzahl);
+int  menu_nummer(lv_event_t *event);   // Nummer des angeklickten Eintrags
 
 // Die Leiste unten: [< Zurück]  3 / 40  [Weiter >]
 // Gibt das Label für den Zähler in der Mitte zurück.
@@ -237,6 +248,19 @@ struct Lernkarte
     const char *loesung;   // nullptr = nichts aufzudecken
 };
 
+// Eine Lernkarte mit eigenem Bild. Für Bereiche, bei denen jede
+// Karte ein anderes Bild (oder keins) hat: OPV, MOSFET, Oszi,
+// Informatik, Python-Bibliotheken. "bild" zeichnet auf eine
+// Fläche von 280 x 110 Punkten, nullptr = kein Bild.
+struct Thema
+{
+    const char *titel;
+    void      (*bild)(lv_obj_t *f);
+    const char *code;
+    const char *text;
+    const char *loesung;
+};
+
 // Liefert die Karte Nummer "index"
 typedef Lernkarte (*KartenGeber)(int index);
 
@@ -252,7 +276,12 @@ struct Lernstapel
     int          bild_hoehe;      // in Punkten
     const char  *aufdecken_text;  // Hinweis, z. B. "Tippen für die Lösung"
     int          current;
+    const Thema *themen;          // statt karte/zeichner: Karten mit eigenem Bild
 };
+
+// Die Fläche für Bilder in Lernkarten (in Punkten)
+constexpr int BILD_W = 280;
+constexpr int BILD_H = 110;
 
 void show_lernkarten(Lernstapel &stapel, lv_event_cb_t on_back);
 
@@ -315,12 +344,16 @@ uint32_t button_farbe();
 // ------------------------------------------------------------
 
 void spanisch_fortschritt_zuruecksetzen();
+void englisch_fortschritt_zuruecksetzen();
 void elektro_fortschritt_zuruecksetzen();
+void informatik_fortschritt_zuruecksetzen();
 void python_fortschritt_zuruecksetzen();
 
 void spanisch_gewusst_loeschen();
+void englisch_gewusst_loeschen();
 void python_gewusst_loeschen();
 int  spanisch_anzahl_gewusst();
+int  englisch_anzahl_gewusst();
 int  python_anzahl_gewusst();
 
 int anzahl_vokabeln();
@@ -329,7 +362,14 @@ int anzahl_grammatik();
 int anzahl_bauteile();
 int anzahl_schnittstellen();
 int anzahl_schaltungen();
-int anzahl_python();       // Befehle + Themen + Quiz
+int anzahl_opv();
+int anzahl_mosfet();
+int anzahl_oszi();         // Grundlagen + Messen
+int anzahl_englisch_vokabeln();
+int anzahl_englisch_saetze();
+int anzahl_englisch_grammatik();
+int anzahl_informatik();   // alle Themen zusammen
+int anzahl_python();       // Befehle + Themen + Quiz + Bibliotheken
 
 
 // ------------------------------------------------------------
@@ -347,6 +387,7 @@ uint32_t hw_akku_millivolt();                  // 0 = keine Akkuanzeige
 
 // Beliebige Daten unter einem Namen im Flash speichern bzw. laden
 // (z. B. welche Karten gewusst sind). Laden gibt false zurück,
-// wenn nichts Passendes gespeichert ist.
+// wenn nichts Passendes gespeichert ist. Ist weniger gespeichert
+// als verlangt (neue Karten hinten), wird mit 0 aufgefüllt.
 void     hw_daten_speichern(const char *name, const void *daten, size_t laenge);
 bool     hw_daten_laden(const char *name, void *daten, size_t laenge);

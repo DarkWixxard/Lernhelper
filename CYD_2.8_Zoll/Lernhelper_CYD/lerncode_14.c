@@ -1,13 +1,7 @@
 /*******************************************************************************
- * LERNHELPER: Schrift für Programmcode (14 px)
- *   Alle Zeichen sind gleich breit, damit Einrückungen stimmen.
- *   Mit ä ö ü ß und den spanischen Zeichen (für Texte im Code).
- * Erzeugt mit lv_font_conv 1.5.3 aus DejaVu Sans Mono.
- ******************************************************************************/
-/*******************************************************************************
  * Size: 14 px
  * Bpp: 4
- * Opts: --no-compress --no-prefilter --bpp 4 --size 14 --font DejaVuSansMono.ttf -r 0x20-0x7E,0xA0-0xFF,0x2192 --format lvgl --lv-include lvgl.h --lv-font-name lerncode_14 -o lerncode_14.c
+ * Opts: --no-compress --no-prefilter --bpp 4 --size 14 --font DejaVuSansMono.ttf -r 0x20-0x7E,0xA0-0xFF,0x2190-0x2193 --format lvgl --lv-include lvgl.h --lv-font-name lerncode_14 -o lerncode_14.c
  ******************************************************************************/
 
 #ifdef LV_LVGL_H_INCLUDE_SIMPLE
@@ -1362,10 +1356,25 @@ static LV_ATTRIBUTE_LARGE_CONST const uint8_t glyph_bitmap[] = {
     0x0, 0x7, 0xf1, 0x0, 0x0, 0x9, 0xb0, 0x0,
     0x0, 0x3f, 0x50, 0x0, 0xb, 0xf9, 0x0, 0x0,
 
+    /* U+2190 "←" */
+    0x1, 0x90, 0x0, 0x0, 0x1d, 0x72, 0x22, 0x22,
+    0x7f, 0xff, 0xff, 0xfe, 0xb, 0x80, 0x0, 0x0,
+    0x0, 0x60, 0x0, 0x0,
+
+    /* U+2191 "↑" */
+    0x1, 0x70, 0x1, 0xdf, 0xa0, 0xa8, 0xe9, 0x60,
+    0x3e, 0x0, 0x3, 0xe0, 0x0, 0x3e, 0x0, 0x3,
+    0xe0, 0x0, 0x3e, 0x0,
+
     /* U+2192 "→" */
     0x0, 0x0, 0x5, 0x60, 0x12, 0x22, 0x23, 0xe6,
     0x8f, 0xff, 0xff, 0xfe, 0x0, 0x0, 0x2, 0xd3,
-    0x0, 0x0, 0x3, 0x30
+    0x0, 0x0, 0x3, 0x30,
+
+    /* U+2193 "↓" */
+    0x1, 0x70, 0x0, 0x3e, 0x0, 0x3, 0xe0, 0x0,
+    0x3e, 0x0, 0x3, 0xe0, 0x5, 0x3e, 0x23, 0x6e,
+    0xfd, 0x30, 0x6e, 0x30
 };
 
 
@@ -1566,7 +1575,10 @@ static const lv_font_fmt_txt_glyph_dsc_t glyph_dsc[] = {
     {.bitmap_index = 6904, .adv_w = 135, .box_w = 8, .box_h = 15, .ofs_x = 0, .ofs_y = -3},
     {.bitmap_index = 6964, .adv_w = 135, .box_w = 7, .box_h = 14, .ofs_x = 1, .ofs_y = -3},
     {.bitmap_index = 7013, .adv_w = 135, .box_w = 8, .box_h = 14, .ofs_x = 0, .ofs_y = -3},
-    {.bitmap_index = 7069, .adv_w = 135, .box_w = 8, .box_h = 5, .ofs_x = 0, .ofs_y = 1}
+    {.bitmap_index = 7069, .adv_w = 135, .box_w = 8, .box_h = 5, .ofs_x = 0, .ofs_y = 1},
+    {.bitmap_index = 7089, .adv_w = 135, .box_w = 5, .box_h = 8, .ofs_x = 2, .ofs_y = 0},
+    {.bitmap_index = 7109, .adv_w = 135, .box_w = 8, .box_h = 5, .ofs_x = 0, .ofs_y = 1},
+    {.bitmap_index = 7129, .adv_w = 135, .box_w = 5, .box_h = 8, .ofs_x = 2, .ofs_y = 0}
 };
 
 /*---------------------
@@ -1587,7 +1599,7 @@ static const lv_font_fmt_txt_cmap_t cmaps[] =
         .unicode_list = NULL, .glyph_id_ofs_list = NULL, .list_length = 0, .type = LV_FONT_FMT_TXT_CMAP_FORMAT0_TINY
     },
     {
-        .range_start = 8594, .range_length = 1, .glyph_id_start = 192,
+        .range_start = 8592, .range_length = 4, .glyph_id_start = 192,
         .unicode_list = NULL, .glyph_id_ofs_list = NULL, .list_length = 0, .type = LV_FONT_FMT_TXT_CMAP_FORMAT0_TINY
     }
 };

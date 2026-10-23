@@ -201,7 +201,9 @@ static void ueberspringen_changed(lv_event_t *event)
 static void zuruecksetzen_clicked(lv_event_t *event)
 {
     spanisch_fortschritt_zuruecksetzen();
+    englisch_fortschritt_zuruecksetzen();
     elektro_fortschritt_zuruecksetzen();
+    informatik_fortschritt_zuruecksetzen();
     python_fortschritt_zuruecksetzen();
 
     // Rückmeldung direkt auf dem Button
@@ -227,6 +229,7 @@ static void gewusst_loeschen_clicked(lv_event_t *event)
     }
 
     spanisch_gewusst_loeschen();
+    englisch_gewusst_loeschen();
     python_gewusst_loeschen();
     loeschen_gefragt = false;
     lv_label_set_text(text, LV_SYMBOL_OK " Gelöscht");
@@ -556,12 +559,16 @@ static void show_info()
                  (unsigned long)(mv / 1000), (unsigned long)(mv % 1000 / 10));
     }
 
-    char text[460];
+    char text[700];
     snprintf(text, sizeof(text),
              "Spanisch: %d Vokabeln, %d Sätze,\n"
              "   %d Grammatik-Themen\n"
+             "Englisch: %d Vokabeln, %d Sätze,\n"
+             "   %d Grammatik-Themen\n"
              "Elektro: %d Bauteile, %d Schnittstellen,\n"
-             "   %d Schaltungen\n"
+             "   %d Schaltungen, %d OPV, %d MOSFET,\n"
+             "   %d Oszi\n"
+             "Informatik: %d Karten\n"
              "Python: %d Karten\n"
              "Gewusst: %d Karteikarten\n"
              "Akku: %s\n"
@@ -569,17 +576,30 @@ static void show_info()
              "Freier Speicher: %lu KB\n"
              "LVGL-Version: %d.%d.%d",
              anzahl_vokabeln(), anzahl_saetze(), anzahl_grammatik(),
+             anzahl_englisch_vokabeln(), anzahl_englisch_saetze(), anzahl_englisch_grammatik(),
              anzahl_bauteile(), anzahl_schnittstellen(), anzahl_schaltungen(),
+             anzahl_opv(), anzahl_mosfet(), anzahl_oszi(),
+             anzahl_informatik(),
              anzahl_python(),
-             spanisch_anzahl_gewusst() + python_anzahl_gewusst(),
+             spanisch_anzahl_gewusst() + englisch_anzahl_gewusst() + python_anzahl_gewusst(),
              akku,
              BOARD_NAME,
              (unsigned long)(hw_freier_speicher() / 1024),
              LVGL_VERSION_MAJOR, LVGL_VERSION_MINOR, LVGL_VERSION_PATCH);
 
-    lv_obj_t *label = lv_label_create(screen);
+    // Der Text ist länger als die Seite: in einen Bereich, den man
+    // mit dem Finger nach oben schieben kann
+    lv_obj_t *bereich = lv_obj_create(screen);
+    lv_obj_remove_style_all(bereich);
+    setze_pos(bereich, 15, 44);
+    setze_groesse(bereich, BREITE - 20, HOEHE - 48);
+    lv_obj_set_scroll_dir(bereich, LV_DIR_VER);
+    lv_obj_set_style_bg_color(bereich, lv_color_hex(COLOR_HINT), LV_PART_SCROLLBAR);
+    lv_obj_set_style_bg_opa(bereich, LV_OPA_COVER, LV_PART_SCROLLBAR);
+    lv_obj_set_style_width(bereich, px(3), LV_PART_SCROLLBAR);
+
+    lv_obj_t *label = lv_label_create(bereich);
     lv_label_set_text(label, text);
-    setze_pos(label, 15, 48);
 
     show_screen(screen);
 }

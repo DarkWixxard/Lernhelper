@@ -144,16 +144,52 @@ void create_menu_buttons(lv_obj_t *screen, const MenuEintrag *eintraege, int anz
     int h = (UNTEN - OBEN - (anzahl - 1) * ABSTAND) / anzahl;
     if (h > 60) h = 60;
 
+    // Zu viele Einträge: Buttons in normaler Höhe in eine Liste,
+    // die man mit dem Finger nach oben schieben kann
+    if (h < 36)
+    {
+        lv_obj_t *liste = lv_obj_create(screen);
+        lv_obj_remove_style_all(liste);
+        setze_pos(liste, 0, 44);
+        setze_groesse(liste, BREITE, HOEHE - 44);
+        lv_obj_set_flex_flow(liste, LV_FLEX_FLOW_COLUMN);
+        lv_obj_set_flex_align(liste, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
+        lv_obj_set_style_pad_row(liste, px(8), 0);
+        lv_obj_set_style_pad_ver(liste, px(6), 0);
+        lv_obj_set_scroll_dir(liste, LV_DIR_VER);
+        lv_obj_set_style_bg_color(liste, lv_color_hex(COLOR_HINT), LV_PART_SCROLLBAR);
+        lv_obj_set_style_bg_opa(liste, LV_OPA_COVER, LV_PART_SCROLLBAR);
+        lv_obj_set_style_width(liste, px(3), LV_PART_SCROLLBAR);
+
+        for (int i = 0; i < anzahl; i++)
+        {
+            // 36 hoch: Der nächste Button schaut unten etwas heraus,
+            // so sieht man, dass es weitergeht
+            lv_obj_t *button = create_button(liste, eintraege[i].text, 0, 0, BREITE - 60, 36,
+                                             eintraege[i].on_click);
+            lv_obj_set_user_data(button, (void *)(intptr_t)i);
+        }
+        return;
+    }
+
     // Die Buttons zusammen mittig in den freien Platz setzen
     int gesamt = anzahl * h + (anzahl - 1) * ABSTAND;
     int y = OBEN + (UNTEN - OBEN - gesamt) / 2;
 
     for (int i = 0; i < anzahl; i++)
     {
-        create_button(screen, eintraege[i].text, 30, y, BREITE - 60, h,
-                      eintraege[i].on_click);
+        lv_obj_t *button = create_button(screen, eintraege[i].text, 30, y, BREITE - 60, h,
+                                         eintraege[i].on_click);
+        lv_obj_set_user_data(button, (void *)(intptr_t)i);
         y += h + ABSTAND;
     }
+}
+
+
+int menu_nummer(lv_event_t *event)
+{
+    lv_obj_t *button = (lv_obj_t *)lv_event_get_current_target(event);
+    return (int)(intptr_t)lv_obj_get_user_data(button);
 }
 
 
@@ -176,7 +212,9 @@ lv_obj_t *create_nav_bar(lv_obj_t *screen, lv_event_cb_t on_prev, lv_event_cb_t 
 // ------------------------------------------------------------
 
 static void spanisch_clicked(lv_event_t *event)       { show_spanisch(); }
+static void englisch_clicked(lv_event_t *event)       { show_englisch(); }
 static void elektrotechnik_clicked(lv_event_t *event) { show_elektrotechnik(); }
+static void informatik_clicked(lv_event_t *event)     { show_informatik(); }
 static void python_clicked(lv_event_t *event)         { show_python(); }
 static void einstellungen_clicked(lv_event_t *event)  { show_einstellungen(); }
 
@@ -186,12 +224,14 @@ static void einstellungen_clicked(lv_event_t *event)  { show_einstellungen(); }
 //   +--------------------------------+
 //   |        MEIN LERNGERÄT          |
 //   |  +-----------+ +-----------+   |
-//   |  | SPANISCH  | | ELEKTRO-  |   |
-//   |  |           | | TECHNIK   |   |
+//   |  | SPANISCH  | | ENGLISCH  |   |
 //   |  +-----------+ +-----------+   |
 //   |  +-----------+ +-----------+   |
-//   |  |  PYTHON   | | EINSTEL-  |   |
-//   |  |           | | LUNGEN    |   |
+//   |  | ELEKTRO-  | |INFORMATIK |   |
+//   |  | TECHNIK   | |           |   |
+//   |  +-----------+ +-----------+   |
+//   |  +-----------+ +-----------+   |
+//   |  |  PYTHON   | |EINSTELLUNG|   |
 //   |  +-----------+ +-----------+   |
 //   +--------------------------------+
 void show_menu()
@@ -204,23 +244,20 @@ void show_menu()
     setze_ausrichtung(title, LV_ALIGN_TOP_MID, 0, 12);
 
     constexpr int MARGIN = 10;
-    constexpr int GAP    = 10;
+    constexpr int GAP    = 8;
     constexpr int BTN_W  = (BREITE - 2 * MARGIN - GAP) / 2;
-    constexpr int BTN_H  = 80;
-    constexpr int ZEILE1 = 50;
+    constexpr int BTN_H  = 56;
+    constexpr int ZEILE1 = 46;
     constexpr int ZEILE2 = ZEILE1 + BTN_H + GAP;
+    constexpr int ZEILE3 = ZEILE2 + BTN_H + GAP;
+    constexpr int RECHTS = MARGIN + BTN_W + GAP;
 
-    create_button(screen, "SPANISCH",
-                  MARGIN, ZEILE1, BTN_W, BTN_H, spanisch_clicked);
-
-    create_button(screen, "ELEKTRO-\nTECHNIK",
-                  MARGIN + BTN_W + GAP, ZEILE1, BTN_W, BTN_H, elektrotechnik_clicked);
-
-    create_button(screen, "PYTHON",
-                  MARGIN, ZEILE2, BTN_W, BTN_H, python_clicked);
-
-    create_button(screen, "EINSTELLUNGEN",
-                  MARGIN + BTN_W + GAP, ZEILE2, BTN_W, BTN_H, einstellungen_clicked);
+    create_button(screen, "SPANISCH",   MARGIN, ZEILE1, BTN_W, BTN_H, spanisch_clicked);
+    create_button(screen, "ENGLISCH",   RECHTS, ZEILE1, BTN_W, BTN_H, englisch_clicked);
+    create_button(screen, "ELEKTRO-\nTECHNIK", MARGIN, ZEILE2, BTN_W, BTN_H, elektrotechnik_clicked);
+    create_button(screen, "INFORMATIK", RECHTS, ZEILE2, BTN_W, BTN_H, informatik_clicked);
+    create_button(screen, "PYTHON",     MARGIN, ZEILE3, BTN_W, BTN_H, python_clicked);
+    create_button(screen, "EINSTELLUNGEN", RECHTS, ZEILE3, BTN_W, BTN_H, einstellungen_clicked);
 
     // Akkustand oben rechts (nur wenn AKKU_PIN in board.h gesetzt ist)
     create_akku_anzeige(screen);
