@@ -6,13 +6,13 @@
 //   +--------------------------------+
 //   | <           PYTHON        [Q]  |
 //   |   +------------------------+   |
-//   |   |     BEFEHLE (150)      |   |
+//   |   |     BEFEHLE (162)      |   |
 //   |   +------------------------+   |
-//   |   |     THEMEN (60)        |   |
+//   |   |     THEMEN (68)        |   |
 //   |   +------------------------+   |
 //   |   |       QUIZ (44)        |   |
 //   |   +------------------------+   |
-//   |   |  BIBLIOTHEKEN (35)     |   |
+//   |   |  BIBLIOTHEKEN (36)     |   |
 //   |   +------------------------+   |
 //   +--------------------------------+
 //
@@ -27,9 +27,10 @@
 // Programmcode steht in der Code-Schrift (lerncode), bei der
 // alle Zeichen gleich breit sind. Eine Code-Zeile darf höchstens
 // 32 Zeichen lang sein, sonst wird sie auf dem CYD umgebrochen.
-// Alle Quiz-Ausgaben wurden mit echtem Python geprüft.
+// Alle Quiz-Ausgaben und alle Beispiele aus THEMEN und der
+// Standardbibliothek wurden mit echtem Python geprüft.
 //
-// Die Lupe oben rechts öffnet eine Suchliste über alle drei Bereiche.
+// Die Lupe oben rechts öffnet eine Suchliste über alle vier Bereiche.
 // ============================================================
 
 #include <stdio.h>
@@ -220,6 +221,152 @@ static const Karte BEFEHLE[] =
       "MicroPython: Pin 2 als Ausgang" },
     { "led.value(1)",
       "MicroPython: Pin auf HIGH (an) setzen" },
+    { "s.endswith(\".txt\")",
+      "endet der Text mit \".txt\"?" },
+    { "s.count(\"a\")",
+      "wie oft kommt \"a\" im Text vor? \"Banane\".count(\"a\") ist 2" },
+    { "s.title()",
+      "jedes Wort groß: \"hallo welt\" wird \"Hallo Welt\"" },
+    { "s.rstrip()",
+      "Leerzeichen und \\n nur rechts entfernen" },
+    { "s.zfill(3)",
+      "vorne mit Nullen auffüllen: \"7\".zfill(3) ist \"007\"" },
+    { "s.center(6, \"*\")",
+      "mittig auffüllen: \"Hi\".center(6, \"*\") ist \"**Hi**\"" },
+    { "s.splitlines()",
+      "Text an den Zeilenumbrüchen zerteilen, ergibt eine Liste" },
+    { "s.split()",
+      "an allen Leerzeichen zerteilen: \"a b  c\" wird ['a', 'b', 'c']" },
+    { "s[::-1]",
+      "Text umdrehen: \"abc\" wird \"cba\"" },
+    { "s[-3:]",
+      "die letzten 3 Zeichen: \"Python\"[-3:] ist \"hon\"" },
+    { "liste[:3]",
+      "die ersten 3 Elemente" },
+    { "liste[::2]",
+      "jedes zweite Element: [1, 2, 3, 4, 5] gibt [1, 3, 5]" },
+    { "liste.extend([4, 5])",
+      "mehrere Elemente hinten anhängen" },
+    { "liste.pop(0)",
+      "erstes Element herausnehmen und zurückgeben" },
+    { "liste.reverse()",
+      "die Liste selbst umdrehen" },
+    { "[0] * 5",
+      "Liste mit 5 Nullen: [0, 0, 0, 0, 0]" },
+    { "[x for x in l if x > 0]",
+      "neue Liste nur mit den positiven Werten" },
+    { "{x: x * x for x in range(3)}",
+      "Dict Comprehension: {0: 0, 1: 1, 2: 4}" },
+    { "del d[\"x\"]",
+      "Schlüssel \"x\" mit seinem Wert löschen" },
+    { "d.pop(\"x\")",
+      "Wert zu \"x\" herausnehmen und zurückgeben" },
+    { "d.update(d2)",
+      "alle Paare aus d2 in d übernehmen" },
+    { "\"x\" in d",
+      "gibt es den Schlüssel \"x\" im Dictionary?" },
+    { "dict(zip(a, b))",
+      "aus zwei Listen ein Dictionary: Schlüssel aus a, Werte aus b" },
+    { "set(liste)",
+      "macht ein Set, doppelte Werte fallen weg: set([1, 1, 2]) ist {1, 2}" },
+    { "menge.discard(x)",
+      "x aus dem Set entfernen, kein Fehler, wenn x fehlt" },
+    { "a | b  (Sets)",
+      "Vereinigung: alle Werte aus a und b" },
+    { "a & b  (Sets)",
+      "Schnittmenge: nur Werte, die in beiden sind" },
+    { "a - b  (Sets)",
+      "Differenz: Werte aus a, die nicht in b sind" },
+    { "enumerate(l, start=1)",
+      "Nummer und Element, Zählung beginnt bei 1" },
+    { "map(int, liste)",
+      "wendet int auf jedes Element an: list(map(int, [\"1\", \"2\"])) ist [1, 2]" },
+    { "filter(f, liste)",
+      "behält nur die Elemente, bei denen f(x) True liefert" },
+    { "sorted(l, key=len)",
+      "nach Länge sortieren: [\"ccc\", \"a\", \"bb\"] wird ['a', 'bb', 'ccc']" },
+    { "sorted(l, reverse=True)",
+      "absteigend sortieren: [3, 1, 2] wird [3, 2, 1]" },
+    { "max(d, key=d.get)",
+      "der Schlüssel mit dem größten Wert" },
+    { "any([False, True])",
+      "True, wenn mindestens ein Element wahr ist" },
+    { "all([True, False])",
+      "True nur, wenn alle wahr sind, hier also False" },
+    { "divmod(7, 2)",
+      "Ergebnis und Rest zugleich: (3, 1)" },
+    { "chr(65)",
+      "Zeichen zum Code 65: \"A\"" },
+    { "ord(\"A\")",
+      "Code des Zeichens \"A\": 65" },
+    { "hex(255)",
+      "als Hexadezimalzahl: \"0xff\"" },
+    { "bin(5)",
+      "als Binärzahl: \"0b101\"" },
+    { "int(\"101\", 2)",
+      "Binärtext in Zahl umwandeln: 5" },
+    { "int(\"ff\", 16)",
+      "Hexadezimaltext in Zahl umwandeln: 255" },
+    { "a < b < c",
+      "Vergleichskette: True, wenn b zwischen a und c liegt" },
+    { "x if a else y",
+      "Kurz-if: x, wenn a wahr ist, sonst y" },
+    { "a, *rest = [1, 2, 3]",
+      "entpacken: a ist 1, rest ist [2, 3]" },
+    { "print(\"a\", \"b\", sep=\"-\")",
+      "gibt a-b aus (sep: was zwischen die Werte kommt)" },
+    { "print(\"Hi\", end=\"\")",
+      "keine neue Zeile nach der Ausgabe" },
+    { "\"\\n\"",
+      "Zeilenumbruch im Text (\"\\t\" ist ein Tabulator)" },
+    { "f\"{x:>5}\"",
+      "rechtsbündig auf 5 Zeichen: f\"{7:>5}\" ist \"    7\"" },
+    { "f\"{x:^5}\"",
+      "mittig auf 5 Zeichen auffüllen" },
+    { "f\"{x:05}\"",
+      "mit Nullen auf 5 Stellen: f\"{42:05}\" ist \"00042\"" },
+    { "f\"{x:.0%}\"",
+      "als Prozent: f\"{0.25:.0%}\" ist \"25%\"" },
+    { "f\"{x=}\"",
+      "zeigt Name und Wert, z. B. x=5 (gut zum Debuggen)" },
+    { "open(\"a.txt\", \"w\")",
+      "zum Schreiben öffnen, der alte Inhalt wird gelöscht" },
+    { "open(\"a.txt\", \"a\")",
+      "zum Anhängen öffnen, neuer Text kommt ans Ende" },
+    { "f.readlines()",
+      "alle Zeilen der Datei als Liste" },
+    { "for zeile in f:",
+      "die Datei Zeile für Zeile lesen" },
+    { "open(n, encoding=\"utf-8\")",
+      "Datei als UTF-8 öffnen, damit Umlaute stimmen" },
+    { "except Exception as e:",
+      "Fehler abfangen und in e merken, print(e) zeigt die Meldung" },
+    { "finally:",
+      "Block nach try, läuft immer, mit oder ohne Fehler" },
+    { "assert x > 0",
+      "Fehler (AssertionError), wenn die Bedingung falsch ist" },
+    { "x is None",
+      "ist x wirklich None? is prüft, ob es dasselbe Objekt ist" },
+    { "yield x",
+      "Generator: gibt x heraus und macht beim nächsten Mal dort weiter" },
+    { "class Katze(Tier):",
+      "Klasse Katze erbt alles von Tier" },
+    { "super().__init__()",
+      "den Konstruktor der Elternklasse aufrufen" },
+    { "def __str__(self):",
+      "legt fest, was print(objekt) anzeigt" },
+    { "def f(*args):",
+      "beliebig viele Werte, args ist ein Tupel" },
+    { "def f(**kwargs):",
+      "beliebig viele benannte Werte, kwargs ist ein Dictionary" },
+    { "if __name__ == \"__main__\":",
+      "läuft nur, wenn die Datei direkt gestartet wird, nicht beim import" },
+    { "sys.exit()",
+      "das Programm sofort beenden (vorher import sys)" },
+    { "random.shuffle(l)",
+      "mischt die Liste l" },
+    { "input().split()",
+      "mehrere Werte in einer Zeile eingeben, ergibt eine Liste" },
 // INHALT-BEFEHLE-ENDE (neue Befehle direkt hier drüber anfügen)
 };
 
@@ -617,6 +764,499 @@ static const Lernkarte THEMEN[] =
         "PULL_UP schaltet den eingebauten Pull-up-Widerstand ein. "
         "Gedrückt liest der Pin 0, also LOW. Der BOOT-Taster am "
         "ESP32 hängt an Pin 0.",
+        nullptr
+    },
+    {
+        "Datei zeilenweise",
+        "with open(\"n.txt\", \"w\") as f:\n"
+        "    f.write(\"Ana\\nBen\\n\")\n"
+        "\n"
+        "with open(\"n.txt\") as f:\n"
+        "    for zeile in f:\n"
+        "        print(zeile.strip())",
+        "for zeile in f liest die Datei Zeile für Zeile. Jede Zeile "
+        "endet mit einem Zeilenumbruch \\n, strip() entfernt ihn. "
+        "So passt auch eine riesige Datei in den Speicher.",
+        nullptr
+    },
+    {
+        "try und finally",
+        "try:\n"
+        "    zahl = int(\"abc\")\n"
+        "except ValueError:\n"
+        "    print(\"Keine Zahl\")\n"
+        "else:\n"
+        "    print(\"Alles gut\")\n"
+        "finally:\n"
+        "    print(\"Fertig\")",
+        "else läuft nur, wenn KEIN Fehler kam. finally läuft immer, "
+        "mit oder ohne Fehler. Dort räumt man auf, z. B. eine "
+        "Verbindung schließen.",
+        nullptr
+    },
+    {
+        "Eigene Fehler",
+        "def wurzel(x):\n"
+        "    if x < 0:\n"
+        "        raise ValueError(\"x<0\")\n"
+        "    return x ** 0.5\n"
+        "\n"
+        "try:\n"
+        "    wurzel(-4)\n"
+        "except ValueError as e:\n"
+        "    print(\"Fehler:\", e)",
+        "Mit raise löst du selbst einen Fehler aus, wenn ein Wert "
+        "nicht passt. Wer die Funktion aufruft, kann ihn mit except "
+        "abfangen. as e merkt sich den Fehler samt Meldung.",
+        nullptr
+    },
+    {
+        "Attribute",
+        "class Konto:\n"
+        "    def __init__(self, stand):\n"
+        "        self.stand = stand\n"
+        "    def einzahlen(self, b):\n"
+        "        self.stand += b\n"
+        "\n"
+        "k = Konto(100)\n"
+        "k.einzahlen(50)\n"
+        "print(k.stand)   # 150",
+        "Ein Attribut ist eine Variable, die zu einem Objekt gehört "
+        "(self.stand). Methoden können sie ändern. Jedes Konto, das "
+        "du aus der Klasse baust, hat seinen eigenen Stand.",
+        nullptr
+    },
+    {
+        "super()",
+        "class Tier:\n"
+        "    def __init__(self, name):\n"
+        "        self.name = name\n"
+        "\n"
+        "class Hund(Tier):\n"
+        "    def __init__(self, name):\n"
+        "        super().__init__(name)\n"
+        "        self.rasse = \"Mops\"\n"
+        "\n"
+        "h = Hund(\"Bello\")\n"
+        "print(h.name, h.rasse)",
+        "Hat die Kindklasse ein eigenes __init__, ruft "
+        "super().__init__() den Konstruktor der Elternklasse auf. "
+        "So wird name gesetzt, ohne den Code zu doppeln.",
+        nullptr
+    },
+    {
+        "__str__",
+        "class Bruch:\n"
+        "    def __init__(self, z, n):\n"
+        "        self.z = z\n"
+        "        self.n = n\n"
+        "    def __str__(self):\n"
+        "        z, n = self.z, self.n\n"
+        "        return f\"{z}/{n}\"\n"
+        "\n"
+        "b = Bruch(3, 4)\n"
+        "print(b)   # 3/4",
+        "__str__ legt fest, was print(objekt) anzeigt. Es muss "
+        "einen Text zurückgeben. Ohne __str__ erscheint nur etwas "
+        "wie <__main__.Bruch object at 0x...>.",
+        nullptr
+    },
+    {
+        "Dict durchlaufen",
+        "preis = {\"Brot\": 2.5,\n"
+        "         \"Milch\": 1.2}\n"
+        "for name, p in preis.items():\n"
+        "    print(name, p)\n"
+        "print(sum(preis.values()))",
+        "items() liefert Schlüssel und Wert als Paar, das man "
+        "gleich in zwei Variablen auspackt. keys() liefert nur die "
+        "Schlüssel, values() nur die Werte.",
+        nullptr
+    },
+    {
+        "Dict Comprehension",
+        "woerter = [\"Ei\", \"Hut\"]\n"
+        "n = {w: len(w) for w in woerter}\n"
+        "print(n)   # {'Ei': 2, 'Hut': 3}\n"
+        "q = {x: x * x for x in range(4)}\n"
+        "print(q)\n"
+        "# {0: 0, 1: 1, 2: 4, 3: 9}",
+        "Wie List Comprehension, nur mit { } und Schlüssel: Wert. "
+        "So baust du mit einer Zeile ein ganzes Dictionary.",
+        nullptr
+    },
+    {
+        "enumerate und zip",
+        "namen = [\"Ana\", \"Ben\"]\n"
+        "noten = [1, 3]\n"
+        "for i, n in enumerate(namen, 1):\n"
+        "    print(i, n)\n"
+        "for n, x in zip(namen, noten):\n"
+        "    print(n, \"hat\", x)",
+        "enumerate liefert die Nummer zum Element, hier ab 1 "
+        "gezählt. zip geht zwei Listen gleichzeitig durch. Ist eine "
+        "Liste kürzer, endet zip dort.",
+        nullptr
+    },
+    {
+        "Rekursion",
+        "def fak(n):\n"
+        "    if n <= 1:\n"
+        "        return 1\n"
+        "    return n * fak(n - 1)\n"
+        "\n"
+        "print(fak(5))   # 120",
+        "Eine rekursive Funktion ruft sich selbst auf. fak(5) "
+        "rechnet 5 * fak(4) usw. bis fak(1). Wichtig ist die "
+        "Abbruchbedingung (n <= 1), sonst läuft es ewig und es "
+        "kommt ein RecursionError.",
+        nullptr
+    },
+    {
+        "Generatoren",
+        "def countdown(n):\n"
+        "    while n > 0:\n"
+        "        yield n\n"
+        "        n -= 1\n"
+        "\n"
+        "for x in countdown(3):\n"
+        "    print(x)   # 3 2 1",
+        "yield gibt einen Wert heraus und pausiert die Funktion. "
+        "Beim nächsten Durchlauf geht es genau dort weiter. Werte "
+        "entstehen erst, wenn man sie braucht, das spart Speicher.",
+        nullptr
+    },
+    {
+        "sorted mit key",
+        "w = [\"Kiwi\", \"Ei\", \"Banane\"]\n"
+        "print(sorted(w, key=len))\n"
+        "# ['Ei', 'Kiwi', 'Banane']\n"
+        "p = [(\"Ana\", 17), (\"Ben\", 15)]\n"
+        "p.sort(key=lambda t: t[1])\n"
+        "print(p[0])   # ('Ben', 15)",
+        "key bestimmt, WONACH sortiert wird: Für jedes Element wird "
+        "key aufgerufen und nach dem Ergebnis sortiert. Mit lambda "
+        "t: t[1] nach dem zweiten Wert, hier dem Alter.",
+        nullptr
+    },
+    {
+        "*args und **kwargs",
+        "def summe(*zahlen):\n"
+        "    return sum(zahlen)\n"
+        "\n"
+        "def info(**daten):\n"
+        "    for k, v in daten.items():\n"
+        "        print(k, \"=\", v)\n"
+        "\n"
+        "print(summe(1, 2, 3))   # 6\n"
+        "info(name=\"Ana\", alter=16)",
+        "*zahlen sammelt beliebig viele Werte in einem Tupel. "
+        "**daten sammelt benannte Werte in einem Dictionary. Die "
+        "Namen args und kwargs sind nur üblich, nicht Pflicht.",
+        nullptr
+    },
+    {
+        "Benannte Argumente",
+        "def box(breite, hoehe=1):\n"
+        "    return breite * hoehe\n"
+        "\n"
+        "print(box(3))       # 3\n"
+        "print(box(3, 2))    # 6\n"
+        "print(box(hoehe=4, breite=2))",
+        "Beim Aufruf kannst du Parameter mit Namen angeben. Dann "
+        "ist die Reihenfolge egal und der Code ist besser lesbar. "
+        "Die letzte Zeile gibt 8 aus.",
+        nullptr
+    },
+    {
+        "Entpacken",
+        "a, b, c = [1, 2, 3]\n"
+        "erster, *rest = [5, 6, 7]\n"
+        "print(erster, rest)  # 5 [6, 7]\n"
+        "for n, a in [(\"Ana\", 16)]:\n"
+        "    print(n, a)      # Ana 16",
+        "Links stehen so viele Namen, wie Werte kommen. Ein * "
+        "sammelt den Rest in einer Liste. Passt die Anzahl nicht, "
+        "gibt es einen ValueError.",
+        nullptr
+    },
+    {
+        "Doppelte entfernen",
+        "l = [3, 1, 3, 2, 1]\n"
+        "print(set(l))      # {1, 2, 3}\n"
+        "ohne = list(dict.fromkeys(l))\n"
+        "print(ohne)        # [3, 1, 2]",
+        "set() entfernt doppelte Werte, aber die Reihenfolge geht "
+        "verloren. dict.fromkeys() behält die Reihenfolge, weil ein "
+        "Dictionary sich die Einfüge-Reihenfolge merkt.",
+        nullptr
+    },
+    {
+        "Text ausrichten",
+        "for n, p in [(\"Brot\", 2.5),\n"
+        "             (\"Käse\", 12)]:\n"
+        "    print(f\"{n:<6}{p:>7.2f}\")\n"
+        "# Brot     2.50\n"
+        "# Käse    12.00",
+        "Im f-String bedeutet < linksbündig, > rechtsbündig und ^ "
+        "mittig. Die Zahl dahinter ist die Breite. :>7.2f heißt: 7 "
+        "Zeichen breit, rechtsbündig, 2 Nachkommastellen. So "
+        "entstehen saubere Tabellen.",
+        nullptr
+    },
+    {
+        "Menü mit while",
+        "while True:\n"
+        "    print(\"1 = Hallo, 0 = Ende\")\n"
+        "    w = input(\"Wahl: \")\n"
+        "    if w == \"1\":\n"
+        "        print(\"Hallo!\")\n"
+        "    elif w == \"0\":\n"
+        "        break\n"
+        "    else:\n"
+        "        print(\"Gibt es nicht\")\n"
+        "print(\"Tschüss\")",
+        "while True wiederholt das Menü, bis der Benutzer 0 wählt. "
+        "Dann beendet break die Schleife. input() liefert Text, "
+        "darum wird mit \"1\" verglichen, nicht mit 1.",
+        nullptr
+    },
+    {
+        "Zahlenraten",
+        "import random\n"
+        "ziel = random.randint(1, 100)\n"
+        "tipp = 0\n"
+        "while tipp != ziel:\n"
+        "    tipp = int(input(\"Tipp: \"))\n"
+        "    if tipp < ziel:\n"
+        "        print(\"Zu klein\")\n"
+        "    elif tipp > ziel:\n"
+        "        print(\"Zu groß\")\n"
+        "print(\"Richtig!\")",
+        "Der Computer denkt sich eine Zahl von 1 bis 100. Die "
+        "Schleife läuft, bis der Tipp stimmt. Idee zum Erweitern: "
+        "Versuche zählen. Tipp: Mit Halbieren schaffst du es in "
+        "höchstens 7 Versuchen.",
+        nullptr
+    },
+    {
+        "Taschenrechner",
+        "a = float(input(\"Zahl 1: \"))\n"
+        "op = input(\"Rechenart: \")\n"
+        "b = float(input(\"Zahl 2: \"))\n"
+        "if op == \"+\":\n"
+        "    print(a + b)\n"
+        "elif op == \"*\":\n"
+        "    print(a * b)\n"
+        "elif op == \"/\" and b != 0:\n"
+        "    print(a / b)\n"
+        "else:\n"
+        "    print(\"Geht nicht\")",
+        "Zwei Zahlen und eine Rechenart einlesen, dann mit if/elif "
+        "die passende Rechnung wählen. Durch 0 teilen wird "
+        "abgefangen. Übung: Ergänze - und ** selbst.",
+        nullptr
+    },
+    {
+        "Primzahlen",
+        "def ist_prim(n):\n"
+        "    if n < 2:\n"
+        "        return False\n"
+        "    for t in range(2, n):\n"
+        "        if n % t == 0:\n"
+        "            return False\n"
+        "    return True\n"
+        "\n"
+        "print([n for n in range(20)\n"
+        "       if ist_prim(n)])",
+        "Eine Primzahl ist nur durch 1 und sich selbst teilbar. Die "
+        "Funktion probiert alle Teiler. Findet sie einen, ist n "
+        "keine Primzahl. Schneller: nur Teiler bis zur Wurzel von n "
+        "testen.",
+        nullptr
+    },
+    {
+        "FizzBuzz",
+        "for i in range(1, 16):\n"
+        "    if i % 15 == 0:\n"
+        "        print(\"FizzBuzz\")\n"
+        "    elif i % 3 == 0:\n"
+        "        print(\"Fizz\")\n"
+        "    elif i % 5 == 0:\n"
+        "        print(\"Buzz\")\n"
+        "    else:\n"
+        "        print(i)",
+        "Ein Klassiker: Durch 3 teilbar gibt Fizz, durch 5 Buzz, "
+        "durch beide FizzBuzz. Die Reihenfolge der Bedingungen ist "
+        "wichtig: 15 muss zuerst geprüft werden.",
+        nullptr
+    },
+    {
+        "Liste filtern",
+        "noten = [1, 4, 2, 6, 3, 5]\n"
+        "gut = []\n"
+        "for n in noten:\n"
+        "    if n <= 2:\n"
+        "        gut.append(n)\n"
+        "print(gut)   # [1, 2]\n"
+        "k = [n for n in noten if n <= 2]\n"
+        "print(k)     # [1, 2]",
+        "Eine leere Liste anlegen und in der Schleife nur passende "
+        "Werte anhängen. Die List Comprehension in der vorletzten "
+        "Zeile macht dasselbe in einer Zeile.",
+        nullptr
+    },
+    {
+        "Wörter zählen",
+        "text = \"der Hund und der Ball\"\n"
+        "z = {}\n"
+        "for w in text.split():\n"
+        "    z[w] = z.get(w, 0) + 1\n"
+        "print(z[\"der\"])   # 2\n"
+        "\n"
+        "from collections import Counter\n"
+        "c = Counter(text.split())\n"
+        "print(c.most_common(1))",
+        "get(w, 0) liefert 0, wenn das Wort noch fehlt. So zählt "
+        "man ohne Fehler hoch. Counter aus collections macht das "
+        "Gleiche fertig: most_common(1) gibt [('der', 2)].",
+        nullptr
+    },
+    {
+        "Eigenes Modul",
+        "# Datei rechnen.py:\n"
+        "def doppelt(x):\n"
+        "    return 2 * x\n"
+        "\n"
+        "# Datei main.py:\n"
+        "import rechnen\n"
+        "print(rechnen.doppelt(4))  # 8",
+        "Jede .py-Datei ist ein Modul. Liegt sie im selben Ordner, "
+        "holst du ihre Funktionen mit import Dateiname (ohne .py). "
+        "So teilst du große Programme in übersichtliche Teile.",
+        nullptr
+    },
+    {
+        "__name__ und main",
+        "def test():\n"
+        "    print(\"Test läuft\")\n"
+        "\n"
+        "if __name__ == \"__main__\":\n"
+        "    test()",
+        "Startest du die Datei direkt, ist __name__ gleich "
+        "\"__main__\" und test() läuft. Wird sie mit import "
+        "geladen, heißt __name__ wie das Modul und test() läuft "
+        "nicht.",
+        nullptr
+    },
+    {
+        "Typ-Hinweise",
+        "def flaeche(b: float,\n"
+        "            h: float) -> float:\n"
+        "    return b * h\n"
+        "\n"
+        "name: str = \"Ana\"\n"
+        "print(flaeche(2, 3.5))   # 7.0",
+        "Typ-Hinweise zeigen, welcher Typ erwartet wird und was "
+        "herauskommt (-> float). Python selbst prüft sie beim "
+        "Ausführen nicht! Editor und Tools wie mypy finden damit "
+        "aber Fehler.",
+        nullptr
+    },
+    {
+        "Zeit messen",
+        "import time\n"
+        "start = time.perf_counter()\n"
+        "s = sum(range(1_000_000))\n"
+        "d = time.perf_counter() - start\n"
+        "print(f\"{d:.3f} s\")",
+        "perf_counter() ist eine sehr genaue Uhr. Die Differenz von "
+        "Ende und Start ist die Laufzeit in Sekunden. 1_000_000 ist "
+        "eine Million, der _ dient nur der Lesbarkeit.",
+        nullptr
+    },
+    {
+        "Namensregeln (PEP 8)",
+        "MAX_PUNKTE = 100     # Konstante\n"
+        "spieler = \"Ana\"      # Variable\n"
+        "def punkte_geben():  # Funktion\n"
+        "    pass\n"
+        "class SpielFeld:     # Klasse\n"
+        "    pass",
+        "PEP 8 ist der Stil-Leitfaden für Python. Variablen und "
+        "Funktionen klein_mit_unterstrich, Klassen mit großen "
+        "Anfängen, Konstanten ganz GROSS. 4 Leerzeichen einrücken. "
+        "Namen dürfen nicht mit einer Ziffer beginnen.",
+        nullptr
+    },
+    {
+        "Debuggen mit print",
+        "def mittel(l):\n"
+        "    s = sum(l)\n"
+        "    print(\"DEBUG s =\", s)\n"
+        "    print(f\"DEBUG {len(l)=}\")\n"
+        "    return s / len(l)\n"
+        "\n"
+        "print(mittel([2, 4, 9]))",
+        "Läuft etwas falsch, gib Zwischenwerte aus. f\"{x=}\" zeigt "
+        "Name und Wert zugleich. Die DEBUG-Zeilen löschst du, wenn "
+        "der Fehler gefunden ist.",
+        nullptr
+    },
+    {
+        "lambda und map",
+        "doppelt = lambda x: x * 2\n"
+        "print(doppelt(5))   # 10\n"
+        "z = [\"1\", \"2\", \"3\"]\n"
+        "zahlen = list(map(int, z))\n"
+        "print(sum(zahlen))  # 6",
+        "lambda baut eine kleine Funktion in einer Zeile. map "
+        "wendet eine Funktion auf jedes Element an. Hier macht int "
+        "aus jedem Text eine Zahl.",
+        nullptr
+    },
+    {
+        "Listen in Listen",
+        "feld = [[1, 2, 3],\n"
+        "        [4, 5, 6]]\n"
+        "print(feld[1][0])   # 4\n"
+        "for zeile in feld:\n"
+        "    for x in zeile:\n"
+        "        print(x, end=\" \")\n"
+        "    print()",
+        "Eine Liste kann Listen enthalten, z. B. für ein Spielfeld. "
+        "feld[1][0] heißt: Zeile 1, Spalte 0. Mit zwei "
+        "verschachtelten Schleifen gehst du alle Felder durch.",
+        nullptr
+    },
+    {
+        "global",
+        "punkte = 0\n"
+        "\n"
+        "def treffer():\n"
+        "    global punkte\n"
+        "    punkte += 10\n"
+        "\n"
+        "treffer()\n"
+        "treffer()\n"
+        "print(punkte)   # 20",
+        "Ohne global würde punkte += 10 einen Fehler geben, weil "
+        "punkte in der Funktion lokal wäre. Besser ist meist: den "
+        "Wert als Parameter übergeben und mit return zurückgeben.",
+        nullptr
+    },
+    {
+        "Eingabe prüfen",
+        "while True:\n"
+        "    s = input(\"Alter: \")\n"
+        "    if s.isdigit():\n"
+        "        alter = int(s)\n"
+        "        break\n"
+        "    print(\"Bitte nur Ziffern!\")\n"
+        "print(\"Du bist\", alter)",
+        "isdigit() prüft, ob nur Ziffern eingegeben wurden. Erst "
+        "dann wird umgewandelt. So stürzt int() nie ab. Die "
+        "Schleife fragt so lange, bis die Eingabe passt.",
         nullptr
     },
 // INHALT-THEMEN-ENDE (neue Themen direkt hier drüber anfügen)
@@ -1125,8 +1765,651 @@ static const Thema BIBLIOTHEKEN[] =
     {
         "math", nullptr,
         "import math\n"
-        "print(math.sqrt(16))",
-        "Mathe-Funktionen wie Wurzel, Sinus und die Zahl pi.",
+        "print(math.sqrt(16))\n"
+        "print(math.pi)\n"
+        "print(math.floor(2.7))\n"
+        "print(math.sin(math.pi / 2))",
+        "Mathe-Funktionen, schon eingebaut.\n"
+        "Wichtig: sqrt (Wurzel), sin, cos, tan (Winkel im Bogenmaß, "
+        "math.radians(90) rechnet um), floor und ceil (ab- und "
+        "aufrunden), log, pi und e.",
+        "Ausgabe:\n"
+        "4.0\n"
+        "3.141592653589793\n"
+        "2\n"
+        "1.0"
+    },
+    {
+        "random", nullptr,
+        "import random\n"
+        "print(random.randint(1, 6))\n"
+        "print(random.random())\n"
+        "l = [1, 2, 3, 4]\n"
+        "random.shuffle(l)\n"
+        "print(random.choice(l))\n"
+        "print(random.sample(l, 2))",
+        "Zufallszahlen für Spiele und Tests.\n"
+        "Wichtig: randint(a, b) ganze Zahl (a und b dabei), "
+        "random() von 0 bis unter 1, choice (ein Element), shuffle "
+        "(mischen), sample (mehrere ohne Wiederholung). "
+        "random.seed(1) macht den Zufall wiederholbar.",
+        nullptr
+    },
+    {
+        "time", nullptr,
+        "import time\n"
+        "print(\"Start\")\n"
+        "time.sleep(1.5)\n"
+        "t = time.time()\n"
+        "print(t)\n"
+        "print(time.strftime(\"%H:%M:%S\"))",
+        "Warten und Zeit messen.\n"
+        "Wichtig: sleep(s) wartet s Sekunden, time() Sekunden seit "
+        "1970, perf_counter() genaue Uhr zum Messen, strftime() "
+        "Uhrzeit als Text.",
+        nullptr
+    },
+    {
+        "datetime", nullptr,
+        "from datetime import date\n"
+        "d = date(2025, 12, 24)\n"
+        "print(d.strftime(\"%d.%m.%Y\"))\n"
+        "print(d.weekday())\n"
+        "neu = date(2025, 1, 1)\n"
+        "print((d - neu).days)",
+        "Rechnen mit Datum und Uhrzeit.\n"
+        "Wichtig: date (Datum), datetime (Datum und Zeit), "
+        "date.today(), datetime.now(), timedelta (Zeitspanne). "
+        "weekday(): 0 ist Montag, 2 also Mittwoch.",
+        "Ausgabe:\n"
+        "24.12.2025\n"
+        "2\n"
+        "357"
+    },
+    {
+        "os", nullptr,
+        "import os\n"
+        "print(os.getcwd())\n"
+        "print(os.listdir(\".\"))\n"
+        "os.makedirs(\"neu\",\n"
+        "            exist_ok=True)\n"
+        "print(os.path.exists(\"neu\"))\n"
+        "print(os.environ.get(\"HOME\"))",
+        "Zugriff auf das Betriebssystem.\n"
+        "Wichtig: getcwd() aktueller Ordner, listdir() Inhalt eines "
+        "Ordners, makedirs() Ordner anlegen, remove() Datei "
+        "löschen, path.exists(), path.join(), environ "
+        "(Umgebungsvariablen).",
+        nullptr
+    },
+    {
+        "sys", nullptr,
+        "import sys\n"
+        "print(sys.version)\n"
+        "print(sys.argv)\n"
+        "if len(sys.argv) < 2:\n"
+        "    sys.exit(\"Name fehlt!\")\n"
+        "print(\"Hallo\", sys.argv[1])",
+        "Infos über Python und das laufende Programm.\n"
+        "Wichtig: argv ist die Liste der Start-Argumente. Bei "
+        "python3 gruss.py Ana ist argv[1] gleich \"Ana\". exit() "
+        "beendet das Programm, path zeigt, wo nach Modulen gesucht "
+        "wird.",
+        nullptr
+    },
+    {
+        "pathlib", nullptr,
+        "from pathlib import Path\n"
+        "p = Path(\"daten\") / \"notiz.txt\"\n"
+        "p.parent.mkdir(exist_ok=True)\n"
+        "p.write_text(\"Hallo\")\n"
+        "print(p.read_text())\n"
+        "print(p.name, p.suffix)",
+        "Moderne Art, mit Dateien und Ordnern zu arbeiten.\n"
+        "Wichtig: / setzt Pfade zusammen (klappt auch unter "
+        "Windows), read_text(), write_text(), exists(), mkdir(), "
+        "glob(\"*.py\") findet Dateien. name, stem, suffix zerlegen "
+        "den Namen.",
+        "Ausgabe:\n"
+        "Hallo\n"
+        "notiz.txt .txt"
+    },
+    {
+        "json", nullptr,
+        "import json\n"
+        "d = {\"name\": \"Ana\", \"alter\": 16}\n"
+        "s = json.dumps(d)\n"
+        "print(s)\n"
+        "zurueck = json.loads(s)\n"
+        "print(zurueck[\"alter\"])\n"
+        "with open(\"d.json\", \"w\") as f:\n"
+        "    json.dump(d, f, indent=2)",
+        "Daten als Text speichern und austauschen, z. B. mit "
+        "Webseiten.\n"
+        "Wichtig: dumps (Daten zu Text), loads (Text zu Daten), "
+        "dump und load arbeiten direkt mit Dateien. Achtung: JSON "
+        "nutzt \" statt '.",
+        "Ausgabe:\n"
+        "{\"name\": \"Ana\", \"alter\": 16}\n"
+        "16"
+    },
+    {
+        "csv", nullptr,
+        "import csv\n"
+        "with open(\"n.csv\", \"w\",\n"
+        "          newline=\"\") as f:\n"
+        "    w = csv.writer(f)\n"
+        "    w.writerow([\"Name\", \"Note\"])\n"
+        "    w.writerow([\"Ana\", 2])\n"
+        "with open(\"n.csv\") as f:\n"
+        "    for zeile in csv.reader(f):\n"
+        "        print(zeile)",
+        "Tabellen als Textdatei, z. B. für Excel.\n"
+        "Wichtig: writer/writerow schreibt, reader liest Zeile für "
+        "Zeile als Liste. Alle Werte kommen als Text zurück. "
+        "DictReader liest jede Zeile als Dictionary. Für deutsches "
+        "Excel: delimiter=\";\".",
+        "Ausgabe:\n"
+        "['Name', 'Note']\n"
+        "['Ana', '2']"
+    },
+    {
+        "re", nullptr,
+        "import re\n"
+        "t = \"Tel: 0171-555, 089-12\"\n"
+        "print(re.findall(r\"\\d+\", t))\n"
+        "print(re.sub(r\"\\d\", \"#\", t))\n"
+        "m = re.search(r\"(\\d+)-\", t)\n"
+        "print(m.group(1))",
+        "Reguläre Ausdrücke: Muster in Texten suchen.\n"
+        "Wichtig: findall (alle Treffer), search (erster Treffer), "
+        "sub (ersetzen), match (am Anfang). \\d Ziffer, \\w "
+        "Buchstabe oder Ziffer, + einmal oder öfter. r\"...\" "
+        "schreibt man, damit \\ bleibt.",
+        "Ausgabe:\n"
+        "['0171', '555', '089', '12']\n"
+        "Tel: ####-###, ###-##\n"
+        "0171"
+    },
+    {
+        "collections", nullptr,
+        "from collections import (\n"
+        "    Counter, defaultdict, deque)\n"
+        "c = Counter(\"banane\")\n"
+        "print(c.most_common(2))\n"
+        "d = defaultdict(list)\n"
+        "d[\"a\"].append(1)\n"
+        "print(dict(d))\n"
+        "q = deque([1, 2, 3])\n"
+        "q.appendleft(0)\n"
+        "print(q)",
+        "Praktische Sammel-Typen.\n"
+        "Wichtig: Counter zählt Elemente, defaultdict legt fehlende "
+        "Schlüssel selbst an, deque ist eine Liste mit schnellem "
+        "Einfügen an beiden Enden, namedtuple ist ein Tupel mit "
+        "Namen.",
+        "Ausgabe:\n"
+        "[('a', 2), ('n', 2)]\n"
+        "{'a': [1]}\n"
+        "deque([0, 1, 2, 3])"
+    },
+    {
+        "itertools", nullptr,
+        "import itertools as it\n"
+        "k = it.combinations(\"abc\", 2)\n"
+        "print([\"\".join(x) for x in k])\n"
+        "p = it.product(\"01\", repeat=2)\n"
+        "print([\"\".join(x) for x in p])\n"
+        "z = it.count(10, 5)\n"
+        "print(next(z), next(z))",
+        "Werkzeuge für Schleifen und Kombinatorik.\n"
+        "Wichtig: combinations (Auswahl ohne Reihenfolge), "
+        "permutations (mit Reihenfolge), product (alle "
+        "Kombinationen), count (endlos zählen), cycle (endlos "
+        "wiederholen), chain (Listen verketten).",
+        "Ausgabe:\n"
+        "['ab', 'ac', 'bc']\n"
+        "['00', '01', '10', '11']\n"
+        "10 15"
+    },
+    {
+        "statistics", nullptr,
+        "import statistics as st\n"
+        "w = [2, 4, 4, 5, 7, 8]\n"
+        "print(st.mean(w))\n"
+        "print(st.median(w))\n"
+        "print(st.mode(w))\n"
+        "print(round(st.stdev(w), 2))",
+        "Statistik für Messwerte und Noten.\n"
+        "Wichtig: mean (Mittelwert), median (Wert in der Mitte), "
+        "mode (häufigster Wert), stdev (Standardabweichung: wie "
+        "stark die Werte streuen).",
+        "Ausgabe:\n"
+        "5\n"
+        "4.5\n"
+        "4\n"
+        "2.19"
+    },
+    {
+        "string", nullptr,
+        "import string\n"
+        "print(string.ascii_lowercase)\n"
+        "print(string.digits)\n"
+        "print(string.punctuation)",
+        "Fertige Zeichen-Sammlungen.\n"
+        "Wichtig: ascii_letters (alle Buchstaben), ascii_uppercase, "
+        "digits (Ziffern), punctuation (Satzzeichen). Mit "
+        "random.choice daraus kann man z. B. Passwörter bauen.",
+        "Ausgabe:\n"
+        "abcdefghijklmnopqrstuvwxyz\n"
+        "0123456789\n"
+        "!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~"
+    },
+    {
+        "turtle", nullptr,
+        "import turtle\n"
+        "t = turtle.Turtle()\n"
+        "for i in range(4):\n"
+        "    t.forward(100)\n"
+        "    t.left(90)\n"
+        "t.color(\"red\")\n"
+        "t.circle(50)\n"
+        "turtle.done()",
+        "Eine Schildkröte zeichnet Linien, gut für Einsteiger.\n"
+        "Wichtig: forward (vor), left/right (drehen in Grad), "
+        "penup/pendown (Stift heben und senken), goto(x, y), color, "
+        "circle, speed. done() hält das Fenster offen.",
+        nullptr
+    },
+    {
+        "tkinter", nullptr,
+        "import tkinter as tk\n"
+        "def klick():\n"
+        "    l.config(text=\"Danke!\")\n"
+        "f = tk.Tk()\n"
+        "f.title(\"Test\")\n"
+        "l = tk.Label(f, text=\"Hallo\")\n"
+        "l.pack()\n"
+        "tk.Button(f, text=\"Klick\",\n"
+        "          command=klick).pack()\n"
+        "f.mainloop()",
+        "Fenster mit Knöpfen und Feldern (grafische Oberfläche).\n"
+        "Wichtig: Tk() Fenster, Label (Text), Button (Knopf, "
+        "command = was beim Klick passiert), Entry (Eingabefeld, "
+        ".get() liest es), pack() oder grid() ordnen an. mainloop() "
+        "startet das Fenster.\n"
+        "Linux: evtl. sudo apt install python3-tk",
+        nullptr
+    },
+    {
+        "sqlite3", nullptr,
+        "import sqlite3\n"
+        "c = sqlite3.connect(\":memory:\")\n"
+        "c.execute(\"CREATE TABLE t\"\n"
+        "          \"(name, note)\")\n"
+        "c.execute(\"INSERT INTO t VALUES\"\n"
+        "          \"(?, ?)\", (\"Ana\", 2))\n"
+        "c.commit()\n"
+        "r = c.execute(\"SELECT * FROM t\")\n"
+        "print(r.fetchall())\n"
+        "c.close()",
+        "Eine kleine SQL-Datenbank, schon eingebaut.\n"
+        "Wichtig: connect(\"name.db\") öffnet eine Datei "
+        "(\":memory:\" nur im Speicher), execute führt SQL aus, "
+        "commit speichert, fetchall holt alle Zeilen. Werte immer "
+        "mit ? einsetzen, nie mit f-Strings (SQL-Injection).",
+        "Ausgabe:\n"
+        "[('Ana', 2)]"
+    },
+    {
+        "socket", nullptr,
+        "import socket\n"
+        "s = socket.create_connection(\n"
+        "    (\"example.com\", 80))\n"
+        "s.sendall(b\"HEAD / HTTP/1.0\"\n"
+        "          b\"\\r\\n\\r\\n\")\n"
+        "antwort = s.recv(1024)\n"
+        "print(antwort.decode()[:15])\n"
+        "s.close()",
+        "Netzwerk-Verbindungen auf unterster Ebene (TCP und UDP).\n"
+        "Wichtig: create_connection (verbinden), sendall (senden, "
+        "Bytes!), recv (empfangen), bind/listen/accept für einen "
+        "eigenen Server. Für Webseiten ist requests viel einfacher.",
+        nullptr
+    },
+    {
+        "threading", nullptr,
+        "from threading import Thread\n"
+        "import time\n"
+        "def arbeit(name):\n"
+        "    for i in range(3):\n"
+        "        print(name, i)\n"
+        "        time.sleep(0.1)\n"
+        "t = Thread(target=arbeit,\n"
+        "           args=(\"A\",))\n"
+        "t.start()\n"
+        "arbeit(\"B\")\n"
+        "t.join()",
+        "Mehrere Dinge gleichzeitig erledigen (Threads).\n"
+        "Wichtig: Thread(target=funktion, args=(...)), start() "
+        "startet, join() wartet aufs Ende. Die Ausgaben von A und B "
+        "mischen sich. Gemeinsame Daten mit Lock schützen.",
+        nullptr
+    },
+    {
+        "subprocess", nullptr,
+        "import subprocess\n"
+        "r = subprocess.run(\n"
+        "    [\"python3\", \"--version\"],\n"
+        "    capture_output=True,\n"
+        "    text=True)\n"
+        "print(r.stdout)\n"
+        "print(r.returncode)",
+        "Andere Programme starten.\n"
+        "Wichtig: run([Programm, Argumente]) startet und wartet. "
+        "capture_output=True fängt die Ausgabe ein, text=True "
+        "liefert Text statt Bytes. returncode 0 heißt: alles gut.",
+        nullptr
+    },
+    {
+        "argparse", nullptr,
+        "import argparse\n"
+        "p = argparse.ArgumentParser()\n"
+        "p.add_argument(\"name\")\n"
+        "p.add_argument(\"-n\", type=int,\n"
+        "               default=1)\n"
+        "a = p.parse_args()\n"
+        "for i in range(a.n):\n"
+        "    print(\"Hallo\", a.name)",
+        "Start-Argumente bequem auswerten.\n"
+        "Aufruf z. B.: python3 gruss.py Ana -n 2\n"
+        "Wichtig: add_argument legt Argumente fest, type wandelt "
+        "um, default ist der Standardwert. Die Hilfe mit -h "
+        "entsteht automatisch.",
+        "Ausgabe bei python3 gruss.py Ana -n 2:\n"
+        "Hallo Ana\n"
+        "Hallo Ana"
+    },
+    {
+        "logging", nullptr,
+        "import logging\n"
+        "logging.basicConfig(\n"
+        "    level=logging.DEBUG)\n"
+        "log = logging.getLogger(\"app\")\n"
+        "log.debug(\"x = 5\")\n"
+        "log.info(\"Programm läuft\")\n"
+        "log.warning(\"Akku schwach\")\n"
+        "log.error(\"Datei fehlt\")",
+        "Meldungen mit Stufe ausgeben, besser als print zum "
+        "Debuggen.\n"
+        "Wichtig: Stufen debug, info, warning, error, critical. "
+        "level legt fest, ab welcher Stufe Meldungen erscheinen. "
+        "Mit filename=\"log.txt\" landen sie in einer Datei.",
+        "Ausgabe:\n"
+        "DEBUG:app:x = 5\n"
+        "INFO:app:Programm läuft\n"
+        "WARNING:app:Akku schwach\n"
+        "ERROR:app:Datei fehlt"
+    },
+    {
+        "unittest", nullptr,
+        "import unittest as ut\n"
+        "\n"
+        "def plus(a, b):\n"
+        "    return a + b\n"
+        "\n"
+        "class TestPlus(ut.TestCase):\n"
+        "    def test_plus(self):\n"
+        "        r = plus(2, 3)\n"
+        "        self.assertEqual(r, 5)\n"
+        "\n"
+        "ut.main()",
+        "Eigenen Code automatisch testen.\n"
+        "Wichtig: Testklasse erbt von TestCase, jede Methode "
+        "beginnt mit test_. assertEqual, assertTrue, assertRaises "
+        "prüfen. Ein Punkt in der Ausgabe heißt bestanden, am Ende "
+        "steht OK.",
+        nullptr
+    },
+    {
+        "requests", nullptr,
+        "import requests\n"
+        "url = \"https://api.github.com\"\n"
+        "r = requests.get(url, timeout=5)\n"
+        "print(r.status_code)\n"
+        "daten = r.json()\n"
+        "print(daten[\"current_user_url\"])",
+        "Webseiten und Web-APIs abrufen.\n"
+        "Wichtig: get und post, status_code (200 = OK), text "
+        "(Inhalt als Text), json() (Inhalt als Dictionary). timeout "
+        "verhindert ewiges Warten.\n"
+        "Installieren: pip install requests",
+        nullptr
+    },
+    {
+        "numpy", nullptr,
+        "import numpy as np\n"
+        "a = np.array([1, 2, 3])\n"
+        "print(a * 2)\n"
+        "print(a.mean())\n"
+        "m = np.zeros((2, 3))\n"
+        "print(m.shape)\n"
+        "x = np.linspace(0, 1, 5)\n"
+        "print(x)",
+        "Schnelles Rechnen mit Zahlenreihen und Matrizen.\n"
+        "Wichtig: array, zeros, ones, arange, linspace "
+        "(gleichmäßige Werte), Rechnen mit ganzen Arrays ohne "
+        "Schleife, mean, max, sum, shape (Größe).\n"
+        "Installieren: pip install numpy",
+        "Ausgabe:\n"
+        "[2 4 6]\n"
+        "2.0\n"
+        "(2, 3)\n"
+        "[0.   0.25 0.5  0.75 1.  ]"
+    },
+    {
+        "pandas", nullptr,
+        "import pandas as pd\n"
+        "df = pd.DataFrame(\n"
+        "    {\"name\": [\"Ana\", \"Ben\"],\n"
+        "     \"note\": [2, 1]})\n"
+        "print(df[\"note\"].mean())\n"
+        "print(df[df[\"note\"] < 2])\n"
+        "df.to_csv(\"noten.csv\")",
+        "Tabellen (DataFrames) auswerten, wie Excel mit Python.\n"
+        "Wichtig: read_csv und read_excel laden, to_csv speichert, "
+        "df[\"Spalte\"] wählt eine Spalte, df[Bedingung] filtert, "
+        "mean, describe, groupby, sort_values.\n"
+        "Installieren: pip install pandas",
+        "Ausgabe:\n"
+        "1.5\n"
+        "  name  note\n"
+        "1  Ben     1"
+    },
+    {
+        "matplotlib", nullptr,
+        "import matplotlib.pyplot as plt\n"
+        "x = [0, 1, 2, 3, 4]\n"
+        "y = [v * v for v in x]\n"
+        "plt.plot(x, y, \"o-\", label=\"x²\")\n"
+        "plt.xlabel(\"x\")\n"
+        "plt.ylabel(\"y\")\n"
+        "plt.legend()\n"
+        "plt.savefig(\"bild.png\")\n"
+        "plt.show()",
+        "Diagramme zeichnen.\n"
+        "Wichtig: plot (Linie), bar (Balken), scatter (Punkte), "
+        "hist (Histogramm), xlabel, ylabel, title, legend, grid. "
+        "savefig speichert ein Bild, show öffnet ein Fenster.\n"
+        "Installieren: pip install matplotlib",
+        nullptr
+    },
+    {
+        "flask", nullptr,
+        "from flask import Flask\n"
+        "app = Flask(__name__)\n"
+        "\n"
+        "@app.route(\"/\")\n"
+        "def start():\n"
+        "    return \"Hallo Web!\"\n"
+        "\n"
+        "app.run(debug=True)",
+        "Eine eigene kleine Webseite (Webserver) bauen.\n"
+        "Wichtig: @app.route(\"/pfad\") verbindet eine Adresse mit "
+        "einer Funktion, ihr return ist die Seite. Danach im "
+        "Browser http://127.0.0.1:5000 öffnen. render_template lädt "
+        "HTML-Dateien.\n"
+        "Installieren: pip install flask",
+        nullptr
+    },
+    {
+        "pygame", nullptr,
+        "import pygame as pg\n"
+        "pg.init()\n"
+        "f = pg.display.set_mode(\n"
+        "    (400, 300))\n"
+        "an = True\n"
+        "while an:\n"
+        "    for e in pg.event.get():\n"
+        "        if e.type == pg.QUIT:\n"
+        "            an = False\n"
+        "    f.fill(\"black\")\n"
+        "    pg.draw.circle(f, \"red\",\n"
+        "        (200, 150), 30)\n"
+        "    pg.display.flip()\n"
+        "pg.quit()",
+        "Spiele mit Grafik, Ton und Tastatur.\n"
+        "Wichtig: Die Spielschleife holt Ereignisse (event.get), "
+        "zeichnet (fill, draw, blit) und zeigt das Bild (flip). "
+        "time.Clock().tick(60) begrenzt auf 60 Bilder pro Sekunde.\n"
+        "Installieren: pip install pygame",
+        nullptr
+    },
+    {
+        "serial (pyserial)", nullptr,
+        "import serial\n"
+        "# Windows z. B. \"COM3\"\n"
+        "port = \"/dev/ttyUSB0\"\n"
+        "s = serial.Serial(port, 115200,\n"
+        "                  timeout=1)\n"
+        "s.write(b\"LED an\\n\")\n"
+        "zeile = s.readline()\n"
+        "print(zeile.decode().strip())\n"
+        "s.close()",
+        "Mit Arduino oder ESP32 über USB (serielle Schnittstelle) "
+        "reden.\n"
+        "Wichtig: Serial(port, baudrate), write (Bytes senden), "
+        "readline (eine Zeile lesen), timeout in Sekunden. Die "
+        "Baudrate muss auf beiden Seiten gleich sein.\n"
+        "Installieren: pip install pyserial (import heißt aber "
+        "serial)",
+        nullptr
+    },
+    {
+        "gpiozero", nullptr,
+        "from gpiozero import LED, Button\n"
+        "from signal import pause\n"
+        "led = LED(17)\n"
+        "taster = Button(2)\n"
+        "taster.when_pressed = led.on\n"
+        "taster.when_released = led.off\n"
+        "pause()",
+        "LEDs, Taster und Motoren am Raspberry Pi steuern.\n"
+        "Wichtig: Nummern sind GPIO-Nummern, nicht Pin-Nummern der "
+        "Leiste. LED: on, off, toggle, blink. Button: is_pressed, "
+        "when_pressed. Button nutzt den internen Pull-up, der "
+        "Taster schaltet nach GND.\n"
+        "Auf Raspberry Pi OS schon installiert.",
+        nullptr
+    },
+    {
+        "machine", nullptr,
+        "from machine import Pin, ADC\n"
+        "import time\n"
+        "led = Pin(2, Pin.OUT)\n"
+        "poti = ADC(Pin(34))\n"
+        "while True:\n"
+        "    wert = poti.read_u16()\n"
+        "    led.value(wert > 32768)\n"
+        "    print(wert)\n"
+        "    time.sleep(0.2)",
+        "MicroPython auf dem ESP32: Hardware direkt ansteuern.\n"
+        "Wichtig: Pin (Ein-/Ausgang), ADC (Spannung messen, "
+        "read_u16 gibt 0 bis 65535), PWM (dimmen), I2C, SPI. Für 0 "
+        "bis 3,3 V vorher poti.atten(ADC.ATTN_11DB).\n"
+        "Kein pip: MicroPython-Firmware auf den ESP32 flashen, z. "
+        "B. mit Thonny.",
+        nullptr
+    },
+    {
+        "PIL (Pillow)", nullptr,
+        "from PIL import Image\n"
+        "bild = Image.open(\"foto.jpg\")\n"
+        "print(bild.size)\n"
+        "klein = bild.resize((200, 150))\n"
+        "grau = klein.convert(\"L\")\n"
+        "grau.save(\"grau.png\")",
+        "Bilder öffnen, ändern und speichern.\n"
+        "Wichtig: open, save, size (Breite, Höhe), resize, rotate, "
+        "crop (ausschneiden), convert(\"L\") macht Graustufen. "
+        "ImageDraw zeichnet Linien und Text.\n"
+        "Installieren: pip install pillow (import heißt PIL)",
+        nullptr
+    },
+    {
+        "bs4 (BeautifulSoup)", nullptr,
+        "from bs4 import BeautifulSoup\n"
+        "html = (\"<h1>Hallo</h1>\"\n"
+        "        \"<a href='/x'>Link</a>\")\n"
+        "s = BeautifulSoup(html,\n"
+        "                  \"html.parser\")\n"
+        "print(s.h1.text)\n"
+        "for a in s.find_all(\"a\"):\n"
+        "    print(a[\"href\"], a.text)",
+        "HTML von Webseiten auslesen (Web-Scraping), oft mit "
+        "requests.\n"
+        "Wichtig: find (erstes Element), find_all (alle), select "
+        "(CSS-Auswahl), .text (Inhalt), [\"href\"] (Attribut).\n"
+        "Installieren: pip install beautifulsoup4",
+        "Ausgabe:\n"
+        "Hallo\n"
+        "/x Link"
+    },
+    {
+        "openpyxl", nullptr,
+        "from openpyxl import Workbook\n"
+        "wb = Workbook()\n"
+        "ws = wb.active\n"
+        "ws[\"A1\"] = \"Name\"\n"
+        "ws[\"B1\"] = \"Note\"\n"
+        "ws.append([\"Ana\", 2])\n"
+        "print(ws[\"A2\"].value)\n"
+        "wb.save(\"noten.xlsx\")",
+        "Excel-Dateien (.xlsx) schreiben und lesen.\n"
+        "Wichtig: Workbook() neue Datei, load_workbook(\"x.xlsx\") "
+        "öffnen, ws[\"A1\"] eine Zelle, append fügt eine Zeile an, "
+        "iter_rows geht Zeilen durch, save speichert.\n"
+        "Installieren: pip install openpyxl",
+        "Ausgabe:\n"
+        "Ana"
+    },
+    {
+        "pytest", nullptr,
+        "# Datei: test_rechnen.py\n"
+        "def plus(a, b):\n"
+        "    return a + b\n"
+        "\n"
+        "def test_plus():\n"
+        "    assert plus(2, 3) == 5\n"
+        "\n"
+        "def test_minus():\n"
+        "    assert plus(2, -3) == -1",
+        "Tests ganz einfach schreiben, nur mit assert.\n"
+        "Im Terminal pytest eingeben: Es findet alle Dateien "
+        "test_*.py und startet jede Funktion test_... Schlägt ein "
+        "assert fehl, zeigt pytest genau, welche Werte nicht "
+        "passten.\n"
+        "Installieren: pip install pytest",
         nullptr
     },
 // INHALT-BIBLIOTHEKEN-ENDE
