@@ -949,7 +949,9 @@ static const Schaltung SCHALTUNGEN[] =
         "die Lampe leuchtet.\n"
         "HIGH: Basis und Emitter haben 5 V → T1 sperrt.\n"
         "IB = 100 mA / 100 = 1 mA\n"
-        "Rb = (5 V - 0,7 V) / 1 mA = 4,3 kΩ → z. B. 2,2 kΩ"
+        "Rb = (5 V - 0,7 V) / 1 mA = 4,3 kΩ → z. B. 2,2 kΩ\n"
+        "Achtung: Ein GPIO mit 3,3 V (ESP32) kann den PNP an 5 V "
+        "nicht sperren. Dann schaltet man einen NPN davor."
     },
     {
         "MOSFET schaltet Lampe", s_mosfet,
