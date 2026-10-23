@@ -30,13 +30,15 @@ Ein selbstgebautes Lerngerät mit Touch-Display für **Spanisch**, **Elektrotech
 
 ## 1. Überblick
 
-Das Gerät startet mit einem Hauptmenü und vier Bereichen:
+Das Gerät startet mit einem Hauptmenü und sechs Bereichen:
 
 | Bereich | Inhalt |
 |---|---|
-| **Spanisch** | 693 Vokabeln, 123 Sätze, 40 Grammatik-Themen, Vokabel-Quiz |
-| **Elektrotechnik** | 44 Bauteile mit Quiz, 23 Schnittstellen (UART, I2C, SPI, CAN, USB, WLAN ...), 18 Übungsschaltungen mit Lösung |
-| **Python** | 89 Befehle, 34 Themen mit Beispielcode, 44 Quizfragen |
+| **Spanisch** | 1070 Vokabeln, 277 Sätze, 40 Grammatik-Themen, Vokabel-Quiz |
+| **Englisch** | 959 Vokabeln, 182 Sätze, 41 Grammatik-Themen, Vokabel-Quiz |
+| **Elektrotechnik** | 71 Bauteile mit Quiz, 23 Schnittstellen (UART, I2C, SPI, CAN, USB, WLAN ...), 36 Übungsschaltungen mit Lösung, OPV (25), MOSFET (28), Oszilloskop (33 Grundlagen, 25 Bauteile messen) |
+| **Informatik** | 147 Karten: Zahlensysteme, Register, Netzwerk-Topologien, IPv4, IPv6, MAC-Adressen, Grundlagen |
+| **Python** | 162 Befehle, 68 Themen mit Beispielcode, 44 Quizfragen, 36 Bibliotheken |
 | **Einstellungen** | Abfragerichtung, Mischen, Gewusste überspringen, Zurücksetzen, Bildschirm aus, Button-Farbe, Info |
 
 ![Hauptmenü](bilder/01_menu.png)
@@ -398,6 +400,7 @@ Gehäuse, Einkaufsliste und Schaltplan: **[../Gehaeuse/ANLEITUNG.md](../Gehaeuse
 - [x] Lernfortschritt merken („gewusst“ / „nochmal“), im Flash-Speicher
 - [x] Aufgedeckte Karte mit einem Klick wieder zudecken
 - [x] Suchliste in jedem Menü (Lupe oben rechts)
+- [x] Englisch, Informatik, OPV, MOSFET, Oszilloskop, Python-Bibliotheken
 - [ ] Vokabeln von der **SD-Karte** laden statt im Code (Karte als **FAT32** formatieren; größer als 32 GB geht, dann aber mit einem Extra-Programm, weil Windows sie sonst als exFAT formatiert)
 - [ ] Wischen statt „Weiter“-Button, mit dem kapazitiven Touch gut möglich
 - [ ] Die größere Breite nutzen, z. B. Schaltplan und Lösung nebeneinander
@@ -419,5 +422,6 @@ Gehäuse, Einkaufsliste und Schaltplan: **[../Gehaeuse/ANLEITUNG.md](../Gehaeuse
 | 9 | **Suchliste** mit Suchfeld und Bildschirmtastatur in Spanisch, Elektrotechnik und Python (Lupe oben rechts). Suche ohne Groß/klein und Akzente, Antippen öffnet die Karte, „<“ führt zurück zur Liste. |
 | 10 | **Akkuanzeige** an GPIO 6 (Anschluss „Sensor“) über Spannungsteiler 2 × 100 kΩ. **Gehäuse** mit Akku (das Board lädt selbst über die Buchse „BAT“): 3D-Modell, Einkaufsliste und Bauanleitung in `Gehaeuse/ANLEITUNG.md`. |
 | 11 | Erster Druck des Gehäuses: Die Schale passte nicht, weil das Board an den Ecken angelötete Abstandshalter hat und die USB-C-Buchsen an der kurzen Seite sitzen. Schale neu: Säulen auf den Abstandshaltern mit Schrauben M2,5, zwei USB-C-Öffnungen, Schalter an die untere Wand, Schlitz für den Hebel tiefer. |
+| 12 | **Viel mehr Inhalt:** Hauptmenü mit 6 Bereichen. Neu: **Englisch** (959 Vokabeln, 182 Sätze, 41 Grammatik-Themen) und **Informatik** (147 Karten: Zahlensysteme, Register, Netzwerke, IPv4, IPv6, MAC, Grundlagen). Elektrotechnik: 71 Bauteile, 36 Schaltungen, neu **OPV** (25), **MOSFET** (28) und **Oszilloskop** (33 Grundlagen, 25 Bauteile messen). Spanisch: 1070 Vokabeln, 277 Sätze. Python: 162 Befehle, 68 Themen, neu 36 **Bibliotheken**. Lange Untermenüs kann man schieben. Schrift um α β π ω ∞ ∑ ∧ ∨ ⊕ ↑ ↓ ergänzt. Der Lernfortschritt bleibt erhalten, wenn hinten neue Karten dazukommen. Alles in der Simulation auf beiden Boards geprüft (0 Fehler), jedes Vokabel-Quiz mit 5 × so vielen Fragen wie Vokabeln. |
 
 **Stand der Tests:** Der Stand aus Schritt 5 lief auf dem echten Board. Der Stand ab Schritt 7 läuft fehlerfrei in der PC-Simulation, auf dem echten Board aber noch nicht ausprobiert. Neu für die Hardware sind nur das Hintergrundlicht (`getBacklight()`, `on()`, `off()`) und das Speichern mit `Preferences`. Beides wurde gegen den Quellcode der Bibliothek geprüft.

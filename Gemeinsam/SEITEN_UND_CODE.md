@@ -27,12 +27,14 @@ Hardware, Einrichtung und Fehlersuche stehen in der Dokumentation des jeweiligen
 
 | Bereich | Unterseiten | Anzahl |
 |---|---|---|
-| **Spanisch** | Vokabeln, Sätze, Grammatik, Vokabel-Quiz | 693 Vokabeln, 123 Sätze, 40 Grammatik-Themen |
-| **Elektrotechnik** | Bauteile, Bauteil-Quiz, Schnittstellen, Übungsschaltungen | 44 Bauteile, 23 Schnittstellen, 18 Schaltungen |
-| **Python** | Befehle, Themen, Quiz | 89 Befehle, 34 Themen, 44 Quizfragen |
+| **Spanisch** | Vokabeln, Sätze, Grammatik, Vokabel-Quiz | 1070 Vokabeln, 277 Sätze, 40 Grammatik-Themen |
+| **Englisch** | Vokabeln, Sätze, Grammatik, Vokabel-Quiz | 959 Vokabeln, 182 Sätze, 41 Grammatik-Themen |
+| **Elektrotechnik** | Bauteile, Bauteil-Quiz, Schnittstellen, Übungsschaltungen, OPV, MOSFET, Oszilloskop (Grundlagen, Bauteile messen) | 71 Bauteile, 23 Schnittstellen, 36 Schaltungen, 25 OPV, 28 MOSFET, 58 Oszi |
+| **Informatik** | Zahlensysteme, Register, Netzwerk-Topologien, IPv4, IPv6, MAC-Adressen, Grundlagen | 147 Karten |
+| **Python** | Befehle, Themen, Quiz, Bibliotheken | 162 Befehle, 68 Themen, 44 Quizfragen, 36 Bibliotheken |
 | **Einstellungen** | Lernen, Gerät | Abfragerichtung, Mischen, Gewusste überspringen, Auf Karte 1, Gewusst löschen, Helligkeit, Bildschirm aus, Button-Farbe, Touch kalibrieren, Info |
 
-In den Menüs Spanisch, Elektrotechnik und Python öffnet die **Lupe oben rechts** eine Suchliste mit allen Einträgen des Bereichs.
+In den Menüs Spanisch, Englisch, Elektrotechnik, Informatik und Python öffnet die **Lupe oben rechts** eine Suchliste mit allen Einträgen des Bereichs.
 
 Bei allen Karteikarten (Vokabeln, Sätze, Python-Befehle) kann man nach dem Aufdecken **„Gewusst“** oder **„Nochmal“** antippen. Das wird im Flash gespeichert, bleibt also auch nach dem Ausschalten erhalten.
 
@@ -83,11 +85,16 @@ Lernhelper_CYD/  bzw.  Lernhelper_Waveshare/
 ├── akku.cpp            ← Akkuanzeige (Spannung → Prozent, Anzeige im Hauptmenü)
 ├── zeichnen.h / .cpp   ← Linien, Kreise, Pfeile und Schaltzeichen
 ├── spanisch.cpp        ← Vokabeln, Sätze, Grammatik
+├── englisch.cpp        ← Vokabeln, Sätze, Grammatik (aufgebaut wie Spanisch)
 ├── elektrotechnik.cpp  ← Untermenü Elektrotechnik
 ├── bauteile.cpp        ← Bauteile mit Schaltzeichen
 ├── schnittstellen.cpp  ← UART, I2C, SPI, CAN, USB, WLAN, ...
 ├── schaltungen.cpp     ← Übungsschaltungen mit Aufgabe und Lösung
-├── python.cpp          ← Python-Befehle, Themen, Quiz
+├── opv.cpp             ← Operationsverstärker
+├── mosfet.cpp          ← MOSFETs aller Arten
+├── oszi.cpp            ← Oszilloskop: Grundlagen und Bauteile messen
+├── informatik.cpp      ← Zahlensysteme, Register, Netzwerke, IP, MAC, Grundlagen
+├── python.cpp          ← Python-Befehle, Themen, Quiz, Bibliotheken
 ├── einstellungen.cpp   ← Einstellungen, Kalibrieren, Info
 └── lernfont_*.c, lerncode_*.c   ← Schriften (je Board verschieden)
 ```
@@ -99,9 +106,13 @@ Fast alle Inhalte laufen über drei Bausteine. So sieht jede Seite gleich aus, u
 | Baustein | Datei | Aussehen | Benutzt von |
 |---|---|---|---|
 | **Karteikarte** (`Stapel`) | `karten.cpp` | Große blaue Karte: vorne ein Wort, Antippen zeigt die Rückseite in Gelb, nochmal Antippen deckt sie wieder zu. Aufgedeckt gibt es „Nochmal“ und „Gewusst“. | Vokabeln, Sätze, Python-Befehle |
-| **Lernkarte** (`Lernstapel`) | `lernkarten.cpp` | Titel oben, darunter Bild, Code-Kasten, Text und eine Lösung, die man antippen muss (nochmal Antippen deckt sie wieder zu) | Grammatik, Schnittstellen, Schaltungen, Python-Themen, Python-Quiz |
+| **Lernkarte** (`Lernstapel`) | `lernkarten.cpp` | Titel oben, darunter Bild, Code-Kasten, Text und eine Lösung, die man antippen muss (nochmal Antippen deckt sie wieder zu) | Grammatik, Schnittstellen, Schaltungen, OPV, MOSFET, Oszi, Informatik, Python-Themen, -Quiz und -Bibliotheken |
 | **Auswahl-Quiz** (`AuswahlQuiz`) | `auswahl.cpp` | Eine Frage, vier Antworten zum Antippen. Richtig wird grün, falsch rot. | Vokabel-Quiz, Bauteil-Quiz |
-| **Suchliste** (`Liste`) | `liste.cpp` | Alle Einträge eines Bereichs, mit Suchfeld. Antippen öffnet den Eintrag. | Lupe in Spanisch, Elektrotechnik, Python |
+| **Suchliste** (`Liste`) | `liste.cpp` | Alle Einträge eines Bereichs, mit Suchfeld. Antippen öffnet den Eintrag. | Lupe in Spanisch, Englisch, Elektrotechnik, Informatik, Python |
+
+Bei OPV, MOSFET, Oszi, Informatik und den Python-Bibliotheken hat jede Lernkarte ihr **eigenes Bild** (oder keins). Dafür gibt es die Struktur `Thema` in `screens.h`: Titel, Zeichenfunktion, Code, Text, Lösung. Ein `Lernstapel` mit `themen` zeigt diese Karten direkt an.
+
+Untermenüs mit vielen Einträgen (Elektrotechnik, Informatik) passen nicht auf eine Seite. Dann kann man die Liste der Buttons mit dem Finger nach oben schieben; der nächste Button schaut unten etwas heraus.
 
 Ist eine Lernkarte länger als der Bildschirm, kann man den Inhalt mit dem Finger **nach oben schieben**. Rechts erscheint dann ein dünner grauer Balken.
 
@@ -117,7 +128,7 @@ Die Bilder stammen aus der PC-Simulation des CYD (320 × 240). Beim Waveshare si
 
 ![Hauptmenü](../CYD_2.8_Zoll/bilder/01_menu.png)
 
-Oben rechts steht der **Akkustand**, wenn ein Akku angeschlossen und `AKKU_PIN` in `board.h` eingetragen ist. Unter 10 % wird er rot. Wie man den Akku anschließt, steht in [../Gehaeuse/ANLEITUNG.md](../Gehaeuse/ANLEITUNG.md) (Waveshare) und [../Gehaeuse/ANLEITUNG_CYD.md](../Gehaeuse/ANLEITUNG_CYD.md) (CYD).
+Sechs Bereiche: Spanisch, Englisch, Elektrotechnik, Informatik, Python und Einstellungen. Oben rechts steht der **Akkustand**, wenn ein Akku angeschlossen und `AKKU_PIN` in `board.h` eingetragen ist. Unter 10 % wird er rot. Wie man den Akku anschließt, steht in [../Gehaeuse/ANLEITUNG.md](../Gehaeuse/ANLEITUNG.md) (Waveshare) und [../Gehaeuse/ANLEITUNG_CYD.md](../Gehaeuse/ANLEITUNG_CYD.md) (CYD).
 
 ### Spanisch
 
@@ -174,15 +185,40 @@ Es gibt vier Bildarten: **Punkt** (zwei Kästen mit Leitungen und Pfeilen für d
 
 Ohmsches Gesetz, LED mit Vorwiderstand, Reihenschaltung, Parallelschaltung, Spannungsteiler, Elektrische Leistung, Messen mit A und V, Transistor als Schalter, Relais mit Freilaufdiode, Taster mit Pull-up, RC-Glied, Z-Diode stabilisiert, Dämmerungsschalter, Verpolschutz, Zwei LEDs in Reihe, Kondensatoren parallel, UND mit Schaltern, ODER mit Schaltern.
 
+Neu dazugekommen:
+
+![OPV](../CYD_2.8_Zoll/bilder/31_opv.png) ![MOSFET](../CYD_2.8_Zoll/bilder/32_mosfet.png)
+
+![Oszi](../CYD_2.8_Zoll/bilder/33_oszi.png) ![Oszi messen](../CYD_2.8_Zoll/bilder/34_oszi_messen.png)
+
+- **OPV (25):** idealer OPV, goldene Regeln, Versorgung, Komparator, Schmitt-Trigger, invertierender und nichtinvertierender Verstärker, Spannungsfolger, Summierer, Differenzverstärker, Integrator, Differenzierer, aktiver Tiefpass, Transimpedanz, Konstantstromquelle, Offset, GBP, Slew Rate, typische ICs. Die meisten mit Schaltplan und Rechenaufgabe.
+- **MOSFET (28):** alle vier Arten (N/P, selbstsperrend/selbstleitend), Schwellspannung, RDS(on), Logic-Level, Low-Side und High-Side, Gate-Widerstand, Pull-down, Body-Diode, Motor, PWM, Gate-Treiber, H-Brücke, Pegelwandler, Verpolschutz, CMOS, Datenblatt, Kühlung.
+- **Oszilloskop:** Grundlagen (33: Volt/DIV, Time/DIV, Trigger, Kopplung, Tastkopf 10:1 und Abgleich, Masse-Gefahr, XY, FFT, Bandbreite …) und **Bauteile messen** (25: Netzteil-Restwelligkeit, PWM, Gleichrichter, RC-Kurve, Spule, Schwingkreis, Quarz, Transistor, MOSFET-Gate, Relais mit/ohne Freilaufdiode, Shunt, Prellen, 555, UART, I2C …). Viele Karten zeigen einen Oszi-Bildschirm mit Raster zum Ablesen.
+
+### Englisch
+
+![Englisch](../CYD_2.8_Zoll/bilder/29_englisch.png)
+
+Aufgebaut wie Spanisch: **959 Vokabeln** (auch viel Technik-Englisch), **182 Alltagssätze**, **41 Grammatik-Themen** (Zeiten, unregelmäßige Verben, If-Sätze, Passiv, indirekte Rede …) und das Vokabel-Quiz.
+
+### Informatik
+
+![Informatik](../CYD_2.8_Zoll/bilder/30_informatik.png) ![Netzwerk](../CYD_2.8_Zoll/bilder/35_netzwerk.png)
+
+Sieben Bereiche mit zusammen 147 Lernkarten: **Zahlensysteme** (Binär, Hex, Zweierkomplement, Übungen), **Register** (Akku, PC, Stackpointer, Flags, 74HC595), **Netzwerk-Topologien** (jede mit Bild), **IPv4** (Subnetzmaske, CIDR, Subnetting-Übungen), **IPv6** (Kürzen, Präfixe, Link-Local), **MAC-Adressen** (OUI, ARP, Switch) und **Grundlagen** (EVA, Von-Neumann, Logikgatter, OSI, TCP/UDP, Verschlüsselung, Sortieren …).
+
 ### Python
 
 ![Python](../CYD_2.8_Zoll/bilder/15_python.png) ![Befehl](../CYD_2.8_Zoll/bilder/16_python_befehl.png)
 
 ![Thema](../CYD_2.8_Zoll/bilder/17_python_thema.png) ![Quiz](../CYD_2.8_Zoll/bilder/18_python_quiz.png)
 
-- **Befehle (89):** Karteikarten. Vorne der Befehl in Code-Schrift, z. B. `s.split(",")`, hinten was er macht.
-- **Themen (34):** Beispielcode mit Erklärung, von „Hallo Welt“ über Schleifen, Listen, Dictionarys, Funktionen und Klassen bis zu MicroPython auf dem ESP32.
+- **Befehle (162):** Karteikarten. Vorne der Befehl in Code-Schrift, z. B. `s.split(",")`, hinten was er macht.
+- **Themen (68):** Beispielcode mit Erklärung, von „Hallo Welt“ über Schleifen, Listen, Dictionarys, Funktionen und Klassen bis zu MicroPython auf dem ESP32.
 - **Quiz (44):** „Was gibt das aus?“ Antippen zeigt die Ausgabe und warum. Jede Ausgabe wurde mit echtem Python geprüft.
+- **Bibliotheken (36):** häufig verwendete Module mit kurzem Beispiel, von `math`, `random` und `json` über `numpy`, `pandas` und `flask` bis `pyserial` und MicroPython `machine`. Bei externen Paketen steht dabei, wie man sie installiert.
+
+![Bibliothek](../CYD_2.8_Zoll/bilder/36_bibliothek.png)
 
 Programmcode steht in einer eigenen Schrift, bei der alle Zeichen gleich breit sind (`FONT_CODE`). Nur so stimmen die Einrückungen.
 
@@ -245,6 +281,10 @@ Was ein Board nicht kann, wird gar nicht erst angezeigt (`HAT_HELLIGKEIT_REGLER`
 ## 5. Neue Inhalte eintragen
 
 Nach jeder Änderung: **die geänderte Datei auch in den anderen Sketch-Ordner kopieren.**
+
+> **Wichtig bei Karteikarten** (Vokabeln, Sätze, Python-Befehle): Neue Einträge immer **hinten** anfügen. Gespeichert wird pro Karte nur ein Bit „gewusst“, in der Reihenfolge der Liste. Hinten angefügte Karten behalten den alten Lernfortschritt, eingeschobene würden ihn verschieben.
+>
+> Die Schrift enthält nur bestimmte Zeichen: ASCII, Umlaute und Latin-1 (é ñ ¿ ° ² µ …) sowie Δ Ω λ τ φ α β π ω ∞ ∑ ∧ ∨ ⊕ ← → ↑ ↓ ≈ ≤ ≥ √. Statt ’ das normale ' benutzen. Englisch steht in `englisch.cpp` genauso wie Spanisch in `spanisch.cpp`.
 
 ### Vokabel oder Satz (`spanisch.cpp`)
 
