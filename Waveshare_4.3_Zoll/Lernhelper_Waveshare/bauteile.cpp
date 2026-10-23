@@ -12,7 +12,7 @@
 //   |  U = R * I                     |
 //   |  Begrenzt den Strom im         |
 //   |  Stromkreis. ...               |
-//   | [< Zurück]   1 / 44 [Weiter >] |
+//   | [< Zurück]   1 / 71 [Weiter >] |
 //   +--------------------------------+
 // ============================================================
 
@@ -71,7 +71,35 @@ enum class Symbol
     Masse,
     UND,
     ODER,
-    NICHT
+    NICHT,
+    // Neu: weitere Bauteile
+    Schottky,
+    Kapazitaetsdiode,
+    Brueckengleichrichter,
+    DIAC,
+    IGBT,
+    PMOSFET,
+    JFET,
+    Darlington,
+    Oeffner,
+    Wechsler,
+    Reedkontakt,
+    Drehkondensator,
+    Trimmpoti,
+    SpuleMitKern,
+    Akku,
+    Glimmlampe,
+    Wattmeter,
+    Ohmmeter,
+    Shunt,
+    Ferritperle,
+    Thermoelement,
+    NAND,
+    NOR,
+    XOR,
+    XNOR,
+    SchmittTrigger,
+    NE555
 };
 
 struct Bauteil
@@ -399,6 +427,205 @@ static const Bauteil BAUTEILE[] =
         "Kehrt das Signal um: aus 1 wird 0, aus 0 wird 1. "
         "Der Kreis am Ausgang heißt: umgekehrt."
     },
+
+    // --- Neu: weitere Halbleiter -------------------------
+    {
+        "Schottky-Diode", Symbol::Schottky,
+        "D", "-",
+        "UF = ca. 0,3 V",
+        "Diode mit kleiner Durchlassspannung und sehr schnellem "
+        "Schalten. Gut für Netzteile und Verpolschutz."
+    },
+    {
+        "Kapazitätsdiode", Symbol::Kapazitaetsdiode,
+        "C", "Farad (F)",
+        "mehr U: C kleiner",
+        "Wird in Sperrrichtung betrieben. Je höher die Spannung, "
+        "desto kleiner ihre Kapazität. Stimmt z. B. Radios ab."
+    },
+    {
+        "Gleichrichter", Symbol::Brueckengleichrichter,
+        "V", "-",
+        "Us = U · √2 - 1,4 V",
+        "Brücke aus vier Dioden: macht aus Wechselspannung "
+        "Gleichspannung. Es leiten immer zwei Dioden (1,4 V)."
+    },
+    {
+        "DIAC", Symbol::DIAC,
+        "V", "-",
+        "U > ca. 30 V: an",
+        "Leitet in beide Richtungen, aber erst ab der "
+        "Kippspannung. Gibt dem Triac im Dimmer den Zündimpuls."
+    },
+    {
+        "IGBT", Symbol::IGBT,
+        "T", "-",
+        "UGE > Uth: an",
+        "Gate wie beim MOSFET, Ausgang wie beim Transistor. "
+        "Schaltet große Ströme und Spannungen, z. B. im E-Auto."
+    },
+    {
+        "P-MOSFET", Symbol::PMOSFET,
+        "T", "-",
+        "UGS < -Uth: an",
+        "P-Kanal: Source an Plus. Leitet, wenn das Gate deutlich "
+        "negativer ist als die Source. Schaltet auf der Plus-Seite."
+    },
+    {
+        "JFET", Symbol::JFET,
+        "T", "-",
+        "UGS = 0 V: leitet",
+        "Sperrschicht-FET: leitet schon ohne Gatespannung. "
+        "Minus am Gate sperrt ihn (hier N-Kanal)."
+    },
+    {
+        "Darlington", Symbol::Darlington,
+        "T", "-",
+        "B = B1 · B2",
+        "Zwei Transistoren hintereinander: Die Verstärkungen "
+        "werden malgenommen. UBE ist dafür ca. 1,4 V."
+    },
+
+    // --- Neu: Schalter und Kontakte ----------------------
+    {
+        "Öffner", Symbol::Oeffner,
+        "S", "-",
+        "Ruhe: geschlossen",
+        "Kontakt, der in Ruhe geschlossen ist. Betätigt man "
+        "ihn, öffnet er den Kreis. Z. B. beim Not-Aus."
+    },
+    {
+        "Wechsler", Symbol::Wechsler,
+        "S", "-",
+        "1 Eingang, 2 Wege",
+        "Umschalter: verbindet den Kontakt links entweder mit "
+        "dem oberen oder dem unteren Weg. Z. B. im Relais."
+    },
+    {
+        "Reedkontakt", Symbol::Reedkontakt,
+        "S", "-",
+        "Magnet nah: zu",
+        "Zwei Metallzungen im Glasröhrchen. Ein Magnet in der "
+        "Nähe schließt sie. Z. B. als Fensterkontakt."
+    },
+
+    // --- Neu: einstellbare und passive Bauteile ----------
+    {
+        "Drehkondensator", Symbol::Drehkondensator,
+        "C", "Farad (F)",
+        "mehr Fläche: C größer",
+        "Einstellbarer Kondensator: Beim Drehen ändert sich, "
+        "wie weit sich die Platten überdecken. Z. B. im Radio."
+    },
+    {
+        "Trimmpoti", Symbol::Trimmpoti,
+        "R", "Ohm (Ω)",
+        "U2 = U * R2 / R",
+        "Kleines Poti auf der Platine. Es wird nur einmal mit "
+        "dem Schraubendreher eingestellt, z. B. zum Abgleich."
+    },
+    {
+        "Spule mit Kern", Symbol::SpuleMitKern,
+        "L", "Henry (H)",
+        "Kern: L viel größer",
+        "Ein Eisen- oder Ferritkern verstärkt das Magnetfeld. "
+        "Als Drossel dämpft sie Störungen im Netzteil."
+    },
+    {
+        "Ferritperle", Symbol::Ferritperle,
+        "L", "Ohm (Ω)",
+        "hohe f: Z groß",
+        "Ferritring um eine Leitung. Bei hohen Frequenzen "
+        "bremst er wie ein Widerstand und filtert Störungen."
+    },
+    {
+        "Shunt", Symbol::Shunt,
+        "R", "Ohm (Ω)",
+        "I = U / R",
+        "Sehr kleiner, genauer Widerstand zum Strommessen. Man "
+        "misst die kleine Spannung daran und rechnet I aus."
+    },
+    {
+        "Thermoelement", Symbol::Thermoelement,
+        "U", "Volt (V)",
+        "mehr ΔT: mehr U",
+        "Zwei verschiedene Metalle sind verbunden. Wird die "
+        "Stelle warm, entsteht eine kleine Spannung (mV)."
+    },
+
+    // --- Neu: Quellen, Anzeigen, Messgeräte --------------
+    {
+        "Akku", Symbol::Akku,
+        "U", "Volt (V)",
+        "t = Q / I",
+        "Wiederaufladbare Batterie aus mehreren Zellen. Li-Ion: "
+        "3,7 V pro Zelle. Die Ladung Q steht in mAh drauf."
+    },
+    {
+        "Glimmlampe", Symbol::Glimmlampe,
+        "H", "-",
+        "U hoch: Gas leuchtet",
+        "Glaskolben mit Neongas und zwei Elektroden. Ab etwa "
+        "60 bis 90 V leuchtet das Gas orange. Z. B. im Prüfer."
+    },
+    {
+        "Wattmeter", Symbol::Wattmeter,
+        "P", "Watt (W)",
+        "P = U · I",
+        "Misst die Leistung. Dazu misst es gleichzeitig den "
+        "Strom (in Reihe) und die Spannung (parallel)."
+    },
+    {
+        "Ohmmeter", Symbol::Ohmmeter,
+        "R", "Ohm (Ω)",
+        "R = U / I",
+        "Misst den Widerstand mit einem eigenen kleinen Strom. "
+        "Nur messen, wenn die Schaltung spannungsfrei ist!"
+    },
+
+    // --- Neu: Digitaltechnik -----------------------------
+    {
+        "NAND-Gatter", Symbol::NAND,
+        "&", "-",
+        "Y = nicht (A · B)",
+        "UND mit umgekehrtem Ausgang: Y ist nur 0, wenn alle "
+        "Eingänge 1 sind. Aus NAND kann man jedes Gatter bauen."
+    },
+    {
+        "NOR-Gatter", Symbol::NOR,
+        "≥1", "-",
+        "Y = nicht (A + B)",
+        "ODER mit umgekehrtem Ausgang: Y ist nur 1, wenn alle "
+        "Eingänge 0 sind."
+    },
+    {
+        "XOR-Gatter", Symbol::XOR,
+        "=1", "-",
+        "Y = A ⊕ B",
+        "Exklusiv-ODER: Y ist 1, wenn die Eingänge verschieden "
+        "sind. Sind beide gleich, ist Y 0."
+    },
+    {
+        "XNOR-Gatter", Symbol::XNOR,
+        "=1", "-",
+        "Y = nicht (A ⊕ B)",
+        "Gegenteil von XOR: Y ist 1, wenn beide Eingänge gleich "
+        "sind. Damit vergleicht man zwei Bits."
+    },
+    {
+        "Schmitt-Trigger", Symbol::SchmittTrigger,
+        "-", "-",
+        "2 Schaltschwellen",
+        "Schaltet erst über der oberen Schwelle ein und erst "
+        "unter der unteren aus. Macht wackelige Signale sauber."
+    },
+    {
+        "NE555 (Timer)", Symbol::NE555,
+        "IC", "-",
+        "t = 1,1 · R · C",
+        "Timer-Baustein: erzeugt einen Takt (Blinker) oder "
+        "einen Impuls mit fester Dauer. Die Zeit legen R und C fest."
+    },
 };
 
 static constexpr int ANZAHL = ANZAHL_VON(BAUTEILE);
@@ -693,6 +920,276 @@ static void berechne_kurven()
     fertig = true;
 }
 
+
+
+// --- Neue Schaltzeichen (mit den Funktionen aus zeichnen.h) ----
+
+// Logikgatter mit zwei Eingängen: Kasten mit Zeichen, bei
+// "umgekehrt" mit Kreis am Ausgang
+static void gatter_zwei(lv_obj_t *f, const char *zeichen, bool umgekehrt)
+{
+    add_line(f, GATTER_A, PUNKTE(GATTER_A));
+    add_line(f, GATTER_B, PUNKTE(GATTER_B));
+    add_rect(f, 40, 4, 40, 52);
+    if (umgekehrt)
+    {
+        kreis(f, 84, 30, 4, nullptr, 2);
+        add_line(f, NICHT_Y, PUNKTE(NICHT_Y));
+    }
+    else
+    {
+        add_line(f, GATTER_Y, PUNKTE(GATTER_Y));
+    }
+    add_small_text(f, zeichen, 50, 6);
+    add_small_text(f, "A", 2, 0);
+    add_small_text(f, "B", 2, 42);
+    add_small_text(f, "Y", 108, 10);
+}
+
+// Diode wie oben, aber ohne Kathodenstrich und rechte Leitung
+static void diode_dreieck(lv_obj_t *f)
+{
+    add_line(f, WIRE_L_44, PUNKTE(WIRE_L_44));
+    add_line(f, DIODE_DREIECK, PUNKTE(DIODE_DREIECK));
+}
+
+static void neue_symbole(lv_obj_t *f, Symbol symbol)
+{
+    switch (symbol)
+    {
+        // Schottky: Kathodenstrich mit zwei Haken (wie ein S)
+        case Symbol::Schottky:
+            diode_dreieck(f);
+            linie(f, { { 74, 21 }, { 74, 16 }, { 68, 16 }, { 68, 44 },
+                       { 62, 44 }, { 62, 39 } }, 3);
+            add_line(f, WIRE_R_68, PUNKTE(WIRE_R_68));
+            break;
+
+        // Kapazitätsdiode: Diode mit zweiter Platte (Kondensator)
+        case Symbol::Kapazitaetsdiode:
+            diode_dreieck(f);
+            add_line(f, DIODE_STRICH, PUNKTE(DIODE_STRICH));
+            linie(f, { { 77, 16 }, { 77, 44 } }, 3);
+            linie(f, { { 77, 30 }, { 120, 30 } }, 3);
+            break;
+
+        // Brückengleichrichter: Raute mit Diode, ~ links und
+        // rechts, + oben, - unten
+        case Symbol::Brueckengleichrichter:
+            linie(f, { { 0, 30 }, { 34, 30 } }, 3);
+            linie(f, { { 86, 30 }, { 120, 30 } }, 3);
+            linie(f, { { 60, 4 }, { 86, 30 }, { 60, 56 }, { 34, 30 }, { 60, 4 } }, 3);
+            linie(f, { { 60, 0 }, { 60, 4 } }, 3);
+            linie(f, { { 60, 56 }, { 60, 60 } }, 3);
+            linie(f, { { 52, 21 }, { 52, 39 }, { 67, 30 }, { 52, 21 } }, 2);
+            linie(f, { { 67, 21 }, { 67, 39 } }, 2);
+            add_small_text(f, "~", 8, 8);
+            add_small_text(f, "~", 104, 8);
+            add_small_text(f, "+", 67, 0);
+            add_small_text(f, "-", 68, 42);
+            break;
+
+        // DIAC: wie der Triac, aber ohne Gate
+        case Symbol::DIAC:
+            add_line(f, TRIAC_WIRE_L, PUNKTE(TRIAC_WIRE_L));
+            add_line(f, TRIAC_WIRE_R, PUNKTE(TRIAC_WIRE_R));
+            add_line(f, TRIAC_BALKEN_L, PUNKTE(TRIAC_BALKEN_L));
+            add_line(f, TRIAC_BALKEN_R, PUNKTE(TRIAC_BALKEN_R));
+            add_line(f, TRIAC_OBEN, PUNKTE(TRIAC_OBEN), 2);
+            add_line(f, TRIAC_UNTEN, PUNKTE(TRIAC_UNTEN), 2);
+            break;
+
+        // IGBT: Gate isoliert (eigene Platte), dahinter wie ein
+        // Transistor mit Pfeil am Emitter
+        case Symbol::IGBT:
+            linie(f, { { 0, 30 }, { 40, 30 } }, 3);
+            linie(f, { { 40, 14 }, { 40, 46 } }, 3);
+            add_line(f, T_BALKEN, PUNKTE(T_BALKEN), 4);
+            add_line(f, T_KOLLEKTOR, PUNKTE(T_KOLLEKTOR));
+            add_line(f, T_EMITTER, PUNKTE(T_EMITTER));
+            add_line(f, T_PFEIL, PUNKTE(T_PFEIL));
+            add_small_text(f, "G", 6, 6);
+            add_small_text(f, "C", 80, 0);
+            add_small_text(f, "E", 80, 42);
+            break;
+
+        // P-Kanal-MOSFET: Pfeil zeigt vom Kanal weg, Source oben
+        case Symbol::PMOSFET:
+            add_line(f, M_GATE_WIRE, PUNKTE(M_GATE_WIRE));
+            add_line(f, M_GATE, PUNKTE(M_GATE));
+            add_line(f, M_KANAL1, PUNKTE(M_KANAL1), 4);
+            add_line(f, M_KANAL2, PUNKTE(M_KANAL2), 4);
+            add_line(f, M_KANAL3, PUNKTE(M_KANAL3), 4);
+            add_line(f, M_DRAIN, PUNKTE(M_DRAIN));
+            add_line(f, M_SOURCE, PUNKTE(M_SOURCE));
+            linie(f, { { 50, 30 }, { 72, 30 }, { 72, 15 } }, 3);
+            linie(f, { { 57, 25 }, { 64, 30 }, { 57, 35 } }, 2);
+            add_small_text(f, "G", 6, 6);
+            add_small_text(f, "S", 80, 0);
+            add_small_text(f, "D", 80, 42);
+            break;
+
+        // JFET (N-Kanal): durchgehender Kanal, Gate mit Pfeil
+        // zum Kanal hin
+        case Symbol::JFET:
+            linie(f, { { 0, 30 }, { 46, 30 } }, 3);
+            linie(f, { { 38, 24 }, { 46, 30 }, { 38, 36 } }, 2);
+            linie(f, { { 48, 8 }, { 48, 52 } }, 4);
+            linie(f, { { 48, 16 }, { 72, 16 }, { 72, 0 } }, 3);
+            linie(f, { { 48, 44 }, { 72, 44 }, { 72, 60 } }, 3);
+            add_small_text(f, "G", 6, 6);
+            add_small_text(f, "D", 80, 0);
+            add_small_text(f, "S", 80, 42);
+            break;
+
+        // Darlington: Emitter von T1 steuert die Basis von T2,
+        // die Kollektoren sind verbunden
+        case Symbol::Darlington:
+            linie(f, { { 0, 20 }, { 20, 20 } }, 2);
+            bt_npn(f, 40, 20, nullptr);
+            bt_npn(f, 80, 40, nullptr);
+            linie(f, { { 50, 40 }, { 60, 40 } }, 2);
+            linie(f, { { 50, 4 }, { 90, 4 }, { 90, 20 } }, 2);
+            linie(f, { { 90, 4 }, { 120, 4 } }, 2);
+            punkt(f, 90, 4);
+            add_small_text(f, "B", 2, 24);
+            add_small_text(f, "C", 108, 8);
+            add_small_text(f, "E", 100, 42);
+            break;
+
+        // Öffner: der Hebel liegt in Ruhe am Gegenkontakt an
+        case Symbol::Oeffner:
+            add_line(f, WIRE_L_40, PUNKTE(WIRE_L_40));
+            linie(f, { { 40, 30 }, { 84, 12 } }, 3);
+            linie(f, { { 78, 13 }, { 78, 30 }, { 120, 30 } }, 3);
+            break;
+
+        // Wechsler: Hebel liegt oben an, unten ist offen
+        case Symbol::Wechsler:
+            add_line(f, WIRE_L_40, PUNKTE(WIRE_L_40));
+            linie(f, { { 40, 30 }, { 86, 16 } }, 3);
+            linie(f, { { 78, 19 }, { 78, 10 }, { 120, 10 } }, 3);
+            linie(f, { { 80, 46 }, { 120, 46 } }, 3);
+            break;
+
+        // Reedkontakt: Schliesser im Glasröhrchen
+        case Symbol::Reedkontakt:
+            linie(f, { { 0, 30 }, { 42, 30 } }, 3);
+            linie(f, { { 42, 30 }, { 74, 16 } }, 3);
+            linie(f, { { 78, 30 }, { 120, 30 } }, 3);
+            rechteck(f, 28, 8, 64, 38, 2);
+            break;
+
+        // Drehkondensator: Kondensator mit schrägem Pfeil
+        case Symbol::Drehkondensator:
+            add_line(f, C_WIRE_LEFT, PUNKTE(C_WIRE_LEFT));
+            add_line(f, C_PLATE_LEFT, PUNKTE(C_PLATE_LEFT));
+            add_line(f, C_PLATE_RIGHT, PUNKTE(C_PLATE_RIGHT));
+            add_line(f, C_WIRE_RIGHT, PUNKTE(C_WIRE_RIGHT));
+            pfeil(f, Punkt{ 36, 56 }, Punkt{ 84, 4 });
+            break;
+
+        // Trimmpoti: Schleifer mit Querstrich statt Pfeil
+        // (wird mit Werkzeug eingestellt)
+        case Symbol::Trimmpoti:
+            add_line(f, WIRE_L_30, PUNKTE(WIRE_L_30));
+            add_line(f, WIRE_R_90, PUNKTE(WIRE_R_90));
+            add_rect(f, 30, 18, 60, 24);
+            linie(f, { { 60, 0 }, { 60, 14 } }, 3);
+            linie(f, { { 51, 14 }, { 69, 14 } }, 3);
+            break;
+
+        // Spule mit Kern: Strich über den Wicklungen
+        case Symbol::SpuleMitKern:
+            add_line(f, SPULE_WIRE_L, PUNKTE(SPULE_WIRE_L));
+            add_line(f, SPULE_BOEGEN, PUNKTE(SPULE_BOEGEN));
+            add_line(f, SPULE_WIRE_R, PUNKTE(SPULE_WIRE_R));
+            linie(f, { { 24, 12 }, { 96, 12 } }, 3);
+            break;
+
+        // Ferritperle: dicker schräger Block auf der Leitung
+        case Symbol::Ferritperle:
+            add_line(f, WIRE_FULL, PUNKTE(WIRE_FULL));
+            linie(f, { { 52, 46 }, { 68, 14 } }, 12);
+            break;
+
+        // Shunt: Widerstand mit zwei Messanschlüssen oben
+        case Symbol::Shunt:
+            add_line(f, WIRE_L_30, PUNKTE(WIRE_L_30));
+            add_line(f, WIRE_R_90, PUNKTE(WIRE_R_90));
+            add_rect(f, 30, 18, 60, 24);
+            linie(f, { { 40, 2 }, { 40, 18 } }, 2);
+            linie(f, { { 80, 2 }, { 80, 18 } }, 2);
+            break;
+
+        // Thermoelement: zwei Metalle, der dicke Schenkel ist Minus
+        case Symbol::Thermoelement:
+            linie(f, { { 14, 14 }, { 50, 14 }, { 84, 27 } }, 2);
+            linie(f, { { 14, 40 }, { 50, 40 }, { 84, 27 } }, 5);
+            punkt(f, 84, 27);
+            add_small_text(f, "+", 0, 5);
+            add_small_text(f, "-", 2, 31);
+            add_small_text(f, "t°", 92, 20);
+            break;
+
+        // Akku: mehrere Zellen in Reihe (lang = Plus)
+        case Symbol::Akku:
+            linie(f, { { 0, 30 }, { 36, 30 } }, 3);
+            linie(f, { { 36, 10 }, { 36, 50 } }, 3);
+            linie(f, { { 46, 20 }, { 46, 40 } }, 7);
+            gestrichelt(f, Punkt{ 52, 30 }, Punkt{ 68, 30 });
+            linie(f, { { 74, 10 }, { 74, 50 } }, 3);
+            linie(f, { { 84, 20 }, { 84, 40 } }, 7);
+            linie(f, { { 84, 30 }, { 120, 30 } }, 3);
+            add_small_text(f, "+", 20, 0);
+            break;
+
+        // Glimmlampe: Kreis mit zwei Elektroden und Punkt (Gas)
+        case Symbol::Glimmlampe:
+            linie(f, { { 0, 30 }, { 52, 30 } }, 3);
+            linie(f, { { 68, 30 }, { 120, 30 } }, 3);
+            add_circle(f, 18, nullptr);
+            linie(f, { { 52, 20 }, { 52, 40 } }, 3);
+            linie(f, { { 68, 20 }, { 68, 40 } }, 3);
+            punkt(f, 60, 21);
+            break;
+
+        case Symbol::Wattmeter:
+        case Symbol::Ohmmeter:
+            add_line(f, WIRE_L_40, PUNKTE(WIRE_L_40));
+            add_line(f, WIRE_R_80, PUNKTE(WIRE_R_80));
+            add_circle(f, 20, symbol == Symbol::Wattmeter ? "W" : "Ω");
+            break;
+
+        case Symbol::NAND: gatter_zwei(f, "&", true);   break;
+        case Symbol::NOR:  gatter_zwei(f, "≥1", true);  break;
+        case Symbol::XOR:  gatter_zwei(f, "=1", false); break;
+        case Symbol::XNOR: gatter_zwei(f, "=1", true);  break;
+
+        // Schmitt-Trigger: Kasten mit Hysterese-Zeichen
+        case Symbol::SchmittTrigger:
+            add_line(f, GATTER_EIN, PUNKTE(GATTER_EIN));
+            add_line(f, GATTER_Y, PUNKTE(GATTER_Y));
+            add_rect(f, 40, 4, 40, 52);
+            linie(f, { { 46, 40 }, { 64, 40 }, { 64, 20 } }, 2);
+            linie(f, { { 56, 40 }, { 56, 20 }, { 74, 20 } }, 2);
+            add_small_text(f, "A", 2, 10);
+            add_small_text(f, "Y", 108, 10);
+            break;
+
+        // NE555: Baustein mit Eingängen links, Ausgang rechts
+        case Symbol::NE555:
+            linie(f, { { 0, 16 }, { 36, 16 } }, 3);
+            linie(f, { { 0, 44 }, { 36, 44 } }, 3);
+            linie(f, { { 84, 30 }, { 120, 30 } }, 3);
+            add_rect(f, 36, 4, 48, 52);
+            add_small_text(f, "555", 47, 20);
+            break;
+
+        default:
+            break;
+    }
+}
 
 
 static void draw_symbol(lv_obj_t *canvas, Symbol symbol)
@@ -1035,6 +1532,10 @@ static void draw_symbol(lv_obj_t *canvas, Symbol symbol)
             add_small_text(canvas, "1", 50, 6);
             add_small_text(canvas, "A", 2, 10);
             add_small_text(canvas, "Y", 108, 10);
+            break;
+
+        default:
+            neue_symbole(canvas, symbol);
             break;
     }
 }
