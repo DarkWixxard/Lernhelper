@@ -1210,6 +1210,11 @@ static const Karte VOKABELN[] =
     { "dar un paseo",         "spazieren gehen" },
     { "estar de acuerdo",     "einverstanden sein" },
     { "a lo mejor",           "vielleicht" },
+
+    // --- Wichtige kleine Bindewörter --------------------------
+    { "si",                 "wenn, falls" },
+    { "cuando",             "wenn, als (zeitlich)" },
+    { "como",               "wie, da (weil)" },
 // INHALT-VOKABELN-ENDE (neue Vokabeln direkt hier drüber anfügen)
 };
 
