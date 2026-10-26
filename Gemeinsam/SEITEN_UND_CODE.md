@@ -32,11 +32,13 @@ Hardware, Einrichtung und Fehlersuche stehen in der Dokumentation des jeweiligen
 | **Elektrotechnik** | Bauteile, Bauteil-Quiz, Schnittstellen, Übungsschaltungen, OPV, MOSFET, Oszilloskop (Grundlagen, Bauteile messen) | 71 Bauteile, 23 Schnittstellen, 36 Schaltungen, 25 OPV, 28 MOSFET, 58 Oszi |
 | **Informatik** | Zahlensysteme, Register, Netzwerk-Topologien, IPv4, IPv6, MAC-Adressen, Grundlagen | 147 Karten |
 | **Python** | Befehle, Themen, Quiz, Bibliotheken | 162 Befehle, 68 Themen, 44 Quizfragen, 36 Bibliotheken |
+| **Bash** | Befehle, Skripte, Quiz | 150 Befehle, 43 Skripte, 33 Quizfragen |
+| **Mikrocontroller** | Grundlagen, Arduino, ESP32, Raspberry Pi | 29 + 38 + 40 + 35 = 142 Karten |
 | **Einstellungen** | Lernen, Gerät | Abfragerichtung, Mischen, Gewusste überspringen, Auf Karte 1, Gewusst löschen, Helligkeit, Bildschirm aus, Button-Farbe, Touch kalibrieren, Info |
 
-In den Menüs Spanisch, Englisch, Elektrotechnik, Informatik und Python öffnet die **Lupe oben rechts** eine Suchliste mit allen Einträgen des Bereichs.
+In den Menüs Spanisch, Englisch, Elektrotechnik, Informatik, Python, Bash und Mikrocontroller öffnet die **Lupe oben rechts** eine Suchliste mit allen Einträgen des Bereichs.
 
-Bei allen Karteikarten (Vokabeln, Sätze, Python-Befehle) kann man nach dem Aufdecken **„Gewusst“** oder **„Nochmal“** antippen. Das wird im Flash gespeichert, bleibt also auch nach dem Ausschalten erhalten.
+Bei allen Karteikarten (Vokabeln, Sätze, Python- und Bash-Befehle) kann man nach dem Aufdecken **„Gewusst“** oder **„Nochmal“** antippen. Das wird im Flash gespeichert, bleibt also auch nach dem Ausschalten erhalten.
 
 Die Zahlen in den Menüs rechnet der Code selbst aus. Wer etwas einträgt, muss nirgends mitzählen.
 
@@ -95,6 +97,8 @@ Lernhelper_CYD/  bzw.  Lernhelper_Waveshare/
 ├── oszi.cpp            ← Oszilloskop: Grundlagen und Bauteile messen
 ├── informatik.cpp      ← Zahlensysteme, Register, Netzwerke, IP, MAC, Grundlagen
 ├── python.cpp          ← Python-Befehle, Themen, Quiz, Bibliotheken
+├── bash.cpp            ← Bash-Befehle, Skripte, Quiz
+├── mikrocontroller.cpp ← Grundlagen, Arduino, ESP32, Raspberry Pi
 ├── einstellungen.cpp   ← Einstellungen, Kalibrieren, Info
 └── lernfont_*.c, lerncode_*.c   ← Schriften (je Board verschieden)
 ```
@@ -128,7 +132,7 @@ Die Bilder stammen aus der PC-Simulation des CYD (320 × 240). Beim Waveshare si
 
 ![Hauptmenü](../CYD_2.8_Zoll/bilder/01_menu.png)
 
-Sechs Bereiche: Spanisch, Englisch, Elektrotechnik, Informatik, Python und Einstellungen. Oben rechts steht der **Akkustand**, wenn ein Akku angeschlossen und `AKKU_PIN` in `board.h` eingetragen ist. Unter 10 % wird er rot. Wie man den Akku anschließt, steht in [../Gehaeuse/ANLEITUNG.md](../Gehaeuse/ANLEITUNG.md) (Waveshare) und [../Gehaeuse/ANLEITUNG_CYD.md](../Gehaeuse/ANLEITUNG_CYD.md) (CYD).
+Acht Felder: Spanisch, Englisch, Elektrotechnik, Informatik, Python, Bash, Mikrocontroller und Einstellungen. Oben rechts steht der **Akkustand**, wenn ein Akku angeschlossen und `AKKU_PIN` in `board.h` eingetragen ist. Unter 10 % wird er rot. Wie man den Akku anschließt, steht in [../Gehaeuse/ANLEITUNG.md](../Gehaeuse/ANLEITUNG.md) (Waveshare) und [../Gehaeuse/ANLEITUNG_CYD.md](../Gehaeuse/ANLEITUNG_CYD.md) (CYD).
 
 ### Spanisch
 
@@ -219,6 +223,25 @@ Sieben Bereiche mit zusammen 147 Lernkarten: **Zahlensysteme** (Binär, Hex, Zwe
 - **Bibliotheken (36):** häufig verwendete Module mit kurzem Beispiel, von `math`, `random` und `json` über `numpy`, `pandas` und `flask` bis `pyserial` und MicroPython `machine`. Bei externen Paketen steht dabei, wie man sie installiert.
 
 ![Bibliothek](../CYD_2.8_Zoll/bilder/36_bibliothek.png)
+
+### Bash
+
+![Bash](../CYD_2.8_Zoll/bilder/37_bash.png)
+
+Aufgebaut wie Python:
+- **Befehle (150):** Karteikarten mit „Gewusst“: Dateien und Ordner, Rechte, Suchen (grep, find), Text (sed, awk, cut), Prozesse, Netzwerk (ssh, curl), Pakete (apt), Archive, Pipes und Umleitungen, Sonderzeichen (0,  …), Tastenkürzel.
+- **Skripte (43):** Shebang, Variablen, Anführungszeichen, if, case, Schleifen, Funktionen, Arrays, Strings, Exit-Codes, cron, .bashrc, Debuggen, ein Temperatur-Skript für den Raspberry Pi.
+- **Quiz (33):** „Was gibt das aus?“, jede Ausgabe mit echter Bash 5.2 geprüft.
+
+### Mikrocontroller
+
+![Mikrocontroller](../CYD_2.8_Zoll/bilder/38_mikrocontroller.png) ![ESP32](../CYD_2.8_Zoll/bilder/39_esp32.png)
+
+Die Seite heißt auf dem Gerät „µCONTROLLER“, weil das ganze Wort auf dem CYD nicht in die Titelzeile passt.
+- **Grundlagen (29):** Aufbau, GPIO, 5 V und 3,3 V, Pull-up/Pull-down, Prellen, ADC, PWM, Interrupts, Timer, Speicher, Watchdog, Relais nie direkt am Pin, typische Fehler. Mit Rechenaufgaben.
+- **Arduino (38):** Uno, IDE, Blink, millis statt delay, Serieller Monitor, analogRead, map, Servo, Summer, I2C mit Wire, int-Überlauf, Interrupts, EEPROM.
+- **ESP32 (40):** Varianten, besondere Pins, Boardverwalter, BOOT/RESET, Partition Scheme, ADC, PWM (Core 3.x), WLAN, Webserver, NTP, MQTT, BLE, Preferences, Deep Sleep, FreeRTOS, MicroPython, und die Fehler aus diesem Projekt (Brownout, „No serial data received“, falsches Partition Scheme).
+- **Raspberry Pi (35):** Modelle und Pico, Imager, SSH, GPIO mit gpiozero, I2C/SPI, kein ADC eingebaut, Kamera, venv, systemd, Flask, Pico mit MicroPython, Sicherheit, Unterspannung.
 
 Programmcode steht in einer eigenen Schrift, bei der alle Zeichen gleich breit sind (`FONT_CODE`). Nur so stimmen die Einrückungen.
 

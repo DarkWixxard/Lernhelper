@@ -30,7 +30,7 @@ Ein selbstgebautes Lerngerät mit Touch-Display für **Spanisch**, **Elektrotech
 
 ## 1. Überblick
 
-Das Gerät startet mit einem Hauptmenü und sechs Bereichen:
+Das Gerät startet mit einem Hauptmenü und acht Feldern:
 
 | Bereich | Inhalt |
 |---|---|
@@ -39,6 +39,8 @@ Das Gerät startet mit einem Hauptmenü und sechs Bereichen:
 | **Elektrotechnik** | 71 Bauteile mit Quiz, 23 Schnittstellen (UART, I2C, SPI, CAN, USB, WLAN ...), 36 Übungsschaltungen mit Lösung, OPV (25), MOSFET (28), Oszilloskop (33 Grundlagen, 25 Bauteile messen) |
 | **Informatik** | 147 Karten: Zahlensysteme, Register, Netzwerk-Topologien, IPv4, IPv6, MAC-Adressen, Grundlagen |
 | **Python** | 162 Befehle, 68 Themen mit Beispielcode, 44 Quizfragen, 36 Bibliotheken |
+| **Bash** | 150 Befehle, 43 Skripte, 33 Quizfragen |
+| **Mikrocontroller** | 142 Karten: Grundlagen, Arduino, ESP32, Raspberry Pi |
 | **Einstellungen** | Abfragerichtung, Mischen, Gewusste überspringen, Zurücksetzen, Helligkeit, Bildschirm aus, Button-Farbe, Touch kalibrieren, Info |
 
 ![Hauptmenü](bilder/01_menu.png)
@@ -370,6 +372,7 @@ Für das Waveshare ESP32-S3-Touch-LCD-4.3 gibt es ein eigenes Projekt im Ordner 
 - [x] Aufgedeckte Karte mit einem Klick wieder zudecken
 - [x] Suchliste in jedem Menü (Lupe oben rechts)
 - [x] Englisch, Informatik, OPV, MOSFET, Oszilloskop, Python-Bibliotheken
+- [x] Bash und Mikrocontroller (Arduino, ESP32, Raspberry Pi)
 - [ ] Vokabeln von der **SD-Karte** laden statt im Code (Karte als **FAT32** formatieren; größer als 32 GB geht, dann aber mit einem Extra-Programm, weil Windows sie sonst als exFAT formatiert)
 - [ ] RGB-LED als Feedback: grün für richtig, rot für falsch
 
@@ -396,5 +399,6 @@ Für das Waveshare ESP32-S3-Touch-LCD-4.3 gibt es ein eigenes Projekt im Ordner 
 | 15 | **Suchliste** mit Suchfeld und Bildschirmtastatur in Spanisch, Elektrotechnik und Python (Lupe oben rechts). Suche ohne Groß/klein und Akzente, Antippen öffnet die Karte, „<“ führt zurück zur Liste. |
 | 16 | **Akkuanzeige** im Hauptmenü und unter Info (GPIO 35 über Spannungsteiler 2 × 100 kΩ). **Gehäuse** für die Hosentasche mit Akku, Lademodul und Schalter: 3D-Modell, Einkaufsliste und Bauanleitung in `Gehaeuse/`. |
 | 17 | **Viel mehr Inhalt:** Hauptmenü mit 6 Bereichen. Neu: **Englisch** (959 Vokabeln, 182 Sätze, 41 Grammatik-Themen) und **Informatik** (147 Karten: Zahlensysteme, Register, Netzwerke, IPv4, IPv6, MAC, Grundlagen). Elektrotechnik: 71 Bauteile, 36 Schaltungen, neu **OPV** (25), **MOSFET** (28) und **Oszilloskop** (33 Grundlagen, 25 Bauteile messen). Spanisch: 1070 Vokabeln, 277 Sätze. Python: 162 Befehle, 68 Themen, neu 36 **Bibliotheken**. Lange Untermenüs kann man schieben. Schrift um α β π ω ∞ ∑ ∧ ∨ ⊕ ↑ ↓ ergänzt. Der Lernfortschritt bleibt erhalten, wenn hinten neue Karten dazukommen. Alles in der Simulation auf beiden Boards geprüft (0 Fehler), jedes Vokabel-Quiz mit 5 × so vielen Fragen wie Vokabeln. |
+| 18 | Hauptmenü mit 8 Feldern. Neu: **Bash** (150 Befehle, 43 Skripte, 33 Quizfragen, mit echter Bash geprüft) und **Mikrocontroller** (Grundlagen 29, Arduino 38, ESP32 40, Raspberry Pi 35). Simulation auf beiden Boards: 0 Fehler. |
 
 **Stand der Tests:** Bis Schritt 12 auf dem echten CYD getestet. Der Stand ab Schritt 13 läuft fehlerfrei in der PC-Simulation, auf dem echten Board aber noch nicht ausprobiert.

@@ -1,6 +1,6 @@
 # Lernhelper
 
-Ein selbstgebautes Lerngerät mit Touch-Display für **Spanisch**, **Englisch**, **Elektrotechnik**, **Informatik** und **Python**, gebaut mit ESP32, LVGL 9 und der Arduino IDE.
+Ein selbstgebautes Lerngerät mit Touch-Display für **Spanisch**, **Englisch**, **Elektrotechnik**, **Informatik**, **Python**, **Bash** und **Mikrocontroller**, gebaut mit ESP32, LVGL 9 und der Arduino IDE.
 
 Das Projekt gibt es für **zwei verschiedene Displays**. Jedes hat seinen eigenen Ordner mit eigenem Code und eigener Dokumentation:
 
@@ -43,6 +43,8 @@ Dazu gibt es den Ordner [`Gemeinsam/`](Gemeinsam/) mit der `lv_conf.h`, die beid
   | Elektrotechnik | 71 Bauteile mit Schaltzeichen und Quiz, 23 Schnittstellen (UART, I2C, SPI, CAN, USB, WLAN …), 36 Übungsschaltungen mit Lösung, 25 Karten Operationsverstärker, 28 Karten MOSFET (alle Arten), Oszilloskop: 33 Karten Grundlagen und 25 Karten „Bauteile messen“ |
   | Informatik | 147 Karten: Zahlensysteme, Register, Netzwerk-Topologien, IPv4, IPv6, MAC-Adressen, Grundlagen (EVA, Von-Neumann, Logik, OSI, TCP/UDP, Verschlüsselung …), viele mit Übung und Lösung |
   | Python | 162 Befehle, 68 Themen mit Beispielcode, 44 Quizfragen, 36 häufig verwendete Bibliotheken |
+  | Bash | 150 Befehle, 43 Skripte mit Erklärung, 33 Quizfragen (mit echter Bash geprüft) |
+  | Mikrocontroller | 142 Karten: Grundlagen (GPIO, ADC, PWM, Interrupts …), Arduino, ESP32, Raspberry Pi und Pico |
   | Suchen | Lupe in jedem Menü: Liste aller Einträge mit Suchfeld, Antippen öffnet die Karte |
   | Akku | Akkustand im Hauptmenü (Spannungsteiler an einem Analog-Pin) |
   | Lernfortschritt | „Gewusst“ / „Nochmal“ auf jeder Karteikarte, im Flash gespeichert, gewusste Karten überspringen |
