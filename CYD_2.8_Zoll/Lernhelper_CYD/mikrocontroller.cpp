@@ -895,7 +895,9 @@ static const Thema GRUNDLAGEN[] =
 // INHALT-GRUNDLAGEN-ENDE
 };
 
-static const Thema ARDUINO[] =
+// Achtung: Nicht "ARDUINO" oder "ESP32" nennen. Das sind in der
+// Arduino IDE vordefinierte Makros (z. B. ARDUINO = 10819).
+static const Thema ARDUINO_KARTEN[] =
 {
 // INHALT-ARDUINO-ANFANG
     {
@@ -1461,7 +1463,7 @@ static const Thema ARDUINO[] =
 // INHALT-ARDUINO-ENDE
 };
 
-static const Thema ESP32[] =
+static const Thema ESP32_KARTEN[] =
 {
 // INHALT-ESP32-ANFANG
     {
@@ -2643,8 +2645,8 @@ static const char *const AUFDECKEN = "Tippen für die Lösung";
 static Lernstapel stapel[] =
 {
     { "GRUNDLAGEN",   ANZAHL_VON(GRUNDLAGEN), nullptr, nullptr, 0, AUFDECKEN, 0, GRUNDLAGEN },
-    { "ARDUINO",      ANZAHL_VON(ARDUINO),    nullptr, nullptr, 0, AUFDECKEN, 0, ARDUINO },
-    { "ESP32",        ANZAHL_VON(ESP32),      nullptr, nullptr, 0, AUFDECKEN, 0, ESP32 },
+    { "ARDUINO",      ANZAHL_VON(ARDUINO_KARTEN),    nullptr, nullptr, 0, AUFDECKEN, 0, ARDUINO_KARTEN },
+    { "ESP32",        ANZAHL_VON(ESP32_KARTEN),      nullptr, nullptr, 0, AUFDECKEN, 0, ESP32_KARTEN },
     { "RASPBERRY PI", ANZAHL_VON(RASPI),      nullptr, nullptr, 0, AUFDECKEN, 0, RASPI },
 };
 
