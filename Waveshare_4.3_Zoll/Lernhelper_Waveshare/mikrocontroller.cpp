@@ -1150,7 +1150,8 @@ static const Thema ARDUINO[] =
         "  sleep_disable(); // wach\n"
         "}",
         "Im Modus Power-down braucht der ATmega328P nur noch wenige µA. "
-        "Aufwecken z. B. durch einen Interrupt an Pin 2 oder den Watchdog. "
+        "Aufwecken z. B. durch einen LOW-Pegel an Pin 2 (attachInterrupt "
+        "mit LOW, Flanken wecken hier nicht) oder den Watchdog. "
         "Auf dem Uno-Board bringt das wenig: USB-Chip, Spannungsregler und "
         "Power-LED brauchen weiter ca. 30–50 mA. Für Batteriebetrieb nimmt "
         "man z. B. einen Pro Mini ohne LED und Regler. Unbenutzte Pins "
