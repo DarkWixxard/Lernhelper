@@ -216,6 +216,8 @@ static void englisch_clicked(lv_event_t *event)       { show_englisch(); }
 static void elektrotechnik_clicked(lv_event_t *event) { show_elektrotechnik(); }
 static void informatik_clicked(lv_event_t *event)     { show_informatik(); }
 static void python_clicked(lv_event_t *event)         { show_python(); }
+static void bash_clicked(lv_event_t *event)           { show_bash(); }
+static void mikro_clicked(lv_event_t *event)          { show_mikrocontroller(); }
 static void einstellungen_clicked(lv_event_t *event)  { show_einstellungen(); }
 
 
@@ -231,7 +233,10 @@ static void einstellungen_clicked(lv_event_t *event)  { show_einstellungen(); }
 //   |  | TECHNIK   | |           |   |
 //   |  +-----------+ +-----------+   |
 //   |  +-----------+ +-----------+   |
-//   |  |  PYTHON   | |EINSTELLUNG|   |
+//   |  |  PYTHON   | |   BASH    |   |
+//   |  +-----------+ +-----------+   |
+//   |  +-----------+ +-----------+   |
+//   |  |  MIKRO-   | |EINSTELLUNG|   |
 //   |  +-----------+ +-----------+   |
 //   +--------------------------------+
 void show_menu()
@@ -244,12 +249,13 @@ void show_menu()
     setze_ausrichtung(title, LV_ALIGN_TOP_MID, 0, 12);
 
     constexpr int MARGIN = 10;
-    constexpr int GAP    = 8;
+    constexpr int GAP    = 6;
     constexpr int BTN_W  = (BREITE - 2 * MARGIN - GAP) / 2;
-    constexpr int BTN_H  = 56;
-    constexpr int ZEILE1 = 46;
+    constexpr int BTN_H  = 44;
+    constexpr int ZEILE1 = 42;
     constexpr int ZEILE2 = ZEILE1 + BTN_H + GAP;
     constexpr int ZEILE3 = ZEILE2 + BTN_H + GAP;
+    constexpr int ZEILE4 = ZEILE3 + BTN_H + GAP;
     constexpr int RECHTS = MARGIN + BTN_W + GAP;
 
     create_button(screen, "SPANISCH",   MARGIN, ZEILE1, BTN_W, BTN_H, spanisch_clicked);
@@ -257,7 +263,9 @@ void show_menu()
     create_button(screen, "ELEKTRO-\nTECHNIK", MARGIN, ZEILE2, BTN_W, BTN_H, elektrotechnik_clicked);
     create_button(screen, "INFORMATIK", RECHTS, ZEILE2, BTN_W, BTN_H, informatik_clicked);
     create_button(screen, "PYTHON",     MARGIN, ZEILE3, BTN_W, BTN_H, python_clicked);
-    create_button(screen, "EINSTELLUNGEN", RECHTS, ZEILE3, BTN_W, BTN_H, einstellungen_clicked);
+    create_button(screen, "BASH",       RECHTS, ZEILE3, BTN_W, BTN_H, bash_clicked);
+    create_button(screen, "MIKRO-\nCONTROLLER", MARGIN, ZEILE4, BTN_W, BTN_H, mikro_clicked);
+    create_button(screen, "EINSTELLUNGEN", RECHTS, ZEILE4, BTN_W, BTN_H, einstellungen_clicked);
 
     // Akkustand oben rechts (nur wenn AKKU_PIN in board.h gesetzt ist)
     create_akku_anzeige(screen);

@@ -3,8 +3,8 @@
 //
 // Gemeinsame Konstanten und Funktionen für alle Seiten.
 // Jede Seite (Menü, Spanisch, Englisch, Elektrotechnik,
-// Informatik, Python, Einstellungen) steckt in einer eigenen
-// .cpp-Datei.
+// Informatik, Python, Bash, Mikrocontroller, Einstellungen)
+// steckt in einer eigenen .cpp-Datei.
 //
 // Diese Datei und alle .cpp-Dateien sind beim CYD und beim
 // Waveshare GLEICH. Was sich unterscheidet, steht in board.h.
@@ -73,6 +73,8 @@ void show_mosfet();            // mosfet.cpp
 void show_oszi();              // oszi.cpp (Untermenü)
 void show_informatik();        // informatik.cpp (Untermenü)
 void show_python();            // python.cpp
+void show_bash();              // bash.cpp
+void show_mikrocontroller();   // mikrocontroller.cpp (Untermenü)
 void show_einstellungen();     // einstellungen.cpp
 void show_bauteil_quiz();      // bauteile.cpp
 
@@ -348,13 +350,17 @@ void englisch_fortschritt_zuruecksetzen();
 void elektro_fortschritt_zuruecksetzen();
 void informatik_fortschritt_zuruecksetzen();
 void python_fortschritt_zuruecksetzen();
+void bash_fortschritt_zuruecksetzen();
+void mikro_fortschritt_zuruecksetzen();
 
 void spanisch_gewusst_loeschen();
 void englisch_gewusst_loeschen();
 void python_gewusst_loeschen();
+void bash_gewusst_loeschen();
 int  spanisch_anzahl_gewusst();
 int  englisch_anzahl_gewusst();
 int  python_anzahl_gewusst();
+int  bash_anzahl_gewusst();
 
 int anzahl_vokabeln();
 int anzahl_saetze();
@@ -370,6 +376,8 @@ int anzahl_englisch_saetze();
 int anzahl_englisch_grammatik();
 int anzahl_informatik();   // alle Themen zusammen
 int anzahl_python();       // Befehle + Themen + Quiz + Bibliotheken
+int anzahl_bash();         // Befehle + Skripte + Quiz
+int anzahl_mikrocontroller();
 
 
 // ------------------------------------------------------------

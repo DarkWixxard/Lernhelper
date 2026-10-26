@@ -205,6 +205,8 @@ static void zuruecksetzen_clicked(lv_event_t *event)
     elektro_fortschritt_zuruecksetzen();
     informatik_fortschritt_zuruecksetzen();
     python_fortschritt_zuruecksetzen();
+    bash_fortschritt_zuruecksetzen();
+    mikro_fortschritt_zuruecksetzen();
 
     // Rückmeldung direkt auf dem Button
     lv_obj_t *button = (lv_obj_t *)lv_event_get_target(event);
@@ -231,6 +233,7 @@ static void gewusst_loeschen_clicked(lv_event_t *event)
     spanisch_gewusst_loeschen();
     englisch_gewusst_loeschen();
     python_gewusst_loeschen();
+    bash_gewusst_loeschen();
     loeschen_gefragt = false;
     lv_label_set_text(text, LV_SYMBOL_OK " Gelöscht");
 }
@@ -570,6 +573,8 @@ static void show_info()
              "   %d Oszi\n"
              "Informatik: %d Karten\n"
              "Python: %d Karten\n"
+             "Bash: %d Karten\n"
+             "Mikrocontroller: %d Karten\n"
              "Gewusst: %d Karteikarten\n"
              "Akku: %s\n"
              "Board: %s\n"
@@ -581,7 +586,10 @@ static void show_info()
              anzahl_opv(), anzahl_mosfet(), anzahl_oszi(),
              anzahl_informatik(),
              anzahl_python(),
-             spanisch_anzahl_gewusst() + englisch_anzahl_gewusst() + python_anzahl_gewusst(),
+             anzahl_bash(),
+             anzahl_mikrocontroller(),
+             spanisch_anzahl_gewusst() + englisch_anzahl_gewusst() + python_anzahl_gewusst() +
+                 bash_anzahl_gewusst(),
              akku,
              BOARD_NAME,
              (unsigned long)(hw_freier_speicher() / 1024),
