@@ -554,7 +554,15 @@ static void show_info()
 {
     lv_obj_t *screen = create_page("INFO", back_to_geraet);
 
-    char akku[48] = "kein Akku";
+    char akku[64] = "kein Akku";
+    if (AKKU_PIN >= 0 && akku_prozent() < 0)
+    {
+        // Hilft bei der Fehlersuche: Was misst der Pin wirklich?
+        // (schon mal AKKU_TEILER gerechnet, wie die echte Akkuspannung)
+        uint32_t mv = hw_akku_millivolt();
+        snprintf(akku, sizeof(akku), "kein Akku (gemessen %lu,%02lu V)",
+                 (unsigned long)(mv / 1000), (unsigned long)(mv % 1000 / 10));
+    }
     if (akku_prozent() >= 0)
     {
         uint32_t mv = hw_akku_millivolt();
@@ -564,6 +572,7 @@ static void show_info()
 
     char text[700];
     snprintf(text, sizeof(text),
+             "Akku: %s\n"
              "Spanisch: %d Vokabeln, %d Sätze,\n"
              "   %d Grammatik-Themen\n"
              "Englisch: %d Vokabeln, %d Sätze,\n"
@@ -576,10 +585,10 @@ static void show_info()
              "Bash: %d Karten\n"
              "Mikrocontroller: %d Karten\n"
              "Gewusst: %d Karteikarten\n"
-             "Akku: %s\n"
              "Board: %s\n"
              "Freier Speicher: %lu KB\n"
              "LVGL-Version: %d.%d.%d",
+             akku,
              anzahl_vokabeln(), anzahl_saetze(), anzahl_grammatik(),
              anzahl_englisch_vokabeln(), anzahl_englisch_saetze(), anzahl_englisch_grammatik(),
              anzahl_bauteile(), anzahl_schnittstellen(), anzahl_schaltungen(),
@@ -590,7 +599,6 @@ static void show_info()
              anzahl_mikrocontroller(),
              spanisch_anzahl_gewusst() + englisch_anzahl_gewusst() + python_anzahl_gewusst() +
                  bash_anzahl_gewusst(),
-             akku,
              BOARD_NAME,
              (unsigned long)(hw_freier_speicher() / 1024),
              LVGL_VERSION_MAJOR, LVGL_VERSION_MINOR, LVGL_VERSION_PATCH);
