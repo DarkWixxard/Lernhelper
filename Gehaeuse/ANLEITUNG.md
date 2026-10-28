@@ -81,6 +81,12 @@ Die Werte trägst du oben in `lernhelper_waveshare_gehaeuse.scad` ein (`akku_l`,
 
 ## 3. Schaltplan
 
+So sieht die Verkabelung aus, mit echten Bauteilen und Kabelfarben:
+
+![Verdrahtung mit Akku, Schalter und Akkuanzeige](bilder/verdrahtung_waveshare.png)
+
+Darunter dasselbe noch einmal als Schaltplan:
+
 ```
    Akku 3,7 V                Schalter
     + ─── rot ──────────────o/ o──────┬────────────────► Board: BAT +
