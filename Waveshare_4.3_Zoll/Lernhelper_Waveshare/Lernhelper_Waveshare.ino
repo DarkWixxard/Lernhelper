@@ -25,6 +25,7 @@
 #include <lvgl.h>
 #include <esp_display_panel.hpp>  // Display, Touch, Hintergrundlicht
 #include <Preferences.h>          // Einstellungen im Flash speichern (eingebaut)
+#include <esp_ota_ops.h>          // Größe des Programmbereichs (eingebaut)
 
 #include "screens.h"              // alle Seiten
 
@@ -198,6 +199,21 @@ uint32_t hw_akku_millivolt()
 uint32_t hw_freier_speicher()
 {
     return ESP.getFreeHeap();
+}
+
+
+// Wie groß ist das Programm, und wie viel Platz hat es im Flash?
+// Der Platz ist die Größe der Partition, in der das Programm läuft
+// (hängt vom Partition Scheme in der Arduino IDE ab).
+uint32_t hw_programm_groesse()
+{
+    return ESP.getSketchSize();
+}
+
+uint32_t hw_programm_platz()
+{
+    const esp_partition_t *partition = esp_ota_get_running_partition();
+    return partition != nullptr ? partition->size : 0;
 }
 
 

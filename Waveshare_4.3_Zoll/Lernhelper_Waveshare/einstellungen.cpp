@@ -570,9 +570,17 @@ static void show_info()
                  (unsigned long)(mv / 1000), (unsigned long)(mv % 1000 / 10));
     }
 
-    char text[700];
+    // Speicher in MB mit zwei Nachkommastellen (1 MB = 1024 * 1024 Byte)
+    uint32_t groesse = hw_programm_groesse();
+    uint32_t platz   = hw_programm_platz();
+    auto mb_ganz = [](uint32_t b) { return (unsigned long)(b / 1048576); };
+    auto mb_rest = [](uint32_t b) { return (unsigned long)(b % 1048576 * 100 / 1048576); };
+
+    char text[760];
     snprintf(text, sizeof(text),
              "Akku: %s\n"
+             "Programm: %lu,%02lu / %lu,%02lu MB (%d %%)\n"
+             "Freier Arbeitsspeicher: %lu KB\n"
              "Spanisch: %d Vokabeln, %d Sätze,\n"
              "   %d Grammatik-Themen\n"
              "Englisch: %d Vokabeln, %d Sätze,\n"
@@ -586,9 +594,11 @@ static void show_info()
              "Mikrocontroller: %d Karten\n"
              "Gewusst: %d Karteikarten\n"
              "Board: %s\n"
-             "Freier Speicher: %lu KB\n"
              "LVGL-Version: %d.%d.%d",
              akku,
+             mb_ganz(groesse), mb_rest(groesse), mb_ganz(platz), mb_rest(platz),
+             platz > 0 ? (int)((uint64_t)groesse * 100 / platz) : 0,
+             (unsigned long)(hw_freier_speicher() / 1024),
              anzahl_vokabeln(), anzahl_saetze(), anzahl_grammatik(),
              anzahl_englisch_vokabeln(), anzahl_englisch_saetze(), anzahl_englisch_grammatik(),
              anzahl_bauteile(), anzahl_schnittstellen(), anzahl_schaltungen(),
@@ -600,7 +610,6 @@ static void show_info()
              spanisch_anzahl_gewusst() + englisch_anzahl_gewusst() + python_anzahl_gewusst() +
                  bash_anzahl_gewusst(),
              BOARD_NAME,
-             (unsigned long)(hw_freier_speicher() / 1024),
              LVGL_VERSION_MAJOR, LVGL_VERSION_MINOR, LVGL_VERSION_PATCH);
 
     // Der Text ist länger als die Seite: in einen Bereich, den man

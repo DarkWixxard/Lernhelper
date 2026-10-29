@@ -390,6 +390,8 @@ int anzahl_mikrocontroller();
 void     hw_helligkeit(uint8_t prozent);       // Hintergrundlicht
 bool     hw_touch_roh(int &x, int &y);         // Rohwerte, true = gedrückt
 uint32_t hw_freier_speicher();                 // in Byte
+uint32_t hw_programm_groesse();                // Programm im Flash, in Byte
+uint32_t hw_programm_platz();                  // Platz für das Programm, in Byte
 void     hw_einstellungen_speichern();         // in den Flash
 uint32_t hw_akku_millivolt();                  // 0 = keine Akkuanzeige
 
