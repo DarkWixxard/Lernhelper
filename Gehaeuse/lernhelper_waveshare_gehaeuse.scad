@@ -80,7 +80,9 @@ stift_abst = 3.7;
 bild_l       = 95.5;
 bild_b       = 54.5;
 bild_mitte_x = 53;
-bild_mitte_y = 33.9;
+bild_mitte_y = 31.5;   // laut Waveshare-Zeichnung: Rand 4,35 mm an der Kante
+                       // mit BOOT/RESET/SD, 9,09 mm an der gegenüberliegenden
+                       // (vorher 33,9: Fenster lag 2,4 mm zu weit oben)
 
 // Öffnungen für die zwei USB-C-Buchsen "UART" und "USB".
 // Seite: "links", "rechts", "oben" oder "unten".

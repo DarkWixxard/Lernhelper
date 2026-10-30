@@ -28,7 +28,7 @@ WAVESHARE = dict(
     name="waveshare",
     platine_l=106.1, platine_b=67.8, platine_d=1.6,
     display_h=4.8, bauteile_h=6.0,
-    bild_l=95.5, bild_b=54.5, bild_mitte_x=53, bild_mitte_y=33.9,
+    bild_l=95.5, bild_b=54.5, bild_mitte_x=53, bild_mitte_y=31.5,
     usb_seite="links", usb_mitten=(13.8, 35.0), usb_breite=13,
     akku_l=80, akku_b=50, akku_d=6,
     rand=5.0, extra=0, schraube_abst=1.8,
