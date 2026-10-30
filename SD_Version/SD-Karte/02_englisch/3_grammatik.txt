@@ -1,0 +1,516 @@
+titel: GRAMMATIK
+art: lernkarten
+
+
+=== Personalpronomen
+Subjekt → Objekt:
+I → me = ich → mich, mir
+you → you = du → dich, dir
+he → him = er → ihn, ihm
+she → her = sie → sie, ihr
+it → it = es → es, ihm
+we → us = wir → uns
+they → them = sie → sie, ihnen
+"I" schreibt man immer groß.
+Help me! = Hilf mir!
+
+=== to be = sein
+I am = ich bin
+you are = du bist
+he / she / it is = er/sie/es ist
+we are = wir sind
+you are = ihr seid
+they are = sie sind
+Kurz: I'm, you're, he's, we're
+Nein: I'm not, he isn't, they aren't
+Frage: Are you ready?
+
+=== have / have got
+text:
+    I have a car. = Ich habe ein Auto.
+    He has a dog. = Er hat einen Hund.
+    (he / she / it: has!)
+    UK auch: I've got a car.
+    He's got a dog.
+    Frage: Do you have ...?
+           Have you got ...?
+    Nein: I don't have ...
+          I haven't got ...
+
+=== Artikel a/an/the
+text:
+    the = der, die, das (immer gleich)
+    a = ein/eine vor Konsonant-Laut:
+       a book, a car, a university
+    an = vor Vokal-Laut:
+       an apple, an hour, an LED
+    Es zählt der Laut, nicht der
+    Buchstabe!
+    Kein Artikel bei Allgemeinem:
+       I like music.
+
+=== Plural
+text:
+    Meist + s: car → cars
+    Nach s, sh, ch, x: + es
+       bus → buses, box → boxes
+    Konsonant + y → ies:
+       city → cities (aber: day → days)
+    f / fe → ves: knife → knives
+    Unregelmäßig:
+       man → men, woman → women
+       child → children
+       foot → feet, tooth → teeth
+       mouse → mice, person → people
+
+=== Possessivbegleiter
+my = mein
+your = dein / Ihr
+his = sein (er)
+her = ihr (sie)
+its = sein (es, Ding)
+our = unser
+your = euer
+their = ihr (sie, Mehrzahl)
+Ohne Nomen: mine, yours, his,
+hers, ours, theirs
+That's mine. = Das ist meins.
+
+=== 's-Genitiv
+text:
+    Besitz bei Personen und Tieren:
+    Tom's bike = Toms Fahrrad
+    my sister's room
+       = das Zimmer meiner Schwester
+    Plural mit s: nur Apostroph
+       my parents' house
+    Unregelmäßiger Plural: 's
+       the children's toys
+    Bei Dingen meist "of":
+       the end of the film
+
+=== Simple Present
+Gewohnheiten, Fakten, Pläne
+nach Fahrplan:
+I work = ich arbeite
+you work = du arbeitest
+he / she / it works  ← -s!
+we / you / they work
+Signalwörter: always, usually,
+often, sometimes, never,
+every day
+She plays football every week.
+
+=== do / does
+text:
+    Frage mit do / does:
+       Do you like pizza?
+       Does he live here?
+    Verneinung mit don't / doesn't:
+       I don't know.
+       She doesn't work today.
+    Nach does / doesn't steht das
+    Verb OHNE -s:
+       He doesn't play. (nicht plays)
+
+=== Present Progressive
+Was gerade passiert:
+am / is / are + Verb-ing
+I am reading. = Ich lese gerade.
+She is working.
+They are playing.
+Frage: Are you listening?
+Nein: He isn't sleeping.
+Signalwörter: now, at the moment,
+Look!, Listen!
+
+=== Simple Past regelm.
+Abgeschlossen in der Vergangen-
+heit, meist mit Zeitangabe.
+Verb + ed:
+work → worked, play → played
+stop → stopped, try → tried
+Für alle Personen gleich:
+I / she / they worked
+Frage: Did you work?
+Nein: I didn't work.
+Signalwörter: yesterday, last
+week, two days ago, in 2020
+
+=== Unregelm. Verben 1
+Grundform - Past - Partizip
+be - was/were - been
+have - had - had
+do - did - done
+go - went - gone
+come - came - come
+get - got - got
+give - gave - given
+take - took - taken
+make - made - made
+see - saw - seen
+
+=== Unregelm. Verben 2
+Grundform - Past - Partizip
+say - said - said
+tell - told - told
+know - knew - known
+think - thought - thought
+find - found - found
+buy - bought - bought
+bring - brought - brought
+pay - paid - paid
+leave - left - left
+keep - kept - kept
+
+=== Unregelm. Verben 3
+Grundform - Past - Partizip
+write - wrote - written
+read - read - read
+speak - spoke - spoken
+eat - ate - eaten
+drink - drank - drunk
+sleep - slept - slept
+meet - met - met
+send - sent - sent
+put - put - put
+cut - cut - cut
+
+=== Unregelm. Verben 4
+Grundform - Past - Partizip
+begin - began - begun
+break - broke - broken
+build - built - built
+choose - chose - chosen
+drive - drove - driven
+forget - forgot - forgotten
+lose - lost - lost
+run - ran - run
+sell - sold - sold
+win - won - won
+
+=== Past Progressive
+text:
+    Was gerade im Gange war:
+    was / were + Verb-ing
+    I was reading when you called.
+       = Ich las gerade, als du
+         anriefst.
+    They were sleeping.
+    Oft zusammen mit Simple Past:
+    lange Handlung = Progressive,
+    kurze Handlung = Simple Past.
+
+=== Present Perfect
+text:
+    have / has + 3. Form (Partizip)
+    I have finished.
+       = Ich bin fertig.
+    She has lost her key.
+    Ergebnis zählt jetzt, Zeitpunkt
+    egal. Signalwörter: already,
+    just, yet, ever, never, since,
+    for
+    Have you ever been to London?
+
+=== Perfect oder Past?
+text:
+    Present Perfect: Zeitpunkt egal
+    oder es dauert bis jetzt an.
+       I have lived here for 5 years.
+       (ich wohne immer noch hier)
+    Simple Past: abgeschlossen, mit
+    Zeitpunkt.
+       I lived there in 2019.
+    Nie: "I have seen him yesterday"
+       → I saw him yesterday.
+
+=== Past Perfect
+text:
+    had + 3. Form (Partizip)
+    Vorvergangenheit: was VOR
+    einem anderen Ereignis in der
+    Vergangenheit passiert war.
+    When I arrived, the train had
+    already left.
+       = Als ich ankam, war der Zug
+         schon abgefahren.
+
+=== Zukunft will / going
+text:
+    will + Verb: Vorhersage,
+    spontaner Entschluss, Versprechen
+       It will rain tomorrow.
+       I'll help you!
+    going to + Verb: Plan, Absicht,
+    klare Anzeichen
+       I'm going to buy a laptop.
+       Look at the clouds! It's going
+       to rain.
+    Nein: won't = will not
+
+=== some / any
+text:
+    some: in bejahten Sätzen
+       I have some money.
+    any: in Fragen und Verneinung
+       Do you have any questions?
+       There isn't any milk.
+    Bei Angeboten und Bitten: some
+       Would you like some tea?
+    somebody / anybody, something /
+    anything genauso
+
+=== much / many
+text:
+    many: zählbar (Plural)
+       many cars, How many?
+    much: nicht zählbar
+       much water, How much?
+    much / many vor allem in Fragen
+    und Verneinung.
+    a lot of: für beides, oft in
+    bejahten Sätzen
+       a lot of people / of time
+    little / few = wenig / wenige
+
+=== Steigerung
+text:
+    Kurze Adjektive: -er, -est
+       cheap - cheaper - cheapest
+       big - bigger - biggest
+       easy - easier - easiest
+    Lange: more, most
+       expensive - more expensive -
+       most expensive
+    Unregelmäßig:
+       good - better - best
+       bad - worse - worst
+    Vergleich: bigger than = größer als
+    as big as = so groß wie
+
+=== Adverbien
+text:
+    Adverb beschreibt ein Verb:
+    WIE macht man etwas?
+    Adjektiv + ly:
+       slow → slowly, quick → quickly
+       easy → easily
+       careful → carefully
+    He drives carefully.
+    Unregelmäßig: good → well,
+    fast → fast, hard → hard
+    She speaks English well.
+
+=== can / could
+text:
+    can = können, dürfen
+       I can swim.
+       Can I go now?
+    can't = nicht können
+    could = konnte; höflich: könnte
+       I could read at five.
+       Could you help me?
+    Ersatzform: be able to
+       I will be able to come.
+
+=== must / have to
+text:
+    must = müssen (eigene Meinung)
+       I must study more.
+    have to = müssen (Regel, Zwang)
+       I have to wear a helmet.
+    Vorsicht:
+    mustn't = darf nicht!
+       You mustn't smoke here.
+    don't have to = muss nicht
+       You don't have to come.
+
+=== should / may
+text:
+    should = sollte (Rat)
+       You should see a doctor.
+    shouldn't = sollte nicht
+    may = darf (höflich)
+       May I come in?
+    may / might = vielleicht
+       It may rain later.
+       I might be late.
+    Nach Modalverben: Grundform ohne
+    "to" und ohne -s.
+
+=== If-Sätze Typ 1
+text:
+    Real, gut möglich:
+    If + Simple Present, will + Verb
+    If it rains, we will stay home.
+       = Wenn es regnet, bleiben
+         wir zu Hause.
+    If you press the button, the
+    LED will light up.
+    Kein "will" im if-Teil!
+
+=== If-Sätze Typ 2
+text:
+    Unwahrscheinlich, nur gedacht:
+    If + Simple Past, would + Verb
+    If I had money, I would buy
+    a car.
+       = Wenn ich Geld hätte, würde
+         ich ein Auto kaufen.
+    Bei "be" oft were für alle:
+    If I were you, I would ask.
+       = An deiner Stelle ...
+
+=== If-Sätze Typ 3
+text:
+    Vergangen, nicht mehr änderbar:
+    If + had + 3. Form,
+    would have + 3. Form
+    If I had learned, I would have
+    passed the test.
+       = Wenn ich gelernt hätte,
+         hätte ich den Test bestanden.
+
+=== Passiv
+text:
+    be + 3. Form (Partizip)
+    Wichtig ist die Handlung, nicht
+    wer sie macht.
+    English is spoken here.
+       = Hier wird Englisch gesprochen.
+    The board was soldered by Tom.
+       = ... wurde von Tom gelötet.
+    Present: is made, Past: was made
+    Perfect: has been made
+    Zukunft: will be made
+
+=== Indirekte Rede
+text:
+    Mit "said": Zeit eine Stufe
+    zurück.
+    "I am tired." →
+       He said (that) he was tired.
+    "I like it." → She said she
+       liked it.
+    "I will come." → He said he
+       would come.
+    Fragen: She asked if I was OK.
+    Bitten: He told me to wait.
+
+=== Relativsätze
+text:
+    who = der/die (Personen)
+       the man who lives next door
+    which = der/die/das (Dinge)
+       the car which I bought
+    that = für beides möglich
+       the board that I soldered
+    whose = dessen / deren
+       the girl whose dad is a cook
+    where = wo
+       the town where I live
+
+=== Präpositionen Zeit
+text:
+    at: Uhrzeit, feste Ausdrücke
+       at 6 o'clock, at night,
+       at the weekend (UK)
+    on: Tage, Datum
+       on Monday, on 3 May
+    in: Monate, Jahre, Tageszeiten
+       in July, in 2025,
+       in the morning
+    for = seit/für (Zeitraum)
+    since = seit (Zeitpunkt)
+
+=== Präpositionen Ort
+text:
+    in = in (drinnen)
+       in the box, in London
+    on = auf, an (Fläche)
+       on the table, on the wall
+    at = an, bei (Punkt, Ort)
+       at the door, at school,
+       at home, at work
+    under, next to, behind,
+    in front of, between, opposite
+
+=== Gerund / Infinitiv
+text:
+    Gerund = Verb-ing als Nomen
+       Swimming is fun.
+    Nach enjoy, like, love, hate,
+    finish, stop, mind, avoid: -ing
+       I enjoy reading.
+    Nach want, need, decide, hope,
+    plan, would like: to + Verb
+       I want to learn English.
+    Nach Präpositionen: -ing
+       I'm good at drawing.
+
+=== Question Tags
+text:
+    Kurze Rückfrage am Satzende
+    (= nicht wahr? oder?)
+    Bejaht → verneinter Tag:
+       It's cold, isn't it?
+       You like pizza, don't you?
+    Verneint → bejahter Tag:
+       He can't swim, can he?
+       You didn't go, did you?
+    Hilfsverb wie im Satz, sonst
+    do / does / did.
+
+=== Uhrzeit
+text:
+    What time is it?
+    3:00 = three o'clock
+    3:15 = (a) quarter past three
+    3:30 = half past three
+       (nicht "halb vier"!)
+    3:45 = (a) quarter to four
+    3:10 = ten past three
+    3:50 = ten to four
+    am = vormittags, pm = nachmittags
+    Oft auch: three fifteen
+
+=== Datum
+text:
+    Ordinalzahlen: 1st first,
+    2nd second, 3rd third, 4th fourth,
+    5th fifth, 12th twelfth,
+    20th twentieth, 21st twenty-first
+    Datum UK: 3 May 2025
+       Sprich: the third of May
+    Datum US: May 3, 2025
+       Sprich: May third
+    Jahr: 2025 = twenty twenty-five
+
+=== Zahlen
+text:
+    1,000 = one thousand
+       (Komma als Tausender-Trenner!)
+    2.5 = two point five
+       (Punkt statt Komma!)
+    100 = a / one hundred
+    250 = two hundred and fifty (UK)
+    1/2 = a half, 1/4 = a quarter
+    0 = zero, oh (Telefon), nil (Sport)
+    Kein Plural-s: two hundred,
+    three thousand
+
+=== False Friends
+text:
+    become = werden (nicht bekommen)
+    get = bekommen
+    gift = Geschenk (nicht Gift)
+    handy = praktisch
+       (Handy = mobile phone)
+    chef = Koch (Chef = boss)
+    also = auch (dt. also = so)
+    actual = tatsächlich (nicht aktuell)
+    current = aktuell
+    eventually = schließlich
+    sensible = vernünftig
+    sensitive = empfindlich

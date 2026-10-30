@@ -1,0 +1,191 @@
+titel: GRUNDLAGEN
+art: lernkarten
+
+
+=== Was ist ein µC?
+Ein Mikrocontroller (kurz µC oder MCU) ist ein kompletter kleiner Computer auf einem einzigen Chip: Prozessor, Speicher und Ein- und Ausgänge sind schon eingebaut. Ein Mikroprozessor im PC ist nur das Rechenwerk, RAM und Festplatte sitzen außen. µCs stecken in Waschmaschinen, Autos, Fernbedienungen und Spielzeug. Sie sind billig, sparsam und erledigen meist genau eine Aufgabe.
+
+=== Aufbau
+bild: mikro.mg_aufbau
+CPU: führt das Programm Befehl für Befehl aus.
+Flash: speichert das Programm, bleibt ohne Strom erhalten.
+RAM: Arbeitsspeicher für Variablen, ist nach dem Ausschalten leer.
+Takt: gibt den Rhythmus für alles vor.
+Peripherie: Bausteine für die Außenwelt, z. B. GPIO-Pins, ADC, Timer und UART. Ein interner Bus verbindet alles.
+
+=== Taktfrequenz
+code:
+    Arduino Uno       16 MHz
+    ESP8266      80/160 MHz
+    ESP32       bis 240 MHz
+    PC-Prozessor  ca. 4 GHz
+Der Takt ist wie ein Metronom: Bei jedem Takt macht die CPU einen kleinen Arbeitsschritt. 16 MHz heißt 16 Millionen Takte pro Sekunde, ein Takt dauert also 1 / 16 MHz = 62,5 ns. Mehr Takt ist schneller, braucht aber auch mehr Strom.
+
+=== GPIO
+GPIO heißt General Purpose Input/Output: ein Pin, den du per Programm als Eingang oder Ausgang einstellst.
+Ausgang: Der µC legt den Pin auf HIGH (Betriebsspannung) oder LOW (0 V), z. B. für eine LED.
+Eingang: Der µC liest, ob am Pin HIGH oder LOW anliegt, z. B. von einem Taster.
+
+=== HIGH und LOW
+code:
+           Uno (5 V)  ESP32 (3,3 V)
+    HIGH   ab 3,0 V   ab 2,5 V
+    LOW   bis 1,5 V  bis 0,8 V
+Digital gibt es nur zwei Zustände: HIGH (1) und LOW (0). Ein Eingang erkennt HIGH sicher erst ab einer Schwelle, LOW nur unterhalb einer zweiten Schwelle (ungefähre Werte oben). Dazwischen ist das Ergebnis zufällig – diesen Bereich muss eine Schaltung vermeiden.
+
+=== 5 V und 3,3 V
+Der Arduino Uno arbeitet mit 5 V. ESP32, ESP8266, Raspberry Pi und Pico arbeiten mit 3,3 V, ihre Pins vertragen KEINE 5 V! Ein 5-V-Signal kann den Pin zerstören. Abhilfe: ein Pegelwandler (Level Shifter) oder ein Spannungsteiler, z. B. 1 kΩ in Reihe und 2 kΩ nach GND: 5 V · 2/3 ≈ 3,3 V. Umgekehrt erkennt der Uno 3,3 V meist noch als HIGH (ab 3,0 V), aber nur knapp.
+
+=== Strom pro Pin
+Ein Pin ist kein Netzteil! Beim Arduino Uno sind 40 mA pro Pin die absolute Grenze, sicher sind ca. 20 mA. Alle Pins zusammen höchstens ca. 200 mA. Beim ESP32 rechnet man mit höchstens ca. 20 mA, beim Raspberry Pi mit ca. 16 mA pro Pin. Für mehr Strom schaltet der Pin einen Transistor.
+
+=== LED am Pin
+bild: mikro.mg_led
+Eine LED braucht immer einen Vorwiderstand, sonst fließt zu viel Strom und LED oder Pin gehen kaputt. Ist der Pin HIGH, fließt Strom vom Pin durch Widerstand und LED nach GND: Die LED leuchtet.
+R = (U - UF) / I
+U: Spannung am Pin, UF: Durchlassspannung der LED (rot ca. 2 V), I: gewünschter Strom.
+
+=== Aufgabe: R für LED
+Ein Uno (5 V) soll eine rote LED (UF = 2 V) mit 15 mA betreiben. Wie groß muss der Vorwiderstand sein? Welchen Normwert nimmst du?
+
+loesung:
+    R = (5 V - 2 V) / 0,015 A = 200 Ω
+    Normwert: 220 Ω (der nächstgrößere aus der E12-Reihe)
+    Dann fließen I = 3 V / 220 Ω ≈ 13,6 mA.
+
+=== Pull-up
+bild: mikro.mg_pullup
+Ein offener Eingang „schwebt“: Er fängt Störungen ein und liest zufällig HIGH oder LOW. Ein Pull-up-Widerstand (z. B. 10 kΩ) zieht den Pin nach +5 V: Offen liest er HIGH. Drückst du den Taster, verbindet er den Pin mit GND: LOW. Viele µCs haben Pull-ups schon eingebaut (intern, beim Uno ca. 20–50 kΩ).
+
+=== Pull-down
+bild: mikro.mg_pulldown
+Umgekehrt geht es auch: Der Widerstand zieht den Pin nach GND, der Taster liegt zwischen Pin und +5 V. Offen: LOW, gedrückt: HIGH. Der Uno hat keine internen Pull-downs, du brauchst also einen externen Widerstand. Der ESP32 hat an den meisten Pins interne Pull-ups und Pull-downs.
+
+=== Entprellen
+bild: mikro.mg_prellen
+Ein mechanischer Kontakt federt beim Schließen kurz nach: Einige Millisekunden springt das Signal zwischen HIGH und LOW hin und her. Der µC ist so schnell, dass er mehrere Drücke zählt.
+Software: nach einer Änderung ca. 20–50 ms warten und erst dann den Zustand übernehmen.
+Hardware: kleiner Kondensator am Pin (RC-Glied).
+
+=== Analoge Eingänge
+bild: mikro.mg_adc
+Ein ADC (Analog-Digital-Wandler) misst eine Spannung und macht daraus eine Zahl. Die Auflösung sagt, wie viele Stufen es gibt:
+10 Bit = 1024 Stufen (0 bis 1023), z. B. Uno
+12 Bit = 4096 Stufen (0 bis 4095), z. B. ESP32
+Das Bild zeigt nur 3 Bit = 8 Stufen. Der größte Wert entspricht ungefähr der Referenzspannung (Uno: 5 V).
+
+=== Aufgabe: ADC
+a) Ein Uno (10 Bit, 5 V) liest den Wert 614. Wie groß ist eine Stufe, wie groß die Spannung?
+b) Ein ESP32 (12 Bit, 3,3 V) liest 2048. Welche Spannung ist das?
+
+loesung:
+    a) Stufe: 5 V / 1024 ≈ 4,9 mV
+    U = 614 · 5 V / 1024 ≈ 3,0 V
+    b) U = 2048 · 3,3 V / 4096 = 1,65 V
+    (Der ADC des ESP32 ist allerdings recht ungenau.)
+
+=== PWM
+bild: mikro.mg_pwm
+Viele µCs können keine echte Zwischenspannung ausgeben. Bei PWM (Pulsweitenmodulation) schaltet der Pin sehr schnell ein und aus. Der Tastgrad sagt, welcher Anteil einer Periode HIGH ist. Bei 25 % leuchtet eine LED schwächer, ein Motor läuft langsamer.
+Mittelwert: U = Tastgrad · U(HIGH)
+
+=== Aufgabe: PWM
+Ein PWM-Signal hat 5 V und 500 Hz. Pro Periode ist es 0,5 ms lang HIGH. Wie groß sind Periodendauer, Tastgrad und Mittelwert der Spannung?
+
+loesung:
+    T = 1 / 500 Hz = 2 ms
+    Tastgrad = 0,5 ms / 2 ms = 25 %
+    Mittelwert = 0,25 · 5 V = 1,25 V
+
+=== DAC
+Ein DAC (Digital-Analog-Wandler) macht das Gegenteil des ADC: Aus einer Zahl wird eine echte Spannung. Damit kann man z. B. Töne oder Kurven ausgeben. Der Arduino Uno (R3) hat keinen DAC, nur PWM. Der klassische ESP32 hat zwei DACs mit 8 Bit (GPIO 25 und 26): Wert 0 bis 255 ergibt 0 bis ca. 3,3 V.
+
+=== Interrupts
+Ein Interrupt (Unterbrechung) hält das laufende Programm sofort an. Der µC springt in eine kleine Funktion, die ISR (Interrupt Service Routine), und macht danach dort weiter, wo er war. So verpasst er keine kurzen Ereignisse, z. B. einen Impuls von einem Sensor. Eine ISR muss sehr kurz sein: kein delay(), kein Serial.print().
+
+=== Timer
+Ein Timer ist ein Zähler in der Hardware, der mit dem Takt hochzählt – ganz unabhängig vom Programm. Damit misst man Zeiten (millis() nutzt einen Timer), erzeugt PWM oder löst regelmäßig einen Interrupt aus. Der Uno hat drei Timer: Timer0 und Timer2 mit 8 Bit, Timer1 mit 16 Bit.
+
+=== UART, I2C, SPI
+code:
+    UART  2 Leitungen  TX, RX
+    I2C   2 Leitungen  SDA, SCL
+    SPI   4 Leitungen  MOSI, MISO,
+                       SCK, CS
+Über serielle Schnittstellen spricht der µC mit Sensoren, Displays und dem PC. Dazu kommt immer GND.
+UART: zwei Geräte, TX an RX über Kreuz.
+I2C: Bus mit Adressen, viele Geräte an zwei Leitungen.
+SPI: schnell, jedes Gerät hat eine eigene CS-Leitung.
+Mehr dazu unter Elektrotechnik → Schnittstellen.
+
+=== Versorgung
+Arduino Uno: über USB (5 V) oder über Hohlbuchse bzw. Vin mit 7–12 V. Ein Spannungsregler auf dem Board macht daraus 5 V und 3,3 V. Am 5V-Pin darf man auch direkt geregelte 5 V einspeisen, aber nie mehr!
+ESP32-Boards: USB (5 V) oder 5 V am 5V/VIN-Pin, ein Regler macht 3,3 V.
+Wichtig: Alle Teile brauchen eine gemeinsame Masse (GND).
+
+=== Bootloader
+Der Bootloader ist ein kleines Programm, das fest im Flash sitzt. Nach einem Reset wartet er kurz, ob über USB ein neues Programm kommt, und schreibt es in den Flash („flashen“). Kommt nichts, startet er dein Programm. Deshalb brauchst du beim Arduino kein extra Programmiergerät. Ohne Bootloader flasht man über ISP (Uno) oder SWD (ARM-Chips wie STM32).
+
+=== setup() und loop()
+code:
+    void setup() {
+      // einmal beim Start
+    }
+
+    void loop() {
+      // immer wieder
+    }
+Fast jedes µC-Programm hat diese Form: Erst wird alles eingestellt (Pins, Schnittstellen), dann läuft eine Endlosschleife. Ein µC hat kein Betriebssystem, zu dem er zurückkehren könnte – das Programm endet nie. Beim Arduino ruft eine versteckte main()-Funktion setup() einmal und loop() immer wieder auf.
+
+=== Speicherarten
+code:
+              Uno     ESP32
+    Flash   32 KB     4 MB *
+    RAM      2 KB   520 KB
+    EEPROM   1 KB      -
+Flash: Programm, bleibt ohne Strom erhalten.
+RAM: Variablen, nach dem Ausschalten leer. 2 KB beim Uno sind schnell voll!
+EEPROM: kleiner Speicher für Daten, die bleiben sollen (z. B. Einstellungen), ca. 100 000 Schreibvorgänge pro Zelle. Der ESP32 speichert solche Daten im Flash.
+* Flash-Chip auf dem Modul, meist 4 MB
+
+=== Schlafmodus
+Im Schlafmodus schaltet der µC CPU und Takt teilweise ab und braucht dann nur noch Mikroampere statt Milliampere. Er wacht durch einen Interrupt auf, z. B. von einem Taster, einem Timer oder dem Watchdog. Wichtig für Geräte mit Batterie. Achtung: Ein ganzes Board (USB-Chip, Regler, Power-LED) braucht oft viel mehr Strom als der µC selbst.
+
+=== Watchdog
+code:
+    #include <avr/wdt.h>
+
+    void setup() {
+      wdt_enable(WDTO_2S);
+    }
+    void loop() {
+      wdt_reset(); // füttern
+    }
+Der Watchdog („Wachhund“) ist ein Timer, der den µC neu startet, wenn das Programm hängt. Das Programm muss ihn regelmäßig zurücksetzen („füttern“). Hängt es z. B. in einer Endlosschleife, läuft der Watchdog ab (hier nach 2 s) und löst einen Reset aus. So läuft ein Gerät nach einem Fehler von selbst weiter.
+
+=== Last schalten
+bild: mikro.mg_relais
+Relais, Motoren und Lampen brauchen viel mehr Strom, als ein Pin liefern kann. Der Pin schaltet deshalb nur einen Transistor (über ca. 1 kΩ an der Basis), und der Transistor schaltet die Last. Bei Spulen (Relais, Motor) gehört eine Freilaufdiode parallel: Beim Abschalten erzeugt die Spule eine hohe Spannung, die Diode leitet sie ab. Statt NPN geht auch ein Logic-Level-MOSFET.
+
+=== Typische Fehler
+• GND nicht verbunden: Sensor liefert Unsinn.
+• 5 V an einen 3,3-V-Pin: Pin oder Chip kaputt.
+• LED ohne Vorwiderstand.
+• Motor oder Relais direkt am Pin.
+• Eingang ohne Pull-up/-down: zufällige Werte.
+• UART: TX an TX statt TX an RX.
+• Kurzschluss zwischen 5 V und GND auf dem Steckbrett.
+• Falsches Board oder falscher Port gewählt.
+
+=== Beliebte Boards
+code:
+    Uno/Nano  ATmega328P, 5 V
+    ESP8266   WLAN, 3,3 V
+    ESP32     WLAN+BT, 3,3 V
+    Pico      RP2040, 3,3 V
+    STM32     ARM Cortex-M, 3,3 V
+Uno/Nano: ideal zum Einstieg, robust, viele Anleitungen.
+ESP8266/ESP32: günstig und mit WLAN, für das Internet der Dinge (IoT).
+Raspberry Pi Pico: schnell, günstig, auch mit MicroPython.
+STM32: viel Leistung, oft in der Industrie.
+Der „große“ Raspberry Pi ist dagegen kein µC, sondern ein kleiner Linux-Computer.

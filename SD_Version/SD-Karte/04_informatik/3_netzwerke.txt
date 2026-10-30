@@ -1,0 +1,92 @@
+titel: NETZWERK-TOPOLOGIEN
+art: lernkarten
+
+
+=== Bus-Topologie
+bild: informatik.b_bus
+Alle Geräte hängen an einer gemeinsamen Leitung. An beiden Enden sitzt ein Abschlusswiderstand, damit das Signal nicht zurückläuft. Vorteil: wenig Kabel, billig. Nachteil: Ein Kabelbruch legt alles lahm, und es kann immer nur einer senden. Heute z. B. beim CAN-Bus im Auto.
+
+=== Ring-Topologie
+bild: informatik.b_ring
+Jedes Gerät ist mit genau zwei Nachbarn verbunden. Die Daten laufen in einer Richtung von Station zu Station, jede gibt sie weiter. Vorteil: Jeder kommt fair an die Reihe (z. B. mit Token). Nachteil: Fällt ein Gerät aus, ist der Ring unterbrochen. Ein Doppelring hilft dagegen.
+
+=== Stern-Topologie
+bild: informatik.b_stern
+Alle Geräte hängen mit eigenem Kabel an einem Switch in der Mitte. Fällt ein Kabel aus, ist nur ein Gerät betroffen, und neue Geräte sind leicht anzuschließen. Nachteil: Fällt der Switch aus, geht nichts mehr. Das ist heute die übliche Form im LAN.
+
+=== Baum-Topologie
+bild: informatik.b_baum
+Der erweiterte Stern oder Baum verbindet mehrere Sterne über Switches (SW) miteinander, z. B. ein Switch pro Etage und einer im Keller. Das Netz ist leicht erweiterbar. Fällt ein Switch weiter oben aus, ist der ganze Ast darunter getrennt.
+
+=== Linien-Topologie
+bild: informatik.b_linie
+Die Geräte sind in einer Kette verbunden, jedes mit dem nächsten. Anders als beim Bus leitet jedes Gerät die Daten aktiv weiter. Fällt eins aus, zerfällt die Kette in zwei Teile. Beispiel: LED-Streifen mit WS2812, bei denen jede LED die Daten an die nächste gibt (Daisy-Chain).
+
+=== Vollvermascht
+bild: informatik.b_voll
+Jedes Gerät ist mit jedem anderen direkt verbunden. Bei n Geräten braucht man n · (n - 1) / 2 Leitungen: bei 5 Geräten 10, bei 10 Geräten schon 45. Sehr ausfallsicher, aber teuer und aufwendig. Man findet es nur bei wenigen, wichtigen Knoten.
+
+=== Teilvermascht
+bild: informatik.b_teil
+Nur ein Teil der Geräte ist mehrfach verbunden. Zwischen zwei Punkten gibt es meist mehrere Wege. Fällt eine Leitung aus, suchen die Router einen anderen Weg (Routing). So ist das Internet aufgebaut.
+
+=== Zellen-Topologie
+bild: informatik.b_zelle
+Bei Funknetzen deckt jeder Access Point (AP) einen Bereich ab, die Zelle. Alle Geräte darin funken mit dem AP. Mehrere Zellen überlappen sich ein wenig, damit man beim Wechsel nicht abbricht. So funktionieren WLAN und Mobilfunk. Störungen und Wände verringern die Reichweite.
+
+=== Hybrid-Topologie
+bild: informatik.b_hybrid
+Ein Hybrid-Netz verbindet verschiedene Topologien, hier mehrere Sterne über einen Bus. Echte Netze sind fast immer Mischformen: Sterne im Gebäude, vermaschte Leitungen zwischen den Standorten, Funkzellen für WLAN.
+
+=== Vergleich 1
+code:
+    Bus:   + wenig Kabel, billig
+           - Bruch = alles weg
+           - nur einer sendet
+    Ring:  + jeder kommt dran
+           - Ausfall stört Ring
+    Linie: + einfach verkabelt
+           - Ausfall teilt Netz
+Vor- und Nachteile der einfachen Topologien (+ Vorteil, - Nachteil).
+
+=== Vergleich 2
+code:
+    Stern: + Ausfall nur 1 Gerät
+           - Switch ist zentral
+    Baum:  + gut erweiterbar
+           - Ast hängt am Switch
+    Masche:+ sehr ausfallsicher
+           - teuer, viel Kabel
+    Zelle: + kein Kabel nötig
+           - Störung, Reichweite
+Vor- und Nachteile der übrigen Topologien (+ Vorteil, - Nachteil).
+
+=== Netzwerkgeräte
+bild: informatik.b_geraete
+Router: verbindet verschiedene Netze, z. B. Heimnetz und Internet, anhand der IP-Adresse. Switch: verbindet Geräte im selben Netz und schickt Daten gezielt an die richtige MAC-Adresse. Access Point (AP): bringt WLAN-Geräte ins Netz. Im Heimrouter stecken oft alle drei.
+
+=== Hub und Switch
+code:
+    Hub:    Schicht 1
+            schickt alles an alle
+    Switch: Schicht 2 (MAC)
+            schickt nur zum Ziel
+    Router: Schicht 3 (IP)
+            verbindet Netze
+Ein Hub verteilt jedes Paket an alle Anschlüsse, alle teilen sich die Leitung. Deshalb ist er langsam und heute veraltet. Ein Switch merkt sich, welches Gerät an welchem Anschluss hängt, und schickt Pakete nur dorthin.
+
+=== LAN, WAN, MAN, PAN
+code:
+    PAN  Personal    ca. 10 m
+         Bluetooth, Smartwatch
+    LAN  Local       Gebäude
+         Heimnetz, Firma
+    MAN  Metropolitan Stadt
+         Stadtnetz, Campus
+    WAN  Wide        Länder
+         Internet
+Netze werden nach ihrer Größe eingeteilt, vom Netz am eigenen Körper (PAN) bis zum weltweiten Netz (WAN). Das größte WAN ist das Internet. WLAN heißt Wireless LAN, also ein LAN über Funk.
+
+=== Physisch und logisch
+bild: informatik.b_physlog
+Die physische Topologie zeigt, wie die Kabel liegen. Die logische Topologie zeigt, wie die Daten fließen. Beispiel: Geräte an einem Hub sind physisch ein Stern. Weil der Hub alles an alle schickt, verhält sich das Netz aber logisch wie ein Bus.

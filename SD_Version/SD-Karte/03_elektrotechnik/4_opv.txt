@@ -1,0 +1,242 @@
+titel: OPV
+art: lernkarten
+
+
+=== Was ist ein OPV?
+bild: opv.b_symbol
+Ein Operationsverstärker (OPV, englisch Op-Amp) hat zwei Eingänge und einen Ausgang. Minus (U-) heißt invertierender, Plus (U+) nichtinvertierender Eingang.
+Er verstärkt den Unterschied UD = U+ - U- sehr stark, oft 100 000-fach. Strom bekommt er über +Ub und -Ub. Diese Pins lässt man im Schaltplan oft weg.
+
+=== Idealer OPV
+bild: opv.b_ideal
+Zum Rechnen nimmt man einen idealen OPV an:
+• Verstärkung V0 unendlich groß
+• Eingangswiderstand Re unendlich: Es fließt kein Strom in die Eingänge.
+• Ausgangswiderstand Ra = 0: Die Ausgangsspannung bricht unter Last nicht ein.
+Echte OPVs kommen dem sehr nahe, darum stimmen die einfachen Formeln gut.
+
+=== Die goldenen Regeln
+bild: opv.b_regeln
+Gilt nur MIT Gegenkopplung (Ausgang über ein Bauteil zurück auf den Minus-Eingang):
+1. Der OPV regelt seinen Ausgang so, dass zwischen + und - keine Spannung ist: UD ≈ 0.
+2. In die Eingänge fließt kein Strom: I = 0.
+Mit diesen zwei Regeln kannst du fast jede OPV-Schaltung berechnen.
+
+=== Symmetrisch ±12 V
+bild: opv.b_symmetrisch
+Klassisch bekommt ein OPV +12 V und -12 V. Die Mitte der beiden Quellen ist die Masse (0 V). So kann der Ausgang positiv und negativ werden, z. B. für Audio-Signale.
+Wichtig: Der Ausgang kommt nie weiter als bis zur Versorgung, meist sogar 1 bis 2 V weniger.
+
+=== Einfache Versorgung
+bild: opv.b_einfach
+Viele Schaltungen haben nur eine Spannung, z. B. 9 V und 0 V. Damit ein Wechselsignal nach oben und unten schwingen kann, erzeugt man eine künstliche Mitte.
+Wie groß ist sie hier? Wozu ist der Kondensator da?
+
+loesung:
+    U = 9 V · 10 kΩ / (10 kΩ + 10 kΩ) = 4,5 V
+    Das Signal schwingt dann um 4,5 V herum.
+    Der Kondensator glättet die Mitte, damit Störungen nicht in das Signal gelangen.
+
+=== Rail-to-Rail
+bild: opv.b_rail
+"Rail" heißt Schiene, gemeint ist die Versorgung. Ein Rail-to-Rail-OPV kommt am Ausgang fast bis 0 V und fast bis +Ub (z. B. MCP6002).
+Der LM358 kommt zwar bis fast 0 V, aber nach oben nur bis etwa Ub - 1,5 V. An 5 V sind das ca. 3,5 V. Bei 3,3 V oder 5 V (Mikrocontroller) lohnt sich ein Rail-to-Rail-Typ.
+
+=== Komparator
+bild: opv.b_komparator
+Ohne Gegenkopplung vergleicht der OPV nur die Eingänge:
+Ue > Uref → Ausgang springt nach oben (fast +Ub)
+Ue < Uref → Ausgang springt nach unten
+Wegen der riesigen Verstärkung gibt es kaum etwas dazwischen. Beispiel: Licht an, wenn es dunkel wird. Für schnelle Signale gibt es eigene Komparator-ICs (z. B. LM393).
+
+=== Schmitt-Trigger
+bild: opv.b_schmitt
+R2 koppelt auf den PLUS-Eingang zurück (Mitkopplung). Dadurch gibt es zwei Schaltschwellen (Hysterese), und ein verrauschtes Signal schaltet nicht ständig hin und her.
+Aufgabe: R1 = 10 kΩ, R2 = 100 kΩ, der Ausgang ist +10 V oder -10 V, Minus liegt an 0 V. Bei welchen Ue schaltet er?
+
+loesung:
+    Er schaltet, wenn am Plus-Eingang 0 V sind:
+    Ue = -Ua · R1 / R2
+    Ua = -10 V: Ue = +10 V · 0,1 = +1 V
+    Ua = +10 V: Ue = -1 V
+    Er schaltet also bei +1 V nach oben und bei -1 V nach unten. Hysterese: 2 V.
+
+=== Invertierend
+bild: opv.b_invertierend
+Invertierender Verstärker: V = -R2 / R1. Das Minus heißt: Der Ausgang ist umgedreht.
+Aufgabe: R1 = 10 kΩ, R2 = 47 kΩ, Ue = 0,5 V. Wie groß ist die Verstärkung, wie groß Ua?
+
+loesung:
+    V = -R2 / R1 = -47 kΩ / 10 kΩ = -4,7
+    Ua = V · Ue = -4,7 · 0,5 V = -2,35 V
+    Warum? Minus liegt auf 0 V (Regel 1). Durch R1 fließen 0,5 V / 10 kΩ = 50 µA, die müssen durch R2 weiter (Regel 2): 50 µA · 47 kΩ = 2,35 V.
+
+=== Nichtinvertierend
+bild: opv.b_nichtinvertierend
+Nichtinvertierender Verstärker: Ue geht direkt auf Plus, der Ausgang hat dasselbe Vorzeichen.
+V = 1 + R2 / R1 (immer mindestens 1)
+Aufgabe: R1 = 10 kΩ, R2 = 22 kΩ, Ue = 1 V. Berechne V und Ua.
+
+loesung:
+    V = 1 + 22 kΩ / 10 kΩ = 3,2
+    Ua = 3,2 · 1 V = 3,2 V
+    Vorteil: Der Eingang belastet die Quelle fast nicht, weil in den Plus-Eingang kein Strom fließt.
+
+=== Spannungsfolger
+bild: opv.b_folger
+Der Ausgang ist direkt mit Minus verbunden. Dann gilt Ua = Ue, also V = 1.
+Wozu? Der Eingang braucht fast keinen Strom, der Ausgang kann viel liefern. Man nennt das Impedanzwandler oder Puffer. Beispiel: Ein Spannungsteiler mit großen Widerständen soll eine Last treiben, ohne einzubrechen.
+
+=== Summierverstärker
+bild: opv.b_summierer
+Mehrere Eingänge werden am Minus-Eingang addiert:
+Ua = -(Rf/R1 · U1 + Rf/R2 · U2)
+So arbeitet z. B. ein einfaches Mischpult.
+Aufgabe: Rf = 20 kΩ, U1 = 1 V, U2 = 2 V. Wie groß ist Ua?
+
+loesung:
+    Ua = -(20/10 · 1 V + 20/20 · 2 V)
+    Ua = -(2 V + 2 V) = -4 V
+    Jeder Eingang hat seine eigene Verstärkung. Sie stören sich nicht, weil Minus auf 0 V liegt.
+
+=== Differenzverstärker
+bild: opv.b_differenz
+Er verstärkt nur den Unterschied von U2 und U1 (Subtrahierer). Mit R1 = R3 und R2 = R4 gilt:
+Ua = R2 / R1 · (U2 - U1)
+Aufgabe: R1 = R3 = 10 kΩ, R2 = R4 = 100 kΩ, U1 = 1,20 V, U2 = 1,25 V. Wie groß ist Ua?
+
+loesung:
+    U2 - U1 = 0,05 V
+    Ua = 100 kΩ / 10 kΩ · 0,05 V = 10 · 0,05 V = 0,5 V
+    Gleiche Anteile in U1 und U2 (z. B. Brummen) fallen weg. Dafür müssen die Widerstände sehr genau passen.
+
+=== Integrator
+bild: opv.b_integrator
+Statt R2 sitzt ein Kondensator in der Rückkopplung. Bei konstantem Ue läuft Ua gleichmäßig (wie eine Rampe) weg:
+Steigung = -Ue / (R · C)
+Aufgabe: R = 10 kΩ, C = 100 nF, Ue = 1 V, am Anfang Ua = 0 V. Wo steht Ua nach 2 ms?
+
+loesung:
+    R · C = 10 kΩ · 100 nF = 1 ms
+    Steigung = -1 V / 1 ms = -1 V pro ms
+    Nach 2 ms: Ua = -2 V
+    Ua läuft weiter, bis der OPV an seiner Grenze anstößt. Aus einem Rechteck wird ein Dreieck.
+
+=== Differenzierer
+bild: opv.b_differenzierer
+Kondensator und Widerstand sind getauscht. Ua hängt davon ab, wie schnell sich Ue ändert:
+Ua = -R · C · ΔUe/Δt
+Aufgabe: R = 10 kΩ, C = 100 nF. Ue steigt gleichmäßig um 1 V pro ms. Wie groß ist Ua?
+
+loesung:
+    ΔUe/Δt = 1 V / 1 ms = 1000 V/s
+    Ua = -10 kΩ · 100 nF · 1000 V/s
+    Ua = -1 ms · 1000 V/s = -1 V
+    Achtung: Er verstärkt auch Rauschen stark. In der Praxis kommt ein kleiner Widerstand vor den Kondensator.
+
+=== Aktiver Tiefpass
+bild: opv.b_tiefpass
+C parallel zu R2: Bei tiefen Frequenzen wirkt nur R2 (V = -R2/R1), bei hohen schließt C die Rückkopplung kurz.
+Grenzfrequenz: fg = 1 / (2 · π · R2 · C)
+Aufgabe: R1 = R2 = 10 kΩ, C = 10 nF. Wie groß ist fg?
+
+loesung:
+    fg = 1 / (2 · π · 10 kΩ · 10 nF)
+    fg = 1 / (2 · 3,14 · 0,0001 s)
+    fg ≈ 1590 Hz ≈ 1,6 kHz
+    Darunter: V = -1. Darüber fällt die Verstärkung, bei fg ist sie auf 70 % (-3 dB) gesunken.
+
+=== Strom → Spannung
+bild: opv.b_transimpedanz
+Transimpedanzverstärker: Eine Fotodiode liefert einen winzigen Strom I. Der Strom fließt über Rf, Minus bleibt auf 0 V. Am Ausgang: Ua = I · Rf
+Aufgabe: Die Fotodiode liefert 10 µA, Rf = 100 kΩ. Wie groß ist Ua?
+
+loesung:
+    Ua = I · Rf = 10 µA · 100 kΩ = 1 V
+    Vorteil: An der Diode liegt immer 0 V, sie arbeitet dadurch sehr gleichmäßig (linear) und schnell.
+
+=== Konstantstromquelle
+bild: opv.b_stromquelle
+Der OPV regelt die Basis so, dass am Emitter genau Uref liegt (Regel 1). Dann fließt durch Rs: I = Uref / Rs.
+Fast derselbe Strom fließt durch die Last RL, egal wie groß RL ist (solange die Spannung reicht).
+Aufgabe: Uref = 1 V, Rs = 100 Ω. Wie groß ist I?
+
+loesung:
+    I = Uref / Rs = 1 V / 100 Ω = 10 mA
+    Der Basisstrom ist winzig, darum fließen auch durch RL fast genau 10 mA.
+    Bei 12 V darf RL höchstens ca. (12 V - 1 V) / 10 mA ≈ 1 kΩ groß sein, sonst reicht die Spannung nicht.
+
+=== Instrumentenverstärker
+bild: opv.b_ina
+Ein fertiger Differenzverstärker im IC (z. B. INA128, innen drei OPVs). Er hat sehr hohe Eingangswiderstände und unterdrückt Störungen sehr gut. Typisch für Sensoren wie Wägezellen (Messbrücken).
+Die Verstärkung stellt man mit einem Widerstand Rg ein. Beim INA128: G = 1 + 50 kΩ / Rg.
+Welches G ergibt Rg = 1 kΩ?
+
+loesung:
+    G = 1 + 50 kΩ / 1 kΩ = 1 + 50 = 51
+    Ua = G · (U+ - U-) (bezogen auf Ref)
+    Bei 20 mV Unterschied: Ua = 51 · 20 mV = 1,02 V
+
+=== Offset
+bild: opv.b_offset
+Echte OPVs sind nicht perfekt: Auch bei Ue = 0 ist der Ausgang nicht genau 0 V. Man stellt sich eine kleine Spannung Uos (Offsetspannung) am Eingang vor, beim LM358 einige mV (z. B. 2 mV). Außerdem fließen winzige Eingangsströme Ib (LM358: nA, TL072 mit JFET-Eingang: nur pA).
+Aufgabe: Ein nichtinvertierender Verstärker mit V = 100 hat Uos = 2 mV. Welcher Fehler steht am Ausgang?
+
+loesung:
+    Fehler = Uos · V = 2 mV · 100 = 200 mV = 0,2 V
+    Bei großer Verstärkung stört der Offset also deutlich. Abhilfe: OPV mit kleinem Offset (z. B. OP07) oder Offset abgleichen.
+
+=== Bandbreite (GBP)
+bild: opv.b_gbp
+Die Verstärkung ohne Gegenkopplung fällt mit der Frequenz. Verstärkung mal Bandbreite bleibt dabei etwa gleich: das Verstärkungs-Bandbreite-Produkt (GBP).
+fg = GBP / V
+Aufgabe: Der LM358 hat GBP ≈ 1 MHz. Bis zu welcher Frequenz schafft er V = 100? Und der TL072 (3 MHz)?
+
+loesung:
+    LM358: fg = 1 MHz / 100 = 10 kHz
+    TL072: fg = 3 MHz / 100 = 30 kHz
+    Für Audio (bis 20 kHz) mit V = 100 reicht der LM358 also nicht. Tipp: lieber zwei Stufen mit V = 10.
+
+=== Slew Rate
+bild: opv.b_slew
+Die Slew Rate (SR) sagt, wie schnell sich der Ausgang höchstens ändern kann, in V/µs. Ein Sprung am Eingang wird zur Rampe.
+Für einen Sinus mit Spitze Û gilt: fmax = SR / (2 · π · Û)
+Aufgabe: LM358 mit SR = 0,3 V/µs, Û = 10 V. Wie groß ist fmax?
+
+loesung:
+    fmax = 300 000 V/s / (2 · π · 10 V)
+    fmax = 300 000 / 62,8 Hz ≈ 4,8 kHz
+    Darüber wird der Sinus zum Dreieck verzerrt. Der TL072 (ca. 13 V/µs) schafft hier über 200 kHz.
+
+=== Typische OPV-ICs
+code:
+    Typ      Eingang  Versorgung
+    LM358    bipolar  3...32 V
+    TL072    JFET     ±5...±15 V
+    NE5532   bipolar  ±5...±15 V
+    MCP6002  CMOS     1,8...6 V
+Alle vier haben zwei OPVs in einem 8-poligen Gehäuse.
+• LM358: billig, Allrounder, auch mit nur 5 V
+• TL072: JFET, winzige Eingangsströme, Audio
+• NE5532: sehr rauscharm, Audio-Klassiker
+• MCP6002: Rail-to-Rail, ideal für 3,3 V
+
+=== Pinbelegung LM358
+code:
+            +--U--+
+      OUT1 -|1   8|- V+
+      IN1- -|2   7|- OUT2
+      IN1+ -|3   6|- IN2-
+    GND/V- -|4   5|- IN2+
+            +-----+
+Die Kerbe (U) zeigt nach oben, Pin 1 ist links oben. Gezählt wird gegen den Uhrzeigersinn.
+TL072, NE5532 und MCP6002 haben dieselbe Belegung. Nicht benutzte OPVs: Ausgang mit Minus verbinden und Plus auf eine feste Spannung legen.
+
+=== Fehler und Tipps
+bild: opv.b_abblock
+• 100 nF so nah wie möglich an jeden Versorgungs-Pin
+• Der Ausgang erreicht die Versorgung (fast) nie
+• Eingangsspannung nie über die Versorgung hinaus
+• Regel UD ≈ 0 gilt nur mit Gegenkopplung
+• Als Komparator ist ein OPV langsam, besser LM393
+• Minus und Plus vertauscht? Dann kippt der Ausgang an die Grenze

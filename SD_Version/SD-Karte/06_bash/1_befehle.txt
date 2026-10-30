@@ -1,0 +1,455 @@
+titel: BEFEHLE
+art: karteikarten
+umkehrbar: nein
+vorne_code: ja
+
+
+=== pwd
+zeigt den Ordner, in dem du gerade bist (print working directory)
+
+=== cd projekte
+wechselt in den Ordner „projekte“
+
+=== cd ..
+geht eine Ordner-Ebene nach oben
+
+=== cd
+ohne Ziel: zurück in deinen Home-Ordner (wie cd ~)
+
+=== cd -
+springt zurück in den Ordner, in dem du vorher warst
+
+=== ls
+listet die Dateien und Ordner im aktuellen Ordner
+
+=== ls -la
+alle Dateien mit Details (Rechte, Größe, Datum), auch versteckte, die mit . beginnen
+
+=== ls -lh
+Liste mit gut lesbaren Größen wie 4.0K, 12M, 1.5G
+
+=== mkdir test
+legt den Ordner „test“ an
+
+=== mkdir -p a/b/c
+legt auch alle fehlenden Zwischenordner an, kein Fehler, wenn es sie schon gibt
+
+=== rmdir test
+löscht einen Ordner, aber nur, wenn er leer ist
+
+=== touch notiz.txt
+legt eine leere Datei an (gibt es sie schon: Änderungszeit wird auf jetzt gesetzt)
+
+=== cp a.txt b.txt
+kopiert a.txt nach b.txt
+
+=== cp -r ordner kopie
+kopiert einen Ordner mit allem Inhalt (r = rekursiv)
+
+=== mv alt.txt neu.txt
+benennt eine Datei um
+
+=== mv bild.jpg fotos/
+verschiebt bild.jpg in den Ordner fotos
+
+=== rm datei.txt
+löscht eine Datei sofort und endgültig, es gibt keinen Papierkorb
+
+=== rm -r ordner
+löscht einen Ordner mit allem Inhalt. Vorsicht!
+
+=== rm -i *.txt
+fragt vor jedem Löschen nach (i = interaktiv)
+
+=== ln -s /pfad/ziel link
+legt eine Verknüpfung (symbolischer Link) „link“ an, die auf das Ziel zeigt
+
+=== find . -name "*.txt"
+sucht ab hier (auch in Unterordnern) alle Dateien, die auf .txt enden
+
+=== find . -type d
+findet nur Ordner (d = directory, f = Datei)
+
+=== find . -mtime -1
+findet Dateien, die in den letzten 24 Stunden geändert wurden
+
+=== tree
+zeigt Ordner und Dateien als Baum (evtl. erst mit sudo apt install tree installieren)
+
+=== file bild.png
+verrät, was in einer Datei steckt, z. B. PNG-Bild oder Text
+
+=== cat datei.txt
+gibt den ganzen Inhalt der Datei aus
+
+=== cat a.txt b.txt > c.txt
+hängt zwei Dateien aneinander und speichert das Ergebnis in c.txt
+
+=== less datei.txt
+zeigt eine lange Datei seitenweise. Pfeiltasten blättern, / sucht, q beendet
+
+=== head -n 5 datei.txt
+zeigt die ersten 5 Zeilen
+
+=== tail -n 5 datei.txt
+zeigt die letzten 5 Zeilen
+
+=== tail -f log.txt
+zeigt neue Zeilen live, sobald sie dazukommen. Strg+C beendet
+
+=== wc -l datei.txt
+zählt die Zeilen (wc = word count, -w zählt Wörter, -c Bytes)
+
+=== nano datei.txt
+einfacher Texteditor im Terminal. Strg+O speichert, Strg+X beendet
+
+=== grep "fehler" log.txt
+zeigt alle Zeilen, in denen „fehler“ vorkommt
+
+=== grep -i "fehler" log.txt
+sucht ohne auf Groß- und Kleinschreibung zu achten
+
+=== grep -n "x" datei.txt
+zeigt vor jedem Treffer die Zeilennummer
+
+=== grep -r "TODO" .
+sucht in allen Dateien im Ordner und in allen Unterordnern
+
+=== grep -v "#" datei.txt
+zeigt nur die Zeilen OHNE # (v = umkehren)
+
+=== grep -c "x" datei.txt
+zählt, wie viele Zeilen einen Treffer haben
+
+=== sort namen.txt
+gibt die Zeilen alphabetisch sortiert aus
+
+=== sort -n zahlen.txt
+sortiert nach Zahlenwert: 9 kommt vor 10
+
+=== sort -r namen.txt
+sortiert rückwärts (Z bis A)
+
+=== uniq
+entfernt doppelte Zeilen, aber nur direkt hintereinander. Darum meist erst sort
+
+=== sort | uniq -c
+zählt, wie oft jede Zeile vorkommt
+
+=== cut -d, -f2 daten.csv
+schneidet Spalte 2 aus, Trennzeichen ist das Komma
+
+=== cut -d: -f1 /etc/passwd
+zeigt alle Benutzernamen (Spalte 1, getrennt durch :)
+
+=== tr a-z A-Z
+wandelt Klein- in Großbuchstaben um (liest von der Eingabe, z. B. hinter einer Pipe)
+
+=== tr -d '\r'
+löscht Zeichen, hier die Windows-Zeilenenden \r
+
+=== sed 's/a/b/g'
+ersetzt in jeder Zeile jedes a durch b (ohne g nur das erste)
+
+=== sed -i 's/alt/neu/g' f.txt
+ersetzt direkt in der Datei f.txt (i = in place)
+
+=== sed -n '3p' datei.txt
+gibt nur Zeile 3 aus
+
+=== awk '{print $1}'
+gibt von jeder Zeile das erste Wort (Spalte 1) aus
+
+=== awk -F, '{print $2}'
+gibt Spalte 2 aus, Trennzeichen ist das Komma
+
+=== diff a.txt b.txt
+zeigt die Unterschiede zwischen zwei Dateien. < = nur in a, > = nur in b
+
+=== chmod +x skript.sh
+macht eine Datei ausführbar
+
+=== chmod 755 skript.sh
+Rechte rwxr-xr-x: Besitzer darf alles, die anderen lesen und ausführen (r=4, w=2, x=1)
+
+=== chmod 644 datei.txt
+Rechte rw-r--r--: Besitzer liest und schreibt, die anderen lesen nur
+
+=== chown pi:pi datei.txt
+macht pi zum Besitzer und pi zur Gruppe der Datei (meist mit sudo)
+
+=== sudo befehl
+führt den Befehl als Administrator (root) aus
+
+=== sudo !!
+wiederholt den letzten Befehl mit sudo
+
+=== umask
+zeigt die Rechte-Maske. 022 heißt: neue Dateien bekommen 644, neue Ordner 755
+
+=== id
+zeigt deine Benutzer-Nummer und deine Gruppen
+
+=== passwd
+ändert dein Passwort
+
+=== ps aux
+listet alle laufenden Prozesse mit Nummer (PID), Benutzer, CPU und Speicher
+
+=== ps aux | grep python
+sucht in der Prozessliste nach python
+
+=== top
+Prozesse live, sortiert nach CPU-Last. q beendet
+
+=== htop
+wie top, aber bunter und mit Pfeiltasten bedienbar (evtl. installieren)
+
+=== kill 1234
+bittet den Prozess mit der PID 1234, sich zu beenden (Signal TERM)
+
+=== kill -9 1234
+beendet den Prozess sofort und hart (Signal KILL). Nur wenn kill allein nicht hilft
+
+=== pkill python3
+beendet Prozesse nach ihrem Namen
+
+=== sleep 60 &
+& startet den Befehl im Hintergrund, du kannst gleich weiterarbeiten
+
+=== jobs
+zeigt die Hintergrund-Jobs dieses Terminals
+
+=== fg %1
+holt Job 1 in den Vordergrund
+
+=== bg %1
+lässt den angehaltenen Job 1 im Hintergrund weiterlaufen
+
+=== nohup ./lang.sh &
+läuft weiter, auch wenn du dich abmeldest. Ausgabe landet in nohup.out
+
+=== sleep 5
+wartet 5 Sekunden
+
+=== df -h
+zeigt, wie voll die Laufwerke sind (h = gut lesbar)
+
+=== du -sh ordner
+zeigt, wie viel Platz ein Ordner belegt (s = nur die Summe)
+
+=== free -h
+zeigt freien und belegten Arbeitsspeicher (RAM)
+
+=== uname -a
+zeigt Infos zum System: Kernel-Version, Rechnername, Prozessor-Typ
+
+=== uptime
+wie lange läuft der Rechner schon, und wie hoch ist die Last?
+
+=== whoami
+zeigt deinen Benutzernamen
+
+=== date
+zeigt Datum und Uhrzeit
+
+=== date +%Y-%m-%d
+Datum in eigenem Format, z. B. 2026-10-26 (%H:%M = Stunde:Minute)
+
+=== history
+zeigt die zuletzt eingegebenen Befehle mit Nummer
+
+=== !!
+wiederholt den letzten Befehl
+
+=== which python3
+zeigt, wo das Programm liegt, z. B. /usr/bin/python3
+
+=== type cd
+verrät, ob etwas ein Programm, ein Alias oder in die Bash eingebaut ist
+
+=== man ls
+öffnet das Handbuch zu ls. / sucht, q beendet
+
+=== ls --help
+zeigt eine Kurzhilfe mit allen Optionen
+
+=== alias ll='ls -la'
+legt die Abkürzung ll an. Gilt nur im aktuellen Terminal, dauerhaft in ~/.bashrc
+
+=== clear
+leert den Bildschirm (wie Strg+L)
+
+=== sudo reboot
+startet den Rechner neu
+
+=== sudo shutdown -h now
+fährt den Rechner sofort herunter
+
+=== lsusb
+listet die angeschlossenen USB-Geräte
+
+=== ping -c 4 google.de
+schickt 4 Test-Pakete und zeigt, ob und wie schnell Antworten kommen
+
+=== ip a
+zeigt die Netzwerk-Schnittstellen und ihre IP-Adressen
+
+=== hostname -I
+zeigt kurz alle IP-Adressen des Rechners
+
+=== ss -tulpn
+zeigt offene Ports und welches Programm dort lauscht (t=TCP, u=UDP, l=lauschend, p=Programm, n=Nummern)
+
+=== curl https://example.com
+lädt eine Webseite und gibt sie im Terminal aus
+
+=== curl -O url
+lädt eine Datei herunter und speichert sie unter ihrem Namen
+
+=== wget url
+lädt eine Datei herunter
+
+=== ssh pi@192.168.1.20
+meldet dich als Benutzer pi auf einem anderen Rechner an
+
+=== scp a.txt pi@192.168.1.20:~
+kopiert a.txt über ssh in den Home-Ordner von pi
+
+=== sudo apt update
+holt die neuesten Paketlisten (installiert noch nichts)
+
+=== sudo apt upgrade
+aktualisiert alle installierten Pakete
+
+=== sudo apt install htop
+installiert das Paket htop
+
+=== sudo apt remove htop
+entfernt das Paket htop
+
+=== apt search editor
+sucht Pakete, die zum Wort passen
+
+=== tar -czf a.tar.gz ordner
+packt den Ordner in ein Archiv (c = erstellen, z = mit gzip packen, f = Dateiname folgt)
+
+=== tar -xzf a.tar.gz
+packt das Archiv im aktuellen Ordner aus (x = extrahieren)
+
+=== tar -tzf a.tar.gz
+zeigt den Inhalt des Archivs, ohne auszupacken (t = Liste)
+
+=== zip -r a.zip ordner
+packt den Ordner in eine ZIP-Datei
+
+=== unzip a.zip
+packt eine ZIP-Datei aus
+
+=== ls > liste.txt
+schreibt die Ausgabe in eine Datei. Die Datei wird überschrieben!
+
+=== echo Hi >> log.txt
+hängt die Ausgabe hinten an die Datei an
+
+=== sort < namen.txt
+der Befehl liest seine Eingabe aus der Datei
+
+=== ls | wc -l
+Pipe: die Ausgabe von ls wird die Eingabe von wc
+
+=== befehl 2> fehler.txt
+schreibt nur die Fehlermeldungen (Kanal 2 = stderr) in die Datei
+
+=== befehl &> alles.txt
+schreibt normale Ausgabe und Fehler in die Datei
+
+=== befehl > /dev/null
+wirft die Ausgabe weg. /dev/null ist der „Mülleimer“
+
+=== befehl > out.txt 2>&1
+leitet zuerst die Ausgabe in die Datei, dann die Fehler dorthin, wo die Ausgabe hingeht
+
+=== ls | tee liste.txt
+zeigt die Ausgabe an UND speichert sie in der Datei
+
+=== echo $HOME
+dein Home-Ordner, z. B. /home/pi
+
+=== echo $PATH
+Ordner, in denen die Bash nach Programmen sucht, getrennt durch :
+
+=== echo $USER
+dein Benutzername
+
+=== echo $?
+Exit-Code des letzten Befehls: 0 = alles ok, sonst Fehler
+
+=== $#
+im Skript: Anzahl der übergebenen Parameter
+
+=== $1
+im Skript: der erste Parameter ($2 der zweite usw.)
+
+=== $@
+im Skript: alle Parameter. Als "$@" bleibt jeder Parameter einzeln erhalten
+
+=== $0
+im Skript: Name des Skripts
+
+=== echo $$
+Prozessnummer (PID) der laufenden Shell
+
+=== export NAME=wert
+setzt eine Umgebungsvariable, die auch gestartete Programme sehen
+
+=== ~
+steht für deinen Home-Ordner: cd ~/fotos
+
+=== ls *.txt
+* passt auf beliebig viele Zeichen: alle Dateien, die auf .txt enden
+
+=== ls bild?.jpg
+? passt auf genau ein Zeichen: bild1.jpg, bildA.jpg
+
+=== ls [abc]*
+[abc] passt auf eines der Zeichen: Dateien, die mit a, b oder c beginnen
+
+=== echo {1..5}
+ergibt 1 2 3 4 5
+
+=== mkdir tag{1..3}
+legt tag1, tag2 und tag3 an
+
+=== make && ./prog
+&&: der zweite Befehl läuft nur, wenn der erste geklappt hat
+
+=== cd x || echo Fehler
+||: der zweite Befehl läuft nur, wenn der erste fehlschlägt
+
+=== cd /tmp; ls
+; trennt Befehle, sie laufen nacheinander, egal ob einer fehlschlägt
+
+=== Strg+C
+bricht den laufenden Befehl ab
+
+=== Strg+D
+beendet die Eingabe; in einer leeren Zeile schließt es das Terminal
+
+=== Strg+R
+sucht rückwärts in den alten Befehlen. Weiter tippen grenzt ein, Enter führt aus
+
+=== Tab
+vervollständigt Befehle und Dateinamen. 2x Tab zeigt alle Möglichkeiten
+
+=== Pfeil ↑
+holt den vorigen Befehl zurück
+
+=== Strg+L
+leert den Bildschirm
+
+=== Strg+A / Strg+E
+springt an den Anfang / das Ende der Zeile
+
+=== Strg+Z
+hält den laufenden Befehl an. Mit fg oder bg geht es weiter

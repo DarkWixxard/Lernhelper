@@ -1,0 +1,367 @@
+titel: SCHALTUNGEN
+art: lernkarten
+
+
+=== Ohmsches Gesetz
+bild: schaltung.s_ohm
+Eine Batterie mit 9 V treibt Strom durch einen Widerstand mit 470 Ω. Wie groß ist der Strom I?
+
+loesung:
+    I = U / R
+    I = 9 V / 470 Ω ≈ 0,019 A = 19 mA
+    Merkhilfe: U = R · I ("URI")
+
+=== LED mit Vorwiderstand
+bild: schaltung.s_led
+Die LED braucht UF = 2 V und I = 20 mA. Die Batterie hat 5 V. Wie groß muss der Vorwiderstand Rv sein?
+
+loesung:
+    Am Widerstand liegen 5 V - 2 V = 3 V.
+    Rv = 3 V / 0,02 A = 150 Ω
+    Ohne Rv würde die LED durchbrennen.
+
+=== Reihenschaltung
+bild: schaltung.s_reihe
+R1 = 100 Ω und R2 = 200 Ω liegen in Reihe an 12 V. Berechne Rges, den Strom I und die Spannungen U1 und U2.
+
+loesung:
+    Rges = R1 + R2 = 300 Ω
+    I = 12 V / 300 Ω = 40 mA (überall gleich)
+    U1 = 100 Ω · 40 mA = 4 V
+    U2 = 200 Ω · 40 mA = 8 V
+    Probe: 4 V + 8 V = 12 V
+
+=== Parallelschaltung
+bild: schaltung.s_parallel
+R1 = 100 Ω und R2 = 300 Ω liegen parallel an 12 V. Berechne I1, I2, den Gesamtstrom und Rges.
+
+loesung:
+    I1 = 12 V / 100 Ω = 120 mA
+    I2 = 12 V / 300 Ω = 40 mA
+    Iges = I1 + I2 = 160 mA
+    Rges = 12 V / 160 mA = 75 Ω
+    Rges ist kleiner als der kleinste Widerstand.
+
+=== Spannungsteiler
+bild: schaltung.s_teiler
+R1 = 10 kΩ, R2 = 20 kΩ, U = 9 V. Welche Spannung zeigt das Voltmeter an R2?
+
+loesung:
+    U2 = U · R2 / (R1 + R2)
+    U2 = 9 V · 20 kΩ / 30 kΩ = 6 V
+    An R1 bleiben 3 V. Der größere Widerstand bekommt die größere Spannung.
+
+=== Elektrische Leistung
+bild: schaltung.s_leistung
+Eine Lampe an 12 V zieht 0,5 A. Wie groß ist ihre Leistung? Wie viel Energie braucht sie in 2 Stunden?
+
+loesung:
+    P = U · I = 12 V · 0,5 A = 6 W
+    W = P · t = 6 W · 2 h = 12 Wh
+    Ihr Widerstand: R = U / I = 24 Ω
+
+=== Messen mit A und V
+bild: schaltung.s_messen
+Wie werden das Amperemeter (A) und das Voltmeter (V) richtig angeschlossen, und warum?
+
+loesung:
+    A liegt in Reihe: Der ganze Strom muss hindurch. Es hat fast 0 Ω, sonst würde es den Strom bremsen.
+    V liegt parallel zur Lampe: Es vergleicht zwei Punkte. Es hat einen sehr großen Widerstand.
+
+=== Transistor als Schalter
+bild: schaltung.s_transistor
+Der Motor braucht IC = 100 mA, der Transistor verstärkt B = 100. Der GPIO liefert 3,3 V, UBE = 0,7 V. Wie groß darf Rb höchstens sein?
+
+loesung:
+    IB = IC / B = 100 mA / 100 = 1 mA
+    Rb = (3,3 V - 0,7 V) / 1 mA = 2,6 kΩ
+    In der Praxis nimmt man kleiner, z. B. 1 kΩ. Dann schaltet T1 sicher ganz durch.
+
+=== Relais mit Freilaufdiode
+bild: schaltung.s_relais
+Wozu ist die Diode D1 parallel zur Relaisspule K1 da? Was passiert ohne sie beim Abschalten?
+
+loesung:
+    Beim Abschalten will die Spule den Strom weiter treiben und erzeugt eine hohe Spannung, oft über 100 V. Das würde T1 zerstören.
+    D1 lässt den Strom im Kreis weiterfließen, bis er abgeklungen ist. Strich der Diode an Plus!
+
+=== Taster mit Pull-up
+bild: schaltung.s_pullup
+Der Pin ist ein Eingang. Was liest er, wenn S1 offen ist, und was, wenn S1 gedrückt ist?
+
+loesung:
+    Offen: Der Widerstand zieht den Pin auf 3,3 V → HIGH (1).
+    Gedrückt: Der Pin hängt direkt an GND → LOW (0). Dabei fließen nur 3,3 V / 10 kΩ = 0,33 mA.
+    Ohne Widerstand wäre der Pin offen und würde zufällige Werte lesen.
+
+=== RC-Glied
+bild: schaltung.s_rc
+R = 10 kΩ, C = 100 µF. S1 wird geschlossen. Wie lange dauert es, bis C fast ganz aufgeladen ist?
+
+loesung:
+    Zeitkonstante τ = R · C
+    τ = 10 000 Ω · 0,0001 F = 1 s
+    Nach 1 τ: 63 % geladen
+    Nach 5 τ = 5 s: über 99 %, also praktisch voll.
+
+=== Z-Diode stabilisiert
+bild: schaltung.s_zdiode
+Aus 12 V sollen stabile 5,1 V werden. Durch die Z-Diode sollen 20 mA fließen. Wie groß muss Rv sein?
+
+loesung:
+    An Rv liegen 12 V - 5,1 V = 6,9 V.
+    Rv = 6,9 V / 0,02 A = 345 Ω
+    Normwert: 330 Ω (dann etwas mehr Strom).
+    Leistung an Rv: 6,9 V · 21 mA ≈ 0,14 W
+
+=== Dämmerungsschalter
+bild: schaltung.s_ldr
+Oben der LDR, unten 10 kΩ, an 5 V. Was passiert mit Uaus, wenn es dunkel wird?
+
+loesung:
+    Dunkel: Der LDR hat viel Widerstand, z. B. 100 kΩ.
+    Uaus = 5 V · 10 kΩ / 110 kΩ ≈ 0,45 V, also klein.
+    Hell: LDR z. B. 1 kΩ → Uaus ≈ 4,5 V.
+    Ein µC misst Uaus und macht bei Dunkelheit das Licht an.
+
+=== Verpolschutz
+bild: schaltung.s_verpol
+Was passiert, wenn man die Batterie falsch herum einsetzt? Und was kostet die Diode D1?
+
+loesung:
+    Falsch herum sperrt D1. Es fließt kein Strom, die Schaltung bleibt heil.
+    Richtig herum fallen an D1 etwa 0,7 V ab. Die Lampe bekommt also nur ca. 8,3 V.
+
+=== Zwei LEDs in Reihe
+bild: schaltung.s_zwei_leds
+Zwei rote LEDs (je UF = 2 V, I = 20 mA) liegen in Reihe an 9 V. Wie groß muss Rv sein?
+
+loesung:
+    Beide LEDs zusammen: 2 V + 2 V = 4 V.
+    Für Rv bleiben 9 V - 4 V = 5 V.
+    Rv = 5 V / 0,02 A = 250 Ω
+    Normwert: 270 Ω. Lieber etwas größer, dann wird der Strom nicht zu hoch.
+
+=== Kondensatoren parallel
+bild: schaltung.s_kondensatoren
+C1 = 10 µF und C2 = 22 µF liegen parallel. Wie groß ist die Gesamtkapazität? Und wenn sie in Reihe liegen?
+
+loesung:
+    Parallel wird addiert:
+    Cges = 10 µF + 22 µF = 32 µF
+    In Reihe rechnet man wie bei R parallel:
+    Cges = C1 · C2 / (C1 + C2) = 220 / 32 µF ≈ 6,9 µF
+
+=== UND mit Schaltern
+bild: schaltung.s_und
+S1 und S2 liegen in Reihe. Wann leuchtet die Lampe? Gehe alle vier Fälle durch.
+
+loesung:
+    Nur wenn S1 UND S2 geschlossen sind.
+    S1 aus, S2 aus: aus
+    S1 aus, S2 an: aus
+    S1 an, S2 aus: aus
+    S1 an, S2 an: AN
+    Das ist ein UND-Gatter aus Schaltern.
+
+=== ODER mit Schaltern
+bild: schaltung.s_oder
+S1 und S2 liegen parallel. Wann leuchtet die Lampe? Gehe alle vier Fälle durch.
+
+loesung:
+    Wenn S1 ODER S2 (oder beide) geschlossen sind.
+    S1 aus, S2 aus: aus
+    S1 aus, S2 an: AN
+    S1 an, S2 aus: AN
+    S1 an, S2 an: AN
+    Das ist ein ODER-Gatter aus Schaltern.
+
+=== Gleichrichter + Elko
+bild: schaltung.s_gleichrichter
+Ein Trafo liefert 12 V~ (Effektivwert). Wie hoch ist die Gleichspannung am Elko ohne Last? Wie stark schwankt sie ungefähr, wenn RL 0,2 A zieht?
+
+loesung:
+    Spitze: Us = 12 V · √2 ≈ 17 V
+    Zwei Dioden leiten: 17 V - 1,4 V ≈ 15,6 V
+    Die Brücke liefert 100 Buckel pro Sekunde (f = 100 Hz).
+    Schwankung ΔU ≈ I / (f · C)
+    ΔU ≈ 0,2 A / (100 Hz · 0,001 F) = 2 V
+    Größerer Elko → weniger Schwankung.
+
+=== 7805-Spannungsregler
+bild: schaltung.s_regler
+Der 7805 macht aus 12 V feste 5 V. Die Last zieht 0,5 A. Wie viel Leistung wird im 7805 zu Wärme?
+
+loesung:
+    Am Regler bleiben 12 V - 5 V = 7 V.
+    P = 7 V · 0,5 A = 3,5 W
+    Das ist viel: Er braucht einen Kühlkörper.
+    Die Last bekommt nur 5 V · 0,5 A = 2,5 W.
+    Wirkungsgrad: 2,5 W / 6 W ≈ 42 %
+
+=== Kondensator entladen
+bild: schaltung.s_entladen
+C ist auf 10 V geladen. S1 wird geschlossen. Wie groß ist der Strom am Anfang? Wie lange dauert das Entladen?
+
+loesung:
+    Anfang: I = 10 V / 2200 Ω ≈ 4,5 mA
+    τ = R · C = 2200 Ω · 0,00047 F ≈ 1 s
+    Nach 1 τ: nur noch 37 % → ca. 3,7 V
+    Nach 5 τ ≈ 5 s: unter 1 %, also praktisch leer.
+    Der Strom wird dabei immer kleiner.
+
+=== Energie im Kondensator
+bild: schaltung.s_energie
+C = 4700 µF wird auf 16 V geladen. Wie viel Energie steckt darin? Was passiert bei doppelter Spannung?
+
+loesung:
+    W = ½ · C · U²
+    W = 0,5 · 0,0047 F · (16 V)² ≈ 0,6 J
+    Doppelte Spannung: U² wird 4-mal so groß, also 4-mal so viel Energie (2,4 J).
+    Laden: τ = 100 Ω · 0,0047 F = 0,47 s, nach ca. 2,4 s voll.
+
+=== Stromteiler
+bild: schaltung.s_stromteiler
+Insgesamt fließen 0,5 A. R1 = 10 Ω und R2 = 40 Ω liegen parallel. Wie teilt sich der Strom auf?
+
+loesung:
+    Rges = 10 · 40 / (10 + 40) Ω = 8 Ω
+    U = 8 Ω · 0,5 A = 4 V (an beiden gleich)
+    I1 = 4 V / 10 Ω = 0,4 A
+    I2 = 4 V / 40 Ω = 0,1 A
+    Merke: Durch den kleineren Widerstand fließt mehr Strom.
+
+=== Spannungsteiler + Last
+bild: schaltung.s_teiler_last
+R1 = R2 = 10 kΩ an 12 V. Ohne Last sind es 6 V an R2. Was misst man, wenn eine Last RL = 10 kΩ dazukommt?
+
+loesung:
+    RL liegt parallel zu R2:
+    R2 || RL = 10 kΩ · 10 kΩ / 20 kΩ = 5 kΩ
+    U2 = 12 V · 5 kΩ / (10 kΩ + 5 kΩ) = 4 V
+    Die Last zieht die Spannung herunter. Faustregel: RL mindestens 10-mal größer als R2.
+
+=== Gemischte Schaltung
+bild: schaltung.s_gemischt
+R1 liegt in Reihe vor R2 || R3. U = 11 V. Berechne Rges, den Strom I und die Ströme durch R2 und R3.
+
+loesung:
+    R2 || R3 = 200 · 300 / 500 Ω = 120 Ω
+    Rges = 100 Ω + 120 Ω = 220 Ω
+    I = 11 V / 220 Ω = 50 mA
+    U1 = 100 Ω · 50 mA = 5 V, Rest: 6 V
+    I2 = 6 V / 200 Ω = 30 mA
+    I3 = 6 V / 300 Ω = 20 mA (Probe: 30 + 20 = 50)
+
+=== Wheatstone-Brücke
+bild: schaltung.s_bruecke
+R1 = 1 kΩ, R2 = 2 kΩ, R3 = 3 kΩ. Wie groß muss Rx sein, damit das Voltmeter 0 V zeigt?
+
+loesung:
+    Die Brücke ist im Gleichgewicht, wenn beide Teiler gleich teilen: R1 / R2 = R3 / Rx
+    Rx = R2 · R3 / R1 = 2 kΩ · 3 kΩ / 1 kΩ = 6 kΩ
+    Probe: links 10 V · 2/3 ≈ 6,67 V,
+    rechts 10 V · 6/9 ≈ 6,67 V
+    So misst man unbekannte Widerstände sehr genau.
+
+=== Innenwiderstand
+bild: schaltung.s_innenwiderstand
+Ohne Last misst man 4,5 V. Mit RL = 4 Ω zeigt das Voltmeter nur 4,0 V. Wie groß ist Ri der Batterie?
+
+loesung:
+    Strom: I = 4,0 V / 4 Ω = 1 A
+    An Ri fallen 4,5 V - 4,0 V = 0,5 V ab.
+    Ri = 0,5 V / 1 A = 0,5 Ω
+    Je mehr Strom, desto mehr Spannung geht in der Batterie selbst verloren.
+
+=== Wärme im Widerstand
+bild: schaltung.s_led_waerme
+Eine weiße LED (UF = 3 V) hängt mit 470 Ω an 12 V. Welche Leistung wird im Widerstand zu Wärme? Reicht ein 0,25-W-Widerstand?
+
+loesung:
+    An R: 12 V - 3 V = 9 V
+    I = 9 V / 470 Ω ≈ 19 mA
+    P = 9 V · 0,019 A ≈ 0,17 W → 0,25 W reicht.
+    Die LED bekommt nur 3 V · 0,019 A ≈ 0,06 W.
+    In 1 h: 0,17 W · 3600 s ≈ 620 J Wärme im R.
+
+=== Akku-Laufzeit
+bild: schaltung.s_akku
+Ein Li-Ion-Akku (3,7 V, 2000 mAh) versorgt einen ESP32, der im Mittel 160 mA braucht. Wie lange hält er?
+
+loesung:
+    t = Q / I = 2000 mAh / 160 mA = 12,5 h
+    Energie: W = 3,7 V · 2 Ah = 7,4 Wh
+    In echt nutzt man nur ca. 80 % → etwa 10 h.
+    Mit Tiefschlaf (Deep Sleep) hält er viel länger.
+
+=== Darlington-Schalter
+bild: schaltung.s_darlington
+T1: B1 = 100, T2: B2 = 50. Die Lampe zieht 1 A. Der GPIO hat 5 V, UBE = 1,4 V. Wie groß darf Rb höchstens sein?
+
+loesung:
+    B = B1 · B2 = 100 · 50 = 5000
+    IB = 1 A / 5000 = 0,2 mA
+    Rb = (5 V - 1,4 V) / 0,2 mA = 18 kΩ
+    Sicherer kleiner, z. B. 4,7 kΩ.
+    Nachteil: Am Darlington bleibt ca. 1 V, er wird warm.
+
+=== PNP auf der Plus-Seite
+bild: schaltung.s_pnp
+Der PNP-Transistor schaltet die Lampe (100 mA, B = 100). Leuchtet sie bei GPIO HIGH (5 V) oder LOW (0 V)? Wie groß darf Rb sein?
+
+loesung:
+    LOW: Die Basis ist 0,7 V unter dem Emitter → T1 leitet, die Lampe leuchtet.
+    HIGH: Basis und Emitter haben 5 V → T1 sperrt.
+    IB = 100 mA / 100 = 1 mA
+    Rb = (5 V - 0,7 V) / 1 mA = 4,3 kΩ → z. B. 2,2 kΩ
+    Achtung: Ein GPIO mit 3,3 V (ESP32) kann den PNP an 5 V nicht sperren. Dann schaltet man einen NPN davor.
+
+=== MOSFET schaltet Lampe
+bild: schaltung.s_mosfet
+Ein Logic-Level-MOSFET schaltet eine Lampe mit 12 V / 36 W. RDS(on) = 0,05 Ω. Wie viel Wärme entsteht im MOSFET?
+
+loesung:
+    Strom: I = 36 W / 12 V = 3 A
+    P = I² · RDS(on) = (3 A)² · 0,05 Ω = 0,45 W
+    Am MOSFET fallen nur 3 A · 0,05 Ω = 0,15 V ab.
+    Der 100-Ω-Widerstand bremst den Ladestrom ins Gate. Ein Pull-down (z. B. 10 kΩ) vom Gate nach GND hält ihn aus, solange der GPIO noch offen ist.
+
+=== RC-Tiefpass
+bild: schaltung.s_tiefpass
+R = 1 kΩ, C = 100 nF. Wie groß ist die Grenzfrequenz? Welche Frequenzen kommen gut durch?
+
+loesung:
+    fg = 1 / (2π · R · C)
+    fg = 1 / (2π · 1000 Ω · 0,0000001 F) ≈ 1,6 kHz
+    Bei fg ist Ua nur noch ca. 71 % von Ue.
+    Tiefe Frequenzen kommen durch, hohe werden gedämpft (C schließt sie kurz).
+
+=== RC-Hochpass
+bild: schaltung.s_hochpass
+C = 100 nF, R = 10 kΩ. Wie groß ist die Grenzfrequenz? Was passiert mit Gleichspannung?
+
+loesung:
+    fg = 1 / (2π · R · C)
+    fg = 1 / (2π · 10 000 Ω · 0,0000001 F) ≈ 159 Hz
+    Hohe Frequenzen kommen durch, tiefe werden gedämpft.
+    Gleichspannung sperrt der Kondensator ganz: Ua = 0 V.
+
+=== NTC als Thermometer
+bild: schaltung.s_ntc
+Oben 10 kΩ, unten ein NTC (10 kΩ bei 25 °C, ca. 3,6 kΩ bei 50 °C). Wie groß ist Uaus bei 25 °C und bei 50 °C?
+
+loesung:
+    25 °C: Uaus = 5 V · 10 kΩ / 20 kΩ = 2,5 V
+    50 °C: Uaus = 5 V · 3,6 kΩ / 13,6 kΩ ≈ 1,3 V
+    Wärmer → NTC kleiner → Uaus kleiner.
+    Ein µC misst Uaus und rechnet die Temperatur aus.
+
+=== Taster mit Pull-down
+bild: schaltung.s_pulldown
+Jetzt liegt der Taster oben und der Widerstand unten. Was liest der Pin, wenn S1 offen bzw. gedrückt ist?
+
+loesung:
+    Offen: Der Widerstand zieht den Pin auf GND → LOW (0).
+    Gedrückt: Der Pin hängt an 3,3 V → HIGH (1). Dabei fließen 3,3 V / 10 kΩ = 0,33 mA.
+    Also genau andersherum als beim Pull-up.

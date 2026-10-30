@@ -1,0 +1,269 @@
+titel: GRUNDLAGEN
+art: lernkarten
+
+
+=== Was zeigt ein Oszi?
+bild: oszi.b_was
+Ein Oszilloskop (kurz Oszi) zeichnet eine Spannung über der Zeit. Nach rechts läuft die Zeit, nach oben geht die Spannung.
+Ein Multimeter zeigt nur eine Zahl. Das Oszi zeigt dir die Form des Signals: Höhe, Frequenz, Flanken und Störungen.
+
+=== Analog und digital
+bild: oszi.b_digital
+Analog-Oszi: Ein Elektronenstrahl in einer Bildröhre wird direkt vom Signal abgelenkt. Das Bild bleibt nur, solange sich das Signal wiederholt.
+Digitales Speicheroszi (DSO): Ein Verstärker passt das Signal an, ein ADC (Analog-Digital-Wandler) misst viele Punkte, sie kommen in einen Speicher und werden angezeigt. So kann man auch einmalige Vorgänge festhalten, ausmessen und speichern. Heute sind fast alle Oszis digital.
+
+=== Bedienelemente
+bild: oszi.b_bedienung
+VERTICAL: V/DIV (Höhe) und Position für jeden Kanal.
+HORIZONTAL: s/DIV (Zeit pro Kästchen) und Position.
+TRIGGER: Level (Schwelle), Flanke und Modus.
+Eingänge: BNC-Buchsen CH1, CH2 ... für die Tastköpfe.
+Auto stellt alles automatisch ein (guter Start). Run/Stop hält das Bild an.
+
+=== Volt/DIV
+bild: oszi.b_voltdiv
+Volt/DIV sagt, wie viele Volt ein Kästchen (DIV) nach oben ist. Der Schirm ist 8 DIV hoch.
+Im Bild: 1 V/DIV, die Spitze liegt 3 DIV über der Mitte (Pfeil), also 3 V.
+Stell V/DIV so ein, dass die Kurve groß ist, aber nicht oben oder unten abgeschnitten wird.
+Frage: Wie viele DIV hoch wäre die Spitze bei 0,5 V/DIV? Und bei 2 V/DIV?
+
+loesung:
+    3 V / 0,5 V/DIV = 6 DIV (die Kurve wird größer).
+    3 V / 2 V/DIV = 1,5 DIV (die Kurve wird kleiner).
+
+=== Time/DIV
+bild: oszi.b_timediv
+Time/DIV (oder s/DIV) sagt, wie viel Zeit ein Kästchen nach rechts ist. Der Schirm ist 10 DIV breit.
+Im Bild: 1 ms/DIV, der ganze Schirm zeigt also 10 ms.
+Größerer Wert: mehr Zeit sichtbar, die Kurve wird zusammengeschoben. Kleinerer Wert: die Kurve wird auseinandergezogen.
+Frage: Wie viel Zeit zeigt der ganze Schirm bei 50 µs/DIV?
+
+loesung: 10 DIV × 50 µs = 500 µs = 0,5 ms.
+
+=== Uss, Û und Ueff
+bild: oszi.b_werte
+Û (Amplitude, Spitzenwert): von der Mitte bis zur Spitze (linker Pfeil).
+Uss (Spitze-Spitze): von ganz unten bis ganz oben (rechter Pfeil). Uss = 2 × Û.
+Ueff (Effektivwert): Ueff = Û / √2 ≈ 0,707 × Û. Das gilt nur für Sinus. Ein Multimeter zeigt meist Ueff.
+Beispiel Steckdose: Ueff = 230 V, also Û ≈ 325 V.
+
+=== Aufgabe: Spannung
+bild: oszi.b_aufgabe_spannung
+Die Mittellinie ist 0 V. Lies ab: Wie groß sind Uss, Û und Ueff?
+
+loesung:
+    Von ganz unten bis ganz oben: 6 DIV.
+    Uss = 6 DIV × 2 V/DIV = 12 V
+    Û = Uss / 2 = 6 V
+    Ueff = 6 V / 1,414 ≈ 4,24 V
+
+=== Periode, Frequenz
+bild: oszi.b_periode
+Die Periode T ist die Zeit für eine ganze Schwingung, z. B. von einem Nulldurchgang nach oben bis zum nächsten (Pfeil).
+Die Frequenz ist f = 1 / T.
+Im Bild: T = 4 DIV × 1 ms = 4 ms, f = 1 / 4 ms = 250 Hz.
+Tipp: Bei vielen Schwingungen mehrere Perioden messen und teilen, das ist genauer.
+Frage: Welche Frequenz wäre es bei 0,5 ms/DIV?
+
+loesung: T = 4 DIV × 0,5 ms = 2 ms → f = 1 / 2 ms = 500 Hz.
+
+=== Aufgabe: Frequenz
+bild: oszi.b_aufgabe_frequenz
+Zähle die Schwingungen auf dem ganzen Schirm (10 DIV). Wie groß sind die Periode T und die Frequenz f?
+
+loesung:
+    4 Schwingungen auf 10 DIV → T = 2,5 DIV.
+    T = 2,5 × 50 µs = 125 µs
+    f = 1 / 125 µs = 8000 Hz = 8 kHz
+
+=== Trigger
+bild: oszi.b_trigger
+Ohne Trigger beginnt jedes neue Bild an einer zufälligen Stelle – die Kurve läuft durch.
+Der Trigger startet das Bild immer an derselben Stelle: wenn das Signal den Level (gestrichelte Linie) in der gewählten Richtung kreuzt (Flanke). Dieser Triggerpunkt (Punkt) liegt meist in der Mitte des Schirms.
+Frage: Was passiert, wenn der Level höher liegt als die Spitze der Kurve?
+
+loesung: Das Signal kreuzt den Level nie, also gibt es keinen Trigger. Im Modus Auto läuft die Kurve durch, im Modus Normal bleibt das alte Bild stehen.
+
+=== Trigger-Flanke
+bild: oszi.b_trigger_flanke
+Flanke ↑ (steigend): Das Bild startet, wenn das Signal von unten nach oben durch den Level geht. Flanke ↓ (fallend): von oben nach unten.
+Bei Rechtecksignalen wählst du so, ob du das Einschalten oder das Ausschalten sehen willst.
+Frage: Auf welche Flanke ist hier getriggert?
+
+loesung: Fallende Flanke ↓: Im Triggerpunkt (Mitte) läuft die Kurve von oben nach unten durch den Level.
+
+=== Trigger-Modus
+bild: oszi.b_modus
+Auto: Das Oszi zeichnet immer, auch ohne Trigger. Gut zum Suchen und für Gleichspannung.
+Normal: Es zeichnet nur, wenn der Trigger kommt. Sonst bleibt das letzte Bild stehen.
+Single: Es wartet auf ein einziges Trigger-Ereignis, nimmt es auf und stoppt (STOP). Ideal für Vorgänge, die nur einmal passieren, z. B. Einschalten oder Taster drücken (Bild: ein kurzer Puls).
+
+=== Kopplung DC/AC/GND
+bild: oszi.b_kopplung
+Signal hier: 3 V Gleichspannung plus ein Sinus mit Û = 1 V.
+DC: Das Oszi zeigt alles, auch den Gleichanteil (links). Meist die richtige Wahl.
+AC: Ein Kondensator im Eingang trennt den Gleichanteil ab. Nur der Wechselanteil bleibt, und du kannst ihn groß einstellen (rechts).
+GND: Der Eingang liegt auf Masse. Du siehst eine gerade Linie und kannst die 0-V-Lage einstellen.
+Achtung: AC verfälscht sehr langsame Signale (unter ca. 10 Hz).
+
+=== Tastkopf 1:1, 10:1
+bild: oszi.b_tastkopf
+Ein Tastkopf 10:1 hat innen einen Widerstand von 9 MΩ. Mit dem Eingang des Oszis (1 MΩ) bildet er einen Spannungsteiler: Am Oszi kommt nur 1/10 der Spannung an.
+Vorteile: Die Schaltung wird kaum belastet (10 MΩ statt 1 MΩ), und schnelle Signale werden viel besser gezeigt. 1:1 nur für kleine, langsame Signale.
+Wichtig: Am Oszi den Tastkopf-Faktor (10x) einstellen!
+Frage: Tastkopf auf 10:1, Oszi auf 1x. Es zeigt 0,5 V. Wie groß ist die Spannung wirklich?
+
+loesung: Das Oszi weiß nichts vom Teiler und zeigt 10-mal zu wenig. Wirklich sind es 0,5 V × 10 = 5 V.
+
+=== Tastkopf abgleichen
+bild: oszi.b_abgleich
+Jeder Tastkopf 10:1 hat einen kleinen Trimmer (Schraube). Damit gleichst du ihn an dein Oszi an:
+1. Tastkopf an den Ausgang „CAL“ oder „Probe Comp“ (Rechteck, meist 1 kHz), Masseklemme an die Masse daneben.
+2. Mit einem Plastik-Schraubendreher drehen, bis die Ecken gerade sind (links).
+Überkompensiert: Spitzen an den Ecken (Mitte).
+Unterkompensiert: runde Ecken (rechts).
+
+=== Aufgabe: Abgleich
+bild: oszi.b_abgleich_aufgabe
+Du hast den Tastkopf an den Abgleich-Ausgang gehängt und siehst dieses Bild. Ist der Tastkopf richtig abgeglichen? Was tust du?
+
+loesung: Nein, er ist unterkompensiert: Die Ecken sind rund, das Dach steigt erst langsam an. Drehe am Trimmer, bis das Dach gerade ist. Sonst zeigt das Oszi schnelle Signale zu klein und Flanken zu langsam.
+
+=== Masseklemme
+bild: oszi.b_masse
+Die Masseklemme ist im Oszi mit dem Gehäuse verbunden und über das Netzkabel mit dem Schutzleiter (PE, Erde).
+Darum: Klemme sie immer an die Masse (GND) deiner Schaltung.
+Alle Kanäle haben dieselbe Masse – die Masseklemmen von CH1 und CH2 sind innen verbunden.
+Halte die Masseleitung kurz. Lange Leitungen fangen Störungen ein und machen an schnellen Flanken Schwingungen (Klingeln).
+
+=== Gefahr: Masse
+bild: oszi.b_gefahr
+Gefahr! Der Außenleiter L der Steckdose hat 230 V gegen Erde. Die Masseklemme ist über das Oszi mit der Erde verbunden.
+Klemmst du sie an L (oder an eine Stelle, die mit dem Netz verbunden ist), gibt es einen Kurzschluss: Funken, verbrannter Tastkopf, kaputtes Oszi – und Lebensgefahr.
+Auch Schaltungen ohne Trafo am Netz (z. B. Primärseite von Netzteilen) sind tabu.
+Netzspannung misst nur eine Fachkraft mit Differenztastkopf.
+
+=== Mehrere Kanäle
+bild: oszi.b_kanaele
+Die meisten Oszis haben 2 oder 4 Kanäle (CH1, CH2 ...), jeder in einer eigenen Farbe. Jeder Kanal hat eigene Einstellungen für V/DIV und Position (Höhe auf dem Schirm).
+So siehst du z. B. Eingang und Ausgang einer Schaltung gleichzeitig.
+Zeitachse und Trigger gelten für alle Kanäle gleich.
+Wichtig: Alle Masseklemmen sind innen verbunden!
+
+=== Phasenverschiebung
+bild: oszi.b_phase
+Zwei Signale mit gleicher Frequenz können gegeneinander verschoben sein. Miss den Zeitabstand Δt zwischen zwei gleichen Stellen (z. B. Nulldurchgang nach oben) und die Periode T.
+φ = Δt / T × 360°
+Frage: Wie groß sind T, f und φ? Welches Signal eilt nach?
+
+loesung:
+    Nulldurchgang nach oben: CH1 bei 2 DIV, CH2 bei 3 DIV → Δt = 1 DIV = 1 ms.
+    T = 4 DIV = 4 ms → f = 250 Hz.
+    φ = 1 ms / 4 ms × 360° = 90°.
+    CH2 kommt später: CH2 eilt nach.
+
+=== XY-Modus, Lissajous
+bild: oszi.b_xy
+Im XY-Modus gibt es keine Zeitachse: CH1 bewegt den Punkt nach rechts und links, CH2 nach oben und unten. Es entstehen Lissajous-Figuren.
+Gleiche Frequenz: eine Ellipse. Bei 0° eine schräge Linie, bei 90° und gleicher Höhe ein Kreis (links).
+Frequenzen 1:2: eine Acht (rechts).
+So vergleicht man Frequenzen und Phasen oder zeichnet Kennlinien (z. B. einer Diode).
+
+=== Cursor
+bild: oszi.b_cursor
+Cursor sind Messlinien, die du mit einem Drehknopf verschiebst. Das Oszi zeigt ihre Werte und den Abstand an.
+Y-Cursor (waagrecht): Spannung, ΔY = Unterschied.
+X-Cursor (senkrecht): Zeit, ΔX = Zeitabstand, 1/ΔX = Frequenz.
+Das ist genauer als Kästchen zählen. Im Bild: Cursor auf Spitze und Tal, also Uss = 6 V.
+
+=== Auto-Messungen
+bild: oszi.b_messungen
+Moderne Oszis rechnen Messwerte selbst aus (Taste „Measure“): z. B. Vpp (Spitze-Spitze), Vmax, Vmin, Vrms (Effektivwert), Mittelwert, Frequenz, Periode, Tastgrad und Anstiegszeit.
+Die Werte stimmen nur, wenn die Kurve groß genug ist, nicht abgeschnitten ist und mehrere Perioden zu sehen sind. Kontrolliere sie mit einem Blick auf das Raster.
+
+=== Mathe und FFT
+bild: oszi.b_fft
+Mathe: Das Oszi rechnet mit den Kanälen, z. B. CH1 - CH2. So misst du die Spannung an einem Bauteil, das nicht an Masse hängt. CH1 × CH2 kann z. B. eine Leistung zeigen.
+FFT: zeigt, welche Frequenzen in einem Signal stecken. Waagrecht die Frequenz, senkrecht die Stärke (hier linear).
+Ein Rechteck besteht aus der Grundfrequenz f und den ungeraden Oberwellen 3f, 5f, 7f ... mit 1/3, 1/5, 1/7 ... der Stärke.
+
+=== Abtastrate
+bild: oszi.b_abtastung
+Ein digitales Oszi misst nur einzelne Punkte. Die Abtastrate (Sa/s = Samples pro Sekunde) sagt, wie viele pro Sekunde.
+Sie muss mehr als doppelt so hoch sein wie die höchste Frequenz im Signal, besser 5- bis 10-mal. Sonst entsteht eine falsche, langsame Kurve (Aliasing): Im Bild liegen die Punkte (weiß) auf dem schnellen Signal (gelb), ergeben aber die blaue Kurve.
+Tipp: Sieht die Kurve komisch aus, stell Time/DIV kleiner.
+
+=== Bandbreite
+bild: oszi.b_bandbreite
+Die Bandbreite (in MHz) sagt, bis zu welcher Frequenz das Oszi richtig misst. Bei dieser Frequenz zeigt es einen Sinus nur noch mit ca. 70 % der Höhe (-3 dB).
+Ist die Bandbreite zu klein, werden schnelle Flanken rund und langsam (Bild).
+Faustregel: Bandbreite mindestens 5-mal so hoch wie die Signalfrequenz. Kürzeste Anstiegszeit: tr ≈ 0,35 / Bandbreite.
+Frage: Welche Anstiegszeit schafft ein 100-MHz-Oszi?
+
+loesung: tr ≈ 0,35 / 100 MHz = 0,0000000035 s = 3,5 ns.
+
+=== Speichertiefe
+Die Speichertiefe ist die Zahl der Messpunkte pro Aufnahme, z. B. 10 kpts oder 10 Mpts (Millionen Punkte).
+Das Oszi verteilt diese Punkte auf die Zeit, die der Schirm zeigt:
+Abtastrate = Speichertiefe / Zeit auf dem Schirm
+Viel Speicher heißt: auch bei langen Zeiten noch eine hohe Abtastrate, und du kannst in Details hineinzoomen.
+Frage: 1 Mpts Speicher, 10 ms/DIV. Wie hoch ist die Abtastrate höchstens?
+
+loesung:
+    Schirm: 10 DIV × 10 ms = 100 ms = 0,1 s.
+    Abtastrate = 1 000 000 / 0,1 s = 10 MSa/s – auch wenn das Oszi eigentlich 1 GSa/s könnte.
+
+=== Rauschen, Mittelwert
+bild: oszi.b_rauschen
+Jedes Signal hat etwas Rauschen: kleine, zufällige Zacken (links).
+Mittelwert (Average): Das Oszi rechnet z. B. 16 Aufnahmen zusammen. Das Rauschen mittelt sich weg, das Signal bleibt (rechts). Bei 16 Aufnahmen wird zufälliges Rauschen etwa 4-mal kleiner (√16 = 4).
+Das geht nur bei sich wiederholenden, sauber getriggerten Signalen.
+Weitere Hilfen: Bandbreite begrenzen (BW Limit 20 MHz), kurze Masseleitung.
+
+=== Rechteck, Tastgrad
+bild: oszi.b_tastgrad
+Ein Rechtecksignal ist abwechselnd an und aus. Der Tastgrad (Duty Cycle) sagt, wie viel Prozent der Zeit es an ist:
+Tastgrad = Einschaltzeit / Periode × 100 %
+Der untere Pegel im Bild ist 0 V (2 DIV unter der Mitte).
+Frage: Wie groß sind Spannung, Periode T, Frequenz f, Tastgrad und Mittelwert?
+
+loesung:
+    Höhe: 2,5 DIV × 2 V = 5 V.
+    T = 5 DIV × 0,2 ms = 1 ms → f = 1 kHz.
+    An: 2 DIV = 0,4 ms → Tastgrad = 0,4 / 1 = 40 %.
+    Mittelwert = 40 % × 5 V = 2 V.
+
+=== Anstiegszeit
+bild: oszi.b_anstieg
+Die Anstiegszeit tr ist die Zeit, in der eine Flanke von 10 % auf 90 % ihrer Höhe steigt (gestrichelte Linien). Sie zeigt, wie schnell ein Signal schaltet.
+Frage: Wie groß ist tr im Bild? Welche Bandbreite braucht das Oszi dafür mindestens?
+
+loesung:
+    Von 3 DIV bis 5 DIV: tr = 2 DIV × 5 ns = 10 ns.
+    Bandbreite ≈ 0,35 / 10 ns = 35 MHz. Besser 3- bis 5-mal mehr, sonst misst du die Anstiegszeit des Oszis mit.
+
+=== Protokolle
+bild: oszi.b_protokoll
+Viele Oszis können Datenleitungen dekodieren: Sie erkennen die Bits und zeigen die Bytes als Zahl oder Text an (Bild: UART, Byte 0x41 = 'A').
+Einstellen musst du: Protokoll, Kanäle, Schwelle (Level) und z. B. die Baudrate.
+UART: 1 Leitung (TX). I2C: 2 Leitungen (SDA, SCL). SPI: 3 bis 4 Leitungen (SCK, MOSI, MISO, CS).
+Oft ist das eine Zusatzfunktion (Option).
+
+=== Häufige Fehler
+bild: oszi.b_fehler
+• Trigger falsch: Das Bild läuft durch (Bild).
+• Tastkopf-Faktor falsch: Werte 10-mal zu groß oder zu klein.
+• AC-Kopplung statt DC: Der Gleichanteil fehlt.
+• Kurve oben oder unten abgeschnitten: Messwerte falsch.
+• Time/DIV zu groß: Aliasing, falsche Frequenz.
+• Tastkopf nicht abgeglichen: Ecken rund oder spitz.
+• Lange Masseleitung: Klingeln an den Flanken.
+
+=== Sicherheit
+bild: oszi.b_sicherheit
+• Nie direkt an Netzspannung (230 V) messen: Die Masseklemme macht einen Kurzschluss, und es besteht Lebensgefahr.
+• Höchstspannung von Oszi-Eingang und Tastkopf beachten (steht darauf, mit Messkategorie CAT).
+• Den Schutzleiter des Oszis nie abklemmen.
+• Große Kondensatoren vorher entladen.
+• Erst die Masseklemme anklemmen, dann die Spitze.
+• Zum Üben: Kleinspannung (z. B. bis 24 V) aus Netzteil oder Funktionsgenerator.

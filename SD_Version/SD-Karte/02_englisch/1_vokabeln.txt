@@ -1,0 +1,2882 @@
+titel: VOKABELN
+art: karteikarten
+quiz: VOKABEL-QUIZ
+umkehrbar: ja
+
+
+=== hello
+hallo
+
+=== hi
+hallo, hi
+
+=== good morning
+guten Morgen
+
+=== good afternoon
+guten Tag (nachmittags)
+
+=== good evening
+guten Abend
+
+=== good night
+gute Nacht
+
+=== goodbye
+auf Wiedersehen
+
+=== bye
+tschüss
+
+=== see you later
+bis später
+
+=== see you soon
+bis bald
+
+=== please
+bitte (bei einer Bitte)
+
+=== thank you
+danke
+
+=== thanks a lot
+vielen Dank
+
+=== you're welcome
+gern geschehen, bitte
+
+=== sorry
+Entschuldigung, tut mir leid
+
+=== excuse me
+entschuldigen Sie
+
+=== yes
+ja
+
+=== no
+nein
+
+=== of course
+natürlich
+
+=== welcome
+willkommen
+
+=== nice to meet you
+freut mich
+
+=== How are you?
+Wie geht es dir?
+
+=== I'm fine
+mir geht es gut
+
+=== cheers
+prost; danke (UK)
+
+=== Mr
+Herr (Anrede)
+
+=== Mrs
+Frau (verheiratet)
+
+=== Ms
+Frau (allgemein)
+
+=== zero
+null
+
+=== one
+eins
+
+=== two
+zwei
+
+=== three
+drei
+
+=== four
+vier
+
+=== five
+fünf
+
+=== six
+sechs
+
+=== seven
+sieben
+
+=== eight
+acht
+
+=== nine
+neun
+
+=== ten
+zehn
+
+=== eleven
+elf
+
+=== twelve
+zwölf
+
+=== thirteen
+dreizehn
+
+=== fourteen
+vierzehn
+
+=== fifteen
+fünfzehn
+
+=== sixteen
+sechzehn
+
+=== seventeen
+siebzehn
+
+=== eighteen
+achtzehn
+
+=== nineteen
+neunzehn
+
+=== twenty
+zwanzig
+
+=== thirty
+dreißig
+
+=== forty
+vierzig
+
+=== fifty
+fünfzig
+
+=== sixty
+sechzig
+
+=== seventy
+siebzig
+
+=== eighty
+achtzig
+
+=== ninety
+neunzig
+
+=== hundred
+hundert
+
+=== thousand
+tausend
+
+=== million
+Million
+
+=== first
+erste(r)
+
+=== second
+zweite(r); die Sekunde
+
+=== third
+dritte(r)
+
+=== half
+halb; die Hälfte
+
+=== quarter
+das Viertel
+
+=== number
+die Zahl, die Nummer
+
+=== red
+rot
+
+=== blue
+blau
+
+=== green
+grün
+
+=== yellow
+gelb
+
+=== orange
+orange; die Orange
+
+=== black
+schwarz
+
+=== white
+weiß
+
+=== grey
+grau (UK)
+
+=== brown
+braun
+
+=== pink
+rosa, pink
+
+=== purple
+lila
+
+=== light blue
+hellblau
+
+=== dark green
+dunkelgrün
+
+=== colour
+die Farbe (UK)
+
+=== family
+die Familie
+
+=== mother
+die Mutter
+
+=== father
+der Vater
+
+=== parents
+die Eltern
+
+=== son
+der Sohn
+
+=== daughter
+die Tochter
+
+=== brother
+der Bruder
+
+=== sister
+die Schwester
+
+=== siblings
+die Geschwister
+
+=== grandmother
+die Großmutter
+
+=== grandfather
+der Großvater
+
+=== uncle
+der Onkel
+
+=== aunt
+die Tante
+
+=== cousin
+der Cousin, die Cousine
+
+=== husband
+der Ehemann
+
+=== wife
+die Ehefrau
+
+=== child
+das Kind
+
+=== children
+die Kinder
+
+=== baby
+das Baby
+
+=== man
+der Mann
+
+=== woman
+die Frau
+
+=== boy
+der Junge
+
+=== girl
+das Mädchen
+
+=== friend
+der Freund, die Freundin
+
+=== boyfriend
+der (feste) Freund
+
+=== girlfriend
+die (feste) Freundin
+
+=== neighbour
+der Nachbar (UK)
+
+=== people
+die Leute, die Menschen
+
+=== person
+die Person
+
+=== body
+der Körper
+
+=== head
+der Kopf
+
+=== hair
+die Haare
+
+=== face
+das Gesicht
+
+=== eye
+das Auge
+
+=== ear
+das Ohr
+
+=== nose
+die Nase
+
+=== mouth
+der Mund
+
+=== tooth
+der Zahn
+
+=== teeth
+die Zähne
+
+=== neck
+der Hals
+
+=== shoulder
+die Schulter
+
+=== arm
+der Arm
+
+=== hand
+die Hand
+
+=== finger
+der Finger
+
+=== leg
+das Bein
+
+=== knee
+das Knie
+
+=== foot
+der Fuß
+
+=== feet
+die Füße
+
+=== back
+der Rücken; zurück
+
+=== stomach
+der Bauch, der Magen
+
+=== heart
+das Herz
+
+=== skin
+die Haut
+
+=== blood
+das Blut
+
+=== health
+die Gesundheit
+
+=== healthy
+gesund
+
+=== ill
+krank (UK)
+
+=== sick
+krank
+
+=== pain
+der Schmerz
+
+=== headache
+die Kopfschmerzen
+
+=== toothache
+die Zahnschmerzen
+
+=== cold
+die Erkältung; kalt
+
+=== fever
+das Fieber
+
+=== cough
+der Husten
+
+=== injury
+die Verletzung
+
+=== to hurt
+wehtun, verletzen
+
+=== doctor
+der Arzt, die Ärztin
+
+=== nurse
+die Krankenpflegerin
+
+=== hospital
+das Krankenhaus
+
+=== medicine
+das Medikament
+
+=== pharmacy
+die Apotheke
+
+=== appointment
+der Termin
+
+=== ambulance
+der Krankenwagen
+
+=== emergency
+der Notfall
+
+=== food
+das Essen
+
+=== drink
+das Getränk
+
+=== water
+das Wasser
+
+=== bread
+das Brot
+
+=== butter
+die Butter
+
+=== cheese
+der Käse
+
+=== egg
+das Ei
+
+=== milk
+die Milch
+
+=== coffee
+der Kaffee
+
+=== tea
+der Tee
+
+=== juice
+der Saft
+
+=== sugar
+der Zucker
+
+=== salt
+das Salz
+
+=== pepper
+der Pfeffer; die Paprika
+
+=== meat
+das Fleisch
+
+=== chicken
+das Huhn, das Hähnchen
+
+=== fish
+der Fisch
+
+=== rice
+der Reis
+
+=== potato
+die Kartoffel
+
+=== chips
+Pommes (UK); Chips (US)
+
+=== crisps
+die Kartoffelchips (UK)
+
+=== vegetables
+das Gemüse
+
+=== fruit
+das Obst
+
+=== apple
+der Apfel
+
+=== banana
+die Banane
+
+=== strawberry
+die Erdbeere
+
+=== tomato
+die Tomate
+
+=== onion
+die Zwiebel
+
+=== salad
+der Salat
+
+=== soup
+die Suppe
+
+=== cake
+der Kuchen
+
+=== biscuit
+der Keks (UK)
+
+=== sandwich
+das belegte Brot
+
+=== breakfast
+das Frühstück
+
+=== lunch
+das Mittagessen
+
+=== dinner
+das Abendessen
+
+=== snack
+der Imbiss, der Snack
+
+=== bill
+die Rechnung (UK)
+
+=== menu
+die Speisekarte; das Menü
+
+=== waiter
+der Kellner
+
+=== hungry
+hungrig
+
+=== thirsty
+durstig
+
+=== delicious
+lecker
+
+=== clothes
+die Kleidung
+
+=== shirt
+das Hemd
+
+=== T-shirt
+das T-Shirt
+
+=== trousers
+die Hose (UK)
+
+=== pants
+die Hose (US)
+
+=== jeans
+die Jeans
+
+=== skirt
+der Rock
+
+=== dress
+das Kleid
+
+=== jumper
+der Pullover (UK)
+
+=== jacket
+die Jacke
+
+=== coat
+der Mantel
+
+=== shoes
+die Schuhe
+
+=== trainers
+die Turnschuhe (UK)
+
+=== socks
+die Socken
+
+=== hat
+der Hut
+
+=== cap
+die Mütze, die Kappe
+
+=== scarf
+der Schal
+
+=== gloves
+die Handschuhe
+
+=== belt
+der Gürtel
+
+=== pocket
+die Tasche (an Kleidung)
+
+=== size
+die Größe
+
+=== to wear
+tragen (Kleidung)
+
+=== to put on
+anziehen
+
+=== to take off
+ausziehen; abheben
+
+=== house
+das Haus
+
+=== flat
+die Wohnung (UK); flach
+
+=== apartment
+die Wohnung (US)
+
+=== home
+das Zuhause
+
+=== room
+das Zimmer, der Raum
+
+=== kitchen
+die Küche
+
+=== bathroom
+das Badezimmer
+
+=== bedroom
+das Schlafzimmer
+
+=== living room
+das Wohnzimmer
+
+=== garden
+der Garten
+
+=== door
+die Tür
+
+=== window
+das Fenster
+
+=== wall
+die Wand
+
+=== floor
+der Boden; die Etage
+
+=== ceiling
+die Decke (Zimmer)
+
+=== stairs
+die Treppe
+
+=== roof
+das Dach
+
+=== table
+der Tisch; die Tabelle
+
+=== chair
+der Stuhl
+
+=== bed
+das Bett
+
+=== sofa
+das Sofa
+
+=== cupboard
+der Schrank
+
+=== shelf
+das Regal
+
+=== lamp
+die Lampe
+
+=== fridge
+der Kühlschrank
+
+=== oven
+der Backofen
+
+=== washing machine
+die Waschmaschine
+
+=== key
+der Schlüssel; die Taste
+
+=== rubbish
+der Müll (UK)
+
+=== school
+die Schule
+
+=== teacher
+der Lehrer, die Lehrerin
+
+=== pupil
+der Schüler (UK)
+
+=== student
+der Student; Schüler (US)
+
+=== class
+die Klasse; die Stunde
+
+=== classroom
+das Klassenzimmer
+
+=== lesson
+die Schulstunde
+
+=== homework
+die Hausaufgaben
+
+=== exam
+die Prüfung
+
+=== test
+der Test, die Klassenarbeit
+
+=== mark
+die Note (UK)
+
+=== grade
+die Note (US); Klasse
+
+=== subject
+das Schulfach; das Thema
+
+=== maths
+Mathe (UK)
+
+=== English
+Englisch
+
+=== German
+Deutsch
+
+=== history
+Geschichte
+
+=== biology
+Biologie
+
+=== physics
+Physik
+
+=== chemistry
+Chemie
+
+=== art
+Kunst
+
+=== PE
+Sport (Schulfach)
+
+=== timetable
+der Stundenplan, Fahrplan
+
+=== break
+die Pause
+
+=== book
+das Buch
+
+=== exercise book
+das Schulheft
+
+=== pen
+der Kuli, der Füller
+
+=== pencil
+der Bleistift
+
+=== rubber
+der Radiergummi
+
+=== ruler
+das Lineal
+
+=== calculator
+der Taschenrechner
+
+=== dictionary
+das Wörterbuch
+
+=== page
+die Seite
+
+=== word
+das Wort
+
+=== sentence
+der Satz
+
+=== question
+die Frage
+
+=== answer
+die Antwort
+
+=== mistake
+der Fehler
+
+=== to learn
+lernen
+
+=== to teach
+unterrichten, lehren
+
+=== work
+die Arbeit
+
+=== job
+die Stelle, der Job
+
+=== company
+die Firma
+
+=== office
+das Büro
+
+=== boss
+der Chef, die Chefin
+
+=== colleague
+der Kollege, die Kollegin
+
+=== customer
+der Kunde, die Kundin
+
+=== meeting
+die Besprechung
+
+=== salary
+das Gehalt
+
+=== apprenticeship
+die Ausbildung (Lehre)
+
+=== apprentice
+der Azubi, Lehrling
+
+=== trainee
+der Praktikant, Azubi
+
+=== internship
+das Praktikum
+
+=== application
+die Bewerbung; App
+
+=== interview
+das Interview, Gespräch
+
+=== CV
+der Lebenslauf
+
+=== experience
+die Erfahrung
+
+=== skill
+die Fähigkeit
+
+=== task
+die Aufgabe
+
+=== deadline
+die Frist, der Abgabetermin
+
+=== shift
+die Schicht
+
+=== workshop
+die Werkstatt
+
+=== factory
+die Fabrik
+
+=== engineer
+der Ingenieur
+
+=== electrician
+der Elektriker
+
+=== mechanic
+der Mechaniker
+
+=== technician
+der Techniker
+
+=== programmer
+der Programmierer
+
+=== developer
+der Entwickler
+
+=== cook
+der Koch; kochen
+
+=== police officer
+der Polizist
+
+=== firefighter
+der Feuerwehrmann
+
+=== farmer
+der Bauer, Landwirt
+
+=== shop assistant
+der Verkäufer (im Laden)
+
+=== city
+die (große) Stadt
+
+=== town
+die (kleine) Stadt
+
+=== village
+das Dorf
+
+=== street
+die Straße
+
+=== road
+die Straße (Landstraße)
+
+=== corner
+die Ecke
+
+=== crossroads
+die Kreuzung
+
+=== traffic lights
+die Ampel
+
+=== bridge
+die Brücke
+
+=== square
+der Platz; quadratisch
+
+=== building
+das Gebäude
+
+=== shop
+der Laden
+
+=== supermarket
+der Supermarkt
+
+=== bank
+die Bank (Geld)
+
+=== post office
+die Post
+
+=== church
+die Kirche
+
+=== park
+der Park
+
+=== library
+die Bibliothek
+
+=== museum
+das Museum
+
+=== cinema
+das Kino
+
+=== restaurant
+das Restaurant
+
+=== car
+das Auto
+
+=== bus
+der Bus
+
+=== bus stop
+die Bushaltestelle
+
+=== train
+der Zug
+
+=== station
+der Bahnhof
+
+=== underground
+die U-Bahn (UK)
+
+=== tram
+die Straßenbahn
+
+=== bike
+das Fahrrad
+
+=== lorry
+der Lastwagen (UK)
+
+=== truck
+der Lastwagen (US)
+
+=== traffic
+der Verkehr
+
+=== traffic jam
+der Stau
+
+=== car park
+der Parkplatz (UK)
+
+=== petrol
+das Benzin (UK)
+
+=== ticket
+die Fahrkarte, das Ticket
+
+=== left
+links
+
+=== right
+rechts; richtig
+
+=== straight on
+geradeaus
+
+=== travel
+das Reisen; reisen
+
+=== trip
+der Ausflug, die Reise
+
+=== journey
+die (lange) Fahrt, Reise
+
+=== holiday
+der Urlaub (UK); Feiertag
+
+=== vacation
+der Urlaub (US)
+
+=== airport
+der Flughafen
+
+=== plane
+das Flugzeug
+
+=== flight
+der Flug
+
+=== passport
+der Reisepass
+
+=== luggage
+das Gepäck
+
+=== suitcase
+der Koffer
+
+=== backpack
+der Rucksack
+
+=== hotel
+das Hotel
+
+=== reservation
+die Reservierung
+
+=== to book
+buchen, reservieren
+
+=== single room
+das Einzelzimmer
+
+=== double room
+das Doppelzimmer
+
+=== reception
+die Rezeption
+
+=== map
+die Landkarte, der Stadtplan
+
+=== sightseeing
+Besichtigungen
+
+=== tourist
+der Tourist
+
+=== abroad
+im Ausland, ins Ausland
+
+=== country
+das Land
+
+=== border
+die Grenze
+
+=== departure
+die Abfahrt, der Abflug
+
+=== arrival
+die Ankunft
+
+=== delay
+die Verspätung
+
+=== platform
+das Gleis, der Bahnsteig
+
+=== gate
+das Gate, das Tor
+
+=== return ticket
+die Rückfahrkarte
+
+=== weather
+das Wetter
+
+=== sun
+die Sonne
+
+=== rain
+der Regen
+
+=== snow
+der Schnee
+
+=== wind
+der Wind
+
+=== cloud
+die Wolke; die Cloud
+
+=== storm
+der Sturm, das Gewitter
+
+=== fog
+der Nebel
+
+=== sunny
+sonnig
+
+=== rainy
+regnerisch
+
+=== cloudy
+bewölkt
+
+=== windy
+windig
+
+=== hot
+heiß
+
+=== warm
+warm
+
+=== cool
+kühl; cool
+
+=== temperature
+die Temperatur
+
+=== degree
+das Grad
+
+=== nature
+die Natur
+
+=== tree
+der Baum
+
+=== flower
+die Blume
+
+=== grass
+das Gras
+
+=== forest
+der Wald
+
+=== mountain
+der Berg
+
+=== hill
+der Hügel
+
+=== river
+der Fluss
+
+=== lake
+der See
+
+=== sea
+das Meer
+
+=== beach
+der Strand
+
+=== island
+die Insel
+
+=== sky
+der Himmel
+
+=== earth
+die Erde; Schutzleiter (UK)
+
+=== moon
+der Mond
+
+=== star
+der Stern
+
+=== animal
+das Tier
+
+=== dog
+der Hund
+
+=== cat
+die Katze
+
+=== horse
+das Pferd
+
+=== cow
+die Kuh
+
+=== pig
+das Schwein
+
+=== sheep
+das Schaf
+
+=== bird
+der Vogel
+
+=== mouse
+die Maus (Tier, PC)
+
+=== rabbit
+das Kaninchen
+
+=== duck
+die Ente
+
+=== bear
+der Bär
+
+=== wolf
+der Wolf
+
+=== fox
+der Fuchs
+
+=== lion
+der Löwe
+
+=== monkey
+der Affe
+
+=== snake
+die Schlange
+
+=== spider
+die Spinne
+
+=== bee
+die Biene
+
+=== insect
+das Insekt
+
+=== pet
+das Haustier
+
+=== time
+die Zeit; das Mal
+
+=== hour
+die Stunde
+
+=== minute
+die Minute
+
+=== day
+der Tag
+
+=== week
+die Woche
+
+=== month
+der Monat
+
+=== year
+das Jahr
+
+=== today
+heute
+
+=== tomorrow
+morgen
+
+=== yesterday
+gestern
+
+=== morning
+der Morgen, Vormittag
+
+=== afternoon
+der Nachmittag
+
+=== evening
+der Abend
+
+=== night
+die Nacht
+
+=== weekend
+das Wochenende
+
+=== Monday
+Montag
+
+=== Tuesday
+Dienstag
+
+=== Wednesday
+Mittwoch
+
+=== Thursday
+Donnerstag
+
+=== Friday
+Freitag
+
+=== Saturday
+Samstag
+
+=== Sunday
+Sonntag
+
+=== January
+Januar
+
+=== February
+Februar
+
+=== March
+März
+
+=== April
+April
+
+=== May
+Mai
+
+=== June
+Juni
+
+=== July
+Juli
+
+=== August
+August
+
+=== September
+September
+
+=== October
+Oktober
+
+=== November
+November
+
+=== December
+Dezember
+
+=== spring
+der Frühling; die Feder
+
+=== summer
+der Sommer
+
+=== autumn
+der Herbst (UK)
+
+=== winter
+der Winter
+
+=== birthday
+der Geburtstag
+
+=== date
+das Datum; das Date
+
+=== calendar
+der Kalender
+
+=== o'clock
+Uhr (volle Stunde)
+
+=== free time
+die Freizeit
+
+=== hobby
+das Hobby
+
+=== sport
+der Sport
+
+=== football
+der Fußball (UK)
+
+=== team
+die Mannschaft, das Team
+
+=== match
+das Spiel (Sport)
+
+=== game
+das Spiel
+
+=== to win
+gewinnen
+
+=== to lose
+verlieren
+
+=== music
+die Musik
+
+=== song
+das Lied
+
+=== film
+der Film (UK)
+
+=== movie
+der Film (US)
+
+=== party
+die Party, die Feier
+
+=== concert
+das Konzert
+
+=== swimming pool
+das Schwimmbad
+
+=== gym
+das Fitnessstudio
+
+=== ball
+der Ball
+
+=== guitar
+die Gitarre
+
+=== to swim
+schwimmen
+
+=== to dance
+tanzen
+
+=== to sing
+singen
+
+=== to draw
+zeichnen
+
+=== to paint
+malen, streichen
+
+=== to cycle
+Rad fahren
+
+=== to go shopping
+einkaufen gehen
+
+=== feeling
+das Gefühl
+
+=== happy
+glücklich, froh
+
+=== sad
+traurig
+
+=== angry
+wütend
+
+=== afraid
+ängstlich
+
+=== scared
+erschrocken, ängstlich
+
+=== tired
+müde
+
+=== bored
+gelangweilt
+
+=== boring
+langweilig
+
+=== interested
+interessiert
+
+=== interesting
+interessant
+
+=== excited
+aufgeregt, gespannt
+
+=== nervous
+nervös
+
+=== worried
+besorgt
+
+=== surprised
+überrascht
+
+=== proud
+stolz
+
+=== lonely
+einsam
+
+=== calm
+ruhig
+
+=== to love
+lieben
+
+=== to hate
+hassen
+
+=== to like
+mögen
+
+=== to miss
+vermissen; verpassen
+
+=== to hope
+hoffen
+
+=== to worry
+sich Sorgen machen
+
+=== to be
+sein
+
+=== to have
+haben
+
+=== to do
+tun, machen
+
+=== to make
+machen, herstellen
+
+=== to go
+gehen, fahren
+
+=== to come
+kommen
+
+=== to get
+bekommen, holen
+
+=== to give
+geben
+
+=== to take
+nehmen
+
+=== to bring
+bringen
+
+=== to put
+legen, stellen
+
+=== to see
+sehen
+
+=== to look
+schauen
+
+=== to watch
+anschauen, beobachten
+
+=== to hear
+hören
+
+=== to listen
+zuhören
+
+=== to say
+sagen
+
+=== to tell
+erzählen, sagen
+
+=== to speak
+sprechen
+
+=== to talk
+reden
+
+=== to ask
+fragen
+
+=== to answer
+antworten
+
+=== to know
+wissen, kennen
+
+=== to think
+denken, glauben
+
+=== to understand
+verstehen
+
+=== to remember
+sich erinnern
+
+=== to forget
+vergessen
+
+=== to want
+wollen
+
+=== to need
+brauchen
+
+=== to use
+benutzen
+
+=== to try
+versuchen
+
+=== to help
+helfen
+
+=== to find
+finden
+
+=== to look for
+suchen
+
+=== to keep
+behalten
+
+=== to leave
+verlassen; abfahren
+
+=== to stay
+bleiben
+
+=== to wait
+warten
+
+=== to start
+anfangen, starten
+
+=== to finish
+beenden, fertig machen
+
+=== to stop
+aufhören, anhalten
+
+=== to open
+öffnen
+
+=== to close
+schließen
+
+=== to read
+lesen
+
+=== to write
+schreiben
+
+=== to eat
+essen
+
+=== to drink
+trinken
+
+=== to sleep
+schlafen
+
+=== to wake up
+aufwachen
+
+=== to buy
+kaufen
+
+=== to sell
+verkaufen
+
+=== to pay
+bezahlen
+
+=== to cost
+kosten
+
+=== to spend
+ausgeben; verbringen
+
+=== to send
+schicken
+
+=== to call
+anrufen; nennen
+
+=== to meet
+treffen
+
+=== to live
+leben, wohnen
+
+=== to work
+arbeiten; funktionieren
+
+=== to play
+spielen
+
+=== to run
+rennen; laufen (Programm)
+
+=== to walk
+(zu Fuß) gehen
+
+=== to drive
+(Auto) fahren
+
+=== to ride
+reiten; fahren (Rad)
+
+=== to fly
+fliegen
+
+=== to sit
+sitzen
+
+=== to stand
+stehen
+
+=== to change
+ändern, wechseln
+
+=== to move
+bewegen; umziehen
+
+=== to carry
+tragen
+
+=== to show
+zeigen
+
+=== to explain
+erklären
+
+=== to decide
+entscheiden
+
+=== to believe
+glauben
+
+=== to mean
+bedeuten, meinen
+
+=== to feel
+fühlen
+
+=== to become
+werden
+
+=== to happen
+passieren
+
+=== to build
+bauen
+
+=== to break
+brechen, kaputt machen
+
+=== to fix
+reparieren
+
+=== to repair
+reparieren
+
+=== to clean
+putzen, reinigen
+
+=== to wash
+waschen
+
+=== to cut
+schneiden
+
+=== to fall
+fallen
+
+=== to grow
+wachsen
+
+=== to choose
+wählen
+
+=== to borrow
+(sich) ausleihen
+
+=== to lend
+(jdm.) leihen
+
+=== to check
+prüfen, kontrollieren
+
+=== to agree
+zustimmen
+
+=== to allow
+erlauben
+
+=== to arrive
+ankommen
+
+=== to join
+beitreten, mitmachen
+
+=== to practise
+üben (UK)
+
+=== big
+groß
+
+=== small
+klein
+
+=== long
+lang
+
+=== short
+kurz
+
+=== tall
+groß (Person)
+
+=== high
+hoch
+
+=== low
+niedrig
+
+=== old
+alt
+
+=== new
+neu
+
+=== young
+jung
+
+=== good
+gut
+
+=== bad
+schlecht
+
+=== nice
+nett, schön
+
+=== beautiful
+schön
+
+=== ugly
+hässlich
+
+=== easy
+leicht, einfach
+
+=== difficult
+schwierig
+
+=== hard
+hart; schwer
+
+=== soft
+weich
+
+=== fast
+schnell
+
+=== quick
+schnell, kurz
+
+=== slow
+langsam
+
+=== cheap
+billig, günstig
+
+=== expensive
+teuer
+
+=== rich
+reich
+
+=== poor
+arm
+
+=== full
+voll
+
+=== empty
+leer
+
+=== open
+offen
+
+=== closed
+geschlossen
+
+=== clean
+sauber
+
+=== dirty
+schmutzig
+
+=== heavy
+schwer (Gewicht)
+
+=== light
+leicht; das Licht
+
+=== strong
+stark
+
+=== weak
+schwach
+
+=== loud
+laut
+
+=== quiet
+leise, ruhig
+
+=== early
+früh
+
+=== late
+spät
+
+=== important
+wichtig
+
+=== possible
+möglich
+
+=== ready
+bereit, fertig
+
+=== busy
+beschäftigt
+
+=== free
+frei; kostenlos
+
+=== different
+verschieden, anders
+
+=== same
+gleich, derselbe
+
+=== wrong
+falsch
+
+=== correct
+korrekt, richtig
+
+=== true
+wahr
+
+=== safe
+sicher
+
+=== dangerous
+gefährlich
+
+=== broken
+kaputt
+
+=== funny
+lustig
+
+=== friendly
+freundlich
+
+=== polite
+höflich
+
+=== clever
+klug
+
+=== in
+in
+
+=== on
+auf; an (Tag)
+
+=== at
+an, bei, um (Uhrzeit)
+
+=== under
+unter
+
+=== over
+über
+
+=== above
+oberhalb, über
+
+=== below
+unterhalb, unter
+
+=== between
+zwischen
+
+=== next to
+neben
+
+=== behind
+hinter
+
+=== in front of
+vor (Ort)
+
+=== opposite
+gegenüber
+
+=== near
+nahe, in der Nähe
+
+=== from
+von, aus
+
+=== to
+zu, nach
+
+=== into
+in ... hinein
+
+=== out of
+aus ... heraus
+
+=== with
+mit
+
+=== without
+ohne
+
+=== for
+für; seit (Zeitraum)
+
+=== since
+seit (Zeitpunkt)
+
+=== during
+während
+
+=== until
+bis
+
+=== before
+vor; bevor
+
+=== after
+nach; nachdem
+
+=== about
+über; ungefähr
+
+=== and
+und
+
+=== or
+oder
+
+=== but
+aber
+
+=== because
+weil
+
+=== so
+also, deshalb; so
+
+=== if
+wenn, falls; ob
+
+=== when
+wenn, als
+
+=== while
+während (Nebensatz)
+
+=== although
+obwohl
+
+=== than
+als (beim Vergleich)
+
+=== also
+auch
+
+=== too
+auch; zu (zu viel)
+
+=== very
+sehr
+
+=== only
+nur
+
+=== already
+schon
+
+=== still
+noch, immer noch
+
+=== yet
+schon; noch (nicht)
+
+=== again
+wieder, noch einmal
+
+=== always
+immer
+
+=== usually
+normalerweise
+
+=== often
+oft
+
+=== sometimes
+manchmal
+
+=== never
+nie
+
+=== now
+jetzt
+
+=== then
+dann; damals
+
+=== soon
+bald
+
+=== here
+hier
+
+=== there
+dort, da
+
+=== everywhere
+überall
+
+=== maybe
+vielleicht
+
+=== almost
+fast
+
+=== really
+wirklich
+
+=== together
+zusammen
+
+=== what?
+was?
+
+=== who?
+wer?
+
+=== where?
+wo? wohin?
+
+=== when?
+wann?
+
+=== why?
+warum?
+
+=== how?
+wie?
+
+=== which?
+welche(r)?
+
+=== whose?
+wessen?
+
+=== how much?
+wie viel? (nicht zählbar)
+
+=== how many?
+wie viele? (zählbar)
+
+=== how old?
+wie alt?
+
+=== how long?
+wie lange?
+
+=== how often?
+wie oft?
+
+=== how far?
+wie weit?
+
+=== what time?
+um wie viel Uhr?
+
+=== computer
+der Computer
+
+=== laptop
+der Laptop
+
+=== screen
+der Bildschirm
+
+=== keyboard
+die Tastatur
+
+=== printer
+der Drucker
+
+=== file
+die Datei
+
+=== folder
+der Ordner
+
+=== password
+das Passwort
+
+=== username
+der Benutzername
+
+=== account
+das Konto, Benutzerkonto
+
+=== email
+die E-Mail
+
+=== attachment
+der Anhang
+
+=== website
+die Webseite
+
+=== link
+der Link
+
+=== browser
+der Browser
+
+=== search engine
+die Suchmaschine
+
+=== app
+die App
+
+=== software
+die Software
+
+=== hardware
+die Hardware
+
+=== update
+die Aktualisierung
+
+=== download
+der Download
+
+=== upload
+das Hochladen
+
+=== memory
+der Speicher (RAM)
+
+=== storage
+der Speicherplatz
+
+=== hard drive
+die Festplatte
+
+=== USB stick
+der USB-Stick
+
+=== network
+das Netzwerk
+
+=== Wi-Fi
+das WLAN
+
+=== internet
+das Internet
+
+=== server
+der Server
+
+=== data
+die Daten
+
+=== database
+die Datenbank
+
+=== code
+der Code
+
+=== bug
+der Fehler (im Programm)
+
+=== error message
+die Fehlermeldung
+
+=== to click
+klicken
+
+=== to type
+tippen, eingeben
+
+=== to save
+speichern; retten
+
+=== to delete
+löschen
+
+=== to copy
+kopieren
+
+=== to paste
+einfügen
+
+=== to print
+drucken
+
+=== to log in
+sich anmelden
+
+=== to log out
+sich abmelden
+
+=== to install
+installieren
+
+=== to restart
+neu starten
+
+=== to search
+suchen
+
+=== to share
+teilen
+
+=== to program
+programmieren
+
+=== to debug
+Fehler suchen und beheben
+
+=== to crash
+abstürzen
+
+=== electricity
+die Elektrizität, der Strom
+
+=== current
+der Strom (Stärke); aktuell
+
+=== voltage
+die Spannung
+
+=== resistance
+der Widerstand (Größe)
+
+=== resistor
+der Widerstand (Bauteil)
+
+=== capacitor
+der Kondensator
+
+=== inductor
+die Spule (Bauteil)
+
+=== coil
+die Spule
+
+=== diode
+die Diode
+
+=== LED
+die Leuchtdiode
+
+=== transistor
+der Transistor
+
+=== integrated circuit
+der IC, integrierte Schaltung
+
+=== chip
+der Chip
+
+=== microcontroller
+der Mikrocontroller
+
+=== circuit
+Stromkreis, Schaltung
+
+=== circuit diagram
+der Schaltplan
+
+=== component
+das Bauteil
+
+=== board
+die Platine; die Tafel
+
+=== PCB
+die Leiterplatte
+
+=== breadboard
+das Steckbrett
+
+=== wire
+der Draht, die Leitung
+
+=== cable
+das Kabel
+
+=== plug
+der Stecker
+
+=== socket
+die Steckdose (UK)
+
+=== switch
+der Schalter
+
+=== button
+der Knopf, Taster
+
+=== fuse
+die Sicherung
+
+=== battery
+die Batterie, der Akku
+
+=== charger
+das Ladegerät
+
+=== power supply
+das Netzteil
+
+=== ground
+die Masse; der Boden
+
+=== short circuit
+der Kurzschluss
+
+=== direct current
+der Gleichstrom
+
+=== alternating current
+der Wechselstrom
+
+=== power
+die Leistung; der Strom
+
+=== frequency
+die Frequenz
+
+=== signal
+das Signal
+
+=== input
+der Eingang
+
+=== output
+der Ausgang
+
+=== pin
+der Pin, Anschluss
+
+=== terminal
+die Klemme; das Terminal
+
+=== sensor
+der Sensor
+
+=== motor
+der Motor
+
+=== relay
+das Relais
+
+=== speaker
+der Lautsprecher
+
+=== display
+die Anzeige, das Display
+
+=== multimeter
+das Multimeter
+
+=== oscilloscope
+das Oszilloskop
+
+=== soldering iron
+der Lötkolben
+
+=== solder
+das Lötzinn
+
+=== pliers
+die Zange
+
+=== screwdriver
+der Schraubendreher
+
+=== screw
+die Schraube
+
+=== tool
+das Werkzeug
+
+=== device
+das Gerät
+
+=== machine
+die Maschine
+
+=== measurement
+die Messung
+
+=== value
+der Wert
+
+=== unit
+die Einheit
+
+=== positive
+positiv, Plus-
+
+=== negative
+negativ, Minus-
+
+=== in series
+in Reihe
+
+=== in parallel
+parallel
+
+=== to measure
+messen
+
+=== to solder
+löten
+
+=== to connect
+verbinden, anschließen
+
+=== to disconnect
+trennen
+
+=== to plug in
+einstecken
+
+=== to unplug
+den Stecker ziehen
+
+=== to switch on
+einschalten
+
+=== to switch off
+ausschalten
+
+=== to charge
+(auf)laden
+
+=== to test
+testen, prüfen
+
+=== to replace
+ersetzen, austauschen
+
+=== to insulate
+isolieren
+
+=== to get up
+aufstehen
+
+=== to sit down
+sich hinsetzen
+
+=== to stand up
+aufstehen (vom Sitz)
+
+=== to turn on
+einschalten, aufdrehen
+
+=== to turn off
+ausschalten, zudrehen
+
+=== to turn up
+lauter stellen; auftauchen
+
+=== to turn down
+leiser stellen; ablehnen
+
+=== to look after
+sich kümmern um
+
+=== to look up
+nachschlagen
+
+=== to look forward to
+sich freuen auf
+
+=== to find out
+herausfinden
+
+=== to give up
+aufgeben
+
+=== to give back
+zurückgeben
+
+=== to pick up
+aufheben; abholen
+
+=== to set up
+einrichten, aufbauen
+
+=== to fill in
+ausfüllen
+
+=== to go on
+weitermachen; los sein
+
+=== to go out
+ausgehen
+
+=== to come back
+zurückkommen
+
+=== to come in
+hereinkommen
+
+=== to get on
+einsteigen; zurechtkommen
+
+=== to get off
+aussteigen
+
+=== to get along
+sich verstehen
+
+=== to carry on
+weitermachen
+
+=== to break down
+kaputtgehen, liegen bleiben
+
+=== to run out of
+ausgehen (Vorrat)
+
+=== to put off
+verschieben
+
+=== to call back
+zurückrufen
+
+=== to hang up
+auflegen (Telefon)
+
+=== to hold on
+warten (am Telefon)
+
+=== to work out
+trainieren; klappen
+
+=== to figure out
+herausfinden, verstehen
+
+=== to check in
+einchecken
+
+=== to check out
+auschecken; ansehen
+
+=== to show up
+auftauchen
+
+=== to throw away
+wegwerfen
+
+=== to try on
+anprobieren
+
+=== to write down
+aufschreiben
+
+=== to slow down
+langsamer werden
+
+=== to take care of
+sich kümmern um
+
+=== No problem.
+Kein Problem.
+
+=== Never mind.
+Macht nichts.
+
+=== Good luck!
+Viel Glück!
+
+=== Well done!
+Gut gemacht!
+
+=== Take care!
+Mach's gut!
+
+=== Have fun!
+Viel Spaß!
+
+=== Hurry up!
+Beeil dich!
+
+=== Be careful!
+Sei vorsichtig!
+
+=== Watch out!
+Pass auf!
+
+=== Come on!
+Komm schon!
+
+=== I see.
+Verstehe.
+
+=== It depends.
+Es kommt darauf an.
+
+=== That's right.
+Das stimmt.
+
+=== No way!
+Auf keinen Fall! Echt?
+
+=== By the way
+übrigens
+
+=== in my opinion
+meiner Meinung nach
+
+=== at the moment
+im Moment
+
+=== as soon as possible
+so bald wie möglich
+
+=== for example
+zum Beispiel
+
+=== in the end
+am Ende, schließlich
+
+=== on time
+pünktlich
+
+=== in time
+rechtzeitig
+
+=== It's up to you.
+Du entscheidest.
+
+=== I don't mind.
+Mir ist es egal.
+
+=== What's up?
+Was gibt's? Was ist los?
+
+=== Help yourself!
+Bedien dich!
+
+=== Enjoy your meal!
+Guten Appetit!
+
+=== Bless you!
+Gesundheit! (beim Niesen)
+
+=== Get well soon!
+Gute Besserung!
+
+=== Happy birthday!
+Alles Gute zum Geburtstag!

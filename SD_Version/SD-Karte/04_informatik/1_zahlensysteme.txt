@@ -1,0 +1,283 @@
+titel: ZAHLENSYSTEME
+art: lernkarten
+
+
+=== Zahlensysteme
+code:
+    dez  bin        okt  hex
+      0  0          0    0
+      5  101        5    5
+     10  1010       12   A
+     15  1111       17   F
+     16  10000      20   10
+    255  11111111   377  FF
+Dieselbe Zahl kann man in verschiedenen Zahlensystemen schreiben. Der Wert bleibt gleich, nur die Schreibweise ändert sich. Die Basis sagt, wie viele Ziffern es gibt.
+
+=== Dezimalsystem
+code:
+      3   4   7
+      |   |   +-- 7 ·   1 =   7
+      |   +------ 4 ·  10 =  40
+      +---------- 3 · 100 = 300
+                     Summe: 347
+Unser normales System hat die Basis 10 und die Ziffern 0 bis 9. Jede Stelle nach links ist 10-mal so viel wert: Einer, Zehner, Hunderter, Tausender ...
+
+=== Binärsystem
+code:
+    128 64 32 16  8  4  2  1
+      0  0  0  0  1  1  0  1
+
+    8 + 4 + 1 = 13
+Das Binärsystem (Dualsystem) hat die Basis 2 und nur die Ziffern 0 und 1. Computer rechnen so, weil sich zwei Zustände leicht darstellen lassen: Strom aus oder an. Eine Binärstelle heißt Bit. Jede Stelle nach links ist doppelt so viel wert.
+
+=== Hexadezimalsystem
+code:
+    dez: 10 11 12 13 14 15
+    hex:  A  B  C  D  E  F
+
+    0x2F = 2 · 16 + 15 = 47
+    Farbe: #FF8800 (orange)
+Das Hexadezimalsystem hat die Basis 16. Nach 0 bis 9 kommen die Buchstaben A bis F für 10 bis 15. Eine Hex-Ziffer steht für genau 4 Bit, zwei Hex-Ziffern für ein Byte. Man nutzt es für Speicheradressen, Farben und MAC-Adressen.
+
+=== Oktalsystem
+code:
+    chmod 755 datei
+    7 = 111 = rwx  Besitzer
+    5 = 101 = r-x  Gruppe
+    5 = 101 = r-x  Andere
+    (r = lesen, w = schreiben,
+     x = ausführen)
+Das Oktalsystem hat die Basis 8 und die Ziffern 0 bis 7. Eine Oktalziffer steht für genau 3 Bit. Heute sieht man es vor allem bei den Dateirechten unter Linux.
+
+=== Stellenwerte
+code:
+    Stelle:    3    2   1   0
+    Basis 10: 1000  100  10  1
+    Basis 2:     8    4   2  1
+    Basis 8:   512   64   8  1
+    Basis 16: 4096  256  16  1
+In jedem Zahlensystem gilt: Wert einer Stelle = Basis hoch Stellennummer. Die Stellen zählt man von rechts und beginnt bei 0. Jede Basis hoch 0 ist 1, deshalb ist die rechte Stelle immer die Einerstelle.
+
+=== Binär → Dezimal
+code:
+    128 64 32 16  8  4  2  1
+      1  0  1  1  0  1  1  0
+
+    128 + 32 + 16 + 4 + 2
+    = 182
+Schreib die Stellenwerte über die Bits. Dann zählst du alle Stellenwerte zusammen, über denen eine 1 steht. Die Nullen lässt du weg.
+
+=== Dezimal → Binär
+code:
+    45 : 2 = 22  Rest 1
+    22 : 2 = 11  Rest 0
+    11 : 2 =  5  Rest 1
+     5 : 2 =  2  Rest 1
+     2 : 2 =  1  Rest 0
+     1 : 2 =  0  Rest 1  ↑
+    Reste von unten lesen:
+    45 = 101101
+Restverfahren: Teile die Zahl immer wieder ganzzahlig durch 2 und schreib den Rest auf, bis 0 herauskommt. Die Reste von unten nach oben gelesen ergeben die Binärzahl. Probe: 32 + 8 + 4 + 1 = 45.
+
+=== Hex ↔ Binär
+code:
+    hex:    3    F    A
+    bin: 0011 1111 1010
+
+    0x3FA = 0b001111111010
+          = 1018 (dezimal)
+Eine Hex-Ziffer sind genau 4 Bit (ein Nibble). Hex nach Binär: jede Ziffer einzeln in 4 Bit umwandeln. Binär nach Hex: von rechts in Vierergruppen teilen, links mit Nullen auffüllen, jede Gruppe in eine Hex-Ziffer umwandeln.
+
+=== Präfixe 0b und 0x
+code:
+    int a = 0b1010; // binär
+    int b = 0x0A;   // hex
+    int c = 012;    // oktal (C)
+    int d = 10;     // dezimal
+    // alle vier sind 10
+
+    Python: 0b1010 0o12 0xA
+Ein Präfix zeigt, in welchem System eine Zahl geschrieben ist: 0b = binär, 0x = hexadezimal. Vorsicht in C und C++: Eine führende 0 bedeutet oktal, 012 ist also 10. In Büchern steht auch 1010b oder 0Ah (h = hex).
+
+=== Binäre Addition
+code:
+       0101 1011   (91)
+     + 0011 0110   (54)
+    Ü: 1111 110
+       ---------
+       1001 0001  (145)
+Regeln: 0 + 0 = 0, 0 + 1 = 1, 1 + 1 = 10 (schreib 0, Übertrag 1), 1 + 1 + 1 = 11 (schreib 1, Übertrag 1). Man rechnet wie schriftlich addieren von rechts nach links. Die Zeile Ü zeigt die Überträge.
+
+=== Überlauf
+code:
+       1111 1111   (255)
+     + 0000 0001     (1)
+       ---------
+     1 0000 0000
+     ↑ 9. Bit passt nicht
+
+    uint8_t x = 255;
+    x = x + 1;  // x ist 0
+Ein Register hat eine feste Breite. Wird das Ergebnis zu groß, fällt das oberste Bit heraus: Das ist ein Überlauf. Mit 8 Bit ergibt 255 + 1 also 0. Die CPU merkt sich das herausgefallene Bit im Carry-Flag.
+
+=== Zweierkomplement
+code:
+     +5        = 0000 0101
+     umdrehen  = 1111 1010
+     + 1       = 1111 1011
+                    = -5
+
+    Probe: 5 + (-5)
+     = 1 0000 0000 → 0
+So speichert der Computer negative ganze Zahlen. Rezept für -x: alle Bits von x umdrehen (0 wird 1, 1 wird 0) und dann 1 addieren. Das höchste Bit zeigt das Vorzeichen: 1 = negativ. Der Vorteil: Die CPU kann einfach normal addieren.
+
+=== Negative lesen
+code:
+    -128 64 32 16  8  4  2  1
+       1  1  1  1  1  0  1  1
+
+    -128+64+32+16+8+2+1 = -5
+
+    1111 1111 = -1
+    1000 0000 = -128
+Im Zweierkomplement hat das höchste Bit einen negativen Stellenwert: Bei 8 Bit ist es -128 statt 128. Sonst rechnest du wie gewohnt. Das Bitmuster 1111 1011 ist also -5 (signed) oder 251 (unsigned), je nachdem wie man es liest.
+
+=== Wertebereiche
+code:
+    Typ       kleinster   größter
+    uint8_t   0               255
+    int8_t    -128            127
+    uint16_t  0             65535
+    int16_t   -32768        32767
+    uint32_t  0        4294967295
+    int32_t   -2147483648
+                       2147483647
+unsigned (ohne Vorzeichen) mit n Bit: 0 bis 2^n - 1. signed (Zweierkomplement): -2^(n-1) bis 2^(n-1) - 1. Es gibt eine negative Zahl mehr als positive, weil die 0 bei den positiven mitzählt.
+
+=== BCD-Code
+code:
+    Dezimal:     5    9
+    BCD:      0101 1001
+
+    Binär:    0011 1011  (59)
+BCD heißt Binary Coded Decimal: Jede Dezimalziffer wird einzeln in 4 Bit gespeichert. Die Muster 1010 bis 1111 werden nicht benutzt. BCD findet man z. B. in Uhren-Chips (RTC) und bei 7-Segment-Anzeigen. Es ist leicht anzuzeigen, verschenkt aber Platz.
+
+=== Gleitkommazahlen
+code:
+    float (32 Bit):
+    V | Exponent | Mantisse
+    1 |   8 Bit  |  23 Bit
+
+    >>> 0.1 + 0.2
+    0.30000000000000004
+Kommazahlen speichert der Computer wie die wissenschaftliche Schreibweise: Vorzeichen, Mantisse und Exponent zur Basis 2 (Norm IEEE 754). double hat 64 Bit und ist genauer. Viele Dezimalbrüche wie 0,1 lassen sich binär nicht genau speichern, deshalb entstehen kleine Rundungsfehler.
+
+=== UND und ODER
+code:
+        1100        1100
+      & 1010      | 1010
+      = 1000      = 1110
+Bitoperationen rechnen Stelle für Stelle. UND (&): Ergebnis 1 nur, wenn beide Bits 1 sind. Damit löscht oder prüft man Bits (Maske). ODER (|): Ergebnis 1, wenn mindestens ein Bit 1 ist. Damit setzt man Bits.
+
+=== XOR und NICHT
+code:
+        1100      ~ 1100
+      ^ 1010      = 0011
+      = 0110
+XOR (^, exklusiv-oder): Ergebnis 1, wenn die beiden Bits verschieden sind. Damit schaltet man Bits um. NICHT (~) dreht jedes Bit um. In C dreht ~ alle Bits der Variable um, nicht nur die gezeigten vier.
+
+=== Schieben << >>
+code:
+    x      = 0000 0101   (5)
+    x << 1 = 0000 1010  (10)
+    x << 2 = 0001 0100  (20)
+    x >> 1 = 0000 0010   (2)
+
+    1 << 3 = 0000 1000
+<< schiebt alle Bits nach links, rechts kommen Nullen nach. Einmal nach links ist mal 2. >> schiebt nach rechts, das ist ganzzahlig durch 2, der Rest fällt weg. 1 << n ergibt eine Maske, in der nur Bit n gesetzt ist.
+
+=== Bit prüfen
+code:
+    x = 0b0110 1000;
+    if (x & (1 << 3))
+        // Bit 3 ist 1
+
+      0110 1000
+    & 0000 1000
+    = 0000 1000  → nicht 0
+Um ein einzelnes Bit zu prüfen, verknüpft man mit UND und einer Maske, in der nur dieses Bit 1 ist. Ist das Ergebnis nicht 0, war das Bit gesetzt. Die Bits zählt man von rechts, beginnend bei Bit 0.
+
+=== Übung: Bin → Dez
+code:
+    a) 1100 1010
+    b) 0111 1111
+    c) 1000 0001
+Rechne die Binärzahlen ins Dezimalsystem um (unsigned).
+
+loesung:
+    a) 128 + 64 + 8 + 2 = 202
+    b) 64 + 32 + 16 + 8 + 4 + 2 + 1 = 127
+    c) 128 + 1 = 129
+
+=== Übung: Dez → Bin
+code:
+    a) 100
+    b) 200
+    c) 33
+Rechne in 8-Bit-Binärzahlen um (Restverfahren oder Stellenwerte abziehen).
+
+loesung:
+    a) 100 = 64 + 32 + 4 = 0110 0100
+    b) 200 = 128 + 64 + 8 = 1100 1000
+    c) 33 = 32 + 1 = 0010 0001
+    Trick: 200 ist 2 · 100, also 100 einmal nach links geschoben.
+
+=== Übung: Hex
+code:
+    a) 0xC8   → dezimal, binär
+    b) 0b1011 0111 → hex
+    c) 0xFF   → dezimal
+Rechne um. Denk an die Nibbles: eine Hex-Ziffer = 4 Bit.
+
+loesung:
+    a) C = 12, 8 = 8: 12 · 16 + 8 = 200, binär 1100 1000
+    b) 1011 = B, 0111 = 7: 0xB7 (= 183)
+    c) 15 · 16 + 15 = 255
+
+=== Übung: Negativ
+code:
+    a) -20 als 8-Bit-Zahl
+    b) 1111 0000 (signed) = ?
+    c) 1000 0001 (signed) = ?
+Rechne mit dem Zweierkomplement (8 Bit).
+
+loesung:
+    a) 20 = 0001 0100, umdrehen 1110 1011, +1 = 1110 1100
+    b) -128 + 64 + 32 + 16 = -16
+    c) -128 + 1 = -127
+
+=== Übung: Bit-Operation
+code:
+    x = 1011 0110
+    a) x & 0x0F
+    b) x | 0x01
+    c) x ^ 0xFF
+    d) x >> 4
+Berechne die Ergebnisse (8 Bit).
+
+loesung:
+    a) 0000 0110 (oberes Nibble gelöscht)
+    b) 1011 0111 (Bit 0 gesetzt)
+    c) 0100 1001 (alle Bits umgedreht)
+    d) 0000 1011 (oberes Nibble nach unten)
+
+=== Übung: Addition
+code:
+       0110 1001
+     + 0010 0111
+       ---------
+Addiere binär. Wie viel ist das dezimal? Was passiert, wenn man die Zahlen als int8_t (signed) liest?
+
+loesung:
+    Ergebnis: 1001 0000 = 144 (105 + 39).
+    Als int8_t geht nur bis 127: Das Ergebnis wird als -112 gelesen. Das ist ein Überlauf (Overflow).

@@ -1,0 +1,238 @@
+titel: SCHNITTSTELLEN
+art: lernkarten
+
+
+=== Seriell / parallel
+Seriell: Die Bits gehen nacheinander über eine Leitung, z. B. UART, USB, CAN.
+Parallel: Mehrere Bits gehen gleichzeitig über mehrere Leitungen, z. B. 8 Datenleitungen.
+
+Heute ist fast alles seriell: weniger Leitungen, und es geht trotzdem sehr schnell.
+
+=== Mit oder ohne Takt
+Synchron: Eine eigene Taktleitung sagt, wann ein Bit gilt (I2C, SPI).
+Asynchron: Kein Takt. Beide Seiten müssen vorher dieselbe Geschwindigkeit kennen, die Baudrate (UART).
+
+=== Bus oder direkt
+Punkt-zu-Punkt: genau zwei Geräte (UART, USB-Kabel).
+Bus: viele Geräte an denselben Leitungen (I2C, CAN). Jedes Gerät hat eine Adresse, damit es weiß, ob eine Nachricht für es ist.
+
+=== Differenziell
+Das Signal geht über zwei Leitungen, eine mit +, eine mit - (z. B. CAN_H und CAN_L).
+Der Empfänger schaut nur auf den Unterschied. Störungen treffen beide Leitungen gleich und heben sich auf. Dadurch sind lange Kabel möglich.
+
+=== UART
+verbindung: punkt
+geraete: µC | Modul
+leitung: TX > RX
+leitung: RX < TX
+leitung: GND - GND
+Leitungen: TX, RX, GND
+Art: seriell, asynchron
+Tempo: meist 9600 oder 115200 Baud
+Reichweite: ca. 1 m
+
+TX (senden) kommt immer an RX (empfangen), also über Kreuz. Beide Seiten brauchen dieselbe Baudrate. So redet der ESP32 mit dem PC.
+
+=== RS-232
+verbindung: punkt
+geraete: PC | Gerät
+leitung: TxD > RxD
+leitung: RxD < TxD
+leitung: GND - GND
+Leitungen: TxD, RxD, GND (Stecker D-Sub 9)
+Art: seriell, asynchron
+Pegel: +3 bis +15 V und -3 bis -15 V
+Reichweite: ca. 15 m
+
+Wie UART, aber mit höheren Spannungen, damit es über längere Kabel klappt. Alte PCs hatten einen COM-Port dafür. Wandler-Chip: MAX232.
+
+=== SPI
+verbindung: punkt
+geraete: µC | Display
+leitung: SCK > SCK
+leitung: MOSI > MOSI
+leitung: MISO < MISO
+leitung: CS > CS
+Leitungen: SCK, MOSI, MISO, CS (+ GND)
+Art: seriell, synchron
+Tempo: bis über 50 MHz
+Reichweite: wenige cm
+
+Der Controller gibt den Takt SCK vor. MOSI geht hin, MISO kommt zurück, gleichzeitig. Jedes Gerät hat eine eigene CS-Leitung, Low = gemeint. Das CYD-Display hängt an SPI.
+
+=== I2S
+verbindung: punkt
+geraete: µC | DAC
+leitung: BCLK > BCLK
+leitung: WS > WS
+leitung: SD > SD
+Leitungen: BCLK, WS, SD (+ GND)
+Art: seriell, synchron
+Für: digitalen Ton
+
+BCLK ist der Takt, WS sagt, ob gerade der linke oder der rechte Kanal kommt, SD sind die Daten. Z. B. für das Mikrofon INMP441 oder den Verstärker MAX98357A.
+
+=== USB
+verbindung: punkt
+geraete: PC | Gerät
+leitung: VBUS > 5 V
+leitung: D+ = D+
+leitung: D- = D-
+leitung: GND - GND
+Leitungen: VBUS (5 V), D+, D-, GND
+Art: seriell, differenziell (D+ und D-)
+Tempo: USB 2.0 bis 480 Mbit/s
+Reichweite: bis 5 m
+
+Der Host (PC) fragt, das Gerät antwortet. Über VBUS bekommt das Gerät Strom. USB-C kann man beidseitig einstecken und bis 240 W laden.
+
+=== Ethernet (LAN)
+verbindung: punkt
+geraete: PC | Router
+leitung: TX+ > RX+
+leitung: TX- > RX-
+leitung: RX+ < TX+
+leitung: RX- < TX-
+Leitungen: verdrillte Paare (Stecker RJ45)
+Art: seriell, differenziell
+Tempo: 100 Mbit/s bis 1 Gbit/s und mehr
+Reichweite: bis 100 m
+
+Das Netzwerkkabel. Jedes Gerät hat eine feste MAC-Adresse. Darüber läuft meist das Internet-Protokoll (IP). Bei 1 Gbit/s werden alle 4 Paare benutzt.
+
+=== JTAG
+verbindung: punkt
+geraete: Debug | µC
+leitung: TCK > TCK
+leitung: TMS > TMS
+leitung: TDI > TDI
+leitung: TDO < TDO
+Leitungen: TCK, TMS, TDI, TDO (+ GND)
+Art: seriell, synchron
+Für: Fehlersuche und Programmieren
+
+Mit einem Debugger kann man das Programm im Chip anhalten, Schritt für Schritt laufen lassen und Variablen ansehen.
+
+=== SWD
+verbindung: punkt
+geraete: ST-Link | µC
+leitung: SWCLK > SWCLK
+leitung: SWDIO = SWDIO
+leitung: GND - GND
+Leitungen: SWCLK, SWDIO (+ GND)
+Art: seriell, synchron
+Für: ARM-Chips, z. B. STM32
+
+Die Sparversion von JTAG mit nur zwei Leitungen. Damit programmiert und debuggt man z. B. ein STM32-Board mit dem ST-Link.
+
+=== I2C
+verbindung: bus
+geraete: µC | Sensor | Display
+leitung: SDA
+leitung: SCL
+Leitungen: SDA (Daten), SCL (Takt) + GND
+Art: seriell, synchron, Bus
+Tempo: 100 kHz oder 400 kHz
+Reichweite: unter 1 m
+
+Jedes Gerät hat eine Adresse, z. B. 0x3C. Die Leitungen brauchen Pull-up-Widerstände, oft 4,7 kΩ nach 3,3 V. Sehr beliebt für Sensoren.
+
+=== 1-Wire
+verbindung: bus
+geraete: µC | Sensor 1 | Sensor 2
+leitung: DQ
+Leitungen: DQ (Daten) + GND
+Art: seriell, Bus
+Tempo: ca. 16 kbit/s
+Reichweite: bis ca. 100 m
+
+Nur eine Datenleitung mit 4,7 kΩ Pull-up. Jeder Sensor hat eine feste, weltweit einmalige Nummer. Bekanntestes Beispiel: Temperatursensor DS18B20.
+
+=== CAN
+verbindung: busr
+geraete: Motor | ABS | Radio
+leitung: CAN_H
+leitung: CAN_L
+Leitungen: CAN_H, CAN_L (verdrillt)
+Art: seriell, differenziell, Bus
+Tempo: bis 1 Mbit/s
+Abschluss: 120 Ω an beiden Enden
+
+Der Bus im Auto. Jede Nachricht hat eine Nummer (ID). Senden zwei gleichzeitig, gewinnt die kleinere ID, ohne dass Daten verloren gehen. Der ESP32 hat CAN eingebaut (TWAI).
+
+=== LIN
+verbindung: bus
+geraete: Master | Fenster | Spiegel
+leitung: LIN
+Leitungen: LIN + Masse, 12 V
+Art: seriell, Bus mit einem Master
+Tempo: bis 20 kbit/s
+Reichweite: bis 40 m
+
+Die billige Ergänzung zu CAN im Auto, z. B. für Fensterheber, Spiegel und Sitze. Der Master fragt die Teilnehmer der Reihe nach ab.
+
+=== RS-485
+verbindung: busr
+geraete: SPS | Zähler | Sensor
+leitung: A
+leitung: B
+Leitungen: A, B (verdrillt) + GND
+Art: seriell, differenziell, Bus
+Tempo: bis 10 Mbit/s (kurz)
+Reichweite: bis 1200 m
+
+Für lange Leitungen in der Industrie. Bis zu 32 Geräte an einem Kabel, 120 Ω an beiden Enden. Wandler-Chip z. B. MAX485.
+
+=== Modbus
+verbindung: busr
+geraete: Master | Slave 1 | Slave 2
+leitung: A
+leitung: B
+Läuft über: RS-485 (Modbus RTU) oder
+Ethernet (Modbus TCP)
+Adressen: 1 bis 247
+
+Kein Kabel, sondern eine Sprache: Der Master fragt, z. B. "Slave 3, gib mir Register 100", und nur Slave 3 antwortet. Sehr verbreitet bei Stromzählern und Heizungen.
+
+=== WLAN
+verbindung: funk
+geraete: ESP32 | Router | 2,4 GHz
+Frequenz: 2,4 GHz und 5 GHz
+Tempo: bis mehrere 100 Mbit/s
+Reichweite: ca. 30 m im Haus
+
+Drahtloses Netzwerk mit IP-Adressen wie beim LAN. Der ESP32 kann nur 2,4 GHz. Er kann sich mit einem Router verbinden oder selbst einer sein.
+
+=== Bluetooth
+verbindung: funk
+geraete: Handy | ESP32 | 2,4 GHz
+Frequenz: 2,4 GHz
+Arten: Classic und BLE (Low Energy)
+Reichweite: ca. 10 m
+
+Für kurze Strecken, z. B. Kopfhörer oder Fitness-Uhr. BLE braucht sehr wenig Strom. Der ESP32 vom CYD kann beides, der ESP32-S3 nur BLE.
+
+=== LoRa
+verbindung: funk
+geraete: Sensor | Gateway | 868 MHz
+Frequenz: 868 MHz (Europa)
+Tempo: sehr langsam, wenige kbit/s
+Reichweite: mehrere km
+
+Long Range: kleine Datenmengen sehr weit funken, mit wenig Strom. Ideal für Sensoren auf dem Feld, die jahrelang mit einer Batterie laufen.
+
+=== NFC / RFID
+verbindung: funk
+geraete: Leser | Karte | 13,56 MHz
+Frequenz: 13,56 MHz (NFC)
+Reichweite: wenige cm
+
+Die Karte hat keine Batterie: Das Feld vom Leser versorgt sie mit Energie. So funktionieren Bankkarten, Schlüsselkarten und Bezahlen mit dem Handy. Lesemodul z. B. RC522.
+
+=== Infrarot
+verbindung: funk
+geraete: Fernbed. | TV | 38 kHz
+Träger: unsichtbares Licht, 940 nm
+Reichweite: ca. 10 m, nur mit Sichtkontakt
+
+Die LED blinkt 38 000-mal pro Sekunde. Der Empfänger achtet nur auf dieses Blinken, so stört normales Licht nicht. Jede Taste sendet einen eigenen Code.

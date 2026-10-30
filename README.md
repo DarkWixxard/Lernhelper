@@ -15,6 +15,10 @@ Dazu gibt es den Ordner [`Gemeinsam/`](Gemeinsam/) mit der `lv_conf.h`, die beid
 
 > **Wichtig:** Nur den Ordner des Boards öffnen, das du wirklich angeschlossen hast. Der Code des einen Boards läuft nicht auf dem anderen.
 
+### SD-Karten-Version
+
+Im Ordner [`SD_Version/`](SD_Version/) gibt es ein **eigenes zweites Projekt**: Dort liegen alle Inhalte als Textdateien auf der **microSD-Karte**, im Flash ist nur das Programm, das sie liest. Neue Vokabeln oder Themen braucht man dann nicht mehr zu kompilieren, man ändert nur die Dateien auf der Karte. Anleitung und Dateiformat: [SD_Version/README.md](SD_Version/README.md). Das normale Projekt oben bleibt davon unberührt.
+
 ## Welche Datei öffne ich?
 
 | Board | In der Arduino IDE öffnen |

@@ -1,0 +1,116 @@
+titel: REGISTER
+art: lernkarten
+
+
+=== Was sind Register?
+Ein Register ist ein sehr kleiner, sehr schneller Speicher direkt im Prozessor. Darin liegen die Werte, mit denen die CPU gerade rechnet. Ein Zugriff dauert meist nur einen Takt. Eine CPU hat nur wenige Register, oft 16 bis 32 Stück.
+
+=== Speicherhierarchie
+bild: informatik.b_hierarchie
+Je näher am Prozessor, desto schneller, kleiner und teurer ist der Speicher. Register: unter 1 ns. Cache: wenige ns. RAM: ca. 100 ns. SSD: ca. 0,1 ms. Häufig gebrauchte Daten werden deshalb nach oben geholt.
+
+=== Registerbreite
+code:
+     8 Bit  Arduino Uno (AVR)
+    16 Bit  Intel 8086, MSP430
+    32 Bit  ESP32, ARM Cortex-M
+    64 Bit  PC, Smartphone
+Die Registerbreite sagt, wie viele Bit die CPU auf einmal verarbeiten kann. Man spricht dann von einer 8-, 16-, 32- oder 64-Bit-CPU. Mit 32-Bit-Adressen kann man höchstens 4 GiB Speicher ansprechen.
+
+=== Akkumulator
+code:
+    LDA #5    ; A = 5
+    CLC       ; Carry = 0
+    ADC #3    ; A = A + 3
+    STA $0200 ; Speicher = A
+Der Akkumulator (A) ist bei einfachen CPUs das Hauptregister zum Rechnen: Ein Wert steht schon in A, der zweite kommt dazu, das Ergebnis landet wieder in A. Das Beispiel ist Assembler für den 6502 (z. B. im C64). ADC addiert das Carry mit, deshalb löscht CLC es vorher.
+
+=== Allzweckregister
+code:
+    MOV R0, #5     ; R0 = 5
+    MOV R1, #3     ; R1 = 3
+    ADD R2, R0, R1 ; R2 = 8
+Moderne CPUs haben viele gleichwertige Allzweckregister, z. B. R0 bis R12 bei ARM (32 Bit). Jedes kann Zahlen oder Adressen aufnehmen und mit jedem anderen verrechnet werden. Der Compiler entscheidet, welche Variable in welches Register kommt.
+
+=== Programmzähler (PC)
+code:
+    Adr  Befehl
+    100  MOV R0, #0   ← PC
+    104  ADD R0, R0, #1
+    108  B   104      ; Sprung
+Der Programmzähler (Program Counter, bei x86 Instruction Pointer) enthält die Adresse des nächsten Befehls. Nach jedem Befehl wird er erhöht. Ein Sprung (z. B. bei Schleifen oder if) schreibt einfach eine neue Adresse in den PC.
+
+=== Befehlsregister (IR)
+Das Befehlsregister (Instruction Register) hält den Befehl, der gerade ausgeführt wird. Das Steuerwerk liest ihn dort und erkennt, was zu tun ist (dekodieren): z. B. „addiere R0 und R1“. Dann steuert es Rechenwerk und Register passend an.
+
+=== Stackpointer (SP)
+bild: informatik.b_stack
+Der Stack (Stapel) ist ein Speicherbereich nach dem Prinzip „zuletzt rein, zuerst raus“ (LIFO). PUSH legt einen Wert oben drauf, POP nimmt den obersten wieder herunter. Der Stackpointer (SP) zeigt immer auf die Spitze. Bei Funktionsaufrufen landen dort Rücksprungadresse und lokale Variablen.
+
+=== Statusregister
+code:
+    Flag  Name      gesetzt, wenn
+    Z     Zero      Ergebnis = 0
+    C     Carry     Übertrag aus
+                    oberstem Bit
+    N     Negative  oberstes Bit=1
+    V     Overflow  Überlauf bei
+                    signed
+Das Statusregister besteht aus einzelnen Bits, den Flags. Nach einer Rechnung zeigen sie, wie das Ergebnis aussah. Sprungbefehle wie „springe, wenn Null“ werten die Flags aus. So entstehen if und Schleifen.
+
+=== Flags: Beispiel
+code:
+       0111 1111   (+127)
+     + 0000 0001     (+1)
+       ---------
+       1000 0000
+Welche Flags Z, C, N und V setzt diese 8-Bit-Addition?
+
+loesung:
+    Z = 0: Das Ergebnis ist nicht 0.
+    C = 0: Aus Bit 7 kommt kein Übertrag.
+    N = 1: Bit 7 ist 1.
+    V = 1: +127 + 1 ergibt als signed -128, das Vorzeichen ist falsch. Unsigned wäre 128 richtig.
+
+=== Adressregister
+Ein Adressregister enthält keine Daten, sondern eine Speicheradresse, also einen Zeiger. Das Speicheradressregister (MAR) hält die Adresse, die gerade gelesen oder geschrieben wird, das Speicherdatenregister (MDR) den Wert dazu. Indexregister helfen beim Durchlaufen von Arrays.
+
+=== Schieberegister
+bild: informatik.b_schiebe
+Ein Schieberegister wie der 74HC595 macht aus wenigen Pins viele Ausgänge. Die Bits kommen nacheinander (seriell) über DS, bei jedem Takt an SH_CP rücken alle einen Platz weiter. Ein Takt an ST_CP gibt alle 8 gleichzeitig (parallel) an Q0 bis Q7 aus. Über Q7' kann man weitere Chips anhängen.
+
+=== 74HC595 am Arduino
+code:
+    digitalWrite(LATCH, LOW);
+    shiftOut(DATA, CLOCK,
+             MSBFIRST, 0b10100101);
+    digitalWrite(LATCH, HIGH);
+Man braucht nur 3 Pins: DATA (an DS), CLOCK (an SH_CP) und LATCH (an ST_CP). shiftOut() schickt die 8 Bit nacheinander. Erst wenn LATCH auf HIGH geht, erscheinen sie an den Ausgängen. So flackern die LEDs beim Schieben nicht.
+
+=== GPIO-Register
+code:
+    DDRB  |=  (1 << 5); // Ausgang
+    PORTB |=  (1 << 5); // an
+    PORTB &= ~(1 << 5); // aus
+    PORTB ^=  (1 << 5); // kippen
+    if (PINB & (1 << 0)) // lesen
+Im Mikrocontroller steuert man Pins über Register, jedes Bit gehört zu einem Pin. Beim Arduino Uno (AVR) ist Bit 5 von Port B der Pin 13 mit der LED. |= setzt ein Bit, &= ~ löscht es, die anderen Bits bleiben unverändert. Der ESP32 hat dafür eigene Register (W1TS setzt, W1TC löscht).
+
+=== Übung: Bits ändern
+code:
+    uint8_t r = 0b00001111;
+    r |= (1 << 7);
+    r &= ~(1 << 0);
+    r ^= (1 << 2);
+Welchen Wert hat r nach jeder Zeile (binär)? Wie lautet das Ergebnis in hex?
+
+loesung:
+    Start:    0000 1111
+    Bit 7 an: 1000 1111
+    Bit 0 aus: 1000 1110
+    Bit 2 um: 1000 1010
+    Ergebnis: 0x8A
+
+=== Befehlszyklus
+bild: informatik.b_zyklus
+Holen (Fetch): Der Befehl an der Adresse im PC kommt aus dem Speicher ins Befehlsregister, der PC wird erhöht. Dekodieren: Das Steuerwerk erkennt den Befehl. Ausführen: Das Rechenwerk (ALU) rechnet, das Ergebnis kommt in ein Register, die Flags werden gesetzt. Dann geht es von vorn los.

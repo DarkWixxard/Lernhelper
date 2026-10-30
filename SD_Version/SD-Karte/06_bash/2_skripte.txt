@@ -1,0 +1,509 @@
+titel: SKRIPTE
+art: lernkarten
+
+
+=== Erstes Skript
+code:
+    #!/bin/bash
+    # Datei: hallo.sh
+    echo "Hallo Welt"
+
+    # Im Terminal:
+    # chmod +x hallo.sh
+    # ./hallo.sh
+Die erste Zeile (Shebang) sagt, welches Programm das Skript ausführt. chmod +x macht die Datei ausführbar, ./ heißt „im aktuellen Ordner“. Ohne chmod geht es auch so: bash hallo.sh
+
+=== echo und Variablen
+code:
+    #!/bin/bash
+    name="Ana"
+    alter=16
+    echo "$name ist $alter."
+    echo "Das ist ${name}s Rad."
+Bei der Zuweisung KEINE Leerzeichen um das = (name = "Ana" ist ein Fehler). $name liest den Wert. ${name} braucht man, wenn direkt Buchstaben folgen.
+Ausgabe:
+Ana ist 16.
+Das ist Anas Rad.
+
+=== Anführungszeichen
+code:
+    #!/bin/bash
+    x="Welt"
+    echo "Hallo $x"
+    echo 'Hallo $x'
+    echo "Preis: 5 \$"
+In "doppelten" Anführungszeichen setzt die Bash Variablen ein. In 'einfachen' bleibt alles genau so stehen. \$ schützt ein einzelnes Zeichen.
+Ausgabe:
+Hallo Welt
+Hallo $x
+Preis: 5 $
+
+=== Eingabe mit read
+code:
+    #!/bin/bash
+    read -p "Wie heißt du? " name
+    read -p "Alter? " alter
+    echo "Hallo $name ($alter)"
+read wartet auf eine Eingabe und speichert sie in der Variablen. -p zeigt vorher einen Text an. read -s versteckt die Eingabe (für Passwörter).
+
+=== Parameter
+code:
+    #!/bin/bash
+    # Aufruf: ./gruss.sh Ana Ben
+    echo "Skript: $0"
+    echo "Anzahl: $#"
+    echo "Erster: $1"
+    echo "Alle:   $@"
+Was du hinter den Skriptnamen schreibst, landet in $1, $2 usw. $# ist die Anzahl, $@ sind alle Parameter, $0 ist der Name des Skripts.
+Hier: Anzahl 2, Erster Ana, Alle Ana Ben.
+
+=== Rechnen
+code:
+    #!/bin/bash
+    a=7
+    b=2
+    echo $((a + b))   # 9
+    echo $((a / b))   # 3
+    echo $((a % b))   # 1
+    echo $((a ** b))  # 49
+    ((a++))
+    echo $a           # 8
+In $(( )) rechnet die Bash, das $ vor Variablen darf dort fehlen. Es gibt nur ganze Zahlen: / schneidet die Kommastellen ab, % ist der Rest. Kommazahlen kann bc: echo "scale=2; 7/2" | bc ergibt 3.50
+
+=== Befehlsersetzung
+code:
+    #!/bin/bash
+    heute=$(date +%d.%m.%Y)
+    anzahl=$(ls | wc -l)
+    echo "Heute ist der $heute"
+    echo "Hier sind $anzahl Dateien"
+$( ) führt den Befehl darin aus und setzt seine Ausgabe an dieser Stelle ein. So kannst du Ergebnisse von Befehlen in Variablen speichern. Alte Schreibweise: `befehl` mit Backticks.
+
+=== if mit [ ]
+code:
+    #!/bin/bash
+    zahl=$1
+    if [ "$zahl" -gt 10 ]; then
+      echo "größer als 10"
+    elif [ "$zahl" -eq 10 ]; then
+      echo "genau 10"
+    else
+      echo "kleiner als 10"
+    fi
+[ ist ein eigener Befehl, darum brauchst du Leerzeichen nach [ und vor ]. then steht in einer neuen Zeile oder nach einem ;. elif heißt „sonst wenn“, fi beendet das if.
+
+=== [[ ]] statt [ ]
+code:
+    #!/bin/bash
+    name="Ana Lena"
+    if [[ $name == A* ]]; then
+      echo "beginnt mit A"
+    fi
+    if [[ -n $name && $name == *a ]]
+    then
+      echo "endet mit a"
+    fi
+[[ ]] gibt es nur in der Bash. Dort gehen Muster wie A* (beginnt mit A), && und || direkt in der Klammer, und Leerzeichen in Variablen stören nicht. Wichtig: das Muster rechts nicht in Anführungszeichen setzen.
+
+=== Zahlen vergleichen
+code:
+    a=3
+    b=5
+    [ $a -eq $b ]  # gleich
+    [ $a -ne $b ]  # ungleich
+    [ $a -lt $b ]  # kleiner
+    [ $a -le $b ]  # kleiner gleich
+    [ $a -gt $b ]  # größer
+    [ $a -ge $b ]  # größer gleich
+    (( a < b ))    # geht auch
+Für Zahlen nimmt man in [ ] die Kürzel: eq = equal, lt = less than, gt = greater than. Achtung: In [ ] ist > eine Umleitung in eine Datei! In (( )) darfst du dagegen <, >, == wie in Mathe schreiben.
+
+=== Texte vergleichen
+code:
+    #!/bin/bash
+    read -p "Passwort? " pw
+    if [ -z "$pw" ]; then
+      echo "Nichts eingegeben"
+    elif [ "$pw" = "geheim" ]; then
+      echo "Richtig"
+    else
+      echo "Falsch"
+    fi
+= prüft, ob zwei Texte gleich sind (in der Bash geht auch ==), != ob sie verschieden sind. -z: Text ist leer, -n: Text ist nicht leer. Variablen in "" setzen, sonst gibt es bei leerer Eingabe einen Fehler.
+
+=== Dateien prüfen
+code:
+    #!/bin/bash
+    f="notizen.txt"
+    if [ -f "$f" ]; then
+      echo "$f ist eine Datei"
+    elif [ -d "$f" ]; then
+      echo "$f ist ein Ordner"
+    else
+      echo "$f gibt es nicht"
+    fi
+    [ -x run.sh ] && echo "ok"
+-e: existiert, -f: normale Datei, -d: Ordner, -r/-w/-x: lesbar/schreibbar/ausführbar, -s: nicht leer. Ein ! dreht den Test um: [ ! -d backup ] heißt „es gibt keinen Ordner backup“.
+
+=== case
+code:
+    #!/bin/bash
+    case $1 in
+      start)
+        echo "Starte ..." ;;
+      stop|ende)
+        echo "Stoppe ..." ;;
+      *)
+        echo "start oder stop?" ;;
+    esac
+case vergleicht einen Wert mit mehreren Mustern. | heißt „oder“, * passt auf alles andere. Jeder Zweig endet mit ;; und esac (case rückwärts) beendet den Block.
+
+=== for mit Liste
+code:
+    #!/bin/bash
+    for obst in Apfel Birne Kiwi; do
+      echo "Ich mag $obst"
+    done
+Die Schleife läuft einmal für jedes Wort der Liste. Die Variable obst hat jedes Mal den nächsten Wert. Zwischen do und done steht, was wiederholt wird.
+
+=== for mit Zahlen
+code:
+    #!/bin/bash
+    for i in {1..5}; do
+      echo "Runde $i"
+    done
+    for ((i=0; i<10; i+=2)); do
+      echo -n "$i "
+    done
+    echo
+{1..5} ergibt 1 2 3 4 5, {0..10..2} zählt in Zweierschritten. Die zweite Form kennt man aus C: Start; Bedingung; Schritt. echo -n macht keinen Zeilenumbruch, die zweite Schleife gibt 0 2 4 6 8 aus.
+
+=== for über Dateien
+code:
+    #!/bin/bash
+    for f in *.txt; do
+      [ -e "$f" ] || continue
+      n=$(wc -l < "$f")
+      echo "$f hat $n Zeilen"
+    done
+*.txt wird durch alle passenden Dateinamen ersetzt. Gibt es keine, bleibt „*.txt“ stehen, darum der Test mit -e. Schreib "$f" immer in Anführungszeichen, Dateinamen können Leerzeichen enthalten.
+
+=== while
+code:
+    #!/bin/bash
+    zahl=1
+    while [ $zahl -le 100 ]; do
+      echo $zahl
+      zahl=$((zahl * 2))
+    done
+while wiederholt, solange die Bedingung wahr ist. Hier: 1, 2, 4, 8, 16, 32, 64. while true; do ... done läuft endlos, bis du Strg+C drückst.
+
+=== until
+code:
+    #!/bin/bash
+    ip=192.168.1.20
+    until ping -c1 "$ip" &>/dev/null
+    do
+      echo "warte auf $ip ..."
+      sleep 2
+    done
+    echo "$ip ist erreichbar"
+until ist das Gegenteil von while: Die Schleife läuft, BIS die Bedingung wahr ist. Als Bedingung geht jeder Befehl: Exit-Code 0 zählt als wahr. Hier wartet das Skript, bis ein Rechner im Netz antwortet.
+
+=== break und continue
+code:
+    #!/bin/bash
+    for i in {1..10}; do
+      if (( i % 2 == 0 )); then
+        continue
+      fi
+      if (( i > 7 )); then
+        break
+      fi
+      echo $i
+    done
+continue springt sofort zur nächsten Runde, break verlässt die Schleife ganz. Hier werden gerade Zahlen übersprungen, bei 9 ist Schluss. Ausgabe: 1 3 5 7 (untereinander).
+
+=== Funktionen
+code:
+    #!/bin/bash
+    gruss() {
+      echo "Hallo $1!"
+    }
+
+    gruss Ana
+    gruss Ben
+Eine Funktion ist ein Befehl, den du selbst baust. Sie muss vor dem Aufruf stehen. Aufgerufen wird sie wie ein Befehl, ohne Klammern. In der Funktion sind $1, $2 ... ihre eigenen Parameter.
+
+=== Rückgabewert
+code:
+    #!/bin/bash
+    ist_gerade() {
+      (( $1 % 2 == 0 ))
+    }
+    doppelt() {
+      echo $(( $1 * 2 ))
+    }
+    ist_gerade 4 && echo "gerade"
+    x=$(doppelt 21)
+    echo "x = $x"
+return gibt nur einen Exit-Code (0 bis 255, 0 = Erfolg) zurück. Ohne return zählt der Code des letzten Befehls. Echte Ergebnisse gibt man mit echo aus und fängt sie mit $( ) auf. Ausgabe hier: gerade, x = 42.
+
+=== Lokale Variablen
+code:
+    #!/bin/bash
+    summe=0
+    addiere() {
+      local schritt=5
+      summe=$((summe + schritt))
+    }
+    addiere
+    addiere
+    echo "$summe"            # 10
+    echo "${schritt:-leer}"  # leer
+Variablen in Funktionen gelten sonst im ganzen Skript. local macht eine Variable nur in der Funktion sichtbar. So überschreibt eine Funktion nicht aus Versehen Variablen von außen.
+
+=== Arrays
+code:
+    #!/bin/bash
+    farben=(rot gelb grün)
+    echo ${farben[0]}      # rot
+    echo ${#farben[@]}     # 3
+    farben+=(blau)
+    for f in "${farben[@]}"; do
+      echo "- $f"
+    done
+Ein Array speichert mehrere Werte. Gezählt wird ab 0. ${farben[@]} sind alle Werte, ${#farben[@]} ist die Anzahl. += hängt hinten an.
+
+=== Texte bearbeiten
+code:
+    #!/bin/bash
+    s="Banane"
+    echo ${#s}         # 6
+    echo ${s:0:3}      # Ban
+    echo ${s:3}        # ane
+    echo ${s/an/AN}    # BANane
+    echo ${s//an/AN}   # BANANe
+    echo ${s^^}        # BANANE
+${#s} ist die Länge. ${s:start:länge} schneidet einen Teil heraus (gezählt ab 0). ${s/a/b} ersetzt das erste a durch b, ${s//a/b} alle. ^^ macht große Buchstaben, ,, macht kleine.
+
+=== Dateinamen zerlegen
+code:
+    #!/bin/bash
+    f="/home/pi/urlaub.jpg"
+    echo ${f##*/}    # urlaub.jpg
+    echo ${f%/*}     # /home/pi
+    name=${f##*/}
+    echo ${name%.*}  # urlaub
+    echo ${name##*.} # jpg
+text: # schneidet vorne ab, % hinten. Doppelt (## oder %%) schneidet so viel wie möglich, einfach so wenig wie möglich. Die Befehle basename und dirname können das auch.
+
+=== Exit-Code
+code:
+    #!/bin/bash
+    ls /tmp > /dev/null
+    echo "Code: $?"    # 0
+    ls /gibtsnicht 2> /dev/null
+    echo "Code: $?"    # 2
+    if ! mkdir -p backup; then
+      echo "Fehler!" >&2
+      exit 1
+    fi
+    exit 0
+Jeder Befehl liefert einen Exit-Code: 0 = Erfolg, alles andere = Fehler. $? enthält den Code des letzten Befehls. exit beendet das Skript mit einem Code, den der Aufrufer prüfen kann.
+
+=== set -e und Co.
+code:
+    #!/bin/bash
+    set -euo pipefail
+
+    ordner=$1
+    cd "$ordner"
+    rm -f ./*.tmp
+    echo "aufgeräumt"
+-e: Skript bricht beim ersten Fehler ab. Ohne -e würde hier rm im falschen Ordner löschen, wenn cd schiefgeht! -u: Fehler bei Variablen, die nicht gesetzt sind. pipefail: eine Pipe gilt als Fehler, wenn ein Teil davon fehlschlägt.
+
+=== Standardwerte
+code:
+    #!/bin/bash
+    name=${1:-Gast}
+    port=${PORT:-8080}
+    echo "Hallo $name, Port $port"
+${1:-Gast}: der Wert von $1, aber „Gast“, wenn $1 leer ist. ${x:=wert} speichert den Standardwert zusätzlich in x. ${x:?Text} bricht mit dem Text als Fehler ab, wenn x leer ist. Ohne Parameter: Hallo Gast, Port 8080
+
+=== Here-Doc
+code:
+    #!/bin/bash
+    name="Ana"
+    cat << EOF
+    Hallo $name,
+    du hast $(ls | wc -l) Dateien.
+    EOF
+
+    cat << 'EOF' > info.txt
+    Hier bleibt $name stehen.
+    EOF
+Ein Here-Doc gibt mehrere Zeilen Text an einen Befehl weiter, bis zur Zeile mit dem Endwort (hier EOF). Variablen werden eingesetzt. Steht das erste EOF in 'einfachen' Anführungszeichen, bleibt der Text genau so.
+
+=== Zeilenweise lesen
+code:
+    #!/bin/bash
+    nr=0
+    while IFS= read -r zeile; do
+      nr=$((nr + 1))
+      echo "$nr: $zeile"
+    done < namen.txt
+read liest bei jeder Runde eine Zeile, die Datei kommt mit < hinter done herein. IFS= behält Leerzeichen am Zeilenanfang, -r lässt \ in Ruhe. Am Dateiende liefert read einen Fehler und die Schleife endet.
+
+=== CSV-Datei lesen
+code:
+    #!/bin/bash
+    # daten.csv: Ana,16,Bonn
+    while IFS=, read -r name alt ort
+    do
+      echo "$name ($alt) aus $ort"
+    done < daten.csv
+IFS ist das Trennzeichen. Mit IFS=, zerlegt read jede Zeile an den Kommas und verteilt die Teile auf die Variablen. Ausgabe: Ana (16) aus Bonn
+
+=== Backup mit Datum
+code:
+    #!/bin/bash
+    ziel=~/backup
+    datum=$(date +%Y-%m-%d_%H%M)
+    datei="$ziel/proj_$datum.tgz"
+    mkdir -p "$ziel"
+    tar -czf "$datei" -C ~ projekte
+    echo "Gesichert: $datei"
+    # alte Backups (> 7 Tage) weg:
+    find "$ziel" -name "*.tgz" \
+      -mtime +7 -delete
+Das Datum im Namen macht jedes Backup einzigartig. -C ~ wechselt vorher in den Home-Ordner, so steht im Archiv nur projekte/. Ein \ am Zeilenende verlängert die Zeile. Mit cron läuft das Skript z. B. jede Nacht.
+
+=== Log auswerten
+code:
+    #!/bin/bash
+    log=${1:-zugriff.log}
+    echo "Zeilen: $(wc -l < "$log")"
+    n=$(grep -c " 404 " "$log")
+    echo "Nicht gefunden: $n"
+    echo "Häufigste IPs:"
+    awk '{print $1}' "$log" |
+      sort | uniq -c | sort -rn |
+      head -n 3
+Typische Pipe zum Zählen: Spalte 1 (die IP) ausschneiden, sortieren, mit uniq -c zählen, nach Anzahl rückwärts sortieren, die ersten 3 zeigen. Endet eine Zeile mit |, geht der Befehl in der nächsten Zeile weiter.
+
+=== cron
+code:
+    # crontab -e öffnet die Liste
+    # m  h  Tag Mon WoT Befehl
+    30 2 * * * ~/backup.sh
+    */5 * * * * ~/temp.sh >> ~/t.log
+    0 8 * * 1-5 ~/morgens.sh
+    @reboot ~/start.sh
+cron startet Befehle zu festen Zeiten. Die 5 Felder: Minute, Stunde, Tag, Monat, Wochentag (0 und 7 = Sonntag). * heißt „jeder“, */5 „alle 5“. Oben: täglich 2:30, alle 5 Minuten, Mo-Fr um 8:00, nach jedem Start. crontab -l zeigt die Liste.
+
+=== .bashrc
+code:
+    # ~/.bashrc wird bei jedem
+    # neuen Terminal gelesen:
+    alias ll='ls -la'
+    alias ..='cd ..'
+    export EDITOR=nano
+
+    # Änderung sofort laden:
+    # source ~/.bashrc
+In ~/.bashrc stehen Einstellungen für jedes neue Terminal: Abkürzungen (alias), Variablen, eigene Funktionen. Nach einer Änderung neues Terminal öffnen oder source ~/.bashrc eingeben.
+
+=== Umgebungsvariablen
+code:
+    #!/bin/bash
+    x=1
+    export y=2
+    bash -c 'echo "x=$x y=$y"'
+Normale Variablen gelten nur in der aktuellen Shell. export gibt eine Variable an alle Programme weiter, die von hier gestartet werden. Ausgabe: x= y=2. env zeigt alle Umgebungsvariablen.
+
+=== PATH erweitern
+code:
+    mkdir -p ~/bin
+    mv tool.sh ~/bin/tool
+    chmod +x ~/bin/tool
+    # in ~/.bashrc eintragen:
+    export PATH="$HOME/bin:$PATH"
+    # danach geht überall:
+    tool
+Die Bash sucht Befehle nur in den Ordnern aus $PATH. Fügst du ~/bin vorne hinzu, kannst du deine Skripte ohne ./ und von jedem Ordner aus starten. Wichtig: :$PATH am Ende nicht vergessen, sonst fehlen alle anderen Befehle!
+
+=== Debuggen
+code:
+    #!/bin/bash
+    # Aufruf: bash -x test.sh
+    a=5
+    b=$((a * 2))
+    echo "b ist $b"
+bash -x zeigt jeden Befehl mit + davor an, bevor er läuft, mit eingesetzten Werten:
++ a=5
++ b=10
++ echo 'b ist 10'
+b ist 10
+Nur einen Teil prüfen: set -x davor, set +x danach. Das Programm shellcheck findet viele Fehler schon vorher.
+
+=== Fehler nach stderr
+code:
+    #!/bin/bash
+    fehler() {
+      echo "FEHLER: $*" >&2
+      exit 1
+    }
+    [ -f "$1" ] || fehler "$1 fehlt"
+    echo "$1 gefunden"
+>&2 schreibt auf Kanal 2 (stderr) statt auf Kanal 1 (stdout). Leitest du die Ausgabe in eine Datei um (> out.txt), siehst du Fehler trotzdem im Terminal. Mit 2> fehler.log landen sie in einer eigenen Datei.
+
+=== trap
+code:
+    #!/bin/bash
+    tmp=$(mktemp)
+    trap 'rm -f "$tmp"' EXIT
+    trap 'echo Abbruch; exit 1' INT
+
+    echo "Daten" > "$tmp"
+    sleep 1    # Strg+C testen
+    echo "fertig"
+trap legt fest, was bei einem Signal passiert. EXIT läuft immer beim Ende, ideal zum Aufräumen. INT kommt bei Strg+C. mktemp legt eine leere temporäre Datei an und gibt ihren Namen aus.
+
+=== Pi: Temperatur
+code:
+    #!/bin/bash
+    t=$(vcgencmd measure_temp)
+    t=${t#temp=}      # 48.3'C
+    t=${t%\'C}        # 48.3
+    echo "CPU: $t °C"
+    if (( ${t%.*} >= 70 )); then
+      echo "Zu heiß!" >&2
+    fi
+vcgencmd measure_temp gibt auf dem Raspberry Pi z. B. temp=48.3'C aus. Die Bash rechnet nur mit ganzen Zahlen, darum vergleicht ${t%.*} nur die 48. Ab etwa 80 °C bremst sich der Pi selbst. Ohne vcgencmd: cat /sys/class/thermal/thermal_zone0/temp (in tausendstel Grad).
+
+=== Zahlenraten
+code:
+    #!/bin/bash
+    zahl=$((RANDOM % 10 + 1))
+    while read -p "Tipp? " t; do
+      if (( t < zahl )); then
+        echo "größer"
+      elif (( t > zahl )); then
+        echo "kleiner"
+      else
+        echo "Richtig!"; break
+      fi
+    done
+$RANDOM liefert jedes Mal eine Zufallszahl von 0 bis 32767. % 10 + 1 macht daraus 1 bis 10. Die Schleife liest Tipps, bis die Zahl stimmt (break) oder die Eingabe endet (Strg+D).
+
+=== Sicherheitsregeln
+code:
+    # Gefährlich:
+    rm -rf $ordner/*
+    # ordner leer? → rm -rf /*
+    # Besser:
+    rm -rf "${ordner:?leer}"/*
+    # Erst testen:
+    echo rm -rf "$ordner"/*
+Ist eine Variable leer, wird aus $ordner/* plötzlich /* und alles ist weg. Darum: Variablen immer in "", ${var:?} bricht bei leerer Variable ab, gefährliche Befehle erst mit echo testen, sudo nur wenn nötig, set -euo pipefail nutzen und Skripte aus dem Internet erst lesen, dann starten.

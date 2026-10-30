@@ -1,0 +1,444 @@
+titel: QUIZ
+art: lernkarten
+suche: code
+
+
+=== Was gibt das aus?
+code:
+    x=5
+    echo "x ist $x"
+
+loesung:
+    Ausgabe:
+    x ist 5
+
+    In "doppelten" Anführungszeichen wird $x durch den Wert ersetzt.
+
+=== Was gibt das aus?
+code:
+    name="Ana"
+    echo 'Hallo $name'
+    echo "Hallo $name"
+
+loesung:
+    Ausgabe:
+    Hallo $name
+    Hallo Ana
+
+    In 'einfachen' Anführungszeichen wird nichts ersetzt, in "doppelten" schon.
+
+=== Was gibt das aus?
+code: echo $((7 / 2)) $((7 % 2))
+
+loesung:
+    Ausgabe:
+    3 1
+
+    Die Bash rechnet nur mit ganzen Zahlen: 7 / 2 = 3 (Rest wird abgeschnitten), 7 % 2 ist der Rest 1.
+
+=== Was gibt das aus?
+code:
+    a=3
+    b=4
+    echo $a+$b
+    echo $((a + b))
+
+loesung:
+    Ausgabe:
+    3+4
+    7
+
+    Ohne $(( )) ist + nur ein Zeichen im Text. Erst $(( )) rechnet.
+
+=== Was gibt das aus?
+code:
+    echo $((2 + 3 * 4))
+    echo $(((2 + 3) * 4))
+
+loesung:
+    Ausgabe:
+    14
+    20
+
+    Auch in der Bash gilt Punkt vor Strich. Klammern werden zuerst gerechnet.
+
+=== Was gibt das aus?
+code:
+    for i in {1..3}; do
+      echo "Runde $i"
+    done
+
+loesung:
+    Ausgabe:
+    Runde 1
+    Runde 2
+    Runde 3
+
+    {1..3} ergibt 1 2 3, die Schleife läuft dreimal.
+
+=== Was gibt das aus?
+code:
+    x=10
+    if [ $x -gt 5 ]; then
+      echo "groß"
+    else
+      echo "klein"
+    fi
+
+loesung:
+    Ausgabe:
+    groß
+
+    -gt heißt „greater than“, also größer als. 10 > 5 ist wahr.
+
+=== Was gibt das aus?
+code:
+    if [[ "10" < "9" ]]; then
+      echo "ja"
+    else
+      echo "nein"
+    fi
+
+loesung:
+    Ausgabe:
+    ja
+
+    < vergleicht in [[ ]] Texte, nicht Zahlen. Wie im Wörterbuch kommt „1“ vor „9“, also ist „10“ kleiner. Für Zahlen: -lt.
+
+=== Was gibt das aus?
+code:
+    s="Hallo"
+    echo ${#s}
+
+loesung:
+    Ausgabe:
+    5
+
+    ${#s} ist die Länge des Textes: 5 Zeichen.
+
+=== Was gibt das aus?
+code:
+    s="Raspberry"
+    echo ${s:0:4}
+    echo ${s:5}
+
+loesung:
+    Ausgabe:
+    Rasp
+    erry
+
+    ${s:0:4}: ab Stelle 0 vier Zeichen. ${s:5}: ab Stelle 5 bis zum Ende. Gezählt wird ab 0.
+
+=== Was gibt das aus?
+code:
+    f="bild.jpg"
+    echo ${f/jpg/png}
+    echo $f
+
+loesung:
+    Ausgabe:
+    bild.png
+    bild.jpg
+
+    ${f/jpg/png} gibt eine geänderte Kopie aus. Die Variable f selbst bleibt gleich.
+
+=== Was gibt das aus?
+code:
+    f="foto.tar.gz"
+    echo ${f%.gz}
+    echo ${f#*.}
+
+loesung:
+    Ausgabe:
+    foto.tar
+    tar.gz
+
+    % schneidet hinten ab, # vorne. #*. entfernt alles bis zum ersten Punkt.
+
+=== Was gibt das aus?
+code:
+    false
+    echo $?
+    true
+    echo $?
+
+loesung:
+    Ausgabe:
+    1
+    0
+
+    $? ist der Exit-Code des letzten Befehls. false liefert 1 (Fehler), true liefert 0 (Erfolg).
+
+=== Was gibt das aus?
+code:
+    true && echo A
+    false && echo B
+    false || echo C
+    true || echo D
+
+loesung:
+    Ausgabe:
+    A
+    C
+
+    &&: weiter nur bei Erfolg. ||: weiter nur bei Fehler. Darum kommen nur A und C.
+
+=== Was gibt das aus?
+code:
+    z=(4 8 15)
+    echo ${z[1]}
+    echo ${#z[@]}
+    z+=(16)
+    echo ${z[@]}
+
+loesung:
+    Ausgabe:
+    8
+    3
+    4 8 15 16
+
+    Arrays zählen ab 0, also ist z[1] die 8. ${#z[@]} ist die Anzahl. += hängt hinten an.
+
+=== Was gibt das aus?
+code:
+    f() {
+      echo "in f: $1"
+      return 3
+    }
+    f Hallo
+    echo $?
+
+loesung:
+    Ausgabe:
+    in f: Hallo
+    3
+
+    In der Funktion ist $1 ihr eigener Parameter. return setzt den Exit-Code, den $? danach zeigt.
+
+=== Was gibt das aus?
+code:
+    x=1
+    f() {
+      local x=2
+      echo $x
+    }
+    f
+    echo $x
+
+loesung:
+    Ausgabe:
+    2
+    1
+
+    local x gilt nur in der Funktion. Außen bleibt x=1.
+
+=== Was gibt das aus?
+code:
+    x=1
+    f() {
+      x=2
+    }
+    f
+    echo $x
+
+loesung:
+    Ausgabe:
+    2
+
+    Ohne local ändert die Funktion die Variable im ganzen Skript.
+
+=== Was gibt das aus?
+code:
+    set -- a b c
+    echo $#
+    echo $2
+
+loesung:
+    Ausgabe:
+    3
+    b
+
+    set -- setzt die Parameter $1 $2 $3 auf a b c. $# ist die Anzahl.
+
+=== Was gibt das aus?
+code:
+    name=""
+    echo "Hallo ${name:-Gast}"
+    name="Ben"
+    echo "Hallo ${name:-Gast}"
+
+loesung:
+    Ausgabe:
+    Hallo Gast
+    Hallo Ben
+
+    ${name:-Gast} nimmt „Gast“ nur, wenn name leer oder nicht gesetzt ist.
+
+=== Was gibt das aus?
+code:
+    i=3
+    while [ $i -gt 0 ]; do
+      echo $i
+      i=$((i - 1))
+    done
+    echo "Start!"
+
+loesung:
+    Ausgabe:
+    3
+    2
+    1
+    Start!
+
+    Die Schleife läuft, solange i größer als 0 ist: 3, 2, 1. Dann geht es nach done weiter.
+
+=== Was gibt das aus?
+code:
+    n=1
+    until [ $n -gt 8 ]; do
+      n=$((n * 2))
+    done
+    echo $n
+
+loesung:
+    Ausgabe:
+    16
+
+    n wird 2, 4, 8, 16. Erst bei 16 ist n > 8 und until hört auf.
+
+=== Was gibt das aus?
+code:
+    for i in 1 2 3 4 5; do
+      [ $i -eq 2 ] && continue
+      [ $i -eq 4 ] && break
+      echo $i
+    done
+
+loesung:
+    Ausgabe:
+    1
+    3
+
+    Bei 2 springt continue zur nächsten Runde, bei 4 beendet break die Schleife.
+
+=== Was gibt das aus?
+code:
+    tier="Katze"
+    case $tier in
+      Hund)  echo "Wuff" ;;
+      Katze) echo "Miau" ;;
+      *)     echo "?" ;;
+    esac
+
+loesung:
+    Ausgabe:
+    Miau
+
+    case sucht das erste passende Muster: Katze.
+
+=== Was gibt das aus?
+code:
+    x="a   b"
+    echo $x
+    echo "$x"
+
+loesung:
+    Ausgabe:
+    a b
+    a   b
+
+    Ohne Anführungszeichen zerlegt die Bash den Text in Wörter, die Leerzeichen dazwischen werden zu einem. Mit "$x" bleibt alles erhalten.
+
+=== Was gibt das aus?
+code:
+    echo {1..5}
+    echo {a,b}{1,2}
+
+loesung:
+    Ausgabe:
+    1 2 3 4 5
+    a1 a2 b1 b2
+
+    Klammern erzeugen Listen: {1..5} zählt, {a,b}{1,2} kombiniert jedes mit jedem.
+
+=== Was gibt das aus?
+code:
+    a="Bash"
+    a+="-Kurs"
+    echo $a
+
+loesung:
+    Ausgabe:
+    Bash-Kurs
+
+    += hängt bei Texten hinten an.
+
+=== Was gibt das aus?
+code: printf "10\n9\n100\n" | sort
+
+loesung:
+    Ausgabe:
+    10
+    100
+    9
+
+    sort sortiert ohne -n wie Text, Zeichen für Zeichen: „1“ kommt vor „9“. Mit sort -n käme 9 10 100.
+
+=== Was gibt das aus?
+code: echo "Ana,16,Bonn" | cut -d, -f2
+
+loesung:
+    Ausgabe:
+    16
+
+    cut -d, trennt an den Kommas, -f2 nimmt das 2. Feld.
+
+=== Was gibt das aus?
+code:
+    echo "Hallo" | sed 's/l/L/g'
+    echo "Hallo" | sed 's/l/L/'
+
+loesung:
+    Ausgabe:
+    HaLLo
+    HaLlo
+
+    Mit g ersetzt sed jedes l. Ohne g nur das erste l in jeder Zeile.
+
+=== Was gibt das aus?
+code:
+    echo "Ana 16 Bonn" |
+      awk '{print $3, $1}'
+
+loesung:
+    Ausgabe:
+    Bonn Ana
+
+    awk zerlegt jede Zeile an Leerzeichen. $1 ist das erste Wort, $3 das dritte. Das Komma setzt ein Leerzeichen dazwischen.
+
+=== Was gibt das aus?
+code:
+    echo "eins zwei drei" | wc -w
+    echo "hallo" | tr a-z A-Z
+
+loesung:
+    Ausgabe:
+    3
+    HALLO
+
+    wc -w zählt die Wörter. tr ersetzt jeden Kleinbuchstaben durch den passenden Großbuchstaben.
+
+=== Was gibt das aus?
+code:
+    x=5
+    echo $((x++))
+    echo $x
+    echo $((++x))
+
+loesung:
+    Ausgabe:
+    5
+    6
+    7
+
+    x++ gibt erst den alten Wert (5) zurück und erhöht dann. ++x erhöht erst (auf 7) und gibt dann den neuen Wert zurück.

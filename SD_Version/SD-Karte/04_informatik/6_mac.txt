@@ -1,0 +1,109 @@
+titel: MAC-ADRESSEN
+art: lernkarten
+
+
+=== MAC-Adresse
+code:
+    3C:71:BF:12:34:56
+    \______/ \______/
+      OUI      Gerät
+Die MAC-Adresse ist die Hardware-Adresse einer Netzwerkschnittstelle (LAN, WLAN, Bluetooth). Sie ist 48 Bit (6 Byte) lang und wird vom Hersteller fest vergeben. Damit finden sich Geräte im selben lokalen Netz.
+
+=== Schreibweisen
+code:
+    3C:71:BF:12:34:56  Linux
+    3C-71-BF-12-34-56  Windows
+    3c71.bf12.3456     Cisco
+    3C71BF123456       ohne
+Es ist immer dieselbe Adresse: 12 Hex-Ziffern, also 6 Byte. Nur die Trennzeichen unterscheiden sich. Groß- und Kleinschreibung spielt keine Rolle.
+
+=== OUI (Hersteller)
+code:
+    24:0A:C4 : 12:34:56
+    OUI        Gerätenummer
+    (Espressif) (vom Hersteller)
+Die ersten 3 Byte sind die OUI (Organizationally Unique Identifier). Die vergibt die IEEE an die Hersteller. Die letzten 3 Byte nummeriert der Hersteller selbst durch. Mit der OUI kann man im Internet nachschlagen, von welcher Firma ein Gerät stammt.
+
+=== Unicast/Multicast
+code:
+    1. Byte: 3C = 0011 1100
+                          ↑
+                 Bit 0 (I/G)
+    Bit 0 = 0 → Unicast
+    Bit 0 = 1 → Multicast
+    01:00:5E:.. → Multicast
+Das niedrigste Bit im ersten Byte (I/G-Bit) sagt: 0 = Unicast, die Adresse gehört zu genau einem Gerät. 1 = Multicast, sie steht für eine Gruppe. Ist die zweite Hex-Ziffer ungerade, ist es also eine Multicast-Adresse.
+
+=== Global oder lokal
+code:
+    1. Byte: 3C = 0011 1100
+                         ↑
+                 Bit 1 (U/L)
+    Bit 1 = 0 → global
+    Bit 1 = 1 → lokal
+    x2, x6, xA, xE → lokal
+Bit 1 im ersten Byte (U/L-Bit) sagt: 0 = global eindeutig, vom Hersteller vergeben. 1 = lokal verwaltet, also selbst festgelegt, z. B. eine zufällige MAC. Ist die zweite Ziffer 2, 6, A oder E, ist es eine lokale Unicast-Adresse.
+
+=== Broadcast-MAC
+code: FF:FF:FF:FF:FF:FF
+Alle 48 Bit sind 1. Ein Rahmen an diese Adresse geht an alle Geräte im lokalen Netz, der Switch schickt ihn an alle Anschlüsse. Router leiten ihn nicht weiter. Benutzt wird er z. B. bei ARP und DHCP.
+
+=== ARP
+code:
+    PC A an alle (Broadcast):
+     Wer hat 192.168.1.1?
+    Router an PC A:
+     192.168.1.1 hat
+     00:11:22:33:44:55
+
+    arp -a   (Tabelle zeigen)
+ARP (Address Resolution Protocol) findet zu einer IPv4-Adresse die passende MAC-Adresse im lokalen Netz. Die Antwort merkt sich der Rechner eine Weile im ARP-Cache. Bei IPv6 übernimmt das Neighbor Discovery.
+
+=== MAC-Tabelle (Switch)
+code:
+    Port  MAC-Adresse
+    1     3C:71:BF:12:34:56
+    2     00:1A:2B:3C:4D:5E
+    5     A4:5E:60:11:22:33
+Ein Switch merkt sich bei jedem Rahmen die Absender-MAC und den Anschluss (Port), an dem er kam. Rahmen an diese MAC schickt er dann nur noch an diesen Port. Kennt er das Ziel noch nicht, schickt er den Rahmen an alle Ports (Fluten).
+
+=== MAC und IP
+code:
+            MAC        IP
+    Schicht 2          3
+    Länge   48 Bit     32/128 Bit
+    gilt    lokal      weltweit
+    von     Hersteller DHCP, Admin
+Die IP-Adresse ist wie die Postanschrift: Sie bleibt auf dem ganzen Weg gleich. Die MAC-Adresse gilt nur bis zum nächsten Gerät (z. B. Router). Bei jedem Router bekommt das Paket neue MAC-Adressen.
+
+=== Zufällige MAC
+code:
+    echt:     A4:5E:60:11:22:33
+    zufällig: DA:A1:19:6B:0C:7F
+              (2. Ziffer A → lokal)
+Handys und Laptops nehmen heute oft für jedes WLAN eine zufällige MAC (z. B. Android ab 10, iOS ab 14). So kann man das Gerät nicht über verschiedene WLANs verfolgen. Nachteil: MAC-Filter oder feste IP-Zuordnung im Router klappen dann nicht. Man kann es pro WLAN abschalten.
+
+=== MAC herausfinden
+code:
+    Windows: ipconfig /all
+             getmac
+    Linux:   ip link
+    ESP32:
+      #include <WiFi.h>
+      Serial.println(
+          WiFi.macAddress());
+Unter Windows steht sie bei „Physische Adresse“, unter Linux hinter link/ether. Beim ESP32 gibt WiFi.macAddress() die MAC der WLAN-Schnittstelle als Text zurück.
+
+=== Übung: MAC prüfen
+code:
+    a) FF:FF:FF:FF:FF:FF
+    b) 01:00:5E:00:00:01
+    c) 00:1A:2B:3C:4D:5E
+    d) DA:A1:19:6B:0C:7F
+Welche Art von MAC-Adresse ist das?
+
+loesung:
+    a) Broadcast (alle Bits 1)
+    b) Multicast: 01 = 0000 0001, Bit 0 ist 1
+    c) Unicast, global: 00, Bit 0 und Bit 1 sind 0
+    d) Unicast, lokal: DA = 1101 1010, Bit 1 ist 1, Bit 0 ist 0 (z. B. zufällige MAC)

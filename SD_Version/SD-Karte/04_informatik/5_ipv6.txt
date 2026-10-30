@@ -1,0 +1,145 @@
+titel: IPV6-ADRESSEN
+art: lernkarten
+
+
+=== IPv6-Adresse
+code:
+    2001:0db8:0000:0000:
+    0000:ff00:0042:8329
+Eine IPv6-Adresse ist 128 Bit lang. Man schreibt sie als 8 Blöcke mit je 4 Hex-Ziffern (16 Bit), getrennt durch Doppelpunkte. Es gibt 2^128, also etwa 3,4 · 10^38 Adressen. 2001:db8::/32 ist nur für Beispiele reserviert.
+
+=== Kürzen: Nullen
+code:
+    2001:0db8:0000:0000:
+    0000:ff00:0042:8329
+    ↓
+    2001:db8:0:0:0:ff00:42:8329
+Regel 1: In jedem Block darf man die führenden Nullen weglassen. Aus 0db8 wird db8, aus 0042 wird 42, aus 0000 wird 0. Nullen am Ende eines Blocks bleiben stehen: ff00 bleibt ff00.
+
+=== Kürzen: ::
+code:
+    2001:db8:0:0:0:ff00:42:8329
+    ↓
+    2001:db8::ff00:42:8329
+
+    falsch: 2001::1::2
+Regel 2: Mehrere Blöcke, die nur 0 sind und direkt nebeneinander stehen, ersetzt man durch :: . Das darf nur einmal vorkommen, sonst weiß man nicht, wie viele Nullen wo fehlen. Man kürzt die längste Nullfolge, bei Gleichstand die erste.
+
+=== Präfix und Interface
+code:
+    2001:db8:ab:1:
+         Präfix (64 Bit)
+    21a:2bff:fe3c:4d5e
+         Interface-ID (64 Bit)
+
+    kurz: 2001:db8:ab:1::/64
+Die vorderen 64 Bit sind meist das Präfix, also das Netz. Die hinteren 64 Bit sind die Interface-ID, sie kennzeichnet das Gerät. Ein normales Subnetz ist immer /64. Der Provider gibt einem Anschluss oft ein /56 oder /48, daraus macht man viele /64-Netze.
+
+=== Loopback ::1
+code:
+    ::1 = 0:0:0:0:0:0:0:1
+    ping ::1
+
+    :: = 0:0:0:0:0:0:0:0
+::1 ist der eigene Rechner, wie 127.0.0.1 bei IPv4. Anders als bei IPv4 ist es nur diese eine Adresse. :: (nur Nullen) heißt „keine Adresse“, z. B. solange ein Gerät noch keine hat.
+
+=== Link-Local fe80::
+code:
+    fe80::/10
+    fe80::21a:2bff:fe3c:4d5e
+
+    ping fe80::1%eth0
+Jede IPv6-Schnittstelle hat automatisch eine Link-Local-Adresse. Sie gilt nur im eigenen Netzstück und wird nie über Router weitergeleitet. Weil jede Schnittstelle so eine Adresse hat, gibt man mit %eth0 an, welche gemeint ist.
+
+=== Global Unicast
+code:
+    2000::/3
+    beginnt mit 2 oder 3
+
+    z. B. 2a01:...  2003:...
+Global-Unicast-Adressen sind weltweit eindeutig und im Internet erreichbar, wie öffentliche IPv4-Adressen. Bei IPv6 bekommt normalerweise jedes Gerät so eine Adresse, NAT ist nicht nötig. Eine Firewall im Router schützt trotzdem vor Zugriffen von außen.
+
+=== Unique Local
+code:
+    fc00::/7
+    in der Praxis: fd00::/8
+
+    z. B. fd12:3456:789a:1::20
+Unique-Local-Adressen (ULA) sind das Gegenstück zu den privaten IPv4-Netzen wie 192.168.x.x. Sie werden nicht ins Internet geleitet. Nach fd folgen 40 zufällige Bit, damit zwei Netze beim Zusammenlegen kaum dieselben Adressen haben.
+
+=== Multicast ff00::
+code:
+    ff00::/8   Multicast
+    ff02::1    alle Geräte
+               im Link
+    ff02::2    alle Router
+               im Link
+Multicast-Adressen beginnen mit ff. Ein Paket dorthin bekommen alle Geräte, die zu der Gruppe gehören. IPv6 hat keinen Broadcast mehr: Dafür nimmt man Multicast, z. B. ff02::1 für alle Geräte im lokalen Netz.
+
+=== SLAAC
+code:
+    Router → RA: Präfix
+             2001:db8:ab:1::/64
+    Gerät: Präfix + eigene ID
+    → 2001:db8:ab:1:
+      8c3e:51ff:fe2a:9b07
+SLAAC (Stateless Address Autoconfiguration): Der Router verkündet regelmäßig das Präfix (Router Advertisement, RA). Das Gerät hängt seine Interface-ID an und hat so eine Adresse, ganz ohne DHCP. Vorher prüft es, dass niemand sonst die Adresse schon benutzt.
+
+=== EUI-64 aus der MAC
+code:
+    MAC: 00:1A:2B:3C:4D:5E
+    teilen: 00:1A:2B | 3C:4D:5E
+    FF:FE einfügen:
+      00:1A:2B:FF:FE:3C:4D:5E
+    Bit 1 kippen: 00 → 02
+    ID: 021a:2bff:fe3c:4d5e
+So wird aus der 48-Bit-MAC eine 64-Bit-Interface-ID: MAC in der Mitte teilen, FF:FE einfügen und im ersten Byte das Bit 1 (Wert 2, das U/L-Bit) umdrehen. Weil man daran das Gerät wiedererkennt, nehmen viele Systeme heute stattdessen zufällige IDs (Privacy Extensions).
+
+=== Dual-Stack
+code:
+    IPv4: 192.168.178.20
+    IPv6: 2003:e1:4f2a:7c00::20
+          fe80::1a2b:3c4d:5e6f:7a8b
+Bei Dual-Stack hat ein Gerät gleichzeitig IPv4- und IPv6-Adressen. Es nimmt IPv6, wenn das Ziel es kann, sonst IPv4. So kann man langsam umstellen. Manche Anschlüsse haben nur noch echtes IPv6, IPv4 wird dann getunnelt (DS-Lite).
+
+=== Übung: Kürzen
+code:
+    a) 2001:0db8:0000:0000:
+       0001:0000:0000:0001
+    b) fe80:0000:0000:0000:
+       0204:61ff:fe9d:f156
+Schreib die Adressen so kurz wie möglich.
+
+loesung:
+    a) 2001:db8::1:0:0:1
+    Zwei Nullfolgen gleich lang: Die erste wird zu ::, die zweite bleibt 0:0.
+    b) fe80::204:61ff:fe9d:f156
+
+=== Übung: Ausschreiben
+code:
+    a) 2001:db8::8a2e:370:7334
+    b) ::1
+    c) ff02::2
+Schreib die Adressen vollständig aus (8 Blöcke mit je 4 Ziffern).
+
+loesung:
+    a) 2001:0db8:0000:0000:0000:8a2e:0370:7334
+    (5 Blöcke sind da, :: steht also für 3)
+    b) 0000:0000:0000:0000:0000:0000:0000:0001
+    c) ff02:0000:0000:0000:0000:0000:0000:0002
+
+=== Übung: Welcher Typ?
+code:
+    a) fe80::1
+    b) ff02::1
+    c) 2a01:4f8::3
+    d) fd12:3456::1
+    e) ::1
+Welche Art von Adresse ist das?
+
+loesung:
+    a) Link-Local (fe80::/10)
+    b) Multicast an alle Geräte im Link
+    c) Global Unicast (beginnt mit 2)
+    d) Unique Local (fd)
+    e) Loopback

@@ -29,7 +29,8 @@
 #include "screens.h"
 
 
-constexpr int SEITE = 30;          // Einträge pro Seite
+constexpr int SEITE = 15;          // Einträge pro Seite (mehr reicht neben
+                                   // einer offenen Karte nicht für den Speicher)
 constexpr int ZEILE = 26;          // Höhe einer Zeile in Punkten
 constexpr int TASTATUR_H = 110;    // Höhe der Tastatur in Punkten
 

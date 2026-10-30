@@ -1,0 +1,233 @@
+titel: MOSFET
+art: lernkarten
+
+
+=== Was ist ein MOSFET?
+bild: mosfet.b_symbol
+Ein MOSFET ist ein Transistor, der über die Spannung am Gate (G) schaltet. Zwischen Drain (D) und Source (S) fließt dann der Strom.
+Die Steuerspannung heißt UGS (Gate gegen Source). Ins Gate fließt im Ruhezustand kein Strom. MOSFETs schalten große Ströme schnell und mit wenig Verlust.
+
+=== Aufbau
+bild: mosfet.b_aufbau
+MOS heißt Metall-Oxid-Halbleiter: Das Gate liegt auf einer hauchdünnen Oxid-Schicht und ist dadurch vom Rest isoliert.
+Legt man eine positive Spannung ans Gate, zieht es Elektronen an. Unter dem Gate entsteht ein leitender Kanal zwischen den beiden n+-Inseln (Source und Drain).
+
+=== Die vier Arten
+bild: mosfet.b_arten
+Es gibt N-Kanal und P-Kanal, jeweils selbstsperrend und selbstleitend.
+Im Symbol: gestrichelter Kanal = selbstsperrend (ohne Spannung aus), durchgehender Kanal = selbstleitend (ohne Spannung an).
+Der Pfeil zeigt bei N-Kanal zum Kanal hin, bei P-Kanal vom Kanal weg. In der Praxis nimmt man fast nur selbstsperrende Typen.
+
+=== N selbstsperrend
+bild: mosfet.b_n_sperrend
+N-Kanal, selbstsperrend (Anreicherungstyp): der häufigste MOSFET.
+Bei UGS = 0 V sperrt er. Ist das Gate um mehr als die Schwellspannung UGS(th) positiver als Source, leitet er. Der Strom fließt von Drain nach Source.
+Source kommt meist an Masse (Low-Side-Schalter).
+
+=== P selbstsperrend
+bild: mosfet.b_p_sperrend
+P-Kanal, selbstsperrend: wie N-Kanal, aber alles umgedreht.
+Source liegt meist an Plus. Er leitet, wenn das Gate um mehr als die Schwellspannung NEGATIVER als Source ist, also z. B. Gate auf 0 V bei Source an 12 V. Der Strom fließt von Source nach Drain.
+Einsatz: Schalter in der Plus-Leitung (High-Side).
+
+=== N selbstleitend
+bild: mosfet.b_n_leitend
+N-Kanal, selbstleitend (Verarmungstyp): Der Kanal ist schon da. Bei UGS = 0 V leitet er.
+Erst eine negative Gate-Spannung (z. B. -2 V) drückt den Kanal zu, dann sperrt er.
+Selten, z. B. für einfache Stromquellen oder Anlaufschaltungen in Netzteilen (Beispiel: BSS139).
+
+=== P selbstleitend
+bild: mosfet.b_p_leitend
+P-Kanal, selbstleitend: Bei UGS = 0 V leitet er. Eine positive Gate-Spannung sperrt ihn.
+Diesen Typ gibt es fast nur in Lehrbüchern, zu kaufen ist er kaum. Merke dir trotzdem das Symbol: durchgehender Kanal und Pfeil vom Kanal weg.
+
+=== MOSFET vs. Bipolar
+bild: mosfet.b_vergleich
+• Bipolar (NPN): braucht dauernd einen Basisstrom. Eingeschaltet bleiben ca. 0,2 V an CE.
+• MOSFET: braucht nur Spannung, Strom nur beim Umladen des Gates. Eingeschaltet wirkt er wie ein kleiner Widerstand RDS(on).
+Für große Ströme ist der MOSFET meist besser. Bipolare sind billig, robust und schalten schon ab 0,7 V.
+
+=== Schwellspannung
+bild: mosfet.b_kennlinie
+Die Kennlinie zeigt den Strom ID über der Gate-Spannung UGS. Unter UGS(th) fließt fast nichts.
+Achtung: Bei UGS(th) fängt er erst an zu leiten (oft nur 0,25 mA im Datenblatt)! Ganz durchgeschaltet ist er erst bei deutlich mehr Spannung. Diesen Wert findest du bei RDS(on), z. B. "UGS = 10 V".
+
+=== RDS(on), Verlust
+bild: mosfet.b_rdson
+Eingeschaltet wirkt der MOSFET wie ein kleiner Widerstand RDS(on). Daran wird Wärme frei: P = I² · R
+Aufgabe: Ein IRLZ44N hat bei UGS = 5 V etwa RDS(on) = 25 mΩ. Es fließen 8 A. Wie groß ist die Verlustleistung? Und der Spannungsabfall?
+
+loesung:
+    P = I² · RDS(on) = (8 A)² · 0,025 Ω
+    P = 64 · 0,025 W = 1,6 W
+    UDS = I · R = 8 A · 0,025 Ω = 0,2 V
+    Ohne Kühlkörper (TO-220, ca. 62 K/W) wird er dabei ca. 100 K wärmer als die Umgebung: Kühlkörper nehmen!
+
+=== Logic-Level-MOSFET
+bild: mosfet.b_logic
+Normale MOSFETs (z. B. IRF540N) brauchen ca. 10 V am Gate, um ganz durchzuschalten. Ein GPIO liefert nur 3,3 V oder 5 V.
+Logic-Level-MOSFETs (LL, z. B. IRLZ44N, AO3400) schalten schon mit 4,5 V oder weniger durch. Im Datenblatt muss RDS(on) bei deiner Spannung angegeben sein. Für 3,3 V achte auf eine Angabe bei 2,5 V.
+
+=== Low-Side-Schalter
+bild: mosfet.b_low_side
+Der MOSFET sitzt zwischen Last und Masse. Der GPIO schaltet ihn über den Gate-Widerstand. Der Pull-down (10 kΩ) hält ihn aus, solange der GPIO nichts tut. D1 schützt vor der Spannungsspitze des Motors.
+Aufgabe: GPIO 3,3 V. Welcher Strom fließt beim Umschalten höchstens aus dem GPIO? Und dauernd durch den Pull-down?
+
+loesung:
+    Beim Umschalten ist das Gate kurz wie ein Kurzschluss:
+    I = 3,3 V / 220 Ω = 15 mA (nur kurz)
+    Pull-down: I = 3,3 V / 10 kΩ = 0,33 mA
+    Beides ist für einen GPIO kein Problem.
+
+=== High-Side mit P-Kanal
+bild: mosfet.b_high_side
+Hier wird die Plus-Leitung geschaltet, die Last bleibt an Masse. Der P-Kanal-MOSFET Q1 liegt mit Source an +12 V.
+GPIO aus: Q2 sperrt, der Pull-up hält das Gate auf 12 V → UGS = 0 → aus.
+GPIO an: Q2 zieht das Gate auf 0 V → UGS = -12 V → an.
+Den GPIO direkt ans Gate geht nicht: 3,3 V reichen nie, um 12 V zu erreichen.
+
+=== Gate-Widerstand
+bild: mosfet.b_gate_r
+Das Gate ist wie ein Kondensator (Ciss). Beim Umschalten fließt ein kurzer, großer Ladestrom. Rg begrenzt ihn und dämpft Schwingungen. Typisch: 10 bis 220 Ω.
+Aufgabe: Rg = 100 Ω, Ciss = 1,7 nF (IRLZ44N). Wie groß ist die Zeitkonstante τ?
+
+loesung:
+    τ = R · C = 100 Ω · 1,7 nF = 170 ns
+    Nach etwa 5 · τ = 0,85 µs ist das Gate ganz umgeladen.
+    Größerer Rg: langsamer, mehr Wärme beim Schalten. Kleinerer Rg: schneller, aber mehr Strom und Störungen.
+
+=== Pull-down am Gate
+bild: mosfet.b_pulldown
+Beim Einschalten und Hochladen des Mikrocontrollers sind die GPIOs oft offen (hochohmig). Das Gate hängt dann in der Luft und kann sich zufällig aufladen. Der MOSFET leitet halb und wird heiß, oder der Motor läuft los.
+Der Pull-down (z. B. 10 kΩ) zwischen Gate und Source zieht das Gate sicher auf 0 V.
+
+=== Body-Diode
+bild: mosfet.b_bodydiode
+In jedem Leistungs-MOSFET steckt durch den Aufbau eine Diode zwischen Source und Drain. Beim N-Kanal zeigt sie von Source nach Drain.
+Folge: Der MOSFET sperrt nur in eine Richtung. Wird er falsch herum angeschlossen, leitet die Diode immer.
+Nützlich: In einer H-Brücke dient sie als Freilaufdiode, beim Verpolschutz leitet sie am Anfang.
+
+=== Motor, Freilaufdiode
+bild: mosfet.b_freilauf
+Ein Motor (oder Relais) hat eine Spule. Schaltet der MOSFET ab, will der Strom weiterfließen. Ohne Diode entsteht eine hohe Spannungsspitze an Drain, die den MOSFET zerstören kann.
+Frage: Wohin fließt der Strom mit D1 nach dem Abschalten, und welche Spannung hat Drain dann?
+
+loesung:
+    Der Strom fließt im Kreis durch Motor und D1, bis er abgeklungen ist.
+    Drain liegt dann nur eine Diodenspannung über Plus: 12 V + 0,7 V = 12,7 V.
+    D1 kommt in Sperrrichtung parallel zum Motor: Kathode (Strich) an Plus.
+
+=== PWM mit MOSFET
+bild: mosfet.b_pwm
+code:
+    // ESP32, Arduino-Core 3.x
+    const int PIN = 5;
+    ledcAttach(PIN, 1000, 8);
+    ledcWrite(PIN, 64); // ca. 25 %
+Mit PWM wird der MOSFET schnell ein- und ausgeschaltet. Der Tastgrad bestimmt die mittlere Leistung, z. B. für LED-Streifen oder Motoren.
+Aufgabe: Ein LED-Streifen an 12 V zieht voll 2 A. Wie groß sind Strom und Leistung im Mittel bei 25 %?
+
+loesung:
+    Mittlerer Strom: 2 A · 0,25 = 0,5 A
+    Leistung voll: P = 12 V · 2 A = 24 W
+    Im Mittel: 24 W · 0,25 = 6 W
+    Der MOSFET bleibt kühl, weil er entweder ganz an oder ganz aus ist.
+
+=== Gate-Ladung, Treiber
+bild: mosfet.b_treiber
+Wie schnell ein MOSFET schaltet, hängt von der Gate-Ladung Qg ab: t = Qg / I. Ein Gate-Treiber (z. B. TC4420) liefert kurz über 1 A und 12 V am Gate.
+Aufgabe: Qg = 48 nC (IRLZ44N). Wie lange dauert das Umladen mit 1 A (Treiber) und mit 20 mA (GPIO)?
+
+loesung:
+    Treiber: t = 48 nC / 1 A = 48 ns
+    GPIO: t = 48 nC / 0,02 A = 2400 ns = 2,4 µs
+    Bei hoher PWM-Frequenz (z. B. 20 kHz) wird der MOSFET am GPIO beim Umschalten spürbar warm.
+
+=== H-Brücke
+bild: mosfet.b_hbruecke
+Mit vier Schaltern kann ein Motor vorwärts und rückwärts laufen.
+Q1 + Q4 an: Strom von links nach rechts durch M.
+Q3 + Q2 an: Strom andersherum, Motor dreht anders.
+Niemals Q1 und Q2 (oder Q3 und Q4) gleichzeitig: Das ist ein Kurzschluss ("shoot-through")! Fertige ICs wie DRV8833 oder TB6612FNG nehmen dir das ab.
+
+=== Pegelwandler BSS138
+bild: mosfet.b_pegel
+Verbindet 3,3 V (LV) und 5 V (HV), z. B. für I2C, in beide Richtungen. Das Gate liegt fest an 3,3 V.
+• Beide Seiten frei: MOSFET aus, die Pull-ups ziehen beide Seiten auf High.
+• LV zieht auf 0 V: UGS = 3,3 V → an → HV wird auch 0 V.
+• HV zieht auf 0 V: Die Body-Diode zieht LV nach unten, dann schaltet er ganz durch → LV wird 0 V.
+
+=== Verpolschutz
+bild: mosfet.b_verpol
+Richtig gepolt leitet zuerst die Body-Diode, dann liegt das Gate tiefer als Source und der MOSFET schaltet ganz durch. Falsch gepolt sperrt alles.
+Aufgabe: Es fließen 3 A. Wie viel Verlust hat eine einfache Schutzdiode (0,7 V), wie viel ein MOSFET mit RDS(on) = 20 mΩ?
+
+loesung:
+    Diode: P = 0,7 V · 3 A = 2,1 W
+    MOSFET: P = (3 A)² · 0,02 Ω = 0,18 W
+    Der MOSFET verliert über 10-mal weniger. Ab ca. 20 V Versorgung braucht das Gate eine Z-Diode zum Schutz (UGS max. meist ±20 V).
+
+=== CMOS-Inverter
+bild: mosfet.b_cmos
+code:
+    E   Q1 (P)   Q2 (N)   A
+    0   an       aus      1
+    1   aus      an       0
+Ein P- und ein N-Kanal-MOSFET bilden zusammen ein NICHT-Gatter. Es ist immer genau einer an.
+Im Ruhezustand fließt fast kein Strom, nur beim Umschalten. So sind alle Logik-ICs und Prozessoren aufgebaut (CMOS), auch dein ESP32.
+
+=== Datenblatt lesen
+code:
+    UDS      max. Spannung D-S
+    ID       max. Strom (25 °C!)
+    RDS(on)  Widerstand, wenn an
+    UGS(th)  ab hier leitet er
+    UGS      max. ±20 V am Gate
+    Qg       Gate-Ladung
+    RthJA    Wärmewiderstand
+Die wichtigsten Werte stehen auf Seite 1. Lies RDS(on) immer zusammen mit dem UGS, bei dem es gilt.
+Beispiel IRLZ44N: 55 V, 47 A, RDS(on) = 22 mΩ bei 10 V und 25 mΩ bei 5 V, UGS(th) = 1 bis 2 V.
+Die 47 A gelten nur mit perfekter Kühlung. Plane mit viel weniger!
+
+=== Typische Typen
+code:
+    Typ      Art   UDS   Gehäuse
+    IRLZ44N  N LL  55 V  TO-220
+    IRF540N  N     100 V TO-220
+    IRF9540N P     100 V TO-220
+    AO3400   N LL  30 V  SOT-23
+    BSS138   N LL  50 V  SOT-23
+    2N7000   N     60 V  TO-92
+LL = Logic-Level, geht direkt an 3,3 V oder 5 V.
+• IRLZ44N: Klassiker für Arduino und ESP32
+• IRF540N / IRF9540N: brauchen ca. 10 V am Gate
+• AO3400: winzig, gut für 3,3 V
+• BSS138, 2N7000: nur kleine Ströme (ca. 0,2 A), für Signale und Pegelwandler
+
+=== ESD-Schutz
+Das Gate-Oxid ist nur wenige Nanometer dünn. Schon eine statische Entladung, die du gar nicht spürst, kann es durchschlagen.
+• MOSFETs in der leitenden Tüte oder auf Schaumstoff lassen
+• Vor dem Anfassen ein geerdetes Metallteil berühren
+• Gate nie offen lassen (Pull-down!)
+• Bei langen Leitungen: Z-Diode (z. B. 15 V) zwischen Gate und Source
+
+=== Kühlung
+bild: mosfet.b_kuehlung
+Wärme fließt vom Chip über Gehäuse und Kühlkörper in die Luft. Jede Stufe hat einen Wärmewiderstand Rth in K/W. Es gilt: ΔT = P · Rth (wie U = I · R).
+Aufgabe: Ein IRLZ44N verheizt 2 W. Ohne Kühlkörper ist RthJA = 62 K/W. Mit Kühlkörper sind es zusammen 1,4 + 0,5 + 10 K/W. Wie warm wird der Chip bei 25 °C?
+
+loesung:
+    Ohne: ΔT = 2 W · 62 K/W = 124 K
+    → 25 °C + 124 K = 149 °C, viel zu heiß!
+    Mit: Rth = 11,9 K/W, ΔT = 2 W · 11,9 K/W ≈ 24 K
+    → ca. 49 °C, das ist gut.
+
+=== IGBT und JFET
+code:
+    Typ     steuert   Einsatz
+    NPN     Strom IB  klein, billig
+    MOSFET  Spannung  schnell, PWM
+    IGBT    Spannung  600 V und mehr
+    JFET    Spannung  leitet bei 0 V
+• IGBT: Gate wie ein MOSFET, Ausgang wie ein Bipolar-Transistor. Für hohe Spannungen und Ströme, z. B. in E-Autos, Umrichtern und Induktionsherden. Langsamer, ca. 1,5 bis 2 V Verlust beim Leiten.
+• JFET: Sperrschicht-FET, immer selbstleitend. Das Gate ist eine Diode in Sperrrichtung. Gut für rauscharme Eingänge (z. B. im TL072).

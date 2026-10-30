@@ -1,0 +1,4 @@
+titel: ELEKTROTECHNIK
+knopf:
+    ELEKTRO-
+    TECHNIK

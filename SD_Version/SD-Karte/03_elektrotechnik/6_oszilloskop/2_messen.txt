@@ -1,0 +1,210 @@
+titel: BAUTEILE MESSEN
+art: lernkarten
+
+
+=== Netzteil-Welligkeit
+bild: oszi.b_netzteil
+Aufbau: Tastkopf an Plus des Netzteils, Masseklemme an Minus (GND).
+Zuerst DC-Kopplung (links): Du siehst die Gleichspannung, hier 5 V (2,5 DIV). Die Welligkeit ist viel zu klein, um sie zu sehen.
+Dann AC-Kopplung und kleines V/DIV (rechts): Jetzt siehst du die Restwelligkeit. Bei Trafo + Gleichrichter ist sie ein Sägezahn mit 100 Hz, bei Schaltnetzteilen viel schneller, oft mit Nadeln.
+Tipp: BW Limit (20 MHz) und kurze Masse.
+Frage: Wie groß ist die Restwelligkeit (Uss)?
+
+loesung: 2 DIV × 50 mV = 100 mV (Spitze-Spitze).
+
+=== Funktionsgenerator
+bild: oszi.b_generator
+Aufbau: Tastkopf an den Ausgang des Generators, Masseklemme an seine Masse (Außenseite der BNC-Buchse). Sinus 1 kHz, Oszi 1 V/DIV, 0,2 ms/DIV.
+Viele Generatoren haben innen 50 Ω und zeigen die Spannung für eine 50-Ω-Last an. Das Oszi ist aber hochohmig (1 MΩ), also fällt an den 50 Ω fast nichts ab.
+Frage: Am Generator stehen 2 Vss. Was zeigt das Oszi?
+
+loesung: 4 DIV × 1 V = 4 Vss – doppelt so viel! Ohne 50-Ω-Last ist die Spannung doppelt so hoch. Stell am Generator „High Z“ ein, dann stimmt die Anzeige.
+
+=== PWM-Signal
+bild: oszi.b_pwm
+Aufbau: Tastkopf an den PWM-Pin des Mikrocontrollers (5 V), Masseklemme an GND. 2 V/DIV, 0,2 ms/DIV, Trigger auf steigende Flanke. Die Nulllinie liegt 1,5 DIV unter der Mitte.
+PWM schaltet schnell an und aus. Der Tastgrad bestimmt den Mittelwert, z. B. für Motoren oder LEDs.
+Frage: Wie groß sind Spannung, Frequenz und Tastgrad? Welcher Mittelwert ergibt sich?
+
+loesung:
+    Höhe: 2,5 DIV × 2 V = 5 V.
+    T = 5 DIV × 0,2 ms = 1 ms → f = 1 kHz.
+    An: 3 DIV = 0,6 ms → Tastgrad 60 %.
+    Mittelwert = 60 % × 5 V = 3 V.
+
+=== Einweggleichrichter
+bild: oszi.b_einweg
+Aufbau: Funktionsgenerator (Sinus, Û = 3 V) → Diode → Widerstand (z. B. 1 kΩ). CH1 am Generator, CH2 am Widerstand, Masseklemmen an die gemeinsame Masse. Beide 1 V/DIV, gleiche Nulllinie.
+Du siehst: Nur die positiven Halbwellen kommen durch, etwa 0,7 V niedriger (Spannung an der Diode). Die negativen fehlen ganz.
+Nur mit Kleinspannung üben, nie direkt am Netz!
+
+=== Brückengleichrichter
+bild: oszi.b_bruecke
+Aufbau: Trafo (Kleinspannung, z. B. 7 V~) → Brückengleichrichter → Last, wahlweise mit Elko. Masseklemme an Minus der Brücke, Tastkopf an Plus. 2 V/DIV, 5 ms/DIV, DC, Nulllinie 3 DIV unter der Mitte.
+Ohne Elko: Beide Halbwellen zeigen nach oben (100 Hz), etwa 1,4 V niedriger (zwei Dioden).
+Mit Elko: fast glatte Gleichspannung mit kleiner Welligkeit.
+Achtung: Keine zweite Masseklemme an die Wechselspannungs-Seite der Brücke – das schließt eine Diode kurz! Nie direkt am Netz messen.
+
+=== RC: Ladekurve
+bild: oszi.b_rc
+Aufbau: Generator (Rechteck 0 V / 5 V) → R → C nach Masse. CH1 am Generator, CH2 am Kondensator, beide 2 V/DIV. Die Periode so lang wählen, dass C ganz voll wird (jede Hälfte mindestens 5 τ).
+Du siehst: Springt die Spannung hoch, lädt sich C erst schnell, dann immer langsamer: U = U0 × (1 - e^(-t/τ)). Beim Sprung nach unten entlädt er sich genauso.
+τ = R × C. Nach 1 τ ist C zu 63 % geladen, nach 5 τ fast ganz (99 %).
+
+=== Aufgabe: τ und C
+bild: oszi.b_tau
+Ein Kondensator wird über R = 10 kΩ auf 5 V geladen. Die Nulllinie ist ganz unten. Die gestrichelte Linie liegt bei 63 % von 5 V.
+Frage: Wie groß ist τ? Wie groß ist C?
+
+loesung:
+    63 % von 5 V ≈ 3,16 V. Die Kurve erreicht das nach 2 DIV.
+    τ = 2 DIV × 1 ms = 2 ms
+    C = τ / R = 2 ms / 10 kΩ = 0,0000002 F = 200 nF
+
+=== Spule: RL-Kurve
+bild: oszi.b_rl
+Aufbau wie beim RC-Glied, aber mit Spule L statt Kondensator. CH1 am Generator (2 V/DIV), CH2 an der Spule (5 V/DIV).
+Du siehst: Beim Sprung nach oben springt die Spannung an der Spule sofort hoch und fällt dann ab, weil der Strom langsam ansteigt. Beim Sprung nach unten gibt es eine negative Spitze.
+τ = L / R. Zu R zählen auch der Innenwiderstand des Generators (oft 50 Ω) und der Draht der Spule. Darum bleibt an einer echten Spule oft ein kleiner Rest stehen.
+
+=== Schwingkreis
+bild: oszi.b_schwingkreis
+Aufbau: Rechteck-Generator über einen großen Widerstand (10 kΩ) an Spule und Kondensator parallel. Tastkopf 10:1 am Schwingkreis.
+Du siehst: Nach jeder Flanke schwingt der Kreis mit seiner Resonanzfrequenz und klingt langsam ab.
+f0 = 1 / (2π × √(L × C))
+Frage: L = 100 µH, C = 100 nF, 5 µs/DIV. Rechne f0 aus und vergleiche mit dem Bild.
+
+loesung:
+    L × C = 0,0001 H × 0,0000001 F = 10^-11, √ ≈ 3,16 × 10^-6.
+    f0 = 1 / (6,28 × 3,16 × 10^-6 s) ≈ 50 kHz.
+    Bild: T = 4 DIV × 5 µs = 20 µs → f = 50 kHz. Passt!
+
+=== Quarzoszillator
+bild: oszi.b_quarz
+Gemessen wird der Ausgang eines Quarzoszillator-Bausteins (Takt für einen Mikrocontroller). Tastkopf auf 10:1, Masse mit kurzer Massefeder statt langer Klemme.
+Du siehst ein Rechteck mit runden Ecken – so schnelle Signale brauchen viel Bandbreite.
+Am Quarz selbst (Pins XTAL) besser nicht messen: Der Tastkopf belastet ihn, er kann sich verstimmen oder aufhören zu schwingen.
+Frage: Welche Frequenz hat der Takt?
+
+loesung: T = 5 DIV × 20 ns = 100 ns → f = 1 / 100 ns = 10 MHz.
+
+=== Transistor-Schalter
+bild: oszi.b_transistor
+Aufbau: GPIO → Rb → Basis eines NPN-Transistors, Last R von +5 V zum Kollektor. CH1 am Eingang, CH2 am Kollektor, Masse an GND. 2 V/DIV, 0,5 µs/DIV.
+Du siehst: Der Ausgang ist umgedreht (invertiert): Eingang high → Transistor leitet → Kollektor fast 0 V.
+Das Ausschalten kommt verzögert (Speicherzeit, oft einige 100 ns), weil der gesättigte Transistor noch Ladung in der Basis hat. Die steigende Flanke ist flacher, weil nur R hochzieht.
+
+=== MOSFET-Gate
+bild: oszi.b_mosfet
+Aufbau: Treiber → Rg → Gate eines N-Kanal-MOSFETs, Last von +12 V zum Drain. CH1 am Gate (2 V/DIV), CH2 am Drain (5 V/DIV).
+Du siehst: Die Gate-Spannung steigt, bleibt dann eine Weile flach (Miller-Plateau) und steigt danach weiter. Genau während des Plateaus fällt die Drain-Spannung: Der Treiber muss jetzt die Kapazität zwischen Gate und Drain umladen.
+In dieser Zeit entsteht Schaltverlust (Wärme). Kleineres Rg oder ein stärkerer Treiber → kürzeres Plateau.
+
+=== Relais ohne Diode
+bild: oszi.b_relais_ohne
+Aufbau: Relaisspule an +12 V, geschaltet von einem NPN-Transistor. CH1 am Kollektor, Masse an GND. Tastkopf 10:1, 20 V/DIV, Single auf steigende Flanke.
+Du siehst: Beim Ausschalten schießt die Spannung weit über 12 V (hier ca. 80 V), bis der Transistor durchbricht. Grund: Die Spule will den Strom weiterfließen lassen (Induktion, U = L × ΔI/Δt).
+Das kann den Transistor zerstören!
+
+=== Relais mit Diode
+bild: oszi.b_relais_mit
+Aufbau wie vorher, aber mit Freilaufdiode parallel zur Spule (Kathode an +12 V). Einstellung hier: 5 V/DIV.
+Du siehst: Beim Ausschalten steigt die Kollektorspannung nur auf ca. 12,7 V (12 V + 0,7 V an der Diode). Der Strom der Spule fließt durch die Diode weiter und klingt ab. Keine gefährliche Spitze mehr.
+Nachteil: Das Relais fällt etwas langsamer ab.
+
+=== Z-Diode Begrenzer
+bild: oszi.b_zdiode
+Aufbau: Generator (Sinus, Û = 7 V) → R (z. B. 1 kΩ) → Z-Diode 5,1 V nach Masse (Kathode oben). CH1 am Generator, CH2 an der Z-Diode, beide 2 V/DIV.
+Du siehst: Oben wird das Signal bei 5,1 V abgeschnitten (Z-Spannung), unten bei ca. -0,7 V (dort leitet die Z-Diode wie eine normale Diode). Dazwischen folgt CH2 dem Eingang.
+Der Widerstand begrenzt den Strom – ohne ihn geht die Z-Diode kaputt.
+
+=== Strom über Shunt
+bild: oszi.b_shunt
+Ein Oszi misst nur Spannung. Für den Strom baust du einen kleinen Widerstand (Shunt) zwischen Last und Masse ein: I = U / R. Masseklemme an GND, Tastkopf oben am Shunt.
+Ein Shunt an Plus geht nur mit Differenzmessung (CH1 - CH2), nie mit der Masseklemme dort!
+Frage: Shunt 0,1 Ω, 50 mV/DIV, Nulllinie 3 DIV unter der Mitte. Wie groß ist der Anlaufstrom (Spitze) und der Strom danach?
+
+loesung:
+    Spitze: 3 DIV × 50 mV = 150 mV → I = 0,15 V / 0,1 Ω = 1,5 A.
+    Danach: 1 DIV = 50 mV → I = 0,5 A.
+    Der Motor braucht beim Anlaufen 3-mal so viel Strom.
+
+=== LED mit PWM
+bild: oszi.b_led
+Aufbau: GPIO (PWM, 5 V) → Rv = 220 Ω → LED → GND. CH1 am GPIO, CH2 an der LED (Anode), beide 2 V/DIV.
+Die LED ist nur während der Pulse an. Je größer der Tastgrad, desto heller wirkt sie. Die Frequenz sollte über ca. 100 Hz liegen, sonst flackert es.
+CH1 - CH2 ist die Spannung an Rv, daraus folgt der Strom.
+Frage: Während der Pulse CH1 = 5 V, CH2 = 2 V. Wie groß ist der LED-Strom? Wie groß ist der Mittelwert bei 25 % Tastgrad?
+
+loesung:
+    URv = 5 V - 2 V = 3 V → I = 3 V / 220 Ω ≈ 13,6 mA.
+    Mittelwert: 25 % × 13,6 mA ≈ 3,4 mA.
+
+=== Audiosignal
+bild: oszi.b_audio
+Mikrofon-Modul: Tastkopf an den Ausgang (OUT), Masse an GND. Der Ausgang hat oft einen Gleichanteil (z. B. halbe Versorgung) – mit AC-Kopplung siehst du nur das Tonsignal.
+Pfeifen ergibt fast einen Sinus, Sprache ein unregelmäßiges Signal (Bild).
+Lautsprecher: Viele Verstärker (Brückenschaltung, z. B. PAM8403) haben an keinem Lautsprecher-Anschluss Masse. Masseklemme dort = Kurzschluss! Dann mit zwei Kanälen messen und CH1 - CH2 anzeigen.
+
+=== Taster-Prellen
+bild: oszi.b_prellen
+Aufbau: Pull-up-Widerstand 10 kΩ an +5 V, Taster nach GND. CH1 zwischen R und Taster. Trigger: Single, fallende Flanke, 2 V/DIV, 0,5 ms/DIV.
+Du siehst: Beim Drücken springt das Signal nicht sauber auf 0 V, sondern hüpft mehrmals hin und her (Prellen). Ein Mikrocontroller zählt dann mehrere Tastendrücke.
+Frage: Wie lange prellt der Taster?
+
+loesung:
+    Von der ersten fallenden Flanke (2 DIV) bis zur letzten (5 DIV): 3 DIV × 0,5 ms = 1,5 ms.
+    Abhilfe: in Software z. B. 20 ms warten (Entprellen) oder ein RC-Glied mit Schmitt-Trigger.
+
+=== 555-Timer astabil
+bild: oszi.b_555
+Der 555 als Taktgeber (astabile Kippstufe), Versorgung 5 V: CH1 am Ausgang (Pin 3, 2 V/DIV), CH2 am Kondensator (Pin 2/6, 1 V/DIV), Masse an Pin 1.
+Du siehst: C lädt sich bis 2/3 der Versorgung auf (Ausgang high) und entlädt sich bis 1/3 (Ausgang low), also zwischen ca. 1,7 V und 3,3 V.
+thigh = 0,693 × (R1 + R2) × C, tlow = 0,693 × R2 × C
+Frage: Wie groß sind f und der Tastgrad?
+
+loesung:
+    thigh = 4 DIV × 0,5 ms = 2 ms, tlow = 2 DIV × 0,5 ms = 1 ms.
+    T = 3 ms → f ≈ 333 Hz.
+    Tastgrad = 2 ms / 3 ms ≈ 67 % (hier ist R1 = R2).
+
+=== UART-Signal
+bild: oszi.b_uart
+Aufbau: Tastkopf an TX des Senders, Masse an GND. Trigger auf fallende Flanke (Startbit).
+In Ruhe ist die Leitung high (1). Jedes Zeichen beginnt mit einem Startbit (0), dann kommen 8 Datenbits – das niedrigste Bit (LSB) zuerst – und am Ende ein Stoppbit (1). Das nennt man 8N1.
+Alle Bits sind gleich lang: Bitzeit = 1 / Baudrate, z. B. bei 115200 Baud ca. 8,7 µs.
+
+=== Aufgabe: UART
+bild: oszi.b_uart_aufgabe
+Gleiches Signal wie vorher. Ein Zeichen (Startbit bis Ende Stoppbit, 10 Bits) dauert ca. 8,7 DIV.
+Frage 1: Wie lange ist ein Bit, welche Baudrate ist das?
+Frage 2: Welches Byte wird gesendet?
+
+loesung:
+    1) 10 Bits = 8,7 DIV × 10 µs = 87 µs → 1 Bit ≈ 8,7 µs. Baudrate = 1 / 8,7 µs ≈ 115 000 → 115200 Baud.
+    2) Bits nach dem Startbit: 1 1 0 1 0 0 1 0 (LSB zuerst). Rückwärts gelesen: 0100 1011 = 0x4B = 'K'.
+
+=== I2C: SDA und SCL
+bild: oszi.b_i2c
+Aufbau: CH1 an SCL (Takt), CH2 an SDA (Daten), Masse an GND. Trigger auf fallende Flanke von SDA.
+S = Start: SDA fällt, während SCL high ist. P = Stopp: SDA steigt, während SCL high ist. Dazwischen ändert sich SDA nur bei SCL low.
+Die steigenden Flanken sind rund, weil nur Pull-up-Widerstände hochziehen.
+Frage: Zuerst kommen 7 Bit Adresse, 1 Bit Lesen/Schreiben und das ACK. Welche Adresse ist es?
+
+loesung:
+    SDA bei den 9 Takten: 0 1 1 1 1 0 0 | 0 | 0
+    Adresse 0111100 = 0x3C (z. B. ein OLED-Display).
+    8. Bit = 0: Schreiben. 9. Bit = 0: ACK, das Gerät hat geantwortet.
+
+=== Regler einschalten
+bild: oszi.b_regler
+Aufbau: CH1 am Eingang, CH2 am Ausgang eines 5-V-Reglers (z. B. 7805), Masse an GND. Trigger: Single, steigende Flanke an CH1. CH1 5 V/DIV, CH2 2 V/DIV.
+Du siehst: Die Eingangsspannung steigt auf 12 V. Der Ausgang folgt etwa 2 V darunter (Dropout), bis er 5 V erreicht – dann bleibt er stabil.
+Achte auf: Überschwingen beim Einschalten, Einbrüche bei Last und Schwingen (fehlende Kondensatoren am Regler).
+
+=== Sensor (LDR)
+bild: oszi.b_ldr
+Aufbau: Spannungsteiler aus LDR (Fotowiderstand) und 10 kΩ, CH1 an der Mitte, Masse an GND. 1 V/DIV, Nulllinie 3 DIV unter der Mitte.
+Langsame Signale: 500 ms/DIV und Roll-Modus – die Kurve läuft dann wie bei einem Schreiber durch.
+Du siehst: Hell ca. 3,5 V. Hältst du die Hand darüber, wird der LDR hochohmig und die Spannung sinkt (hier auf ca. 1 V).
+So prüfst du auch andere Sensoren: Ist das Signal ruhig? Gibt es Störungen (z. B. 50 Hz Brummen)?

@@ -1,0 +1,458 @@
+titel: ESP32
+art: lernkarten
+
+
+=== Was ist der ESP32?
+Der ESP32 von der Firma Espressif ist ein Mikrocontroller mit eingebautem WLAN und Bluetooth.
+• 2 Kerne mit bis zu 240 MHz
+• 520 KB RAM, Programm im Flash (meist 4 MB)
+• viele Pins: ADC, PWM, I2C, SPI, UART, Touch
+• läuft mit 3,3 V, nicht mit 5 V!
+Er ist billig und schnell und eignet sich gut für Projekte im Internet der Dinge (IoT).
+
+=== ESP32-Varianten
+• ESP32: das Original, 2 Kerne (Xtensa LX6), 240 MHz, WLAN, Bluetooth Classic und BLE.
+• ESP32-S3: 2 Kerne (LX7), 240 MHz, BLE 5, USB direkt am Chip, viel PSRAM möglich. Gut für Displays.
+• ESP32-C3: 1 Kern (RISC-V), 160 MHz, BLE 5, sehr günstig.
+• ESP32-C6: RISC-V, 160 MHz, WLAN 6, BLE 5, Zigbee und Thread.
+S3, C3 und C6 haben kein Bluetooth Classic, nur BLE.
+
+=== ESP8266
+Der ESP8266 ist der Vorgänger des ESP32.
+• 1 Kern, 80 oder 160 MHz
+• nur WLAN, kein Bluetooth
+• nur ein ADC-Eingang, weniger Pins
+Bekannte Boards: NodeMCU, Wemos D1 mini. Er ist noch verbreitet, für neue Projekte nimmt man aber meist einen ESP32 (z. B. ESP32-C3), der kostet kaum mehr.
+
+=== Das DevKit
+bild: mikro.esp_devkit
+Ein DevKit (Entwicklungsboard) macht den ESP32 bequem nutzbar:
+• USB-Buchse mit USB-Seriell-Chip (z. B. CP2102 oder CH340) zum Hochladen
+• Spannungsregler: macht aus 5 V vom USB 3,3 V
+• Taste EN (Reset) und Taste BOOT
+• Stiftleisten für das Steckbrett
+In der Arduino IDE wählst du dafür „ESP32 Dev Module“.
+
+=== CYD und Waveshare
+Der Lernhelper läuft auf zwei ESP32-Boards:
+• CYD 2,8" („Cheap Yellow Display“): klassischer ESP32, 4 MB Flash, kein PSRAM, 320 × 240 Pixel, Touch resistiv (Druck), SD-Kartenplatz.
+• Waveshare 4,3": ESP32-S3, 8 MB PSRAM, 800 × 480 Pixel, Touch kapazitiv (wie beim Handy).
+Die Seiten-Dateien sind bei beiden gleich. Nur Display und Touch werden anders angesteuert.
+
+=== Nur 3,3 V!
+Die Pins des ESP32 arbeiten mit 3,3 V. HIGH ist 3,3 V, nicht 5 V wie beim Arduino Uno.
+• Nie 5 V an einen Pin legen! Der Chip ist dafür nicht gebaut und kann kaputt gehen.
+• 5-V-Sensoren über Spannungsteiler oder Pegelwandler anschließen.
+• Ein Pin liefert nur wenige mA (gut: unter 20 mA). Für Motoren und Relais einen Transistor nehmen.
+
+=== Pins: Vorsicht
+bild: mikro.esp_pins
+Beim klassischen ESP32 sind nicht alle Pins frei:
+• Boot-Pins (Strapping) 0, 2, 5, 12, 15: Ihr Pegel beim Start entscheidet, wie der Chip bootet. GPIO 0 LOW = Hochlade-Modus. GPIO 12 HIGH = Start klappt oft nicht.
+• 34 bis 39: nur Eingang, ohne interne Pull-ups.
+• 6 bis 11: am Flash-Speicher, nicht benutzen.
+Gut frei: z. B. 4, 13, 16 bis 33.
+
+=== Welcher Pin?
+Du schließt einen Taster an GPIO 35 und GND an und schreibst pinMode(35, INPUT_PULLUP). Der Wert springt wild hin und her. Warum?
+
+loesung:
+    GPIO 34 bis 39 haben keine internen Pull-up-Widerstände. Der Eingang hängt in der Luft.
+    Lösung: einen externen Widerstand (z. B. 10 kΩ) von GPIO 35 nach 3,3 V setzen oder einen anderen Pin nehmen, z. B. GPIO 27.
+
+=== ADC2 und WLAN
+Der ESP32 hat zwei Analog-Digital-Wandler:
+• ADC1: GPIO 32 bis 39
+• ADC2: GPIO 0, 2, 4, 12 bis 15, 25 bis 27
+Das WLAN benutzt ADC2 selbst. Solange WLAN an ist, liefert analogRead() an ADC2-Pins keine brauchbaren Werte.
+Merke: Analoge Sensoren immer an ADC1 anschließen.
+
+=== Core installieren
+Damit die Arduino IDE den ESP32 kennt, brauchst du den „Arduino-Core“ von Espressif:
+1. Werkzeuge → Board → Boardverwalter
+2. nach „esp32“ suchen
+3. „esp32 von Espressif Systems“ installieren (nicht „Arduino ESP32 Boards“, das ist für den Arduino Nano ESP32).
+Fehlt der Eintrag, unter Datei → Einstellungen bei „Zusätzliche Boardverwalter-URLs“ eintragen:
+https://espressif.github.io/arduino-esp32/package_esp32_index.json
+
+=== Core 2.x und 3.x
+Seit Version 3.0 (2024) hat der ESP32-Core einige Befehle geändert. Viele alte Beispiele im Internet laufen deshalb nicht mehr.
+Wichtigstes Beispiel PWM:
+• alt: ledcSetup() und ledcAttachPin()
+• neu: ledcAttach(pin, freq, bits) und ledcWrite(pin, wert)
+Die Version siehst du im Boardverwalter. Der Lernhelper für Waveshare braucht 3.1.0 oder neuer.
+
+=== Board und Port
+Vor dem Hochladen unter Werkzeuge einstellen:
+• Board: z. B. „ESP32 Dev Module“ (CYD) oder „ESP32S3 Dev Module“
+• Port: Windows COM3, COM4 ...; Linux /dev/ttyUSB0 oder /dev/ttyACM0
+• Upload Speed: 921600, bei Problemen 115200
+Kein Port zu sehen? Anderes USB-Kabel probieren (manche können nur laden) oder den Treiber für CP2102/CH340 installieren.
+
+=== BOOT und RESET
+• EN bzw. RESET: startet den ESP32 neu.
+• BOOT: hängt an GPIO 0. Ist er beim Start gedrückt, geht der ESP32 in den Hochlade-Modus (Download-Modus).
+Meist schaltet die IDE den Modus selbst. Klappt das nicht:
+1. BOOT gedrückt halten
+2. RESET kurz drücken
+3. BOOT loslassen, hochladen
+4. danach einmal RESET drücken
+
+=== Partition Scheme
+bild: mikro.esp_flash
+Das Partition Scheme (Werkzeuge) teilt den Flash auf: nvs für gespeicherte Daten, app für das Programm, spiffs für Dateien.
+Standard bei 4 MB: zwei App-Bereiche mit je 1,25 MB. Den zweiten braucht man für Updates über WLAN (OTA).
+Großes Programm? „Huge APP (3MB No OTA/1MB SPIFFS)“ wählen. So macht es auch der Lernhelper.
+Flash Size muss zum Board passen (CYD 4 MB, Waveshare 8 oder 16 MB).
+
+=== Blink
+bild: mikro.esp_led
+code:
+    const int LED = 2;
+
+    void setup() {
+      pinMode(LED, OUTPUT);
+    }
+
+    void loop() {
+      digitalWrite(LED, HIGH);
+      delay(500);
+      digitalWrite(LED, LOW);
+      delay(500);
+    }
+Wie beim Arduino. Viele DevKits haben an GPIO 2 eine eingebaute LED. Eine externe LED braucht einen Vorwiderstand: Bei 3,3 V und 220 Ω fließen etwa 6 mA.
+
+=== Serieller Monitor
+code:
+    void setup() {
+      Serial.begin(115200);
+      Serial.println("Start");
+    }
+
+    void loop() {
+      Serial.printf("%lu ms\n",
+                    millis());
+      delay(1000);
+    }
+Beim ESP32 nimmt man meist 115200 Baud. Im seriellen Monitor muss dieselbe Zahl eingestellt sein, sonst siehst du nur Zeichensalat.
+Serial.printf() gibt es beim ESP32 eingebaut, damit kannst du Zahlen bequem formatieren.
+Beim Start schreibt der ESP32 selbst ein paar Zeilen (Boot-Meldungen) mit 115200 Baud.
+
+=== analogRead
+bild: mikro.esp_poti
+code:
+    const int POT = 34;
+
+    void loop() {
+      int roh = analogRead(POT);
+      int mv =
+        analogReadMilliVolts(POT);
+      Serial.printf("%d  %d mV\n",
+                    roh, mv);
+      delay(500);
+    }
+Der ADC des ESP32 hat 12 Bit. Wie viele Stufen sind das, und welchen Rohwert liefert analogRead() ungefähr, wenn der Poti in der Mitte steht?
+
+loesung:
+    2^12 = 4096 Stufen, also Werte von 0 bis 4095.
+    In der Mitte liegen etwa 1,65 V an. Ideal wäre die Hälfte, also etwa 2048. In echt weicht es etwas ab, weil der ADC des ESP32 nicht ganz linear ist. analogReadMilliVolts() rechnet mit den Daten aus dem Chip genauer in mV um.
+
+=== Dämpfung
+code:
+    // Bereich ca. 0 bis 1 V:
+    analogSetAttenuation(ADC_0db);
+
+    // Standard, ca. 0 bis 3,1 V:
+    analogSetAttenuation(ADC_11db);
+Der ADC selbst misst nur etwa 1 V. Eine eingebaute Dämpfung (Attenuation) macht größere Spannungen messbar.
+Standard ist 11 dB: Messbereich etwa 0,15 bis 3,1 V. Ganz nah an 0 V und über 3,1 V misst er nicht richtig.
+Für kleine Spannungen ist 0 dB genauer.
+
+=== PWM mit ledc
+code:
+    const int LED = 2;
+
+    void setup() {
+      // Pin, 5000 Hz, 8 Bit
+      ledcAttach(LED, 5000, 8);
+    }
+
+    void loop() {
+      for (int d=0; d<256; d++) {
+        ledcWrite(LED, d);
+        delay(5);
+      }
+    }
+PWM macht der ESP32 mit dem LEDC-Baustein. Im Core 3.x:
+• ledcAttach(pin, frequenz, bits) richtet den Pin ein
+• ledcWrite(pin, wert) setzt den Tastgrad
+Bei 8 Bit geht der Wert von 0 bis 255. Die LED wird hier langsam heller. analogWrite() geht auch, nutzt intern ebenfalls LEDC.
+
+=== PWM: Tastgrad
+bild: mikro.esp_pwm
+Bei PWM ist der Pin abwechselnd an und aus. Der Tastgrad (Duty Cycle) sagt, wie lange er pro Periode an ist.
+Aufgabe: Du nutzt ledcAttach(LED, 5000, 8) und ledcWrite(LED, 64). Wie groß ist der Tastgrad?
+
+loesung:
+    8 Bit = 256 Stufen.
+    64 / 256 = 0,25 = 25 %
+    Die LED ist in jeder Periode ein Viertel der Zeit an. Die Periode dauert 1 / 5000 Hz = 0,2 ms, die LED ist also 0,05 ms an und 0,15 ms aus.
+
+=== Touch-Pins
+code:
+    void loop() {
+      // T0 = GPIO 4
+      int t = touchRead(T0);
+      Serial.println(t);
+      if (t < 30) {
+        Serial.println("Touch!");
+      }
+      delay(200);
+    }
+Der ESP32 hat kapazitive Touch-Eingänge (T0 bis T9). Ein Stück Draht oder Alufolie reicht als Taste.
+Beim klassischen ESP32 wird der Wert KLEINER, wenn du berührst. Beim ESP32-S3 wird er größer.
+Die Schwelle (hier 30) erst ausprobieren: Werte ohne und mit Finger im seriellen Monitor ansehen.
+
+=== WLAN verbinden
+code:
+    #include <WiFi.h>
+    const char *SSID = "MeinWLAN";
+    const char *PASS = "geheim";
+
+    void setup() {
+      Serial.begin(115200);
+      WiFi.begin(SSID, PASS);
+      while (WiFi.status()
+             != WL_CONNECTED) {
+        delay(500);
+      }
+      IPAddress ip = WiFi.localIP();
+      Serial.println(ip);
+    }
+WiFi.begin() startet die Verbindung. Die Schleife wartet, bis der ESP32 verbunden ist. Danach zeigt er seine IP-Adresse, die er vom Router bekommen hat.
+Wichtig: Der ESP32 kann nur 2,4-GHz-WLAN, kein 5 GHz.
+
+=== WLAN-Status
+WiFi.status() sagt, wie es um das WLAN steht:
+• WL_CONNECTED: verbunden
+• WL_NO_SSID_AVAIL: Netz nicht gefunden
+• WL_CONNECT_FAILED: z. B. Passwort falsch
+• WL_DISCONNECTED: nicht verbunden
+WiFi.RSSI() liefert die Signalstärke in dBm: -50 ist sehr gut, -80 schon schwach.
+Tipp: In loop() ab und zu prüfen und bei Bedarf neu verbinden.
+
+=== Webserver
+bild: mikro.esp_wlan
+code:
+    #include <WebServer.h>
+    WebServer server(80);
+
+    void start() {
+      server.send(200, "text/html",
+        "<h1>Hallo!</h1>");
+    }
+    void setup() {
+      // ... WLAN verbinden
+      server.on("/", start);
+      server.begin();
+    }
+    void loop() {
+      server.handleClient();
+    }
+Der ESP32 wird selbst zum Webserver. Gibst du seine IP-Adresse im Browser ein, ruft er start() auf und schickt die Seite.
+200 heißt „OK“. Mit weiteren server.on() kannst du z. B. „/an“ und „/aus“ anlegen und so eine LED schalten.
+
+=== HTTP-Anfrage
+code:
+    #include <HTTPClient.h>
+
+    HTTPClient http;
+    http.begin(URL);
+    int code = http.GET();
+    if (code == 200) {
+      String s = http.getString();
+      Serial.println(s);
+    }
+    http.end();
+Hier ist der ESP32 der Client: Er holt eine Seite oder Daten (z. B. Wetter als JSON) von einem Server. URL ist z. B. „http://example.com/“.
+http.GET() liefert den Statuscode (200 = OK, 404 = nicht gefunden, negativ = Verbindungsfehler).
+Für https brauchst du WiFiClientSecure mit Zertifikat.
+
+=== NTP-Uhrzeit
+code:
+    const char *ZONE =
+      "CET-1CEST,M3.5.0,M10.5.0/3";
+
+    // in setup(), nach dem WLAN:
+    configTzTime(ZONE,
+                 "pool.ntp.org");
+
+    // in loop():
+    struct tm t;
+    if (getLocalTime(&t)) {
+      Serial.println(&t,
+        "%H:%M:%S");
+    }
+Der ESP32 hat keine Uhr mit Batterie. Er holt die Zeit über NTP (Network Time Protocol) aus dem Internet.
+ZONE beschreibt die Zeitzone Mitteleuropa mit Sommerzeit. Danach liefert getLocalTime() die aktuelle Uhrzeit, %H:%M:%S gibt z. B. 14:05:30 aus.
+
+=== MQTT
+bild: mikro.esp_mqtt
+code:
+    #include <PubSubClient.h>
+    WiFiClient net;
+    PubSubClient mqtt(net);
+
+    // in setup():
+    mqtt.setServer("192.168.1.10",
+                   1883);
+    mqtt.connect("esp32-flur");
+    mqtt.publish("haus/temp",
+                 "21.5");
+    // in loop(): mqtt.loop();
+MQTT ist ein einfaches Protokoll für IoT. Geräte schicken Nachrichten an einen Broker (Vermittler, z. B. Mosquitto) unter einem Thema (Topic) wie „haus/temp“ (publish).
+Wer das Thema abonniert (subscribe), bekommt die Nachricht. Die Bibliothek PubSubClient installierst du über den Bibliotheksverwalter.
+
+=== Bluetooth und BLE
+• Bluetooth Classic: z. B. BluetoothSerial, wie ein serieller Port per Funk. Nur beim klassischen ESP32.
+• BLE (Bluetooth Low Energy): spart Strom, gibt es bei allen ESP32. Daten liegen in „Characteristics“, die zu einem „Service“ gehören. Das Handy liest oder schreibt sie, z. B. mit der App nRF Connect.
+Tipp: Starte mit den Beispielen unter Datei → Beispiele → BLE.
+
+=== Preferences
+code:
+    #include <Preferences.h>
+    Preferences prefs;
+
+    void setup() {
+      prefs.begin("lern", false);
+      int n = prefs.getInt("n", 0);
+      n++;
+      prefs.putInt("n", n);
+      prefs.end();
+    }
+Preferences speichert Werte im Flash (Bereich nvs). Sie bleiben auch ohne Strom erhalten. Das Beispiel zählt die Starts.
+"lern" ist der Namensraum, "n" der Schlüssel (je höchstens 15 Zeichen). Bei getInt() ist 0 der Wert, wenn noch nichts gespeichert ist.
+Der Lernhelper speichert so Einstellungen und Fortschritt (Namensraum "lernhelper", mit putBytes).
+
+=== Deep Sleep
+bild: mikro.esp_sleep
+code:
+    RTC_DATA_ATTR int starts = 0;
+
+    void setup() {
+      starts++;
+      // ... messen, senden
+      // in 60 s aufwachen:
+      esp_sleep_enable_timer_wakeup(
+        60ULL * 1000000);
+      esp_deep_sleep_start();
+    }
+    void loop() {}
+Im Deep Sleep braucht der Chip nur etwa 10 µA statt 50 mA und mehr. Ideal für Batterie-Projekte.
+Die Zeit gibst du in µs an. Beim Aufwachen startet der ESP32 neu bei setup(). Der normale RAM ist dann leer, nur Variablen mit RTC_DATA_ATTR bleiben erhalten.
+Auf einem DevKit braucht die restliche Platine (Regler, USB-Chip) oft viel mehr Strom.
+
+=== Aufwecken
+code:
+    // Taster an GPIO 33 nach GND,
+    // Pull-up extern
+    esp_sleep_enable_ext0_wakeup(
+      GPIO_NUM_33, 0);
+    esp_deep_sleep_start();
+
+    // nach dem Neustart:
+    auto g =
+      esp_sleep_get_wakeup_cause();
+Den ESP32 kann außer dem Timer auch ein Pin wecken. Mit ext0 reicht ein Pin, die 0 heißt: Aufwachen bei LOW.
+Das geht nur mit RTC-Pins (beim klassischen ESP32 z. B. 0, 2, 4, 12 bis 15, 25 bis 27, 32 bis 39).
+esp_sleep_get_wakeup_cause() sagt nach dem Start, was ihn geweckt hat, z. B. ESP_SLEEP_WAKEUP_EXT0 oder ESP_SLEEP_WAKEUP_TIMER.
+
+=== FreeRTOS-Tasks
+code:
+    void blinken(void *p) {
+      pinMode(2, OUTPUT);
+      bool an = false;
+      for (;;) {
+        an = !an;
+        digitalWrite(2, an);
+        delay(500);
+      }
+    }
+    void setup() {
+      xTaskCreate(blinken, "blink",
+        4096, NULL, 1, NULL);
+    }
+Auf dem ESP32 läuft FreeRTOS, ein kleines Betriebssystem. Damit laufen mehrere Aufgaben (Tasks) scheinbar gleichzeitig. Auch setup() und loop() sind ein Task.
+4096 ist die Stack-Größe in Byte, 1 die Priorität. Ein Task darf nie enden, daher die Endlosschleife. delay() gibt die Rechenzeit an andere Tasks ab.
+
+=== PSRAM
+code:
+    if (psramFound()) {
+      Serial.println(
+        ESP.getPsramSize());
+      uint8_t *puffer = (uint8_t *)
+        ps_malloc(750000);
+    }
+PSRAM ist zusätzlicher RAM-Speicher neben dem Chip, oft 2 bis 8 MB. Er ist langsamer als der interne RAM, aber viel größer.
+Beim ESP32-S3 musst du ihn unter Werkzeuge → PSRAM einschalten (z. B. „OPI PSRAM“).
+Der Waveshare-Lernhelper hält dort das ganze Bild (800 × 480 × 2 Byte = 750 KB). Der CYD hat kein PSRAM.
+
+=== OTA-Update
+code:
+    #include <ArduinoOTA.h>
+
+    void setup() {
+      // ... WLAN verbinden
+      ArduinoOTA.setHostname("esp");
+      ArduinoOTA.begin();
+    }
+    void loop() {
+      ArduinoOTA.handle();
+    }
+OTA (Over The Air) heißt: neues Programm über WLAN statt über USB hochladen. Praktisch, wenn der ESP32 fest eingebaut ist.
+In der IDE erscheint er dann als Netzwerk-Port.
+Wichtig: Das Partition Scheme braucht zwei App-Bereiche. Mit „No OTA“ geht es nicht.
+
+=== MicroPython
+code:
+    from machine import Pin
+    import time
+
+    led = Pin(2, Pin.OUT)
+    while True:
+        led.value(not led.value())
+        time.sleep(0.5)
+Statt C++ kannst du den ESP32 auch mit Python programmieren. Dazu kommt einmal die MicroPython-Firmware auf den Chip, am einfachsten mit dem Editor Thonny (Interpreter „MicroPython (ESP32)“ wählen, dort kann man sie auch installieren).
+Vorteil: Befehle sofort ausprobieren, ohne Kompilieren. Nachteil: langsamer als C++.
+
+=== ESP-IDF vs Arduino
+• ESP-IDF: das offizielle Werkzeug von Espressif. Programmiert wird in C, gebaut mit idf.py im Terminal. Du hast volle Kontrolle und bekommst neue Funktionen zuerst.
+• Arduino-Core: baut auf ESP-IDF auf und macht es einfach (setup, loop, digitalWrite, viele Bibliotheken).
+Für den Anfang ist Arduino ideal. PlatformIO in VS Code kann beides.
+
+=== Fehler: Brownout
+Meldung: „Brownout detector was triggered“, danach startet der ESP32 immer wieder neu.
+Bedeutung: Die Spannung ist kurz zu stark eingebrochen. Beim Einschalten von WLAN braucht der ESP32 kurz mehrere 100 mA, ein Display noch mehr.
+Abhilfe: kurzes, gutes USB-Kabel, direkt am PC statt am Hub, stärkeres Netzteil, eventuell ein Elko (z. B. 100 µF) an der Versorgung.
+
+=== Fehler: No serial
+Meldung beim Hochladen: „Failed to connect to ESP32: No serial data received“.
+Der ESP32 ist nicht im Hochlade-Modus. Das passierte auch beim Lernhelper, weil das Board in einer Neustart-Schleife hing.
+Abhilfe: seriellen Monitor schließen, BOOT halten, RESET kurz drücken, BOOT loslassen, neu hochladen. Unter Werkzeuge → Port prüfen, ob sich die COM-Nummer geändert hat.
+
+=== Fehler: Partition
+Beim Waveshare-Board startete der Lernhelper ständig neu. Im seriellen Monitor stand „partition ... exceeds flash chip size 0x800000“.
+Was ist passiert, und wie viel Flash hat das Board?
+
+loesung:
+    0x800000 = 8 388 608 Byte = 8 MB. Das Board hat also 8 MB Flash, eingestellt war aber eine Aufteilung für 16 MB.
+    Abhilfe: Flash Size 8 MB und ein passendes Partition Scheme (z. B. „Huge APP“) wählen, einmal „Erase All Flash Before Sketch Upload“ einschalten, neu hochladen.
+
+=== Fehler: Absturz
+Meldung: „Guru Meditation Error: Core 1 panic'ed“ mit Backtrace, danach Neustart.
+Das Programm ist abgestürzt. Häufige Gründe:
+• Zugriff über einen Nullzeiger (nullptr)
+• Array-Grenze überschritten
+• Stack eines Tasks zu klein
+• Watchdog: eine Schleife ohne delay() blockiert zu lange
+Der Backtrace zeigt mit einem Decoder die Zeile im Code.

@@ -1,0 +1,693 @@
+titel: THEMEN
+art: lernkarten
+
+
+=== Hallo Welt
+code: print("Hallo Welt!")
+print() gibt Text auf dem Bildschirm aus. Text steht immer in Anführungszeichen. Python führt ein Programm Zeile für Zeile von oben nach unten aus.
+
+=== Kommentare
+code:
+    # Das ist ein Kommentar
+    print("Hi")  # hier auch
+Alles hinter # ignoriert Python. Kommentare erklären den Code für Menschen, auch für dich selbst in ein paar Wochen.
+
+=== Variablen
+code:
+    name = "Ana"
+    alter = 16
+    print(name, alter)
+Eine Variable ist ein Name für einen Wert. = speichert den Wert von rechts unter dem Namen links. Namen schreibt man klein und ohne Leerzeichen, z. B. mein_alter.
+
+=== Datentypen
+code:
+    x = 5        # int
+    y = 2.5      # float
+    z = "Hallo"  # str
+    ok = True    # bool
+    print(type(y))
+int = ganze Zahl, float = Kommazahl (mit Punkt statt Komma!), str = Text, bool = True oder False. type() verrät den Typ.
+
+=== Rechnen
+code:
+    print(7 + 2)   # 9
+    print(7 / 2)   # 3.5
+    print(7 // 2)  # 3
+    print(7 % 2)   # 1
+    print(2 ** 3)  # 8
+/ teilt immer mit Komma. // teilt ganzzahlig, % gibt den Rest. ** heißt hoch. Es gilt Punkt vor Strich, Klammern zuerst.
+
+=== Eingabe
+code:
+    name = input("Name? ")
+    zahl = int(input("Zahl? "))
+    print("Hallo", name)
+input() liest Text von der Tastatur. Es liefert immer einen String, auch bei Zahlen. Zum Rechnen mit int() oder float() umwandeln.
+
+=== f-Strings
+code:
+    name = "Ana"
+    alter = 16
+    print(f"{name} ist {alter}")
+    pi = 3.14159
+    print(f"{pi:.2f}")  # 3.14
+Mit f vor dem Text werden Werte in { } eingesetzt. :.2f rundet auf 2 Nachkommastellen.
+
+=== if und else
+code:
+    alter = 15
+    if alter >= 18:
+        print("Erwachsen")
+    else:
+        print("Jugendlich")
+if prüft eine Bedingung. Der eingerückte Block läuft nur, wenn sie wahr ist, sonst der else-Block. Doppelpunkt und Einrückung (4 Leerzeichen) sind Pflicht!
+
+=== elif
+code:
+    note = 2
+    if note == 1:
+        print("sehr gut")
+    elif note == 2:
+        print("gut")
+    else:
+        print("weiter üben")
+elif heißt "sonst wenn". Python prüft von oben nach unten und nimmt den ersten Treffer. Achtung: == vergleicht, = speichert.
+
+=== Vergleiche und Logik
+code:
+    x = 7
+    print(x > 5 and x < 10)  # True
+    print(x < 5 or x == 7)   # True
+    print(not x == 7)        # False
+Vergleiche: == != < > <= >=. Verknüpfen mit and (beide wahr), or (mindestens eins wahr) und not (umkehren).
+
+=== while-Schleife
+code:
+    zahl = 1
+    while zahl <= 3:
+        print(zahl)
+        zahl += 1
+while wiederholt den Block, solange die Bedingung wahr ist. Vergisst man zahl += 1, läuft die Schleife endlos.
+
+=== for-Schleife
+code:
+    for i in range(3):
+        print(i)   # 0 1 2
+
+    for c in "Hey":
+        print(c)   # H e y
+for geht der Reihe nach durch etwas durch: Zahlen, Buchstaben oder eine Liste. range(3) liefert 0, 1, 2, die 3 selbst nicht!
+
+=== range()
+code:
+    range(5)         # 0 bis 4
+    range(2, 5)      # 2, 3, 4
+    range(0, 10, 2)  # 0, 2, ..., 8
+    range(5, 0, -1)  # 5, 4, ..., 1
+range(start, stop, schritt): start ist dabei, stop nie. Mit negativem Schritt zählt es rückwärts.
+
+=== break und continue
+code:
+    for i in range(10):
+        if i == 3:
+            continue
+        if i == 6:
+            break
+        print(i)  # 0 1 2 4 5
+continue springt sofort zum nächsten Durchlauf. break beendet die ganze Schleife sofort.
+
+=== Listen
+code:
+    obst = ["Apfel", "Birne"]
+    obst.append("Kiwi")
+    print(obst[0])    # Apfel
+    print(obst[-1])   # Kiwi
+    print(len(obst))  # 3
+Eine Liste speichert mehrere Werte in [ ]. Gezählt wird ab 0, -1 ist das letzte Element. Listen kann man nachträglich ändern.
+
+=== Listen bearbeiten
+code:
+    z = [3, 1, 2]
+    z.sort()        # [1, 2, 3]
+    z.remove(2)     # [1, 3]
+    z.insert(0, 9)  # [9, 1, 3]
+    x = z.pop()     # x ist 3
+    print(3 in z)   # False
+sort sortiert, remove löscht einen Wert, insert fügt an einer Stelle ein, pop nimmt das letzte Element heraus. in prüft, ob etwas enthalten ist.
+
+=== Slicing
+code:
+    s = "Python"
+    print(s[0:2])   # Py
+    print(s[2:])    # thon
+    print(s[-3:])   # hon
+    print(s[::-1])  # nohtyP
+[start:stop] schneidet ein Stück heraus, stop ist nicht dabei. Das geht bei Strings und Listen. [::-1] dreht alles um.
+
+=== Strings
+code:
+    s = "Hallo Welt"
+    print(s.upper())  # HALLO WELT
+    print(s.split())
+    # ['Hallo', 'Welt']
+    print(s.replace("Welt", "Ana"))
+Strings haben viele Methoden. Sie ändern den String nicht, sondern liefern einen neuen. Strings sind unveränderlich.
+
+=== Tupel
+code:
+    punkt = (3, 4)
+    x, y = punkt
+    print(x)   # 3
+    # punkt[0] = 5 -> Fehler!
+Ein Tupel ist wie eine Liste in ( ), aber nicht änderbar. Man kann es in mehrere Variablen auspacken.
+
+=== Dictionary
+code:
+    alter = {"Ana": 16, "Ben": 17}
+    print(alter["Ana"])   # 16
+    alter["Cem"] = 15
+    for name in alter:
+        print(name, alter[name])
+Ein Dictionary speichert Paare aus Schlüssel und Wert. Man sucht über den Schlüssel, nicht über eine Nummer. Wie ein Wörterbuch.
+
+=== Sets (Mengen)
+code:
+    s = {1, 2, 2, 3}
+    print(s)      # {1, 2, 3}
+    s.add(4)
+    a = {1, 2}
+    b = {2, 3}
+    print(a & b)  # {2}
+    print(a | b)  # {1, 2, 3}
+Ein Set enthält jeden Wert nur einmal und hat keine feste Reihenfolge. & ist die Schnittmenge, | die Vereinigung.
+
+=== Funktionen
+code:
+    def gruss(name):
+        print("Hallo", name)
+
+    gruss("Ana")
+    gruss("Ben")
+def baut eine eigene Funktion. Code, den man oft braucht, schreibt man so nur einmal. name ist ein Parameter: Er bekommt beim Aufruf einen Wert.
+
+=== return
+code:
+    def quadrat(x):
+        return x * x
+
+    ergebnis = quadrat(4)
+    print(ergebnis)   # 16
+return gibt einen Wert zurück und beendet die Funktion. Ohne return liefert eine Funktion None.
+
+=== Standardwerte
+code:
+    def gruss(name="du"):
+        print("Hallo", name)
+
+    gruss()        # Hallo du
+    gruss("Ana")   # Hallo Ana
+Ein Parameter kann einen Standardwert haben. Lässt man ihn beim Aufruf weg, wird dieser genommen.
+
+=== Lokale Variablen
+code:
+    x = 10
+    def f():
+        x = 5     # neues x
+        print(x)  # 5
+    f()
+    print(x)      # 10
+Variablen in einer Funktion sind lokal: Sie gelten nur dort. Das x außerhalb bleibt unverändert.
+
+=== Module
+code:
+    import math
+    print(math.sqrt(16))  # 4.0
+
+    from random import randint
+    print(randint(1, 6))
+import lädt fertigen Code. math rechnet, random würfelt, time wartet. Mit from ... import holt man einzelne Teile.
+
+=== Fehler abfangen
+code:
+    try:
+        z = int(input("Zahl: "))
+        print(10 / z)
+    except ValueError:
+        print("Keine Zahl!")
+    except ZeroDivisionError:
+        print("Nicht durch 0!")
+Tritt im try-Block ein Fehler auf, springt Python zum passenden except, statt abzustürzen.
+
+=== Dateien
+code:
+    with open("a.txt", "w") as f:
+        f.write("Hallo\n")
+
+    with open("a.txt") as f:
+        text = f.read()
+open öffnet eine Datei: "w" schreiben, "a" anhängen, "r" lesen (Standard). with schließt sie danach automatisch.
+
+=== List Comprehension
+code:
+    q = [x * x for x in range(5)]
+    # [0, 1, 4, 9, 16]
+    gerade = [x for x in range(10)
+              if x % 2 == 0]
+Eine kurze Schreibweise, um mit einer Schleife eine Liste zu bauen. Mit if kann man dabei filtern.
+
+=== Klassen
+code:
+    class Hund:
+        def __init__(self, name):
+            self.name = name
+        def bellen(self):
+            print(self.name, "wuff")
+
+    h = Hund("Bello")
+    h.bellen()
+Eine Klasse ist ein Bauplan für Objekte. __init__ läuft beim Erstellen. self ist das Objekt selbst.
+
+=== Vererbung
+code:
+    class Tier:
+        def laut(self):
+            print("...")
+
+    class Katze(Tier):
+        def laut(self):
+            print("Miau")
+
+    Katze().laut()  # Miau
+Katze erbt alles von Tier und kann Methoden überschreiben. So schreibt man gemeinsamen Code nur einmal.
+
+=== Fehlermeldungen lesen
+code:
+    Traceback (most recent ...):
+      File "main.py", line 3
+        print(x)
+    NameError: name 'x' is
+    not defined
+Die letzte Zeile sagt, WAS falsch ist, die Zeilen davor, WO. Häufig: NameError (Name unbekannt), TypeError (falscher Typ), IndentationError (Einrückung).
+
+=== MicroPython: LED
+code:
+    from machine import Pin
+    import time
+    led = Pin(2, Pin.OUT)
+    while True:
+        led.value(not led.value())
+        time.sleep(0.5)
+MicroPython ist Python für Mikrocontroller wie den ESP32. Dieses Programm lässt eine LED an Pin 2 jede halbe Sekunde umschalten.
+
+=== MicroPython: Taster
+code:
+    from machine import Pin
+    t = Pin(0, Pin.IN, Pin.PULL_UP)
+    if t.value() == 0:
+        print("gedrückt")
+PULL_UP schaltet den eingebauten Pull-up-Widerstand ein. Gedrückt liest der Pin 0, also LOW. Der BOOT-Taster am ESP32 hängt an Pin 0.
+
+=== Datei zeilenweise
+code:
+    with open("n.txt", "w") as f:
+        f.write("Ana\nBen\n")
+
+    with open("n.txt") as f:
+        for zeile in f:
+            print(zeile.strip())
+for zeile in f liest die Datei Zeile für Zeile. Jede Zeile endet mit einem Zeilenumbruch \n, strip() entfernt ihn. So passt auch eine riesige Datei in den Speicher.
+
+=== try und finally
+code:
+    try:
+        zahl = int("abc")
+    except ValueError:
+        print("Keine Zahl")
+    else:
+        print("Alles gut")
+    finally:
+        print("Fertig")
+else läuft nur, wenn KEIN Fehler kam. finally läuft immer, mit oder ohne Fehler. Dort räumt man auf, z. B. eine Verbindung schließen.
+
+=== Eigene Fehler
+code:
+    def wurzel(x):
+        if x < 0:
+            raise ValueError("x<0")
+        return x ** 0.5
+
+    try:
+        wurzel(-4)
+    except ValueError as e:
+        print("Fehler:", e)
+Mit raise löst du selbst einen Fehler aus, wenn ein Wert nicht passt. Wer die Funktion aufruft, kann ihn mit except abfangen. as e merkt sich den Fehler samt Meldung.
+
+=== Attribute
+code:
+    class Konto:
+        def __init__(self, stand):
+            self.stand = stand
+        def einzahlen(self, b):
+            self.stand += b
+
+    k = Konto(100)
+    k.einzahlen(50)
+    print(k.stand)   # 150
+Ein Attribut ist eine Variable, die zu einem Objekt gehört (self.stand). Methoden können sie ändern. Jedes Konto, das du aus der Klasse baust, hat seinen eigenen Stand.
+
+=== super()
+code:
+    class Tier:
+        def __init__(self, name):
+            self.name = name
+
+    class Hund(Tier):
+        def __init__(self, name):
+            super().__init__(name)
+            self.rasse = "Mops"
+
+    h = Hund("Bello")
+    print(h.name, h.rasse)
+Hat die Kindklasse ein eigenes __init__, ruft super().__init__() den Konstruktor der Elternklasse auf. So wird name gesetzt, ohne den Code zu doppeln.
+
+=== __str__
+code:
+    class Bruch:
+        def __init__(self, z, n):
+            self.z = z
+            self.n = n
+        def __str__(self):
+            z, n = self.z, self.n
+            return f"{z}/{n}"
+
+    b = Bruch(3, 4)
+    print(b)   # 3/4
+__str__ legt fest, was print(objekt) anzeigt. Es muss einen Text zurückgeben. Ohne __str__ erscheint nur etwas wie <__main__.Bruch object at 0x...>.
+
+=== Dict durchlaufen
+code:
+    preis = {"Brot": 2.5,
+             "Milch": 1.2}
+    for name, p in preis.items():
+        print(name, p)
+    print(sum(preis.values()))
+items() liefert Schlüssel und Wert als Paar, das man gleich in zwei Variablen auspackt. keys() liefert nur die Schlüssel, values() nur die Werte.
+
+=== Dict Comprehension
+code:
+    woerter = ["Ei", "Hut"]
+    n = {w: len(w) for w in woerter}
+    print(n)   # {'Ei': 2, 'Hut': 3}
+    q = {x: x * x for x in range(4)}
+    print(q)
+    # {0: 0, 1: 1, 2: 4, 3: 9}
+Wie List Comprehension, nur mit { } und Schlüssel: Wert. So baust du mit einer Zeile ein ganzes Dictionary.
+
+=== enumerate und zip
+code:
+    namen = ["Ana", "Ben"]
+    noten = [1, 3]
+    for i, n in enumerate(namen, 1):
+        print(i, n)
+    for n, x in zip(namen, noten):
+        print(n, "hat", x)
+enumerate liefert die Nummer zum Element, hier ab 1 gezählt. zip geht zwei Listen gleichzeitig durch. Ist eine Liste kürzer, endet zip dort.
+
+=== Rekursion
+code:
+    def fak(n):
+        if n <= 1:
+            return 1
+        return n * fak(n - 1)
+
+    print(fak(5))   # 120
+Eine rekursive Funktion ruft sich selbst auf. fak(5) rechnet 5 * fak(4) usw. bis fak(1). Wichtig ist die Abbruchbedingung (n <= 1), sonst läuft es ewig und es kommt ein RecursionError.
+
+=== Generatoren
+code:
+    def countdown(n):
+        while n > 0:
+            yield n
+            n -= 1
+
+    for x in countdown(3):
+        print(x)   # 3 2 1
+yield gibt einen Wert heraus und pausiert die Funktion. Beim nächsten Durchlauf geht es genau dort weiter. Werte entstehen erst, wenn man sie braucht, das spart Speicher.
+
+=== sorted mit key
+code:
+    w = ["Kiwi", "Ei", "Banane"]
+    print(sorted(w, key=len))
+    # ['Ei', 'Kiwi', 'Banane']
+    p = [("Ana", 17), ("Ben", 15)]
+    p.sort(key=lambda t: t[1])
+    print(p[0])   # ('Ben', 15)
+key bestimmt, WONACH sortiert wird: Für jedes Element wird key aufgerufen und nach dem Ergebnis sortiert. Mit lambda t: t[1] nach dem zweiten Wert, hier dem Alter.
+
+=== *args und **kwargs
+code:
+    def summe(*zahlen):
+        return sum(zahlen)
+
+    def info(**daten):
+        for k, v in daten.items():
+            print(k, "=", v)
+
+    print(summe(1, 2, 3))   # 6
+    info(name="Ana", alter=16)
+*zahlen sammelt beliebig viele Werte in einem Tupel. **daten sammelt benannte Werte in einem Dictionary. Die Namen args und kwargs sind nur üblich, nicht Pflicht.
+
+=== Benannte Argumente
+code:
+    def box(breite, hoehe=1):
+        return breite * hoehe
+
+    print(box(3))       # 3
+    print(box(3, 2))    # 6
+    print(box(hoehe=4, breite=2))
+Beim Aufruf kannst du Parameter mit Namen angeben. Dann ist die Reihenfolge egal und der Code ist besser lesbar. Die letzte Zeile gibt 8 aus.
+
+=== Entpacken
+code:
+    a, b, c = [1, 2, 3]
+    erster, *rest = [5, 6, 7]
+    print(erster, rest)  # 5 [6, 7]
+    for n, a in [("Ana", 16)]:
+        print(n, a)      # Ana 16
+Links stehen so viele Namen, wie Werte kommen. Ein * sammelt den Rest in einer Liste. Passt die Anzahl nicht, gibt es einen ValueError.
+
+=== Doppelte entfernen
+code:
+    l = [3, 1, 3, 2, 1]
+    print(set(l))      # {1, 2, 3}
+    ohne = list(dict.fromkeys(l))
+    print(ohne)        # [3, 1, 2]
+set() entfernt doppelte Werte, aber die Reihenfolge geht verloren. dict.fromkeys() behält die Reihenfolge, weil ein Dictionary sich die Einfüge-Reihenfolge merkt.
+
+=== Text ausrichten
+code:
+    for n, p in [("Brot", 2.5),
+                 ("Käse", 12)]:
+        print(f"{n:<6}{p:>7.2f}")
+    # Brot     2.50
+    # Käse    12.00
+Im f-String bedeutet < linksbündig, > rechtsbündig und ^ mittig. Die Zahl dahinter ist die Breite. :>7.2f heißt: 7 Zeichen breit, rechtsbündig, 2 Nachkommastellen. So entstehen saubere Tabellen.
+
+=== Menü mit while
+code:
+    while True:
+        print("1 = Hallo, 0 = Ende")
+        w = input("Wahl: ")
+        if w == "1":
+            print("Hallo!")
+        elif w == "0":
+            break
+        else:
+            print("Gibt es nicht")
+    print("Tschüss")
+while True wiederholt das Menü, bis der Benutzer 0 wählt. Dann beendet break die Schleife. input() liefert Text, darum wird mit "1" verglichen, nicht mit 1.
+
+=== Zahlenraten
+code:
+    import random
+    ziel = random.randint(1, 100)
+    tipp = 0
+    while tipp != ziel:
+        tipp = int(input("Tipp: "))
+        if tipp < ziel:
+            print("Zu klein")
+        elif tipp > ziel:
+            print("Zu groß")
+    print("Richtig!")
+Der Computer denkt sich eine Zahl von 1 bis 100. Die Schleife läuft, bis der Tipp stimmt. Idee zum Erweitern: Versuche zählen. Tipp: Mit Halbieren schaffst du es in höchstens 7 Versuchen.
+
+=== Taschenrechner
+code:
+    a = float(input("Zahl 1: "))
+    op = input("Rechenart: ")
+    b = float(input("Zahl 2: "))
+    if op == "+":
+        print(a + b)
+    elif op == "*":
+        print(a * b)
+    elif op == "/" and b != 0:
+        print(a / b)
+    else:
+        print("Geht nicht")
+Zwei Zahlen und eine Rechenart einlesen, dann mit if/elif die passende Rechnung wählen. Durch 0 teilen wird abgefangen. Übung: Ergänze - und ** selbst.
+
+=== Primzahlen
+code:
+    def ist_prim(n):
+        if n < 2:
+            return False
+        for t in range(2, n):
+            if n % t == 0:
+                return False
+        return True
+
+    print([n for n in range(20)
+           if ist_prim(n)])
+Eine Primzahl ist nur durch 1 und sich selbst teilbar. Die Funktion probiert alle Teiler. Findet sie einen, ist n keine Primzahl. Schneller: nur Teiler bis zur Wurzel von n testen.
+
+=== FizzBuzz
+code:
+    for i in range(1, 16):
+        if i % 15 == 0:
+            print("FizzBuzz")
+        elif i % 3 == 0:
+            print("Fizz")
+        elif i % 5 == 0:
+            print("Buzz")
+        else:
+            print(i)
+Ein Klassiker: Durch 3 teilbar gibt Fizz, durch 5 Buzz, durch beide FizzBuzz. Die Reihenfolge der Bedingungen ist wichtig: 15 muss zuerst geprüft werden.
+
+=== Liste filtern
+code:
+    noten = [1, 4, 2, 6, 3, 5]
+    gut = []
+    for n in noten:
+        if n <= 2:
+            gut.append(n)
+    print(gut)   # [1, 2]
+    k = [n for n in noten if n <= 2]
+    print(k)     # [1, 2]
+Eine leere Liste anlegen und in der Schleife nur passende Werte anhängen. Die List Comprehension in der vorletzten Zeile macht dasselbe in einer Zeile.
+
+=== Wörter zählen
+code:
+    text = "der Hund und der Ball"
+    z = {}
+    for w in text.split():
+        z[w] = z.get(w, 0) + 1
+    print(z["der"])   # 2
+
+    from collections import Counter
+    c = Counter(text.split())
+    print(c.most_common(1))
+get(w, 0) liefert 0, wenn das Wort noch fehlt. So zählt man ohne Fehler hoch. Counter aus collections macht das Gleiche fertig: most_common(1) gibt [('der', 2)].
+
+=== Eigenes Modul
+code:
+    # Datei rechnen.py:
+    def doppelt(x):
+        return 2 * x
+
+    # Datei main.py:
+    import rechnen
+    print(rechnen.doppelt(4))  # 8
+Jede .py-Datei ist ein Modul. Liegt sie im selben Ordner, holst du ihre Funktionen mit import Dateiname (ohne .py). So teilst du große Programme in übersichtliche Teile.
+
+=== __name__ und main
+code:
+    def test():
+        print("Test läuft")
+
+    if __name__ == "__main__":
+        test()
+Startest du die Datei direkt, ist __name__ gleich "__main__" und test() läuft. Wird sie mit import geladen, heißt __name__ wie das Modul und test() läuft nicht.
+
+=== Typ-Hinweise
+code:
+    def flaeche(b: float,
+                h: float) -> float:
+        return b * h
+
+    name: str = "Ana"
+    print(flaeche(2, 3.5))   # 7.0
+Typ-Hinweise zeigen, welcher Typ erwartet wird und was herauskommt (-> float). Python selbst prüft sie beim Ausführen nicht! Editor und Tools wie mypy finden damit aber Fehler.
+
+=== Zeit messen
+code:
+    import time
+    start = time.perf_counter()
+    s = sum(range(1_000_000))
+    d = time.perf_counter() - start
+    print(f"{d:.3f} s")
+perf_counter() ist eine sehr genaue Uhr. Die Differenz von Ende und Start ist die Laufzeit in Sekunden. 1_000_000 ist eine Million, der _ dient nur der Lesbarkeit.
+
+=== Namensregeln (PEP 8)
+code:
+    MAX_PUNKTE = 100     # Konstante
+    spieler = "Ana"      # Variable
+    def punkte_geben():  # Funktion
+        pass
+    class SpielFeld:     # Klasse
+        pass
+PEP 8 ist der Stil-Leitfaden für Python. Variablen und Funktionen klein_mit_unterstrich, Klassen mit großen Anfängen, Konstanten ganz GROSS. 4 Leerzeichen einrücken. Namen dürfen nicht mit einer Ziffer beginnen.
+
+=== Debuggen mit print
+code:
+    def mittel(l):
+        s = sum(l)
+        print("DEBUG s =", s)
+        print(f"DEBUG {len(l)=}")
+        return s / len(l)
+
+    print(mittel([2, 4, 9]))
+Läuft etwas falsch, gib Zwischenwerte aus. f"{x=}" zeigt Name und Wert zugleich. Die DEBUG-Zeilen löschst du, wenn der Fehler gefunden ist.
+
+=== lambda und map
+code:
+    doppelt = lambda x: x * 2
+    print(doppelt(5))   # 10
+    z = ["1", "2", "3"]
+    zahlen = list(map(int, z))
+    print(sum(zahlen))  # 6
+lambda baut eine kleine Funktion in einer Zeile. map wendet eine Funktion auf jedes Element an. Hier macht int aus jedem Text eine Zahl.
+
+=== Listen in Listen
+code:
+    feld = [[1, 2, 3],
+            [4, 5, 6]]
+    print(feld[1][0])   # 4
+    for zeile in feld:
+        for x in zeile:
+            print(x, end=" ")
+        print()
+Eine Liste kann Listen enthalten, z. B. für ein Spielfeld. feld[1][0] heißt: Zeile 1, Spalte 0. Mit zwei verschachtelten Schleifen gehst du alle Felder durch.
+
+=== global
+code:
+    punkte = 0
+
+    def treffer():
+        global punkte
+        punkte += 10
+
+    treffer()
+    treffer()
+    print(punkte)   # 20
+Ohne global würde punkte += 10 einen Fehler geben, weil punkte in der Funktion lokal wäre. Besser ist meist: den Wert als Parameter übergeben und mit return zurückgeben.
+
+=== Eingabe prüfen
+code:
+    while True:
+        s = input("Alter: ")
+        if s.isdigit():
+            alter = int(s)
+            break
+        print("Bitte nur Ziffern!")
+    print("Du bist", alter)
+isdigit() prüft, ob nur Ziffern eingegeben wurden. Erst dann wird umgewandelt. So stürzt int() nie ab. Die Schleife fragt so lange, bis die Eingabe passt.
