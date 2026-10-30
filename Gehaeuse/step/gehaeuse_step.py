@@ -29,13 +29,17 @@ WAVESHARE = dict(
     platine_l=106.1, platine_b=67.8, platine_d=1.6,
     display_h=4.8, bauteile_h=6.0,
     bild_l=95.5, bild_b=54.5, bild_mitte_x=53, bild_mitte_y=31.5,
-    usb_seite="links", usb_mitten=(13.8, 35.0), usb_breite=13,
+    usb_seite="links", usb_mitten=(12.9, 32.9), usb_breite=14,
     akku_l=80, akku_b=50, akku_d=6,
     rand=5.0, extra=0, schraube_abst=1.8,
     # Abstandshalter aus Messing auf der Rückseite des Boards
     stift_h=6.0, stift_abst=3.7, saeule_d=7.0, stift_loch=2.9, stift_kopf=5.2,
     schalter_x=91,
     # Schlitz für die microSD-Karte in der unteren Wand, mit Mulde außen
+    # Taster BOOT und RESET: Löcher im Boden mit Röhrchen
+    # gerundete Außenkanten (vorne/hinten) und Fuge, breitere Fensterschräge
+    kante_r=2.0, fuge_r=0.6, fase=1.6,
+    taster_x=(47.6, 58.7), taster_y=2.8, taster_loch=3.0, taster_h=3.0,
     sd_mitte=83, sd_breite=16, sd_tiefe=3.5, mulde_breite=26, mulde_tiefe=2.5,
     text_groesse=8,
 )
@@ -88,8 +92,14 @@ def masse(p):
     return m
 
 
-def aussenform(m, z0, h):
-    return abgerundet(-m["rand"], -m["rand"], z0, m["aussen_l"], m["aussen_b"], h, m["ecke_r"])
+def aussenform(m, z0, h, r_unten=0, r_oben=0):
+    """Außenform; mit r_unten / r_oben werden die Kanten unten / oben gerundet"""
+    teil = abgerundet(-m["rand"], -m["rand"], z0, m["aussen_l"], m["aussen_b"], h, m["ecke_r"])
+    if r_oben:
+        teil = teil.faces(">Z").edges().fillet(r_oben)
+    if r_unten:
+        teil = teil.faces("<Z").edges().fillet(r_unten)
+    return teil
 
 
 def halterung(m, x, y, l, b, h=2.0, ecke=4.0):
@@ -106,7 +116,7 @@ def halterung(m, x, y, l, b, h=2.0, ecke=4.0):
 # ------------------------------------------------------------
 
 def vorne(m):
-    teil = aussenform(m, 0, m["h_vorne"])
+    teil = aussenform(m, 0, m["h_vorne"], m.get("fuge_r", 0), m.get("kante_r", 0))
     teil = teil.cut(quader(0, 0, -0.1, m["innen_l"], m["innen_b"], m["h_vorne"] - m["deckel"] + 0.1))
 
     # Fenster: unten so groß wie das Bild, nach außen schräg größer
@@ -158,7 +168,7 @@ def sd_mulde(m, z_unten, z_oben):
 
 
 def hinten(m):
-    teil = aussenform(m, -m["h_hinten"], m["h_hinten"])
+    teil = aussenform(m, -m["h_hinten"], m["h_hinten"], m.get("kante_r", 0), m.get("fuge_r", 0))
     teil = teil.cut(quader(0, 0, m["boden_z"], m["innen_l"], m["innen_b"], m["h_hinten"]))
 
     if "stift_h" in m:
@@ -221,6 +231,14 @@ def hinten(m):
     for mitte in m["usb_mitten"]:
         teil = teil.cut(wand_oeffnung(m, m["usb_seite"], mitte, m["usb_breite"],
                                       -m["bauteile_h"] - 0.5, 0.1))
+
+    # Taster BOOT und RESET (Waveshare): Röhrchen und Loch durch den Boden
+    if "taster_x" in m:
+        for tx in m["taster_x"]:
+            x, y = m["px"] + tx, m["py"] + m["taster_y"]
+            rohr_h = -m["boden_z"] - m["taster_h"] - 1
+            teil = teil.union(zylinder(x, y, m["boden_z"] - 0.1, m["taster_loch"] + 2.4, rohr_h + 0.1))
+            teil = teil.cut(zylinder(x, y, -m["h_hinten"] - 0.1, m["taster_loch"], m["h_hinten"]))
 
     # microSD-Karte (Waveshare): Schlitz durch die untere Wand, Mulde außen
     if "sd_mitte" in m:

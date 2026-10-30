@@ -52,8 +52,8 @@ teil = "alles";
 //
 // Board mit dem Display nach vorne so hinlegen, dass die beiden
 // USB-C-Buchsen an der LINKEN Kante sind. "Links" und "unten"
-// beziehen sich auf diese Lage. (Ob das Bild dabei richtig herum
-// steht, ist egal: Das Fenster sitzt in der Mitte.)
+// beziehen sich auf diese Lage. Unten ist dann die Kante mit den
+// Tastern BOOT und RESET und dem Kartenhalter der SD-Karte.
 
 // Board (Touch-Version laut Waveshare: 106,1 x 67,8 mm)
 platine_l = 106.1;
@@ -88,8 +88,19 @@ bild_mitte_y = 31.5;   // laut Waveshare-Zeichnung: Rand 4,35 mm an der Kante
 // Seite: "links", "rechts", "oben" oder "unten".
 // Mitten: Abstand von der unteren (bzw. linken) Kante des Boards.
 usb_seite  = "links";
-usb_mitten = [13.8, 35.0];
-usb_breite = 13;   // großzügig, passt auch für dicke Stecker
+usb_mitten = [12.9, 32.9];   // laut Waveshare-Zeichnung
+usb_breite = 14;   // großzügig, passt auch für dicke Stecker
+
+// Löcher im Boden für die Taster BOOT und RESET. Sie sitzen hinten
+// an der unteren Kante (laut Zeichnung linke Kante 44,1 bzw. 55,2 mm
+// von links). Man drückt sie mit einem Zahnstocher oder einer
+// aufgebogenen Büroklammer durch ein Röhrchen, das bis kurz vor den
+// Taster reicht.
+taster_x     = [47.6, 58.7];  // Mitten, von der linken Kante
+taster_y     = 2.8;           // Mitte, von der unteren Kante
+taster_loch  = 3.0;
+taster_h     = 3.0;           // so weit steht der Taster über der Platine
+                              // (Röhrchen endet 1 mm darunter)
 
 // Schlitz für die microSD-Karte (für die SD-Karten-Version).
 // Der Kartenhalter sitzt hinten an derselben Kante wie die Taster
@@ -133,7 +144,9 @@ deckel  = 1.6;   // Dicke der Vorderseite
 boden   = 1.6;   // Dicke der Rückseite
 spiel   = 0.4;   // Luft um das Board
 ecke_r  = 6;     // Rundung der Außenecken
-fase    = 1.2;   // Schräge am Fensterrand
+fase    = 1.6;   // Schräge am Fensterrand
+kante_r = 2.0;   // Rundung der Außenkanten vorne und hinten
+fuge_r  = 0.6;   // kleine Rundung an der Fuge zwischen den Teilen
 
 // Schrauben M2 x 10 (Rahmen an Schale)
 schraube_vor  = 1.7;   // Kernloch im vorderen Teil
@@ -211,10 +224,26 @@ module abgerundet(l, b, h, r)
             offset(r) square([l - 2 * r, b - 2 * r]);
 }
 
-module aussenform(z0, h)
+// Außenform mit gerundeten Kanten unten (r_unten) und oben (r_oben).
+// Die Rundung wird aus dünnen Scheiben zusammengesetzt (hull), die
+// zum Rand hin immer kleiner werden: ein Viertelkreis.
+module aussenform(z0, h, r_unten = 0, r_oben = 0)
 {
-    translate([-rand, -rand, z0])
-        abgerundet(aussen_l, aussen_b, h, ecke_r);
+    schritte = 8;
+    module scheibe(z, einzug)
+        translate([-rand + einzug, -rand + einzug, z0 + z])
+            abgerundet(aussen_l - 2 * einzug, aussen_b - 2 * einzug, 0.01, ecke_r - einzug);
+    hull()
+    {
+        translate([-rand, -rand, z0 + r_unten])
+            abgerundet(aussen_l, aussen_b, h - r_unten - r_oben, ecke_r);
+        for (i = [0 : schritte])
+        {
+            a = 90 * i / schritte;
+            if (r_unten > 0) scheibe(r_unten - r_unten * sin(a), r_unten - r_unten * cos(a));
+            if (r_oben > 0)  scheibe(h - r_oben + r_oben * sin(a) - 0.01, r_oben - r_oben * cos(a));
+        }
+    }
 }
 
 module fenster()
@@ -276,7 +305,7 @@ module vorne()
 {
     difference()
     {
-        aussenform(0, hoehe_vorne);
+        aussenform(0, hoehe_vorne, fuge_r, kante_r);
         translate([0, 0, -0.1])
             cube([innen_l, innen_b, hoehe_vorne - deckel + 0.1]);
         fenster();
@@ -305,7 +334,7 @@ module hinten()
         {
             difference()
             {
-                aussenform(-hoehe_hinten, hoehe_hinten);
+                aussenform(-hoehe_hinten, hoehe_hinten, kante_r, fuge_r);
                 translate([0, 0, boden_z])
                     cube([innen_l, innen_b, hoehe_hinten]);
             }
@@ -316,6 +345,11 @@ module hinten()
                     cylinder(d = saeule_d, h = saeule_h + 0.1);
 
             halterung(akku_x, akku_y, akku_l, akku_b);
+
+            // Röhrchen vom Boden bis kurz vor die Taster BOOT und RESET
+            for (x = taster_x)
+                translate([px + x, py + taster_y, boden_z - 0.1])
+                    cylinder(d = taster_loch + 2.4, h = -boden_z - taster_h - 1 + 0.1);
 
             // Führung für den Schalter innen an der unteren Wand
             translate([schalter_x - schalter_l / 2 - 1.5, 0, boden_z])
@@ -359,7 +393,18 @@ module hinten()
         translate([schalter_x - 3.5, -rand - 0.1, boden_z + 0.3])
             cube([7, rand + 0.2, 3]);
 
+        // Löcher für BOOT und RESET durch Boden und Röhrchen
+        for (x = taster_x)
+            translate([px + x, py + taster_y, -hoehe_hinten - 0.1])
+                cylinder(d = taster_loch, h = hoehe_hinten);
+
         // Beschriftung auf der Rückseite
+        for (i = [0, 1])
+            translate([px + taster_x[i], py + taster_y + 4.2, -hoehe_hinten - 0.1])
+                mirror([1, 0, 0])
+                    linear_extrude(0.6)
+                        text(i == 0 ? "BOOT" : "RST", size = 2.2, halign = "center", valign = "center",
+                             font = "Liberation Sans:style=Bold");
         translate([innen_l / 2, innen_b / 2, -hoehe_hinten - 0.1])
             mirror([1, 0, 0])
                 linear_extrude(0.6)

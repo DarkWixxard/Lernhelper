@@ -137,11 +137,11 @@ Die Vorgaben stammen aus den Angaben von Waveshare (Board 106,1 × 67,8 mm, Bild
 | `stift_abst` | Kante des Boards bis zur Mitte eines Abstandshalters | 3,7 |
 | `bauteile_h` | Höchstes Teil über dem Akku (Stecker, USB-C, Taster) | 6,0 |
 | `bild_mitte_x` | Linke Kante bis zur **Mitte des leuchtenden Bildes** | 53 |
-| `bild_mitte_y` | Untere Kante bis zur Mitte des Bildes | 33,9 |
-| `usb_seite`, `usb_mitten` | An welcher Seite sitzen die USB-C-Buchsen, und wo sind ihre Mitten? | links, 13,8 und 35 |
+| `bild_mitte_y` | Untere Kante bis zur Mitte des Bildes (das Bild sitzt nicht in der Mitte des Boards) | 31,5 |
+| `usb_seite`, `usb_mitten` | An welcher Seite sitzen die USB-C-Buchsen, und wo sind ihre Mitten? | links, 12,9 und 32,9 |
 | `akku_l`, `akku_b`, `akku_d` | Maße deines Akkus | 80, 50, 6 |
 
-Das Board liegt dabei mit dem **Display nach vorne** vor dir, die beiden **USB-C-Buchsen an der linken Kante**. „Links“ und „unten“ beziehen sich auf diese Lage. Ob das Bild dabei richtig herum steht, ist egal, denn das Fenster sitzt in der Mitte.
+Das Board liegt dabei mit dem **Display nach vorne** vor dir, die beiden **USB-C-Buchsen an der linken Kante**. „Links“ und „unten“ beziehen sich auf diese Lage. Unten ist dann die Kante mit den Tastern BOOT und RESET und dem Kartenhalter.
 
 **Abstandshalter:** Die Schale steht mit vier Säulen auf den Abstandshaltern und wird von hinten mit vier Schrauben M2,5 hineingeschraubt. Ist `stift_h` zu klein eingetragen, sind die Säulen zu hoch und das Gehäuse geht nicht zu. Ist er etwas zu groß, bleibt nur ein kleiner Spalt, und die Schrauben ziehen das Board an die Säulen. Im Zweifel also lieber 0,5 mm mehr eintragen. Die passende Schraubenlänge zeigt OpenSCAD unten im Fenster an („Schrauben fürs Board: M2,5 x …“).
 
@@ -177,6 +177,12 @@ Das Board liegt dabei mit dem **Display nach vorne** vor dir, die beiden **USB-C
 6. **Rahmen festschrauben:** Von hinten die 4 Schrauben **M2 × 10** in den Ecken eindrehen. Auch hier nicht zu fest, sonst drückt der Rahmen auf das Glas.
 
 ---
+
+### BOOT und RESET drücken
+
+Im Boden der Schale sind zwei kleine Löcher mit der Aufschrift **BOOT** und **RST** (Reset). Ein Röhrchen führt von dort bis kurz vor den Taster. Mit einem **Zahnstocher** oder einer **aufgebogenen Büroklammer** hineinstecken und leicht drücken, bis es klickt. Zum Hochladen musst du das Gehäuse also nicht mehr aufschrauben.
+
+Falls das Hochladen nicht von selbst startet: **BOOT** gedrückt halten, kurz **RESET** drücken, BOOT loslassen, dann in der Arduino IDE hochladen. Danach einmal RESET drücken.
 
 ### microSD-Karte wechseln (für die SD-Karten-Version)
 
