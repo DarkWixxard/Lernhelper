@@ -89,6 +89,20 @@ usb_seite  = "links";
 usb_mitten = [13.8, 35.0];
 usb_breite = 13;   // großzügig, passt auch für dicke Stecker
 
+// Schlitz für die microSD-Karte (für die SD-Karten-Version).
+// Der Kartenhalter sitzt hinten an derselben Kante wie die Taster
+// BOOT und RESET, rechts neben dem Flachkabel des Displays.
+// Laut Zeichnung von Waveshare liegt seine Öffnung 75 bis 91 mm von
+// der linken Kante entfernt. sd_mitte: Mitte, von der linken Kante.
+sd_seite  = "unten";
+sd_mitte  = 83;
+sd_breite = 16;    // Karte ist 11 mm breit, Rest ist Luft
+sd_tiefe  = 3.5;   // wie weit der Schlitz hinter die Platine reicht
+// Mulde außen am Schlitz, damit man die Karte mit dem Fingernagel
+// (oder einem Zahnstocher) erreicht: so breit und so tief in die Wand
+mulde_breite = 26;
+mulde_tiefe  = 2.5;
+
 
 // ------------------------------------------------------------
 // TEILE IM INNERN
@@ -230,6 +244,13 @@ module halterung(x, y, l, b, h = 2)
         }
 }
 
+// Flache Mulde außen in einer Seitenwand (nur "unten" wird gebraucht)
+module wand_mulde(mitte, breite, tiefe, z_unten, z_oben)
+{
+    translate([px + mitte - breite / 2, -rand - 0.1, z_unten])
+        cube([breite, tiefe + 0.1, z_oben - z_unten]);
+}
+
 // Öffnung in einer Seitenwand, direkt hinter der Platine
 module wand_oeffnung(seite, mitte, breite, z_unten, z_oben)
 {
@@ -264,6 +285,8 @@ module vorne()
         // über die Platine hinaus
         for (m = usb_mitten)
             wand_oeffnung(usb_seite, m, usb_breite, -0.1, platine_d + 0.8);
+        // Mulde am SD-Schlitz geht ein Stück in den Rahmen hinein
+        wand_mulde(sd_mitte, mulde_breite, mulde_tiefe, -0.1, 2);
     }
 }
 
@@ -323,6 +346,11 @@ module hinten()
         // Die zwei USB-C-Buchsen des Boards
         for (m = usb_mitten)
             wand_oeffnung(usb_seite, m, usb_breite, -bauteile_h - 0.5, 0.1);
+
+        // microSD-Karte: Schlitz durch die Wand und Mulde außen.
+        // Liegt über dem Schlitz für den Schalter, beide stören sich nicht.
+        wand_oeffnung(sd_seite, sd_mitte, sd_breite, -sd_tiefe, 0.1);
+        wand_mulde(sd_mitte, mulde_breite, mulde_tiefe, -sd_tiefe - 3, 0.1);
 
         // Hebel des Schalters (untere Wand). Der Schalter liegt auf
         // dem Boden, sein Hebel sitzt 1,8 mm darüber.

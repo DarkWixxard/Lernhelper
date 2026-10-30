@@ -35,6 +35,8 @@ WAVESHARE = dict(
     # Abstandshalter aus Messing auf der Rückseite des Boards
     stift_h=6.0, stift_abst=3.7, saeule_d=7.0, stift_loch=2.9, stift_kopf=5.2,
     schalter_x=91,
+    # Schlitz für die microSD-Karte in der unteren Wand, mit Mulde außen
+    sd_mitte=83, sd_breite=16, sd_tiefe=3.5, mulde_breite=26, mulde_tiefe=2.5,
     text_groesse=8,
 )
 
@@ -126,6 +128,9 @@ def vorne(m):
         for mitte in m["usb_mitten"]:
             teil = teil.cut(wand_oeffnung(m, m["usb_seite"], mitte, m["usb_breite"],
                                           -0.1, m["platine_d"] + 0.8))
+    # Mulde am SD-Schlitz geht ein Stück in den Rahmen hinein
+    if "sd_mitte" in m:
+        teil = teil.cut(sd_mulde(m, -0.1, 2))
     return teil
 
 
@@ -143,6 +148,13 @@ def wand_oeffnung(m, seite, mitte, breite, z_unten, z_oben):
     if seite == "links":
         return quader(-r - 0.1, m["py"] + mitte - breite / 2, z_unten, r + 0.2, breite, h)
     return quader(m["innen_l"] - 0.1, m["py"] + mitte - breite / 2, z_unten, r + 0.2, breite, h)
+
+
+def sd_mulde(m, z_unten, z_oben):
+    """Flache Mulde außen in der unteren Wand am SD-Schlitz"""
+    b = m["mulde_breite"]
+    return quader(m["px"] + m["sd_mitte"] - b / 2, -m["rand"] - 0.1, z_unten,
+                  b, m["mulde_tiefe"] + 0.1, z_oben - z_unten)
 
 
 def hinten(m):
@@ -209,6 +221,11 @@ def hinten(m):
     for mitte in m["usb_mitten"]:
         teil = teil.cut(wand_oeffnung(m, m["usb_seite"], mitte, m["usb_breite"],
                                       -m["bauteile_h"] - 0.5, 0.1))
+
+    # microSD-Karte (Waveshare): Schlitz durch die untere Wand, Mulde außen
+    if "sd_mitte" in m:
+        teil = teil.cut(wand_oeffnung(m, "unten", m["sd_mitte"], m["sd_breite"], -m["sd_tiefe"], 0.1))
+        teil = teil.cut(sd_mulde(m, -m["sd_tiefe"] - 3, 0.1))
 
     # Schrauben M2,5 in die Abstandshalter (Waveshare)
     for (x, y) in stifte:

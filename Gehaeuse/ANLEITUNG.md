@@ -172,10 +172,17 @@ Das Board liegt dabei mit dem **Display nach vorne** vor dir, die beiden **USB-C
    - Schalter in die Führung an der **unteren Wand rechts** legen (flach auf den Boden), Hebel durch den Schlitz. Mit einem Tropfen Heißkleber sichern.
    - Kabel und Widerstände in den freien Platz rechts neben dem Akku legen, nicht über die Säulen.
 4. **Board einlegen:** Display nach unten in den Rahmen vorne, dann die Schale so aufsetzen, dass die beiden USB-C-Buchsen vor ihren Öffnungen liegen. Die Säulen stehen jetzt auf den Abstandshaltern.
+   Der Kartenhalter der microSD-Karte liegt dann vor dem breiten Schlitz in der unteren Wand, über dem Schlitz für den Schalter.
 5. **Board festschrauben:** Von hinten die 4 Schrauben **M2,5** durch die Säulen in die Abstandshalter drehen. **Nicht zu fest.**
 6. **Rahmen festschrauben:** Von hinten die 4 Schrauben **M2 × 10** in den Ecken eindrehen. Auch hier nicht zu fest, sonst drückt der Rahmen auf das Glas.
 
 ---
+
+### microSD-Karte wechseln (für die SD-Karten-Version)
+
+In der unteren Wand ist ein Schlitz mit einer Mulde davor. Dahinter sitzt der Kartenhalter des Boards. Die Karte mit den **Kontakten zum Display hin** (also Richtung Vorderseite) hineinschieben und mit dem Fingernagel oder einem Zahnstocher drücken, bis sie **einrastet**. Zum Herausnehmen noch einmal drücken, dann springt sie ein Stück heraus. Das Gehäuse muss dafür nicht geöffnet werden.
+
+Falls der Schlitz bei deinem Board nicht genau vor dem Kartenhalter liegt: `sd_mitte` in der .scad-Datei anpassen (Mitte des Halters, von der linken Kante gemessen, mit den USB-Buchsen links und dem Display nach vorne).
 
 ## 6. Akkuanzeige im Code
 
