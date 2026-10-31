@@ -33,7 +33,7 @@ WAVESHARE = dict(
     akku_l=80, akku_b=50, akku_d=6,
     rand=5.0, extra=0, schraube_abst=1.8,
     # Abstandshalter aus Messing auf der Rückseite des Boards
-    stift_h=6.0, stift_abst=3.7, saeule_d=8.0, stift_loch=2.9, stift_kopf=5.2, stift_senk=2.8,
+    stift_h=6.0, stift_abst=3.7, saeule_d=7.0, stift_loch=2.9, stift_kopf=5.2, stift_senk=2.0,
     schalter_x=91,
     # Schlitz für die microSD-Karte in der unteren Wand, mit Mulde außen
     # Taster BOOT und RESET: Löcher im Boden mit Röhrchen

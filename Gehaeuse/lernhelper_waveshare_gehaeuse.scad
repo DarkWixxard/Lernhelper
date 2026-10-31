@@ -156,10 +156,10 @@ schraube_kopf = 4.2;   // Senkung für den Kopf
 schraube_abst = 1.8;   // Abstand der Schraube von der Innenecke (schräg)
 
 // Schrauben M2,5 (Schale an die Abstandshalter des Boards)
-saeule_d      = 8.0;   // Säule unter jedem Abstandshalter
+saeule_d      = 7.0;   // Säule unter jedem Abstandshalter
 stift_loch    = 2.9;   // Durchgang für M2,5
-stift_kopf    = 5.2;   // Senkung für den Kopf (Zylinderkopf ist 4,5 mm breit)
-stift_senk    = 2.8;   // so tief ist die Senkung (Kopf ist 2,5 mm hoch)
+stift_kopf    = 5.2;   // Senkung für den Kopf
+stift_senk    = 2.0;   // so tief ist die Senkung (Zylinderkopf ist 1,6 mm hoch)
 
 $fn = 40;
 
