@@ -99,8 +99,9 @@ usb_breite = 14;   // großzügig, passt auch für dicke Stecker
 taster_x     = [47.6, 58.7];  // Mitten, von der linken Kante
 taster_y     = 2.8;           // Mitte, von der unteren Kante
 taster_loch  = 3.0;
-taster_h     = 3.0;           // so weit steht der Taster über der Platine
-                              // (Röhrchen endet 1 mm darunter)
+taster_h     = 6.5;           // Platz zwischen Platine und Röhrchen
+                              // (Röhrchen endet 7,5 mm hinter der Platine,
+                              // ist also nur 5 mm hoch)
 
 // Schlitz für die microSD-Karte (für die SD-Karten-Version).
 // Der Kartenhalter sitzt hinten an derselben Kante wie die Taster
@@ -149,15 +150,16 @@ kante_r = 2.0;   // Rundung der Außenkanten vorne und hinten
 fuge_r  = 0.6;   // kleine Rundung an der Fuge zwischen den Teilen
 
 // Schrauben M2 x 10 (Rahmen an Schale)
-schraube_vor  = 1.7;   // Kernloch im vorderen Teil
+schraube_vor  = 1.9;   // Kernloch im vorderen Teil (gedruckt wird es enger)
 schraube_loch = 2.4;   // Durchgang im hinteren Teil
 schraube_kopf = 4.2;   // Senkung für den Kopf
 schraube_abst = 1.8;   // Abstand der Schraube von der Innenecke (schräg)
 
 // Schrauben M2,5 (Schale an die Abstandshalter des Boards)
-saeule_d      = 7.0;   // Säule unter jedem Abstandshalter
+saeule_d      = 8.0;   // Säule unter jedem Abstandshalter
 stift_loch    = 2.9;   // Durchgang für M2,5
-stift_kopf    = 5.2;   // Senkung für den Kopf
+stift_kopf    = 5.2;   // Senkung für den Kopf (Zylinderkopf ist 4,5 mm breit)
+stift_senk    = 2.8;   // so tief ist die Senkung (Kopf ist 2,5 mm hoch)
 
 $fn = 40;
 
@@ -191,7 +193,7 @@ stifte = [
 saeule_h = -boden_z - stift_h;    // vom Boden bis zum Abstandshalter
 
 // Länge der Schrauben M2,5: durch Boden und Säule, 3 mm ins Gewinde
-echo(str("Schrauben fürs Board: M2,5 x ", floor(boden + saeule_h - 1 + 3), " (oder die nächste Länge darunter)"));
+echo(str("Schrauben fürs Board: M2,5 x ", floor(boden + saeule_h - stift_senk + 3), " (oder die nächste Länge darunter)"));
 if (saeule_h < 2)
     echo("ACHTUNG: Abstandshalter so hoch, dass keine Säule mehr passt!");
 
@@ -376,7 +378,7 @@ module hinten()
             translate([s[0], s[1], -hoehe_hinten - 0.1])
                 cylinder(d = stift_loch, h = hoehe_hinten);
             translate([s[0], s[1], -hoehe_hinten - 0.1])
-                cylinder(d = stift_kopf, h = 1.1);
+                cylinder(d = stift_kopf, h = stift_senk + 0.1);
         }
 
         // Die zwei USB-C-Buchsen des Boards

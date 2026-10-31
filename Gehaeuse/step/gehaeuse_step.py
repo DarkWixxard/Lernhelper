@@ -33,13 +33,14 @@ WAVESHARE = dict(
     akku_l=80, akku_b=50, akku_d=6,
     rand=5.0, extra=0, schraube_abst=1.8,
     # Abstandshalter aus Messing auf der Rückseite des Boards
-    stift_h=6.0, stift_abst=3.7, saeule_d=7.0, stift_loch=2.9, stift_kopf=5.2,
+    stift_h=6.0, stift_abst=3.7, saeule_d=8.0, stift_loch=2.9, stift_kopf=5.2, stift_senk=2.8,
     schalter_x=91,
     # Schlitz für die microSD-Karte in der unteren Wand, mit Mulde außen
     # Taster BOOT und RESET: Löcher im Boden mit Röhrchen
     # gerundete Außenkanten (vorne/hinten) und Fuge, breitere Fensterschräge
     kante_r=2.0, fuge_r=0.6, fase=1.6,
-    taster_x=(47.6, 58.7), taster_y=2.8, taster_loch=3.0, taster_h=3.0,
+    taster_x=(47.6, 58.7), taster_y=2.8, taster_loch=3.0, taster_h=6.5,
+    schraube_vor=1.9,
     sd_mitte=83, sd_breite=16, sd_tiefe=3.5, mulde_breite=26, mulde_tiefe=2.5,
     text_groesse=8,
 )
@@ -248,7 +249,7 @@ def hinten(m):
     # Schrauben M2,5 in die Abstandshalter (Waveshare)
     for (x, y) in stifte:
         teil = teil.cut(zylinder(x, y, -m["h_hinten"] - 0.1, m["stift_loch"], m["h_hinten"]))
-        teil = teil.cut(zylinder(x, y, -m["h_hinten"] - 0.1, m["stift_kopf"], 1.1))
+        teil = teil.cut(zylinder(x, y, -m["h_hinten"] - 0.1, m["stift_kopf"], m["stift_senk"] + 0.1))
 
     # Schrauben: Durchgang und Senkung
     for (x, y) in m["schrauben"]:
