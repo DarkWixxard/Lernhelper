@@ -207,6 +207,7 @@ static void zuruecksetzen_clicked(lv_event_t *event)
     python_fortschritt_zuruecksetzen();
     bash_fortschritt_zuruecksetzen();
     mikro_fortschritt_zuruecksetzen();
+    java_fortschritt_zuruecksetzen();
 
     // Rückmeldung direkt auf dem Button
     lv_obj_t *button = (lv_obj_t *)lv_event_get_target(event);
@@ -234,6 +235,7 @@ static void gewusst_loeschen_clicked(lv_event_t *event)
     englisch_gewusst_loeschen();
     python_gewusst_loeschen();
     bash_gewusst_loeschen();
+    java_gewusst_loeschen();
     loeschen_gefragt = false;
     lv_label_set_text(text, LV_SYMBOL_OK " Gelöscht");
 }
@@ -576,7 +578,7 @@ static void show_info()
     auto mb_ganz = [](uint32_t b) { return (unsigned long)(b / 1048576); };
     auto mb_rest = [](uint32_t b) { return (unsigned long)(b % 1048576 * 100 / 1048576); };
 
-    char text[760];
+    char text[820];
     snprintf(text, sizeof(text),
              "Akku: %s\n"
              "Programm: %lu,%02lu / %lu,%02lu MB (%d %%)\n"
@@ -592,6 +594,7 @@ static void show_info()
              "Python: %d Karten\n"
              "Bash: %d Karten\n"
              "Mikrocontroller: %d Karten\n"
+             "Java: %d Karten\n"
              "Gewusst: %d Karteikarten\n"
              "Board: %s\n"
              "LVGL-Version: %d.%d.%d",
@@ -607,8 +610,9 @@ static void show_info()
              anzahl_python(),
              anzahl_bash(),
              anzahl_mikrocontroller(),
+             anzahl_java(),
              spanisch_anzahl_gewusst() + englisch_anzahl_gewusst() + python_anzahl_gewusst() +
-                 bash_anzahl_gewusst(),
+                 bash_anzahl_gewusst() + java_anzahl_gewusst(),
              BOARD_NAME,
              LVGL_VERSION_MAJOR, LVGL_VERSION_MINOR, LVGL_VERSION_PATCH);
 

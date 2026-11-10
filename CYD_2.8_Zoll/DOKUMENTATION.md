@@ -30,7 +30,7 @@ Ein selbstgebautes Lerngerät mit Touch-Display für **Spanisch**, **Elektrotech
 
 ## 1. Überblick
 
-Das Gerät startet mit einem Hauptmenü und acht Feldern:
+Das Gerät startet mit einem Hauptmenü mit neun Feldern (für EINSTELLUNGEN das Menü nach oben schieben):
 
 | Bereich | Inhalt |
 |---|---|
@@ -41,6 +41,7 @@ Das Gerät startet mit einem Hauptmenü und acht Feldern:
 | **Python** | 162 Befehle, 68 Themen mit Beispielcode, 44 Quizfragen, 36 Bibliotheken |
 | **Bash** | 150 Befehle, 43 Skripte, 33 Quizfragen |
 | **Mikrocontroller** | 142 Karten: Grundlagen, Arduino, ESP32, Raspberry Pi |
+| **Java** | 127 Befehle, 33 Themen mit Beispielcode, 32 Quizfragen, Unterpunkt **Minecraft Forge** (146 Karten: Modding für 1.20.1 mit Forge, dazu was sich bei 26.3 mit NeoForge ändert) |
 | **Einstellungen** | Abfragerichtung, Mischen, Gewusste überspringen, Zurücksetzen, Helligkeit, Bildschirm aus, Button-Farbe, Touch kalibrieren, Info |
 
 ![Hauptmenü](bilder/01_menu.png)
@@ -400,5 +401,6 @@ Für das Waveshare ESP32-S3-Touch-LCD-4.3 gibt es ein eigenes Projekt im Ordner 
 | 16 | **Akkuanzeige** im Hauptmenü und unter Info (GPIO 35 über Spannungsteiler 2 × 100 kΩ). **Gehäuse** für die Hosentasche mit Akku, Lademodul und Schalter: 3D-Modell, Einkaufsliste und Bauanleitung in `Gehaeuse/`. |
 | 17 | **Viel mehr Inhalt:** Hauptmenü mit 6 Bereichen. Neu: **Englisch** (959 Vokabeln, 182 Sätze, 41 Grammatik-Themen) und **Informatik** (147 Karten: Zahlensysteme, Register, Netzwerke, IPv4, IPv6, MAC, Grundlagen). Elektrotechnik: 71 Bauteile, 36 Schaltungen, neu **OPV** (25), **MOSFET** (28) und **Oszilloskop** (33 Grundlagen, 25 Bauteile messen). Spanisch: 1070 Vokabeln, 277 Sätze. Python: 162 Befehle, 68 Themen, neu 36 **Bibliotheken**. Lange Untermenüs kann man schieben. Schrift um α β π ω ∞ ∑ ∧ ∨ ⊕ ↑ ↓ ergänzt. Der Lernfortschritt bleibt erhalten, wenn hinten neue Karten dazukommen. Alles in der Simulation auf beiden Boards geprüft (0 Fehler), jedes Vokabel-Quiz mit 5 × so vielen Fragen wie Vokabeln. |
 | 18 | Hauptmenü mit 8 Feldern. Neu: **Bash** (150 Befehle, 43 Skripte, 33 Quizfragen, mit echter Bash geprüft) und **Mikrocontroller** (Grundlagen 29, Arduino 38, ESP32 40, Raspberry Pi 35). Simulation auf beiden Boards: 0 Fehler. |
+| 19 | Neu: **Java** (127 Befehle, 33 Themen, 32 Quizfragen) mit Unterpunkt **Minecraft Forge** (1.20.1 mit Forge 47: Einrichten, Grundlagen, Items, Blöcke, Ressourcen, Events und Befehle, Fortgeschrittenes, 44 Begriffe, dazu 18 Karten zu Minecraft 26.3 mit NeoForge). Das Hauptmenü hat jetzt 9 Felder und lässt sich nach oben schieben. Simulation auf beiden Boards: 0 Fehler. |
 
 **Stand der Tests:** Bis Schritt 12 auf dem echten CYD getestet. Der Stand ab Schritt 13 läuft fehlerfrei in der PC-Simulation, auf dem echten Board aber noch nicht ausprobiert.

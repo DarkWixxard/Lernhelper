@@ -211,14 +211,19 @@ lv_obj_t *create_nav_bar(lv_obj_t *screen, lv_event_cb_t on_prev, lv_event_cb_t 
 // Hauptmenü
 // ------------------------------------------------------------
 
-static void spanisch_clicked(lv_event_t *event)       { show_spanisch(); }
-static void englisch_clicked(lv_event_t *event)       { show_englisch(); }
-static void elektrotechnik_clicked(lv_event_t *event) { show_elektrotechnik(); }
-static void informatik_clicked(lv_event_t *event)     { show_informatik(); }
-static void python_clicked(lv_event_t *event)         { show_python(); }
-static void bash_clicked(lv_event_t *event)           { show_bash(); }
-static void mikro_clicked(lv_event_t *event)          { show_mikrocontroller(); }
-static void einstellungen_clicked(lv_event_t *event)  { show_einstellungen(); }
+// Die Bereiche im Hauptmenü, in dieser Reihenfolge
+static const MenuEintrag BEREICHE[] =
+{
+    { "SPANISCH",              [](lv_event_t *) { show_spanisch(); } },
+    { "ENGLISCH",              [](lv_event_t *) { show_englisch(); } },
+    { "ELEKTRO-\nTECHNIK",     [](lv_event_t *) { show_elektrotechnik(); } },
+    { "INFORMATIK",            [](lv_event_t *) { show_informatik(); } },
+    { "PYTHON",                [](lv_event_t *) { show_python(); } },
+    { "BASH",                  [](lv_event_t *) { show_bash(); } },
+    { "MIKRO-\nCONTROLLER",    [](lv_event_t *) { show_mikrocontroller(); } },
+    { "JAVA",                  [](lv_event_t *) { show_java(); } },
+    { "EINSTELLUNGEN",         [](lv_event_t *) { show_einstellungen(); } },
+};
 
 
 // Aufteilung (CYD 320 x 240, Waveshare 400 x 240 Punkte):
@@ -236,9 +241,15 @@ static void einstellungen_clicked(lv_event_t *event)  { show_einstellungen(); }
 //   |  |  PYTHON   | |   BASH    |   |
 //   |  +-----------+ +-----------+   |
 //   |  +-----------+ +-----------+   |
-//   |  |  MIKRO-   | |EINSTELLUNG|   |
+//   |  |  MIKRO-   | |   JAVA    |   |
 //   |  +-----------+ +-----------+   |
+//   |  +-----------+                 |  <- nach oben schieben
+//   |  |EINSTELLUNG|                 |
 //   +--------------------------------+
+//
+// Es sind mehr Knöpfe, als auf eine Seite passen. Deshalb liegen
+// sie in einem Raster, das man mit dem Finger nach oben schieben
+// kann (wie in der SD-Karten-Version).
 void show_menu()
 {
     lv_obj_t *screen = create_screen();
@@ -252,20 +263,25 @@ void show_menu()
     constexpr int GAP    = 6;
     constexpr int BTN_W  = (BREITE - 2 * MARGIN - GAP) / 2;
     constexpr int BTN_H  = 44;
-    constexpr int ZEILE1 = 42;
-    constexpr int ZEILE2 = ZEILE1 + BTN_H + GAP;
-    constexpr int ZEILE3 = ZEILE2 + BTN_H + GAP;
-    constexpr int ZEILE4 = ZEILE3 + BTN_H + GAP;
-    constexpr int RECHTS = MARGIN + BTN_W + GAP;
 
-    create_button(screen, "SPANISCH",   MARGIN, ZEILE1, BTN_W, BTN_H, spanisch_clicked);
-    create_button(screen, "ENGLISCH",   RECHTS, ZEILE1, BTN_W, BTN_H, englisch_clicked);
-    create_button(screen, "ELEKTRO-\nTECHNIK", MARGIN, ZEILE2, BTN_W, BTN_H, elektrotechnik_clicked);
-    create_button(screen, "INFORMATIK", RECHTS, ZEILE2, BTN_W, BTN_H, informatik_clicked);
-    create_button(screen, "PYTHON",     MARGIN, ZEILE3, BTN_W, BTN_H, python_clicked);
-    create_button(screen, "BASH",       RECHTS, ZEILE3, BTN_W, BTN_H, bash_clicked);
-    create_button(screen, "MIKRO-\nCONTROLLER", MARGIN, ZEILE4, BTN_W, BTN_H, mikro_clicked);
-    create_button(screen, "EINSTELLUNGEN", RECHTS, ZEILE4, BTN_W, BTN_H, einstellungen_clicked);
+    lv_obj_t *raster = lv_obj_create(screen);
+    lv_obj_remove_style_all(raster);
+    setze_pos(raster, 0, 42);
+    setze_groesse(raster, BREITE, HOEHE - 42);
+    lv_obj_set_flex_flow(raster, LV_FLEX_FLOW_ROW_WRAP);
+    lv_obj_set_style_pad_hor(raster, px(MARGIN), 0);
+    lv_obj_set_style_pad_bottom(raster, px(6), 0);
+    lv_obj_set_style_pad_row(raster, px(GAP), 0);
+    lv_obj_set_style_pad_column(raster, px(GAP), 0);
+    lv_obj_set_scroll_dir(raster, LV_DIR_VER);
+    lv_obj_set_style_bg_color(raster, lv_color_hex(COLOR_HINT), LV_PART_SCROLLBAR);
+    lv_obj_set_style_bg_opa(raster, LV_OPA_COVER, LV_PART_SCROLLBAR);
+    lv_obj_set_style_width(raster, px(3), LV_PART_SCROLLBAR);
+
+    for (const MenuEintrag &e : BEREICHE)
+    {
+        create_button(raster, e.text, 0, 0, BTN_W, BTN_H, e.on_click);
+    }
 
     // Akkustand oben rechts (nur wenn AKKU_PIN in board.h gesetzt ist)
     create_akku_anzeige(screen);

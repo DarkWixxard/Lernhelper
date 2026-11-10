@@ -1,6 +1,6 @@
 # Lernhelper
 
-Ein selbstgebautes Lerngerät mit Touch-Display für **Spanisch**, **Englisch**, **Elektrotechnik**, **Informatik**, **Python**, **Bash** und **Mikrocontroller**, gebaut mit ESP32, LVGL 9 und der Arduino IDE.
+Ein selbstgebautes Lerngerät mit Touch-Display für **Spanisch**, **Englisch**, **Elektrotechnik**, **Informatik**, **Python**, **Bash**, **Mikrocontroller** und **Java** (mit Minecraft-Modding), gebaut mit ESP32, LVGL 9 und der Arduino IDE.
 
 Das Projekt gibt es für **zwei verschiedene Displays**. Jedes hat seinen eigenen Ordner mit eigenem Code und eigener Dokumentation:
 
@@ -18,8 +18,6 @@ Dazu gibt es den Ordner [`Gemeinsam/`](Gemeinsam/) mit der `lv_conf.h`, die beid
 ### SD-Karten-Version
 
 Im Ordner [`SD_Version/`](SD_Version/) gibt es ein **eigenes zweites Projekt**: Dort liegen alle Inhalte als Textdateien auf der **microSD-Karte**, im Flash ist nur das Programm, das sie liest. Neue Vokabeln oder Themen braucht man dann nicht mehr zu kompilieren, man ändert nur die Dateien auf der Karte. Anleitung und Dateiformat: [SD_Version/README.md](SD_Version/README.md). Das normale Projekt oben bleibt davon unberührt.
-
-Nur in der SD-Version gibt es zusätzlich den Bereich **Java** (127 Befehle, 33 Themen mit Beispielcode, 32 Quizfragen) mit dem Unterpunkt **Minecraft Forge** (Modding für Minecraft 1.20.1: Einrichten, Grundlagen, Items, Blöcke, JSON-Ressourcen, Events und Befehle, Fortgeschrittenes, 44 Begriffe).
 
 ## Welche Datei öffne ich?
 
@@ -51,6 +49,7 @@ Nur in der SD-Version gibt es zusätzlich den Bereich **Java** (127 Befehle, 33 
   | Python | 162 Befehle, 68 Themen mit Beispielcode, 44 Quizfragen, 36 häufig verwendete Bibliotheken |
   | Bash | 150 Befehle, 43 Skripte mit Erklärung, 33 Quizfragen (mit echter Bash geprüft) |
   | Mikrocontroller | 142 Karten: Grundlagen (GPIO, ADC, PWM, Interrupts …), Arduino, ESP32, Raspberry Pi und Pico |
+  | Java | 127 Befehle, 33 Themen mit Beispielcode, 32 Quizfragen. Unterpunkt **Minecraft Forge** (146 Karten): Modding für Minecraft 1.20.1 mit Forge 47 (Einrichten, Grundlagen, Items, Blöcke, JSON-Ressourcen, Events und Befehle, Fortgeschrittenes, 44 Begriffe) und was sich für Minecraft 26.3 mit NeoForge ändert |
   | Suchen | Lupe in jedem Menü: Liste aller Einträge mit Suchfeld, Antippen öffnet die Karte |
   | Akku | Akkustand im Hauptmenü (Spannungsteiler an einem Analog-Pin) |
   | Lernfortschritt | „Gewusst“ / „Nochmal“ auf jeder Karteikarte, im Flash gespeichert, gewusste Karten überspringen |

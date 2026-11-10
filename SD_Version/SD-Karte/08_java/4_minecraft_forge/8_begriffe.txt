@@ -8,25 +8,25 @@ umkehrbar: nein
 Programm, das Mods in Minecraft lädt: Forge, NeoForge, Fabric, Quilt
 
 === MDK
-Mod Development Kit: Vorlage für eine neue Forge-Mod, mit Gradle-Projekt und Beispiel-Mod
+Mod Development Kit: Vorlage für eine neue Mod, mit Beispiel
 
 === Mod-ID
 eindeutiger Name der Mod, nur klein, a-z, 0-9 und _, z. B. rubin
 
 === mods.toml
-Datei in META-INF mit Name, Version, Beschreibung und Abhängigkeiten der Mod
+Datei mit Name, Version und Abhängigkeiten
 
 === @Mod
 Annotation an der Hauptklasse der Mod, mit der Mod-ID
 
 === Gradle
-Build-Werkzeug: lädt Minecraft und Bibliotheken, kompiliert und baut die .jar
+Build-Werkzeug: kompiliert und baut die .jar
 
 === runClient
 Gradle-Aufgabe: startet Minecraft mit der Mod zum Testen
 
 === Registry
-Liste aller Dinge einer Art (Items, Blöcke, Sounds ...) mit Namen wie minecraft:stone
+Liste aller Dinge einer Art, z. B. aller Items
 
 === DeferredRegister
 Forge-Hilfe zum Registrieren zur richtigen Zeit
@@ -38,7 +38,7 @@ Platzhalter für etwas Registriertes, .get() liefert es
 Name aus Namensraum und Pfad: rubin:rubin
 
 === Mod-Bus
-Event-Bus für Ereignisse beim Laden: Registrieren, Setup, Tabs, Renderer
+Event-Bus für das Laden der Mod (Registrieren)
 
 === Forge-Bus
 MinecraftForge.EVENT_BUS: Ereignisse im laufenden Spiel
@@ -50,7 +50,7 @@ markiert eine Methode, die bei einem Event aufgerufen wird
 Server (Spiellogik) oder Client (Anzeige). Prüfen mit level.isClientSide()
 
 === Physische Seite
-das Programm: Client (mit Fenster) oder dedizierter Server (ohne). Dist.CLIENT / Dist.DEDICATED_SERVER
+Client (mit Fenster) oder Server (ohne Fenster)
 
 === Tick
 ein Rechenschritt des Spiels, 20 pro Sekunde
@@ -62,10 +62,10 @@ eine Welt (Oberwelt, Nether, End). Hieß früher World
 Position eines Blocks: x, y, z
 
 === BlockState
-Block mit seinen Eigenschaften, z. B. Treppe nach Norden, unten
+Block mit Eigenschaften, z. B. Treppe nach Norden
 
 === BlockEntity
-Zusatzdaten für einen Block, z. B. Inventar einer Truhe. Hieß früher TileEntity
+Zusatzdaten für einen Block, z. B. Truhe
 
 === ItemStack
 Stapel im Inventar: Item, Anzahl und Zusatzdaten
@@ -74,19 +74,19 @@ Stapel im Inventar: Item, Anzahl und Zusatzdaten
 alles, was sich frei bewegt: Mobs, Spieler, Pfeile, fallende Items
 
 === NBT
-Datenformat von Minecraft zum Speichern, im Code CompoundTag
+Speicherformat von Minecraft (CompoundTag)
 
 === Component
-Text im Spiel, fest (literal) oder übersetzbar (translatable)
+Text im Spiel: literal oder translatable
 
 === lang-Datei
 JSON mit den Namen und Texten in einer Sprache, z. B. de_de.json
 
 === assets
-Ordner für Texturen, Modelle, Sounds und Texte (Client, wie ein Resource Pack)
+Ordner für Texturen, Modelle, Sounds, Texte
 
 === data
-Ordner für Rezepte, Loot Tables, Tags und Weltgenerierung (Server, wie ein Data Pack)
+Ordner für Rezepte, Loot Tables und Tags
 
 === Blockstate-Datei
 JSON, das jedem Zustand eines Blocks ein Modell zuordnet
@@ -95,13 +95,13 @@ JSON, das jedem Zustand eines Blocks ein Modell zuordnet
 JSON, das festlegt, was ein Block, Mob oder eine Truhe droppt
 
 === Tag
-Gruppe von Blöcken oder Items, z. B. mineable/pickaxe oder minecraft:logs
+Gruppe von Blöcken oder Items, z. B. logs
 
 === Creative Tab
 Reiter im Kreativ-Inventar
 
 === Datagen
-Datengeneratoren: erzeugen JSON-Dateien mit Java (gradlew runData)
+erzeugt JSON-Dateien mit Java (runData)
 
 === Biome Modifier
 Forge-JSON, das Biomen etwas hinzufügt, z. B. ein Erz
@@ -116,7 +116,7 @@ angehängte Fähigkeit, z. B. Inventar, Energie oder Flüssigkeit
 macht private Felder oder Methoden von Minecraft zugänglich
 
 === Mappings
-Übersetzung der verschleierten Minecraft-Namen in lesbare. Offiziell: Mojmap
+lesbare Namen für Minecraft-Code (Mojmap)
 
 === Obfuscation
 Verschleierung: Minecraft-Namen wie a, b, c im fertigen Spiel
@@ -125,13 +125,13 @@ Verschleierung: Minecraft-Namen wie a, b, c im fertigen Spiel
 das normale Minecraft ohne Mods
 
 === NeoForge
-Abspaltung von Forge seit 2023, bei vielen neuen Mods für 1.21 Standard
+Abspaltung von Forge, Standard ab 1.21
 
 === Fabric
 anderer, leichter Mod-Loader. Mods dafür laufen nicht mit Forge
 
 === CurseForge / Modrinth
-Webseiten zum Veröffentlichen und Herunterladen von Mods
+Webseiten, auf denen man Mods findet
 
 === Blockbench
-kostenloses Programm für Block-, Item- und Mob-Modelle und Texturen
+kostenloses Programm für Modelle und Texturen

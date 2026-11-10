@@ -270,7 +270,7 @@ Am Ende steht `… Karten geprüft: 0 Fehler, 0 Warnungen`, dann ist alles gut.
 
 Das Programm wurde im PC-Simulator mit beiden Bildschirmgrößen geprüft: alle 3635 Karten,
 alle Menüs, Quiz, Suche und Öffnen aus der Suche, ohne Überlappungen und ohne Speicherfehler.
-Der später dazugekommene Bereich Java (320 Karten) ist nur mit `pruefen.py` geprüft, nicht im Simulator.
+Der später dazugekommene Bereich Java (338 Karten) ist mit `pruefen.py` geprüft und im Simulator des normalen Projekts durchgeblättert (dort sind es dieselben Karten).
 Die **SD-Karte selbst** konnte dabei nicht getestet werden:
 
 - **Waveshare:** Der CS-Pin der SD-Karte hängt am IO-Expander (EXIO4). Er wird einmal auf LOW gestellt und bleibt so.

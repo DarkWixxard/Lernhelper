@@ -75,6 +75,7 @@ void show_informatik();        // informatik.cpp (Untermenü)
 void show_python();            // python.cpp
 void show_bash();              // bash.cpp
 void show_mikrocontroller();   // mikrocontroller.cpp (Untermenü)
+void show_java();              // java.cpp (Untermenü, mit Minecraft Forge)
 void show_einstellungen();     // einstellungen.cpp
 void show_bauteil_quiz();      // bauteile.cpp
 
@@ -352,15 +353,18 @@ void informatik_fortschritt_zuruecksetzen();
 void python_fortschritt_zuruecksetzen();
 void bash_fortschritt_zuruecksetzen();
 void mikro_fortschritt_zuruecksetzen();
+void java_fortschritt_zuruecksetzen();
 
 void spanisch_gewusst_loeschen();
 void englisch_gewusst_loeschen();
 void python_gewusst_loeschen();
 void bash_gewusst_loeschen();
+void java_gewusst_loeschen();
 int  spanisch_anzahl_gewusst();
 int  englisch_anzahl_gewusst();
 int  python_anzahl_gewusst();
 int  bash_anzahl_gewusst();
+int  java_anzahl_gewusst();
 
 int anzahl_vokabeln();
 int anzahl_saetze();
@@ -378,6 +382,7 @@ int anzahl_informatik();   // alle Themen zusammen
 int anzahl_python();       // Befehle + Themen + Quiz + Bibliotheken
 int anzahl_bash();         // Befehle + Skripte + Quiz
 int anzahl_mikrocontroller();
+int anzahl_java();         // Befehle + Themen + Quiz + Minecraft Forge
 
 
 // ------------------------------------------------------------

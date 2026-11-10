@@ -13,7 +13,8 @@ Andere Loader: NeoForge (Abspaltung von Forge, seit 1.20.2, heute bei vielen neu
 Minecraft, Forge und Java müssen zusammenpassen:
 1.20.1: Forge 47.x, Java 17 (sehr viele Mods und Anleitungen)
 1.21.x: Forge 51 und neuer oder NeoForge, Java 21
-Fang mit EINER Version an und such Anleitungen genau dafür. Die API ändert sich oft zwischen Versionen, Code von 1.12 oder 1.16 läuft heute nicht mehr.
+26.x (ab 2026, z. B. 26.3): meist NeoForge, Java 25. Was sich dafür ändert, steht unter MINECRAFT 26.3.
+Die Karten hier gelten für 1.20.1. Fang mit EINER Version an und such Anleitungen genau dafür. Die API ändert sich oft zwischen Versionen, Code von 1.12 oder 1.16 läuft heute nicht mehr.
 
 === Was du brauchst
 1. JDK 17 (z. B. Eclipse Temurin 17). Nicht nur ein JRE!
