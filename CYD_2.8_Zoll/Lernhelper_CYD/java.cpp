@@ -21,7 +21,7 @@
 // QUIZ:    Was gibt das aus? Antippen zeigt die Lösung.
 // MINECRAFT FORGE: eigenes Untermenü zum Modding (Minecraft
 //          1.20.1 mit Forge 47), dazu Begriffe und eine Seite
-//          zu Minecraft 26.3 mit NeoForge.
+//          zu Minecraft 26.3 mit Forge 66 (und was NeoForge anders macht).
 //
 // Die Inhalte sind dieselben wie in der SD-Karten-Version
 // (SD_Version/SD-Karte/08_java). Eine Code-Zeile sollte höchstens
@@ -3023,7 +3023,7 @@ static const Karte FORGE_BEGRIFFE[] =
 };
 // INHALT-FORGE_BEGRIFFE-ENDE
 
-// MINECRAFT 26.3 (18)
+// MINECRAFT 26.3 (20)
 // INHALT-FORGE_26-ANFANG
 static const Thema FORGE_26[] =
 {
@@ -3032,102 +3032,131 @@ static const Thema FORGE_26[] =
         nullptr,
         "Seit 2026 zählt Mojang die Versionen nach dem Jahr: 26.1, "
         "26.2, 26.3 ... (nach 1.21.11 kam 26.1).\n"
-        "Die großen Unterschiede zu 1.20.1:\n"
+        "Unterschiede zu 1.20.1:\n"
         "- Java 25 statt Java 17.\n"
-        "- Minecraft ist nicht mehr verschleiert: Der Code hat seine "
-        "echten Namen, Mappings braucht man nicht mehr.\n"
-        "- Die meisten Modder benutzen NeoForge. Forge gibt es für "
-        "26.3 auch (Version 66), aber Anleitungen und Doku sind für "
-        "NeoForge viel besser.\n"
-        "- Viele Klassen und JSON-Formate haben sich geändert. Code "
-        "für 1.20.1 läuft NICHT unverändert.\n"
-        "Die Grundideen (Registrieren, Events, Client und Server, "
-        "assets und data) sind aber gleich. Die anderen Karten "
-        "bleiben also nützlich.",
+        "- Minecraft ist nicht mehr verschleiert, Mappings braucht "
+        "man nicht mehr.\n"
+        "- Forge hat ein neues Event-System (EventBus 7): jedes "
+        "Event hat seinen eigenen BUS.\n"
+        "- Items und Blöcke brauchen eine ID in ihren Properties "
+        "(setId).\n"
+        "- Viele JSON-Formate und Ordnernamen haben sich geändert.\n"
+        "Code für 1.20.1 läuft also NICHT unverändert. Die "
+        "Grundideen (Registrieren, Events, Client und Server, assets "
+        "und data) sind aber gleich.",
         nullptr
     },
     {
         "Einrichten für 26.3", nullptr,
         nullptr,
         "1. JDK 25 installieren (z. B. Eclipse Temurin 25).\n"
-        "2. Das MDK von GitHub holen: github.com/NeoForgeMDKs, dort "
-        "\"MDK-26.3-ModDevGradle\" (grüner Knopf \"Code\" → \"Download "
-        "ZIP\"). Oder auf neoforged.net den Mod-Generator benutzen.\n"
-        "3. Entpacken, in IntelliJ den Ordner öffnen, Gradle laden "
-        "lassen.\n"
-        "4. Gradle-Aufgaben runClient, runServer, runData wie bei "
-        "Forge. gradlew build legt die Mod in build/libs.\n"
-        "Zum Spielen: den NeoForge-Installer für 26.3 von "
-        "neoforged.net nehmen. Er braucht ein installiertes Java 25.",
+        "2. Auf files.minecraftforge.net links 26.3 wählen und das "
+        "\"Mdk\" herunterladen.\n"
+        "3. Entpacken, in IntelliJ die build.gradle als Projekt "
+        "öffnen, Gradle laden lassen. Das MDK benutzt ForgeGradle 7.\n"
+        "4. Gradle-Aufgaben wie gewohnt: runClient, runServer, "
+        "runData, build. Die fertige Mod liegt in build/libs.\n"
+        "Zum Spielen: den Forge-Installer für 26.3 von derselben "
+        "Seite (er braucht ein installiertes Java 25), dann die .jar "
+        "in .minecraft/mods.\n"
+        "Die Datei mit den Mod-Infos heißt weiter META-INF/mods.toml.",
         nullptr
     },
     {
-        "gradle.properties", nullptr,
-        "minecraft_version=26.3\n"
-        "neo_version=26.3.0.101\n"
-        "mod_id=rubin\n"
-        "mod_name=Rubin Mod\n"
-        "mod_license=MIT\n"
-        "mod_version=1.0.0\n"
-        "mod_group_id=de.ana.rubin",
-        "So steht es im MDK für 26.3 (die Zahl bei neo_version wird "
-        "mit jedem Update höher).\n"
-        "Die Datei mit den Mod-Infos heißt jetzt neoforge.mods.toml "
-        "und liegt als Vorlage in src/main/templates/META-INF. "
-        "Gradle füllt sie aus gradle.properties.",
-        nullptr
-    },
-    {
-        "Hauptklasse (NeoForge)", nullptr,
+        "Hauptklasse (Forge 26.3)", nullptr,
         "@Mod(Rubin.MODID)\n"
-        "public class Rubin {\n"
+        "public final class Rubin {\n"
         "  public static final String\n"
         "      MODID = \"rubin\";\n"
         "\n"
-        "  public Rubin(IEventBus bus,\n"
-        "      ModContainer mod) {\n"
+        "  public Rubin(\n"
+        "      FMLJavaModLoadingContext\n"
+        "        context) {\n"
+        "    var bus =\n"
+        "      context.getModBusGroup();\n"
         "    ModItems.ITEMS\n"
         "        .register(bus);\n"
         "    ModBlocks.BLOCKS\n"
         "        .register(bus);\n"
-        "    NeoForge.EVENT_BUS\n"
-        "        .register(this);\n"
+        "    FMLCommonSetupEvent\n"
+        "      .getBus(bus)\n"
+        "      .addListener(this::setup);\n"
+        "  }\n"
+        "\n"
+        "  private void setup(\n"
+        "      FMLCommonSetupEvent e) {\n"
         "  }\n"
         "}",
-        "Den Mod-Bus bekommt man direkt als Parameter, "
-        "FMLJavaModLoadingContext gibt es nicht mehr.\n"
-        "Aus MinecraftForge.EVENT_BUS wird NeoForge.EVENT_BUS.\n"
-        "Die Pakete heißen net.neoforged... statt net.minecraftforge...",
+        "Den Lade-Kontext bekommt man jetzt als Parameter im "
+        "Konstruktor, daraus die \"BusGroup\" der Mod.\n"
+        "Die Register werden an dieser BusGroup angemeldet.\n"
+        "MinecraftForge.EVENT_BUS.register(this) gibt es nicht mehr "
+        "(siehe Karte Events).",
         nullptr
     },
     {
         "Items registrieren", nullptr,
         "public static final\n"
-        "  DeferredRegister.Items\n"
+        "  DeferredRegister<Item>\n"
         "    ITEMS = DeferredRegister\n"
-        "      .createItems(Rubin.MODID);\n"
+        "      .create(ForgeRegistries\n"
+        "        .ITEMS, Rubin.MODID);\n"
         "\n"
         "public static final\n"
-        "  DeferredItem<Item> RUBIN =\n"
-        "    ITEMS.registerSimpleItem(\n"
-        "      \"rubin\",\n"
-        "      p -> p.stacksTo(16));",
-        "Statt RegistryObject gibt es DeferredItem, statt "
-        "DeferredRegister<Item> das bequemere DeferredRegister.Items.\n"
-        "Jedes Item braucht intern eine ID in seinen Properties "
-        "(setId). registerSimpleItem macht das automatisch, deshalb "
-        "nimmt man diese Methoden.\n"
-        "p -> p.stacksTo(16): hier stellt man die Eigenschaften ein.\n"
-        "Für eine eigene Klasse: ITEMS.registerItem(\"stab\", "
-        "Zauberstab::new, p -> p.stacksTo(1))",
+        "  RegistryObject<Item> RUBIN =\n"
+        "    ITEMS.register(\"rubin\",\n"
+        "      () -> new Item(new\n"
+        "        Item.Properties()\n"
+        "          .setId(ITEMS\n"
+        "            .key(\"rubin\"))\n"
+        "          .stacksTo(16)));",
+        "Fast wie in 1.20.1: DeferredRegister und RegistryObject "
+        "gibt es bei Forge weiter.\n"
+        "Neu: setId(ITEMS.key(\"rubin\")). Jedes Item muss seine ID in "
+        "den Properties kennen, sonst stürzt das Spiel beim Start "
+        "ab. Der Name in key(...) muss derselbe sein wie in "
+        "register(...).\n"
+        "Für eine eigene Klasse: () -> new Zauberstab(new "
+        "Item.Properties().setId(ITEMS.key(\"stab\")))",
+        nullptr
+    },
+    {
+        "Blöcke registrieren", nullptr,
+        "public static final\n"
+        "  RegistryObject<Block>\n"
+        "    RUBINBLOCK = BLOCKS.register(\n"
+        "      \"rubinblock\", () ->\n"
+        "      new Block(BlockBehaviour\n"
+        "        .Properties.of()\n"
+        "        .setId(BLOCKS\n"
+        "          .key(\"rubinblock\"))\n"
+        "        .strength(5f, 6f)\n"
+        "        .requiresCorrectToolForDrops()));\n"
+        "\n"
+        "public static final\n"
+        "  RegistryObject<Item>\n"
+        "    RUBINBLOCK_ITEM =\n"
+        "  ITEMS.register(\"rubinblock\",\n"
+        "    () -> new BlockItem(\n"
+        "      RUBINBLOCK.get(),\n"
+        "      new Item.Properties()\n"
+        "        .setId(ITEMS\n"
+        "          .key(\"rubinblock\"))\n"
+        "        .useBlockDescriptionPrefix()));",
+        "Auch Blöcke brauchen setId, mit BLOCKS.key(...).\n"
+        "Das BlockItem bekommt seine eigene ID aus ITEMS.key(...).\n"
+        "useBlockDescriptionPrefix(): Das BlockItem benutzt den "
+        "Namen block.rubin.rubinblock aus der lang-Datei.\n"
+        "Properties.copy(...) heißt jetzt Properties.ofFullCopy(...).",
         nullptr
     },
     {
         "Essen in 26.3", nullptr,
-        "ITEMS.registerSimpleItem(\n"
-        "  \"rubinapfel\",\n"
-        "  p -> p.food(\n"
-        "    new FoodProperties\n"
+        "() -> new Item(new\n"
+        "  Item.Properties()\n"
+        "    .setId(ITEMS\n"
+        "      .key(\"rubinapfel\"))\n"
+        "    .food(new FoodProperties\n"
         "      .Builder()\n"
         "      .nutrition(4)\n"
         "      .saturationModifier(0.6f)\n"
@@ -3135,7 +3164,7 @@ static const Thema FORGE_26[] =
         "      .build()))",
         "saturationMod heißt jetzt saturationModifier, alwaysEat "
         "heißt alwaysEdible.\n"
-        "Effekte beim Essen stehen nicht mehr im FoodProperties, "
+        "Effekte beim Essen stehen nicht mehr in FoodProperties, "
         "sondern im Datenteil \"Consumable\" "
         "(DataComponents.CONSUMABLE) mit ApplyStatusEffectsConsumeEffect.",
         nullptr
@@ -3158,8 +3187,10 @@ static const Thema FORGE_26[] =
         "InteractionResultHolder mehr.\n"
         "Soll das Item in der Hand zu etwas anderem werden:\n"
         "InteractionResult.SUCCESS.heldItemTransformedTo(...)\n"
-        "Cooldowns stellt man einfacher in den Properties ein: "
-        "p.useCooldown(2) (Sekunden).",
+        "Cooldown einfacher über die Properties: .useCooldown(2) "
+        "(Sekunden).\n"
+        "Bei Blöcken heißt der Rechtsklick jetzt useWithoutItem "
+        "(leere Hand) bzw. useItemOn (mit Item).",
         nullptr
     },
     {
@@ -3172,43 +3203,18 @@ static const Thema FORGE_26[] =
         "      1200, 8f, 3f, 15,\n"
         "      ModTags.RUBINE);\n"
         "\n"
-        "ITEMS.registerItem(\n"
-        "  \"rubinschwert\",\n"
-        "  p -> new Item(p.sword(\n"
-        "    RUBIN_MAT, 3, -2.4f)));",
-        "Tier heißt jetzt ToolMaterial. Werte: welche Blöcke es "
-        "NICHT abbauen kann (Tag), Haltbarkeit, Tempo, Schaden, "
-        "Verzauberbarkeit, Reparatur-Items (Item-Tag).\n"
+        "() -> new Item(new\n"
+        "  Item.Properties()\n"
+        "    .setId(ITEMS\n"
+        "      .key(\"rubinschwert\"))\n"
+        "    .sword(RUBIN_MAT,\n"
+        "      3, -2.4f))",
+        "Tier und ForgeTier heißen jetzt ToolMaterial. Werte: welche "
+        "Blöcke es NICHT abbauen kann (Tag), Haltbarkeit, Tempo, "
+        "Schaden, Verzauberbarkeit, Reparatur-Items (Item-Tag).\n"
         "Schwerter, Spitzhacken und Co. sind normale Items mit "
-        "p.sword(...), p.pickaxe(...) usw. Rüstung geht ähnlich über "
-        "die Properties (humanoidArmor).",
-        nullptr
-    },
-    {
-        "Blöcke in 26.3", nullptr,
-        "public static final\n"
-        "  DeferredRegister.Blocks\n"
-        "    BLOCKS = DeferredRegister\n"
-        "      .createBlocks(\n"
-        "        Rubin.MODID);\n"
-        "\n"
-        "public static final\n"
-        "  DeferredBlock<Block>\n"
-        "    RUBINBLOCK = BLOCKS\n"
-        "      .registerSimpleBlock(\n"
-        "        \"rubinblock\",\n"
-        "        p -> p.strength(5f, 6f)\n"
-        "          .requiresCorrectToolForDrops());\n"
-        "\n"
-        "// BlockItem dazu:\n"
-        "ITEMS.registerSimpleBlockItem(\n"
-        "  RUBINBLOCK);",
-        "DeferredBlock statt RegistryObject<Block>.\n"
-        "registerSimpleBlockItem erzeugt das passende BlockItem mit "
-        "dem richtigen Namen.\n"
-        "Rechtsklick auf einen Block heißt jetzt useWithoutItem (mit "
-        "leerer Hand) bzw. useItemOn (mit Item).\n"
-        "Properties.copy(...) heißt jetzt Properties.ofFullCopy(...).",
+        ".sword(...), .pickaxe(...) usw. in den Properties. Rüstung "
+        "geht ähnlich mit .humanoidArmor(...).",
         nullptr
     },
     {
@@ -3220,10 +3226,79 @@ static const Thema FORGE_26[] =
         "Identifier id2 =\n"
         "  Identifier.parse(\n"
         "    \"rubin:rubin\");",
-        "ResourceLocation heißt seit 1.21.11 Identifier.\n"
+        "ResourceLocation heißt seit 1.21.11 Identifier (auch bei "
+        "Forge, weil Forge die Namen von Mojang benutzt).\n"
         "new ResourceLocation(...) gibt es nicht mehr. Man benutzt "
-        "fromNamespaceAndPath oder parse.\n"
+        "fromNamespaceAndPath, parse oder tryParse.\n"
         "Die Regeln bleiben gleich: rubin:rubin, nur kleine Buchstaben.",
+        nullptr
+    },
+    {
+        "Events in 26.3", nullptr,
+        "// im Konstruktor oder einer\n"
+        "// eigenen Methode:\n"
+        "PlayerEvent\n"
+        "  .PlayerLoggedInEvent.BUS\n"
+        "  .addListener(e ->\n"
+        "    e.getEntity()\n"
+        "      .sendSystemMessage(\n"
+        "        Component.literal(\n"
+        "          \"Willkommen!\")));\n"
+        "\n"
+        "TickEvent.PlayerTickEvent\n"
+        "  .Post.BUS.addListener(e -> {\n"
+        "    Player p = e.player();\n"
+        "    // jeden Tick nach dem\n"
+        "    // Spieler-Update\n"
+        "  });",
+        "Neu in Forge (EventBus 7): Jedes Event hat sein eigenes "
+        "BUS-Feld. Man meldet sich direkt dort an: "
+        "Event.BUS.addListener(...).\n"
+        "Viele Events sind jetzt records: Werte holt man mit "
+        "Methoden wie e.getEntity() oder e.player().\n"
+        "Tick-Events gibt es getrennt als .Pre und .Post statt einem "
+        "Event mit phase.\n"
+        "@Mod.EventBusSubscriber mit @SubscribeEvent (aus "
+        "net.minecraftforge.eventbus.api.listener) geht weiterhin.",
+        nullptr
+    },
+    {
+        "Event abbrechen", nullptr,
+        "BlockEvent.BreakEvent.BUS\n"
+        "  .addListener(e -> {\n"
+        "    if (e.getState().is(\n"
+        "        Blocks.DIAMOND_ORE)) {\n"
+        "      return true;  // abbrechen\n"
+        "    }\n"
+        "    return false;\n"
+        "  });",
+        "Abbrechbare Events (z. B. BreakEvent, LivingHurtEvent, "
+        "LivingDropsEvent) haben einen CancellableEventBus.\n"
+        "Statt e.setCanceled(true) gibt die Methode jetzt true "
+        "zurück, um das Event abzubrechen, sonst false.\n"
+        "Soll ein Listener immer abbrechen: BUS.addListener(true, e "
+        "-> ...).\n"
+        "Hier kann niemand mehr Diamanterz abbauen.",
+        nullptr
+    },
+    {
+        "Befehle in 26.3", nullptr,
+        "RegisterCommandsEvent.BUS\n"
+        "  .addListener(e ->\n"
+        "    e.getDispatcher().register(\n"
+        "      Commands.literal(\"heilen\")\n"
+        "        .executes(c -> {\n"
+        "          ServerPlayer p =\n"
+        "            c.getSource()\n"
+        "          .getPlayerOrException();\n"
+        "          p.setHealth(\n"
+        "            p.getMaxHealth());\n"
+        "          return 1;\n"
+        "        })));",
+        "Befehle baut man weiter mit Brigadier wie in 1.20.1, nur "
+        "die Anmeldung geht über RegisterCommandsEvent.BUS.\n"
+        "Wer darf: .requires(...) mit den Berechtigungen der neuen "
+        "Version (in der Minecraft-Klasse Commands nachsehen).",
         nullptr
     },
     {
@@ -3234,7 +3309,8 @@ static const Thema FORGE_26[] =
         "    \"model\": \"rubin:item/rubin\"\n"
         "  }\n"
         "}",
-        "Neu: Jedes Item braucht zusätzlich eine \"Client-Item\"-Datei:\n"
+        "Neu (seit 1.21.4): Jedes Item braucht zusätzlich eine "
+        "\"Client-Item\"-Datei:\n"
         "assets/rubin/items/rubin.json (Ordner items, nicht models!)\n"
         "Sie zeigt auf das Modell in "
         "assets/rubin/models/item/rubin.json, das bleibt wie gehabt "
@@ -3285,22 +3361,24 @@ static const Thema FORGE_26[] =
     {
         "Item-Daten (Components)", nullptr,
         "public static final\n"
-        "  DeferredRegister\n"
-        "    .DataComponents COMP =\n"
-        "  DeferredRegister\n"
-        "    .createDataComponents(\n"
-        "      Registries\n"
-        "        .DATA_COMPONENT_TYPE,\n"
-        "      Rubin.MODID);\n"
+        "  DeferredRegister<\n"
+        "    DataComponentType<?>> COMP\n"
+        "  = DeferredRegister.create(\n"
+        "    Registries\n"
+        "      .DATA_COMPONENT_TYPE,\n"
+        "    Rubin.MODID);\n"
         "\n"
         "public static final\n"
-        "  Supplier<DataComponentType\n"
-        "    <Integer>> LADUNG =\n"
-        "  COMP.registerComponentType(\n"
-        "    \"ladung\", b -> b\n"
+        "  RegistryObject<\n"
+        "    DataComponentType<Integer>>\n"
+        "  LADUNG = COMP.register(\n"
+        "    \"ladung\", () ->\n"
+        "    DataComponentType\n"
+        "      .<Integer>builder()\n"
         "      .persistent(Codec.INT)\n"
         "      .networkSynchronized(\n"
-        "        ByteBufCodecs.INT));\n"
+        "        ByteBufCodecs.INT)\n"
+        "      .build());\n"
         "\n"
         "// benutzen:\n"
         "int n = stack.getOrDefault(\n"
@@ -3309,32 +3387,10 @@ static const Thema FORGE_26[] =
         "Statt NBT (getOrCreateTag) speichern ItemStacks ihre Daten "
         "jetzt in Data Components.\n"
         "Jede Art von Daten wird einmal registriert, mit einem Codec "
-        "(zum Speichern) und einem StreamCodec (zum Senden).\n"
+        "(zum Speichern) und einem StreamCodec (zum Senden). "
+        "COMP.register(bus) im Konstruktor nicht vergessen.\n"
         "Minecraft hat viele fertige: DataComponents.DAMAGE, "
         "CUSTOM_NAME, MAX_STACK_SIZE ...",
-        nullptr
-    },
-    {
-        "Events in 26.3", nullptr,
-        "@EventBusSubscriber(\n"
-        "  modid = Rubin.MODID)\n"
-        "public class ModEvents {\n"
-        "  @SubscribeEvent\n"
-        "  public static void tick(\n"
-        "      PlayerTickEvent.Post e) {\n"
-        "    Player p = e.getEntity();\n"
-        "    // jeden Tick nach dem\n"
-        "    // Spieler-Update\n"
-        "  }\n"
-        "}",
-        "@EventBusSubscriber findet selbst den richtigen Bus (Mod "
-        "oder Spiel), ein bus = ... braucht man nicht mehr.\n"
-        "Tick-Events gibt es getrennt als .Pre und .Post statt einem "
-        "Event mit phase:\n"
-        "PlayerTickEvent.Post, LevelTickEvent.Post, "
-        "ServerTickEvent.Post, ClientTickEvent.Post.\n"
-        "Viele Events heißen gleich wie in 1.20.1, z. B. "
-        "BlockEvent.BreakEvent, LivingDropsEvent, RegisterCommandsEvent.",
         nullptr
     },
     {
@@ -3345,38 +3401,60 @@ static const Thema FORGE_26[] =
         "      \"key.rubin.zauber\",\n"
         "      InputConstants.Type.KEYSYM,\n"
         "      GLFW.GLFW_KEY_R,\n"
-        "      KeyMapping.Category.MISC);",
+        "      KeyMapping.Category.MISC);\n"
+        "\n"
+        "RegisterKeyMappingsEvent.BUS\n"
+        "  .addListener(e ->\n"
+        "    e.register(TASTE));",
         "Die Kategorie ist jetzt ein Objekt (KeyMapping.Category), "
-        "kein Text mehr. Eigene Kategorie: new "
-        "KeyMapping.Category(Identifier...) und im "
-        "RegisterKeyMappingsEvent mit registerCategory anmelden.\n"
-        "Abfragen wie früher mit consumeClick, jetzt im "
-        "ClientTickEvent.Post.",
+        "kein Text mehr.\n"
+        "Abfragen wie früher mit consumeClick, jetzt in "
+        "TickEvent.ClientTickEvent.Post.\n"
+        "Tasten nur im Client-Code anmelden.",
         nullptr
     },
     {
         "Konfiguration in 26.3", nullptr,
-        "static final ModConfigSpec\n"
+        "static final ForgeConfigSpec\n"
         "  .Builder B = new\n"
-        "    ModConfigSpec.Builder();\n"
+        "    ForgeConfigSpec.Builder();\n"
         "\n"
         "public static final\n"
-        "  ModConfigSpec.IntValue\n"
+        "  ForgeConfigSpec.IntValue\n"
         "    REICHWEITE = B\n"
         "      .defineInRange(\n"
         "        \"reichweite\",\n"
         "        8, 1, 64);\n"
         "\n"
-        "static final ModConfigSpec\n"
+        "static final ForgeConfigSpec\n"
         "  SPEC = B.build();\n"
         "\n"
         "// im Konstruktor:\n"
-        "mod.registerConfig(\n"
+        "context.registerConfig(\n"
         "  ModConfig.Type.COMMON,\n"
         "  Config.SPEC);",
-        "ForgeConfigSpec heißt ModConfigSpec.\n"
-        "Angemeldet wird über den ModContainer aus dem Konstruktor "
-        "(mod), nicht mehr über ModLoadingContext.",
+        "ForgeConfigSpec bleibt wie in 1.20.1.\n"
+        "Angemeldet wird über den context aus dem Konstruktor der "
+        "Hauptklasse, nicht mehr über ModLoadingContext.get().",
+        nullptr
+    },
+    {
+        "Und NeoForge?", nullptr,
+        nullptr,
+        "NeoForge ist eine Abspaltung von Forge. Für 26.3 gibt es "
+        "beide. Mods laufen nur auf dem Loader, für den sie gebaut sind.\n"
+        "Unterschiede bei NeoForge 26.3:\n"
+        "- DeferredItem und DeferredBlock statt RegistryObject, mit "
+        "Hilfen wie ITEMS.registerSimpleItem(\"rubin\", p -> "
+        "p.stacksTo(16)), die setId selbst erledigen.\n"
+        "- Konstruktor bekommt IEventBus und ModContainer, "
+        "Spiel-Events über NeoForge.EVENT_BUS.\n"
+        "- Datei neoforge.mods.toml statt mods.toml, Pakete "
+        "net.neoforged statt net.minecraftforge.\n"
+        "JSON-Dateien, Identifier, Components, Werkzeuge und Essen "
+        "sind bei beiden gleich, weil das von Minecraft selbst kommt.\n"
+        "Tipp: Eine Anleitung immer genau für deinen Loader UND "
+        "deine Version nehmen.",
         nullptr
     },
     {
@@ -3387,11 +3465,11 @@ static const Thema FORGE_26[] =
         "Texturen (PNG 16 × 16), Block-Modelle und Blockstates.\n"
         "- Client und Server trennen, Logik nur auf dem Server.\n"
         "- Registrieren mit DeferredRegister zur richtigen Zeit.\n"
-        "- Events mit @SubscribeEvent, Befehle mit Brigadier.\n"
+        "- Befehle mit Brigadier.\n"
         "- Gradle-Aufgaben runClient, runData, build.\n"
-        "Tipp: Wenn eine Anleitung RegistryObject, ResourceLocation "
-        "oder MinecraftForge.EVENT_BUS benutzt, ist sie für eine "
-        "alte Version.",
+        "Tipp: Wenn eine Anleitung ResourceLocation, "
+        "MinecraftForge.EVENT_BUS oder setCanceled benutzt, ist sie "
+        "für eine alte Forge-Version.",
         nullptr
     },
 };

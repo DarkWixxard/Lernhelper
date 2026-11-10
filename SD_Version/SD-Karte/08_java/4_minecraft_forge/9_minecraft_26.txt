@@ -1,89 +1,119 @@
 titel: MINECRAFT 26.3
 art: lernkarten
 
-# Modding für Minecraft 26.3 mit NeoForge 26.3 und Java 25.
-# Geprüft am offiziellen NeoForge-MDK für 26.3 und der NeoForge-Dokumentation.
-# Mod-ID: rubin
+# Modding für Minecraft 26.3 mit Forge (Version 66) und Java 25.
+# Geprüft am Quellcode und Beispiel-Mod (MDK) im Zweig 26.3 von
+# github.com/MinecraftForge/MinecraftForge. Mod-ID: rubin
 
 === Was ist bei 26.x anders?
 Seit 2026 zählt Mojang die Versionen nach dem Jahr: 26.1, 26.2, 26.3 ... (nach 1.21.11 kam 26.1).
-Die großen Unterschiede zu 1.20.1:
+Unterschiede zu 1.20.1:
 - Java 25 statt Java 17.
-- Minecraft ist nicht mehr verschleiert: Der Code hat seine echten Namen, Mappings braucht man nicht mehr.
-- Die meisten Modder benutzen NeoForge. Forge gibt es für 26.3 auch (Version 66), aber Anleitungen und Doku sind für NeoForge viel besser.
-- Viele Klassen und JSON-Formate haben sich geändert. Code für 1.20.1 läuft NICHT unverändert.
-Die Grundideen (Registrieren, Events, Client und Server, assets und data) sind aber gleich. Die anderen Karten bleiben also nützlich.
+- Minecraft ist nicht mehr verschleiert, Mappings braucht man nicht mehr.
+- Forge hat ein neues Event-System (EventBus 7): jedes Event hat seinen eigenen BUS.
+- Items und Blöcke brauchen eine ID in ihren Properties (setId).
+- Viele JSON-Formate und Ordnernamen haben sich geändert.
+Code für 1.20.1 läuft also NICHT unverändert. Die Grundideen (Registrieren, Events, Client und Server, assets und data) sind aber gleich.
 
 === Einrichten für 26.3
 1. JDK 25 installieren (z. B. Eclipse Temurin 25).
-2. Das MDK von GitHub holen: github.com/NeoForgeMDKs, dort "MDK-26.3-ModDevGradle" (grüner Knopf "Code" → "Download ZIP"). Oder auf neoforged.net den Mod-Generator benutzen.
-3. Entpacken, in IntelliJ den Ordner öffnen, Gradle laden lassen.
-4. Gradle-Aufgaben runClient, runServer, runData wie bei Forge. gradlew build legt die Mod in build/libs.
-Zum Spielen: den NeoForge-Installer für 26.3 von neoforged.net nehmen. Er braucht ein installiertes Java 25.
+2. Auf files.minecraftforge.net links 26.3 wählen und das "Mdk" herunterladen.
+3. Entpacken, in IntelliJ die build.gradle als Projekt öffnen, Gradle laden lassen. Das MDK benutzt ForgeGradle 7.
+4. Gradle-Aufgaben wie gewohnt: runClient, runServer, runData, build. Die fertige Mod liegt in build/libs.
+Zum Spielen: den Forge-Installer für 26.3 von derselben Seite (er braucht ein installiertes Java 25), dann die .jar in .minecraft/mods.
+Die Datei mit den Mod-Infos heißt weiter META-INF/mods.toml.
 
-=== gradle.properties
-code:
-    minecraft_version=26.3
-    neo_version=26.3.0.101
-    mod_id=rubin
-    mod_name=Rubin Mod
-    mod_license=MIT
-    mod_version=1.0.0
-    mod_group_id=de.ana.rubin
-So steht es im MDK für 26.3 (die Zahl bei neo_version wird mit jedem Update höher).
-Die Datei mit den Mod-Infos heißt jetzt neoforge.mods.toml und liegt als Vorlage in src/main/templates/META-INF. Gradle füllt sie aus gradle.properties.
-
-=== Hauptklasse (NeoForge)
+=== Hauptklasse (Forge 26.3)
 code:
     @Mod(Rubin.MODID)
-    public class Rubin {
+    public final class Rubin {
       public static final String
           MODID = "rubin";
 
-      public Rubin(IEventBus bus,
-          ModContainer mod) {
+      public Rubin(
+          FMLJavaModLoadingContext
+            context) {
+        var bus =
+          context.getModBusGroup();
         ModItems.ITEMS
             .register(bus);
         ModBlocks.BLOCKS
             .register(bus);
-        NeoForge.EVENT_BUS
-            .register(this);
+        FMLCommonSetupEvent
+          .getBus(bus)
+          .addListener(this::setup);
+      }
+
+      private void setup(
+          FMLCommonSetupEvent e) {
       }
     }
-Den Mod-Bus bekommt man direkt als Parameter, FMLJavaModLoadingContext gibt es nicht mehr.
-Aus MinecraftForge.EVENT_BUS wird NeoForge.EVENT_BUS.
-Die Pakete heißen net.neoforged... statt net.minecraftforge...
+Den Lade-Kontext bekommt man jetzt als Parameter im Konstruktor, daraus die "BusGroup" der Mod.
+Die Register werden an dieser BusGroup angemeldet.
+MinecraftForge.EVENT_BUS.register(this) gibt es nicht mehr (siehe Karte Events).
 
 === Items registrieren
 code:
     public static final
-      DeferredRegister.Items
+      DeferredRegister<Item>
         ITEMS = DeferredRegister
-          .createItems(Rubin.MODID);
+          .create(ForgeRegistries
+            .ITEMS, Rubin.MODID);
 
     public static final
-      DeferredItem<Item> RUBIN =
-        ITEMS.registerSimpleItem(
-          "rubin",
-          p -> p.stacksTo(16));
-Statt RegistryObject gibt es DeferredItem, statt DeferredRegister<Item> das bequemere DeferredRegister.Items.
-Jedes Item braucht intern eine ID in seinen Properties (setId). registerSimpleItem macht das automatisch, deshalb nimmt man diese Methoden.
-p -> p.stacksTo(16): hier stellt man die Eigenschaften ein.
-Für eine eigene Klasse: ITEMS.registerItem("stab", Zauberstab::new, p -> p.stacksTo(1))
+      RegistryObject<Item> RUBIN =
+        ITEMS.register("rubin",
+          () -> new Item(new
+            Item.Properties()
+              .setId(ITEMS
+                .key("rubin"))
+              .stacksTo(16)));
+Fast wie in 1.20.1: DeferredRegister und RegistryObject gibt es bei Forge weiter.
+Neu: setId(ITEMS.key("rubin")). Jedes Item muss seine ID in den Properties kennen, sonst stürzt das Spiel beim Start ab. Der Name in key(...) muss derselbe sein wie in register(...).
+Für eine eigene Klasse: () -> new Zauberstab(new Item.Properties().setId(ITEMS.key("stab")))
+
+=== Blöcke registrieren
+code:
+    public static final
+      RegistryObject<Block>
+        RUBINBLOCK = BLOCKS.register(
+          "rubinblock", () ->
+          new Block(BlockBehaviour
+            .Properties.of()
+            .setId(BLOCKS
+              .key("rubinblock"))
+            .strength(5f, 6f)
+            .requiresCorrectToolForDrops()));
+
+    public static final
+      RegistryObject<Item>
+        RUBINBLOCK_ITEM =
+      ITEMS.register("rubinblock",
+        () -> new BlockItem(
+          RUBINBLOCK.get(),
+          new Item.Properties()
+            .setId(ITEMS
+              .key("rubinblock"))
+            .useBlockDescriptionPrefix()));
+Auch Blöcke brauchen setId, mit BLOCKS.key(...).
+Das BlockItem bekommt seine eigene ID aus ITEMS.key(...).
+useBlockDescriptionPrefix(): Das BlockItem benutzt den Namen block.rubin.rubinblock aus der lang-Datei.
+Properties.copy(...) heißt jetzt Properties.ofFullCopy(...).
 
 === Essen in 26.3
 code:
-    ITEMS.registerSimpleItem(
-      "rubinapfel",
-      p -> p.food(
-        new FoodProperties
+    () -> new Item(new
+      Item.Properties()
+        .setId(ITEMS
+          .key("rubinapfel"))
+        .food(new FoodProperties
           .Builder()
           .nutrition(4)
           .saturationModifier(0.6f)
           .alwaysEdible()
           .build()))
 saturationMod heißt jetzt saturationModifier, alwaysEat heißt alwaysEdible.
-Effekte beim Essen stehen nicht mehr im FoodProperties, sondern im Datenteil "Consumable" (DataComponents.CONSUMABLE) mit ApplyStatusEffectsConsumeEffect.
+Effekte beim Essen stehen nicht mehr in FoodProperties, sondern im Datenteil "Consumable" (DataComponents.CONSUMABLE) mit ApplyStatusEffectsConsumeEffect.
 
 === Rechtsklick in 26.3
 code:
@@ -102,7 +132,8 @@ code:
 use gibt jetzt ein einfaches InteractionResult zurück, kein InteractionResultHolder mehr.
 Soll das Item in der Hand zu etwas anderem werden:
 InteractionResult.SUCCESS.heldItemTransformedTo(...)
-Cooldowns stellt man einfacher in den Properties ein: p.useCooldown(2) (Sekunden).
+Cooldown einfacher über die Properties: .useCooldown(2) (Sekunden).
+Bei Blöcken heißt der Rechtsklick jetzt useWithoutItem (leere Hand) bzw. useItemOn (mit Item).
 
 === Werkzeuge in 26.3
 code:
@@ -114,36 +145,14 @@ code:
           1200, 8f, 3f, 15,
           ModTags.RUBINE);
 
-    ITEMS.registerItem(
-      "rubinschwert",
-      p -> new Item(p.sword(
-        RUBIN_MAT, 3, -2.4f)));
-Tier heißt jetzt ToolMaterial. Werte: welche Blöcke es NICHT abbauen kann (Tag), Haltbarkeit, Tempo, Schaden, Verzauberbarkeit, Reparatur-Items (Item-Tag).
-Schwerter, Spitzhacken und Co. sind normale Items mit p.sword(...), p.pickaxe(...) usw. Rüstung geht ähnlich über die Properties (humanoidArmor).
-
-=== Blöcke in 26.3
-code:
-    public static final
-      DeferredRegister.Blocks
-        BLOCKS = DeferredRegister
-          .createBlocks(
-            Rubin.MODID);
-
-    public static final
-      DeferredBlock<Block>
-        RUBINBLOCK = BLOCKS
-          .registerSimpleBlock(
-            "rubinblock",
-            p -> p.strength(5f, 6f)
-              .requiresCorrectToolForDrops());
-
-    // BlockItem dazu:
-    ITEMS.registerSimpleBlockItem(
-      RUBINBLOCK);
-DeferredBlock statt RegistryObject<Block>.
-registerSimpleBlockItem erzeugt das passende BlockItem mit dem richtigen Namen.
-Rechtsklick auf einen Block heißt jetzt useWithoutItem (mit leerer Hand) bzw. useItemOn (mit Item).
-Properties.copy(...) heißt jetzt Properties.ofFullCopy(...).
+    () -> new Item(new
+      Item.Properties()
+        .setId(ITEMS
+          .key("rubinschwert"))
+        .sword(RUBIN_MAT,
+          3, -2.4f))
+Tier und ForgeTier heißen jetzt ToolMaterial. Werte: welche Blöcke es NICHT abbauen kann (Tag), Haltbarkeit, Tempo, Schaden, Verzauberbarkeit, Reparatur-Items (Item-Tag).
+Schwerter, Spitzhacken und Co. sind normale Items mit .sword(...), .pickaxe(...) usw. in den Properties. Rüstung geht ähnlich mit .humanoidArmor(...).
 
 === Identifier
 code:
@@ -154,9 +163,64 @@ code:
     Identifier id2 =
       Identifier.parse(
         "rubin:rubin");
-ResourceLocation heißt seit 1.21.11 Identifier.
-new ResourceLocation(...) gibt es nicht mehr. Man benutzt fromNamespaceAndPath oder parse.
+ResourceLocation heißt seit 1.21.11 Identifier (auch bei Forge, weil Forge die Namen von Mojang benutzt).
+new ResourceLocation(...) gibt es nicht mehr. Man benutzt fromNamespaceAndPath, parse oder tryParse.
 Die Regeln bleiben gleich: rubin:rubin, nur kleine Buchstaben.
+
+=== Events in 26.3
+code:
+    // im Konstruktor oder einer
+    // eigenen Methode:
+    PlayerEvent
+      .PlayerLoggedInEvent.BUS
+      .addListener(e ->
+        e.getEntity()
+          .sendSystemMessage(
+            Component.literal(
+              "Willkommen!")));
+
+    TickEvent.PlayerTickEvent
+      .Post.BUS.addListener(e -> {
+        Player p = e.player();
+        // jeden Tick nach dem
+        // Spieler-Update
+      });
+Neu in Forge (EventBus 7): Jedes Event hat sein eigenes BUS-Feld. Man meldet sich direkt dort an: Event.BUS.addListener(...).
+Viele Events sind jetzt records: Werte holt man mit Methoden wie e.getEntity() oder e.player().
+Tick-Events gibt es getrennt als .Pre und .Post statt einem Event mit phase.
+@Mod.EventBusSubscriber mit @SubscribeEvent (aus net.minecraftforge.eventbus.api.listener) geht weiterhin.
+
+=== Event abbrechen
+code:
+    BlockEvent.BreakEvent.BUS
+      .addListener(e -> {
+        if (e.getState().is(
+            Blocks.DIAMOND_ORE)) {
+          return true;  // abbrechen
+        }
+        return false;
+      });
+Abbrechbare Events (z. B. BreakEvent, LivingHurtEvent, LivingDropsEvent) haben einen CancellableEventBus.
+Statt e.setCanceled(true) gibt die Methode jetzt true zurück, um das Event abzubrechen, sonst false.
+Soll ein Listener immer abbrechen: BUS.addListener(true, e -> ...).
+Hier kann niemand mehr Diamanterz abbauen.
+
+=== Befehle in 26.3
+code:
+    RegisterCommandsEvent.BUS
+      .addListener(e ->
+        e.getDispatcher().register(
+          Commands.literal("heilen")
+            .executes(c -> {
+              ServerPlayer p =
+                c.getSource()
+              .getPlayerOrException();
+              p.setHealth(
+                p.getMaxHealth());
+              return 1;
+            })));
+Befehle baut man weiter mit Brigadier wie in 1.20.1, nur die Anmeldung geht über RegisterCommandsEvent.BUS.
+Wer darf: .requires(...) mit den Berechtigungen der neuen Version (in der Minecraft-Klasse Commands nachsehen).
 
 === Item-Aussehen in 26.3
 code:
@@ -166,7 +230,7 @@ code:
         "model": "rubin:item/rubin"
       }
     }
-Neu: Jedes Item braucht zusätzlich eine "Client-Item"-Datei:
+Neu (seit 1.21.4): Jedes Item braucht zusätzlich eine "Client-Item"-Datei:
 assets/rubin/items/rubin.json (Ordner items, nicht models!)
 Sie zeigt auf das Modell in assets/rubin/models/item/rubin.json, das bleibt wie gehabt (parent item/generated, layer0).
 Fehlt die neue Datei, ist das Item lila-schwarz.
@@ -208,48 +272,32 @@ Liegt eine Datei im alten Ordner, wird sie einfach ignoriert, ohne Fehlermeldung
 === Item-Daten (Components)
 code:
     public static final
-      DeferredRegister
-        .DataComponents COMP =
-      DeferredRegister
-        .createDataComponents(
-          Registries
-            .DATA_COMPONENT_TYPE,
-          Rubin.MODID);
+      DeferredRegister<
+        DataComponentType<?>> COMP
+      = DeferredRegister.create(
+        Registries
+          .DATA_COMPONENT_TYPE,
+        Rubin.MODID);
 
     public static final
-      Supplier<DataComponentType
-        <Integer>> LADUNG =
-      COMP.registerComponentType(
-        "ladung", b -> b
+      RegistryObject<
+        DataComponentType<Integer>>
+      LADUNG = COMP.register(
+        "ladung", () ->
+        DataComponentType
+          .<Integer>builder()
           .persistent(Codec.INT)
           .networkSynchronized(
-            ByteBufCodecs.INT));
+            ByteBufCodecs.INT)
+          .build());
 
     // benutzen:
     int n = stack.getOrDefault(
       LADUNG.get(), 0);
     stack.set(LADUNG.get(), n + 1);
 Statt NBT (getOrCreateTag) speichern ItemStacks ihre Daten jetzt in Data Components.
-Jede Art von Daten wird einmal registriert, mit einem Codec (zum Speichern) und einem StreamCodec (zum Senden).
+Jede Art von Daten wird einmal registriert, mit einem Codec (zum Speichern) und einem StreamCodec (zum Senden). COMP.register(bus) im Konstruktor nicht vergessen.
 Minecraft hat viele fertige: DataComponents.DAMAGE, CUSTOM_NAME, MAX_STACK_SIZE ...
-
-=== Events in 26.3
-code:
-    @EventBusSubscriber(
-      modid = Rubin.MODID)
-    public class ModEvents {
-      @SubscribeEvent
-      public static void tick(
-          PlayerTickEvent.Post e) {
-        Player p = e.getEntity();
-        // jeden Tick nach dem
-        // Spieler-Update
-      }
-    }
-@EventBusSubscriber findet selbst den richtigen Bus (Mod oder Spiel), ein bus = ... braucht man nicht mehr.
-Tick-Events gibt es getrennt als .Pre und .Post statt einem Event mit phase:
-PlayerTickEvent.Post, LevelTickEvent.Post, ServerTickEvent.Post, ClientTickEvent.Post.
-Viele Events heißen gleich wie in 1.20.1, z. B. BlockEvent.BreakEvent, LivingDropsEvent, RegisterCommandsEvent.
 
 === Tasten in 26.3
 code:
@@ -260,37 +308,51 @@ code:
           InputConstants.Type.KEYSYM,
           GLFW.GLFW_KEY_R,
           KeyMapping.Category.MISC);
-Die Kategorie ist jetzt ein Objekt (KeyMapping.Category), kein Text mehr. Eigene Kategorie: new KeyMapping.Category(Identifier...) und im RegisterKeyMappingsEvent mit registerCategory anmelden.
-Abfragen wie früher mit consumeClick, jetzt im ClientTickEvent.Post.
+
+    RegisterKeyMappingsEvent.BUS
+      .addListener(e ->
+        e.register(TASTE));
+Die Kategorie ist jetzt ein Objekt (KeyMapping.Category), kein Text mehr.
+Abfragen wie früher mit consumeClick, jetzt in TickEvent.ClientTickEvent.Post.
+Tasten nur im Client-Code anmelden.
 
 === Konfiguration in 26.3
 code:
-    static final ModConfigSpec
+    static final ForgeConfigSpec
       .Builder B = new
-        ModConfigSpec.Builder();
+        ForgeConfigSpec.Builder();
 
     public static final
-      ModConfigSpec.IntValue
+      ForgeConfigSpec.IntValue
         REICHWEITE = B
           .defineInRange(
             "reichweite",
             8, 1, 64);
 
-    static final ModConfigSpec
+    static final ForgeConfigSpec
       SPEC = B.build();
 
     // im Konstruktor:
-    mod.registerConfig(
+    context.registerConfig(
       ModConfig.Type.COMMON,
       Config.SPEC);
-ForgeConfigSpec heißt ModConfigSpec.
-Angemeldet wird über den ModContainer aus dem Konstruktor (mod), nicht mehr über ModLoadingContext.
+ForgeConfigSpec bleibt wie in 1.20.1.
+Angemeldet wird über den context aus dem Konstruktor der Hauptklasse, nicht mehr über ModLoadingContext.get().
+
+=== Und NeoForge?
+NeoForge ist eine Abspaltung von Forge. Für 26.3 gibt es beide. Mods laufen nur auf dem Loader, für den sie gebaut sind.
+Unterschiede bei NeoForge 26.3:
+- DeferredItem und DeferredBlock statt RegistryObject, mit Hilfen wie ITEMS.registerSimpleItem("rubin", p -> p.stacksTo(16)), die setId selbst erledigen.
+- Konstruktor bekommt IEventBus und ModContainer, Spiel-Events über NeoForge.EVENT_BUS.
+- Datei neoforge.mods.toml statt mods.toml, Pakete net.neoforged statt net.minecraftforge.
+JSON-Dateien, Identifier, Components, Werkzeuge und Essen sind bei beiden gleich, weil das von Minecraft selbst kommt.
+Tipp: Eine Anleitung immer genau für deinen Loader UND deine Version nehmen.
 
 === Was gleich bleibt
 - Java selbst: Klassen, Lambdas, Generics, Streams.
 - Mod-ID-Regeln, Ordner assets und data, lang-Dateien, Texturen (PNG 16 × 16), Block-Modelle und Blockstates.
 - Client und Server trennen, Logik nur auf dem Server.
 - Registrieren mit DeferredRegister zur richtigen Zeit.
-- Events mit @SubscribeEvent, Befehle mit Brigadier.
+- Befehle mit Brigadier.
 - Gradle-Aufgaben runClient, runData, build.
-Tipp: Wenn eine Anleitung RegistryObject, ResourceLocation oder MinecraftForge.EVENT_BUS benutzt, ist sie für eine alte Version.
+Tipp: Wenn eine Anleitung ResourceLocation, MinecraftForge.EVENT_BUS oder setCanceled benutzt, ist sie für eine alte Forge-Version.

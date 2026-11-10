@@ -41,7 +41,7 @@ Das Gerät startet mit einem Hauptmenü mit neun Feldern (für EINSTELLUNGEN das
 | **Python** | 162 Befehle, 68 Themen mit Beispielcode, 44 Quizfragen, 36 Bibliotheken |
 | **Bash** | 150 Befehle, 43 Skripte, 33 Quizfragen |
 | **Mikrocontroller** | 142 Karten: Grundlagen, Arduino, ESP32, Raspberry Pi |
-| **Java** | 127 Befehle, 33 Themen mit Beispielcode, 32 Quizfragen, Unterpunkt **Minecraft Forge** (146 Karten: Modding für 1.20.1 mit Forge, dazu was sich bei 26.3 mit NeoForge ändert) |
+| **Java** | 127 Befehle, 33 Themen mit Beispielcode, 32 Quizfragen, Unterpunkt **Minecraft Forge** (146 Karten: Modding für 1.20.1 mit Forge, dazu was sich bei 26.3 mit Forge 66 ändert) |
 | **Einstellungen** | Abfragerichtung, Mischen, Gewusste überspringen, Zurücksetzen, Bildschirm aus, Button-Farbe, Info |
 
 ![Hauptmenü](bilder/01_menu.png)
@@ -428,6 +428,6 @@ Gehäuse, Einkaufsliste und Schaltplan: **[../Gehaeuse/ANLEITUNG.md](../Gehaeuse
 | 11 | Erster Druck des Gehäuses: Die Schale passte nicht, weil das Board an den Ecken angelötete Abstandshalter hat und die USB-C-Buchsen an der kurzen Seite sitzen. Schale neu: Säulen auf den Abstandshaltern mit Schrauben M2,5, zwei USB-C-Öffnungen, Schalter an die untere Wand, Schlitz für den Hebel tiefer. |
 | 12 | **Viel mehr Inhalt:** Hauptmenü mit 6 Bereichen. Neu: **Englisch** (959 Vokabeln, 182 Sätze, 41 Grammatik-Themen) und **Informatik** (147 Karten: Zahlensysteme, Register, Netzwerke, IPv4, IPv6, MAC, Grundlagen). Elektrotechnik: 71 Bauteile, 36 Schaltungen, neu **OPV** (25), **MOSFET** (28) und **Oszilloskop** (33 Grundlagen, 25 Bauteile messen). Spanisch: 1070 Vokabeln, 277 Sätze. Python: 162 Befehle, 68 Themen, neu 36 **Bibliotheken**. Lange Untermenüs kann man schieben. Schrift um α β π ω ∞ ∑ ∧ ∨ ⊕ ↑ ↓ ergänzt. Der Lernfortschritt bleibt erhalten, wenn hinten neue Karten dazukommen. Alles in der Simulation auf beiden Boards geprüft (0 Fehler), jedes Vokabel-Quiz mit 5 × so vielen Fragen wie Vokabeln. |
 | 13 | Hauptmenü mit 8 Feldern. Neu: **Bash** (150 Befehle, 43 Skripte, 33 Quizfragen, mit echter Bash geprüft) und **Mikrocontroller** (Grundlagen 29, Arduino 38, ESP32 40, Raspberry Pi 35). Simulation auf beiden Boards: 0 Fehler. |
-| 14 | Neu: **Java** (127 Befehle, 33 Themen, 32 Quizfragen) mit Unterpunkt **Minecraft Forge** (1.20.1 mit Forge 47: Einrichten, Grundlagen, Items, Blöcke, Ressourcen, Events und Befehle, Fortgeschrittenes, 44 Begriffe, dazu 18 Karten zu Minecraft 26.3 mit NeoForge). Das Hauptmenü hat jetzt 9 Felder und lässt sich nach oben schieben. Simulation auf beiden Boards: 0 Fehler. |
+| 14 | Neu: **Java** (127 Befehle, 33 Themen, 32 Quizfragen) mit Unterpunkt **Minecraft Forge** (1.20.1 mit Forge 47: Einrichten, Grundlagen, Items, Blöcke, Ressourcen, Events und Befehle, Fortgeschrittenes, 44 Begriffe, dazu 20 Karten zu Minecraft 26.3 mit Forge 66). Das Hauptmenü hat jetzt 9 Felder und lässt sich nach oben schieben. Simulation auf beiden Boards: 0 Fehler. |
 
 **Stand der Tests:** Der Stand aus Schritt 5 lief auf dem echten Board. Der Stand ab Schritt 7 läuft fehlerfrei in der PC-Simulation, auf dem echten Board aber noch nicht ausprobiert. Neu für die Hardware sind nur das Hintergrundlicht (`getBacklight()`, `on()`, `off()`) und das Speichern mit `Preferences`. Beides wurde gegen den Quellcode der Bibliothek geprüft.
