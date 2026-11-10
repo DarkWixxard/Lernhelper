@@ -19,6 +19,8 @@ Dazu gibt es den Ordner [`Gemeinsam/`](Gemeinsam/) mit der `lv_conf.h`, die beid
 
 Im Ordner [`SD_Version/`](SD_Version/) gibt es ein **eigenes zweites Projekt**: Dort liegen alle Inhalte als Textdateien auf der **microSD-Karte**, im Flash ist nur das Programm, das sie liest. Neue Vokabeln oder Themen braucht man dann nicht mehr zu kompilieren, man ändert nur die Dateien auf der Karte. Anleitung und Dateiformat: [SD_Version/README.md](SD_Version/README.md). Das normale Projekt oben bleibt davon unberührt.
 
+Nur in der SD-Version gibt es zusätzlich den Bereich **Java** (127 Befehle, 33 Themen mit Beispielcode, 32 Quizfragen) mit dem Unterpunkt **Minecraft Forge** (Modding für Minecraft 1.20.1: Einrichten, Grundlagen, Items, Blöcke, JSON-Ressourcen, Events und Befehle, Fortgeschrittenes, 44 Begriffe).
+
 ## Welche Datei öffne ich?
 
 | Board | In der Arduino IDE öffnen |

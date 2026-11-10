@@ -1,0 +1,420 @@
+titel: QUIZ
+art: lernkarten
+suche: code
+
+# Was gibt der Code aus? Antippen zeigt die Lösung.
+
+=== Was gibt das aus?
+code: System.out.println(3 + 4 * 2);
+
+loesung:
+    Ausgabe:
+    11
+
+    Punkt vor Strich: erst 4 * 2 = 8.
+
+=== Was gibt das aus?
+code: System.out.println(7 / 2);
+
+loesung:
+    Ausgabe:
+    3
+
+    7 und 2 sind int: ganzzahlige
+    Division, Rest fällt weg.
+
+=== Was gibt das aus?
+code: System.out.println(7 / 2.0);
+
+loesung:
+    Ausgabe:
+    3.5
+
+    2.0 ist double, also wird mit
+    Kommastellen gerechnet.
+
+=== Was gibt das aus?
+code: System.out.println(17 % 5);
+
+loesung:
+    Ausgabe:
+    2
+
+    17 = 3 * 5 + 2, der Rest ist 2.
+
+=== Was gibt das aus?
+code: System.out.println("1" + 2 + 3);
+
+loesung:
+    Ausgabe:
+    123
+
+    Von links nach rechts: "1" + 2
+    ist Text "12", dann "123".
+
+=== Was gibt das aus?
+code: System.out.println(1 + 2 + "3");
+
+loesung:
+    Ausgabe:
+    33
+
+    Erst 1 + 2 = 3 (Zahlen),
+    dann 3 + "3" = "33" (Text).
+
+=== Was gibt das aus?
+code:
+    int x = 5;
+    x++;
+    x *= 2;
+    System.out.println(x);
+
+loesung:
+    Ausgabe:
+    12
+
+    5 + 1 = 6, dann 6 * 2 = 12.
+
+=== Was gibt das aus?
+code:
+    int i = 5;
+    int j = i++;
+    System.out.println(i + " " + j);
+
+loesung:
+    Ausgabe:
+    6 5
+
+    i++ gibt erst den alten Wert (5)
+    an j, dann wird i erhöht.
+    Mit ++i bekäme j schon 6.
+
+=== Was gibt das aus?
+code: System.out.println((int) 9.99);
+
+loesung:
+    Ausgabe:
+    9
+
+    Der Cast schneidet ab,
+    er rundet nicht.
+
+=== Was gibt das aus?
+code:
+    System.out.println(
+        10 > 3 && 2 > 5);
+
+loesung:
+    Ausgabe:
+    false
+
+    && braucht beide Seiten wahr,
+    2 > 5 ist falsch.
+
+=== Was gibt das aus?
+code:
+    for (int i = 0; i < 3; i++)
+      System.out.print(i);
+
+loesung:
+    Ausgabe:
+    012
+
+    print ohne ln: alles in
+    einer Zeile.
+
+=== Was gibt das aus?
+code:
+    int s = 0;
+    for (int i = 1; i <= 4; i++)
+      s += i;
+    System.out.println(s);
+
+loesung:
+    Ausgabe:
+    10
+
+    1 + 2 + 3 + 4 = 10
+
+=== Was gibt das aus?
+code:
+    int n = 10;
+    while (n > 0) n -= 3;
+    System.out.println(n);
+
+loesung:
+    Ausgabe:
+    -2
+
+    10, 7, 4, 1, -2: erst bei -2
+    ist n > 0 falsch.
+
+=== Was gibt das aus?
+code:
+    int[] a = {3, 6, 9};
+    System.out.println(a[1]);
+
+loesung:
+    Ausgabe:
+    6
+
+    Die Zählung beginnt bei 0.
+
+=== Was passiert?
+code:
+    int[] a = {3, 6, 9};
+    System.out.println(a[3]);
+
+loesung:
+    Fehler beim Ausführen:
+    ArrayIndexOutOfBoundsException
+
+    Erlaubt sind nur 0 bis 2.
+
+=== Was gibt das aus?
+code:
+    String s = "Java";
+    s.toUpperCase();
+    System.out.println(s);
+
+loesung:
+    Ausgabe:
+    Java
+
+    Strings ändern sich nicht.
+    Richtig wäre:
+    s = s.toUpperCase();
+
+=== Was gibt das aus?
+code:
+    String a = "Hallo";
+    String b = new String("Hallo");
+    System.out.println(a == b);
+    System.out.println(a.equals(b));
+
+loesung:
+    Ausgabe:
+    false
+    true
+
+    == prüft, ob es dasselbe Objekt
+    ist. equals vergleicht den Text.
+
+=== Was gibt das aus?
+code:
+    String s = "Minecraft";
+    System.out.println(
+        s.substring(4));
+
+loesung:
+    Ausgabe:
+    craft
+
+    Ab Stelle 4 bis zum Ende
+    (M=0, i=1, n=2, e=3, c=4).
+
+=== Was gibt das aus?
+code:
+    String[] t =
+        "a,b,,c".split(",");
+    System.out.println(t.length);
+
+loesung:
+    Ausgabe:
+    4
+
+    "a", "b", "" und "c".
+
+=== Was gibt das aus?
+code:
+    int x = 4;
+    String s = x % 2 == 0
+        ? "gerade" : "ungerade";
+    System.out.println(s);
+
+loesung:
+    Ausgabe:
+    gerade
+
+=== Was gibt das aus?
+code:
+    switch (2) {
+      case 1: System.out.print("A");
+      case 2: System.out.print("B");
+      case 3: System.out.print("C");
+    }
+
+loesung:
+    Ausgabe:
+    BC
+
+    Ohne break läuft der alte
+    switch in den nächsten Fall
+    weiter (fall-through).
+
+=== Was gibt das aus?
+code:
+    List<Integer> l =
+        new ArrayList<>(
+            List.of(1, 2, 3));
+    l.remove(1);
+    System.out.println(l);
+
+loesung:
+    Ausgabe:
+    [1, 3]
+
+    remove(1) mit int entfernt die
+    STELLE 1, nicht die Zahl 1.
+    Die Zahl: remove(Integer.valueOf(1))
+
+=== Was gibt das aus?
+code:
+    Map<String, Integer> m =
+        new HashMap<>();
+    m.put("a", 1);
+    m.put("a", 2);
+    System.out.println(m.size());
+
+loesung:
+    Ausgabe:
+    1
+
+    Gleicher Schlüssel: der Wert
+    wird überschrieben.
+
+=== Was gibt das aus?
+code:
+    static void f(int x) { x = 9; }
+
+    int a = 1;
+    f(a);
+    System.out.println(a);
+
+loesung:
+    Ausgabe:
+    1
+
+    Java übergibt eine Kopie des
+    Wertes. f ändert nur seine
+    eigene Kopie.
+
+=== Was gibt das aus?
+code:
+    static void f(int[] a) {
+      a[0] = 9;
+    }
+
+    int[] z = {1, 2};
+    f(z);
+    System.out.println(z[0]);
+
+loesung:
+    Ausgabe:
+    9
+
+    Kopiert wird nur der Verweis.
+    Beide zeigen auf dasselbe
+    Array.
+
+=== Was gibt das aus?
+code:
+    class A { String n() {
+      return "A"; } }
+    class B extends A { String n() {
+      return "B"; } }
+
+    A x = new B();
+    System.out.println(x.n());
+
+loesung:
+    Ausgabe:
+    B
+
+    Das echte Objekt ist ein B,
+    also läuft die Methode von B
+    (Polymorphie).
+
+=== Was gibt das aus?
+code:
+    try {
+      System.out.print("1");
+      int x = 5 / 0;
+      System.out.print("2");
+    } catch (
+        ArithmeticException e) {
+      System.out.print("3");
+    } finally {
+      System.out.print("4");
+    }
+
+loesung:
+    Ausgabe:
+    134
+
+    5 / 0 wirft einen Fehler,
+    "2" wird übersprungen.
+    finally läuft immer.
+
+=== Was gibt das aus?
+code:
+    System.out.println(
+      List.of(3, 1, 2).stream()
+        .sorted()
+        .map(x -> x * 10)
+        .toList());
+
+loesung:
+    Ausgabe:
+    [10, 20, 30]
+
+=== Was gibt das aus?
+code:
+    int m = Math.min(8, 5);
+    System.out.println(
+        Math.max(3, m));
+
+loesung:
+    Ausgabe:
+    5
+
+    min(8, 5) = 5, dann
+    max(3, 5) = 5.
+
+=== Was gibt das aus?
+code:
+    System.out.println(
+        0.1 + 0.2 == 0.3);
+
+loesung:
+    Ausgabe:
+    false
+
+    Kommazahlen sind im Computer
+    nicht ganz genau:
+    0.1 + 0.2 = 0.30000000000000004
+
+=== Was gibt das aus?
+code:
+    int m = Integer.MAX_VALUE;
+    System.out.println(m + 1);
+
+loesung:
+    Ausgabe:
+    -2147483648
+
+    Überlauf: int springt vom
+    größten Wert auf den kleinsten.
+
+=== Was gibt das aus?
+code:
+    String s = null;
+    System.out.println(s + "!");
+
+loesung:
+    Ausgabe:
+    null!
+
+    Beim Zusammenhängen wird null
+    zu Text. s.length() dagegen
+    gäbe eine NullPointerException.

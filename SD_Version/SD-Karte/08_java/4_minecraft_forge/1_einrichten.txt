@@ -1,0 +1,118 @@
+titel: EINRICHTEN
+art: lernkarten
+
+# Alle Beispiele gelten für Minecraft 1.20.1 mit Forge 47 und Java 17.
+# In den Beispielen heißt die Mod "rubin" (Mod-ID).
+
+=== Was ist Forge?
+Forge ist ein Mod-Loader: ein Zusatz für Minecraft Java Edition, der Mods lädt. Eine Mod ist eine .jar-Datei, die neue Items, Blöcke, Mobs oder Regeln ins Spiel bringt.
+Forge bietet dafür eine Schnittstelle (API): Registrieren, Events, Netzwerk, Konfiguration.
+Andere Loader: NeoForge (Abspaltung von Forge, seit 1.20.2, heute bei vielen neuen Mods für 1.21 der Standard) und Fabric (leicht, schnell aktualisiert). Mods laufen nur mit dem Loader, für den sie gebaut sind.
+
+=== Welche Version?
+Minecraft, Forge und Java müssen zusammenpassen:
+1.20.1: Forge 47.x, Java 17 (sehr viele Mods und Anleitungen)
+1.21.x: Forge 51 und neuer oder NeoForge, Java 21
+Fang mit EINER Version an und such Anleitungen genau dafür. Die API ändert sich oft zwischen Versionen, Code von 1.12 oder 1.16 läuft heute nicht mehr.
+
+=== Was du brauchst
+1. JDK 17 (z. B. Eclipse Temurin 17). Nicht nur ein JRE!
+2. IntelliJ IDEA Community (kostenlos) mit der Erweiterung "Minecraft Development".
+3. Das MDK (Mod Development Kit) von files.minecraftforge.net: bei 1.20.1 die gewünschte Forge-Version, dann "Mdk" herunterladen.
+4. Etwas Geduld: Beim ersten Start lädt Gradle Minecraft und viele Bibliotheken herunter (einige 100 MB).
+
+=== MDK einrichten
+1. MDK-Zip in einen eigenen Ordner entpacken, z. B. C:\Mods\rubin
+2. In IntelliJ: File → Open → die Datei build.gradle wählen → "Open as Project".
+3. Warten, bis Gradle fertig ist (unten rechts der Fortschritt).
+4. Im Gradle-Fenster (rechts): Tasks → forgegradle runs → genIntellijRuns ausführen.
+5. Oben bei den Startkonfigurationen "runClient" wählen und starten.
+Es öffnet sich Minecraft mit deiner Mod. Die Beispiel-Mod (examplemod) ist schon drin.
+
+=== Ordner im Projekt
+code:
+    build.gradle
+    gradle.properties
+    src/main/java/de/ana/rubin/
+      Rubin.java
+    src/main/resources/
+      META-INF/mods.toml
+      assets/rubin/
+        textures/ models/ lang/
+      data/rubin/
+        recipes/ loot_tables/
+    run/  (Spielordner zum Test)
+java: der Code.
+assets: alles für den Client (Bilder, Modelle, Texte, Sounds), wie ein Resource Pack.
+data: Spielregeln (Rezepte, Loot, Tags), wie ein Data Pack.
+Der Ordner unter assets und data heißt genau wie die Mod-ID.
+
+=== gradle.properties
+code:
+    minecraft_version=1.20.1
+    forge_version=47.4.0
+    mod_id=rubin
+    mod_name=Rubin Mod
+    mod_version=1.0.0
+    mod_group_id=de.ana.rubin
+    mod_authors=Ana
+    mapping_channel=official
+In dieser Datei stehen die wichtigsten Angaben. Gradle setzt sie automatisch in mods.toml und den Dateinamen ein.
+Nach einer Änderung im Gradle-Fenster auf "Reload" (Pfeilkreis) klicken.
+Die Forge-Version im MDK nicht von Hand auf eine andere Minecraft-Version ändern, lieber das passende MDK holen.
+
+=== Die Mod-ID
+Die Mod-ID ist der eindeutige Name deiner Mod, z. B. rubin.
+Regeln: nur Kleinbuchstaben, Ziffern und _, 2 bis 64 Zeichen, mit einem Buchstaben beginnen.
+Sie muss überall gleich sein:
+- gradle.properties (mod_id)
+- @Mod("rubin") bzw. MODID in der Hauptklasse
+- Ordner assets/rubin und data/rubin
+Wenn du die Beispiel-Mod umbenennst, alle "examplemod" ersetzen. Ein Tippfehler führt zu fehlenden Texturen oder dazu, dass die Mod gar nicht lädt.
+
+=== Gradle-Aufgaben
+code:
+    gradlew runClient
+    gradlew runServer
+    gradlew runData
+    gradlew build
+runClient: Minecraft mit deiner Mod starten.
+runServer: einen Test-Server starten (vorher im Ordner run die eula.txt auf true setzen).
+runData: Datengeneratoren laufen lassen (erzeugt JSON-Dateien).
+build: fertige Mod bauen. Sie liegt dann in build/libs/rubin-1.0.0.jar.
+Unter Windows: gradlew.bat, in IntelliJ einfach im Gradle-Fenster doppelklicken.
+
+=== Im Spiel testen
+Nach runClient eine Welt im Kreativmodus mit Cheats erstellen.
+- Mods-Knopf im Hauptmenü: Ist deine Mod in der Liste?
+- Items holen: /give @p rubin:rubin
+- F3 zeigt Koordinaten und den Block, auf den du schaust.
+- F3 + T lädt Texturen und Modelle neu, ohne Neustart.
+Code-Änderungen brauchen meist einen Neustart. Startest du im Debug-Modus (Käfer-Symbol), kann IntelliJ kleine Änderungen in Methoden auch ohne Neustart übernehmen (Build → Build Project).
+
+=== Mod verteilen
+1. gradlew build ausführen.
+2. Die Datei build/libs/rubin-1.0.0.jar nehmen. (Nicht die mit -sources oder -slim.)
+3. Beim Spieler: Forge-Installer für dieselbe Minecraft-Version installieren, im Launcher das Forge-Profil starten.
+4. Die .jar in den Ordner .minecraft/mods legen.
+Auf einem Server kommt die Mod in dessen mods-Ordner. Mods mit neuen Items oder Blöcken müssen auf Server UND Client installiert sein.
+
+=== Mappings
+Minecraft ist verschleiert (obfuscated): Im Original heißen Klassen und Methoden z. B. "a" oder "b".
+Mappings übersetzen das in lesbare Namen. Mit mapping_channel=official benutzt du die offiziellen Namen von Mojang ("Mojmap"), z. B. Level, BlockPos, ItemStack.
+Parchment ist eine Ergänzung, die auch lesbare Namen für Parameter liefert.
+Wichtig: Anleitungen für Fabric benutzen oft andere Namen (Yarn), z. B. World statt Level.
+
+=== Minecraft-Code lesen
+In IntelliJ kann man in jede Minecraft-Klasse hineinschauen: Strg + Klick auf einen Namen (z. B. Item oder Blocks).
+So lernt man am meisten: Wie macht Minecraft selbst den Kaktus, die Fackel, den Ofen? Einfach nachsehen und nachbauen.
+Strg + N sucht eine Klasse, Strg + Shift + F sucht Text in allen Dateien, Strg + H zeigt alle Unterklassen.
+
+=== Fehler finden
+Stürzt das Spiel ab, steht der Grund im Fenster "Run" in IntelliJ oder in run/logs/latest.log. Ganz unten bei "Caused by" steht meist die wahre Ursache.
+Absturzberichte liegen in run/crash-reports.
+Typische Fehler:
+- Textur lila-schwarz: Pfad oder Name im Modell falsch.
+- Text wie item.rubin.rubin: Eintrag in der lang-Datei fehlt.
+- Mod lädt nicht: Mod-ID passt nicht überall zusammen.
+Eigene Ausgaben ins Log: LOGGER.info("Hallo");

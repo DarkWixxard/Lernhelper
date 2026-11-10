@@ -1,0 +1,138 @@
+titel: FORTGESCHRITTEN
+art: lernkarten
+
+# Minecraft 1.20.1, Forge 47. Mod-ID: rubin
+
+=== Eigener Sound
+code:
+    public static final
+      DeferredRegister<SoundEvent>
+        SOUNDS = DeferredRegister
+          .create(ForgeRegistries
+            .SOUND_EVENTS,
+            Rubin.MODID);
+
+    public static final
+      RegistryObject<SoundEvent>
+        ZAUBER = SOUNDS.register(
+          "zauber", () ->
+          SoundEvent
+            .createVariableRangeEvent(
+              new ResourceLocation(
+                Rubin.MODID,
+                "zauber")));
+
+    // abspielen:
+    level.playSound(null, pos,
+      ZAUBER.get(),
+      SoundSource.PLAYERS,
+      1f, 1f);
+Dazu sounds.json und die .ogg-Datei (siehe RESSOURCEN).
+playSound mit null als Spieler auf dem Server: alle in der Nähe hören es.
+Die letzten Zahlen: Lautstärke und Tonhöhe (1 = normal).
+
+=== Effekte geben
+code:
+    player.addEffect(
+      new MobEffectInstance(
+        MobEffects.MOVEMENT_SPEED,
+        200, 1));
+
+    player.removeEffect(
+      MobEffects.POISON);
+Gibt 200 Ticks (10 s) Schnelligkeit II (Stufe 1 = II, weil ab 0 gezählt).
+Andere: JUMP, NIGHT_VISION, INVISIBILITY, FIRE_RESISTANCE, DAMAGE_BOOST (Stärke), REGENERATION, GLOWING.
+Eigene Effekte: von MobEffect erben und in einem DeferredRegister für MOB_EFFECTS registrieren.
+
+=== Konfiguration
+code:
+    public class Config {
+      static final ForgeConfigSpec
+        .Builder B = new
+          ForgeConfigSpec.Builder();
+
+      public static final
+        ForgeConfigSpec.IntValue
+          REICHWEITE = B
+            .comment("Blöcke")
+            .defineInRange(
+              "reichweite",
+              8, 1, 64);
+
+      public static final
+        ForgeConfigSpec SPEC =
+          B.build();
+    }
+
+    // im Konstruktor:
+    ModLoadingContext.get()
+      .registerConfig(
+        ModConfig.Type.COMMON,
+        Config.SPEC);
+Erzeugt die Datei config/rubin-common.toml, in der Spieler Werte ändern können.
+Auslesen: Config.REICHWEITE.get()
+Typen: COMMON (überall), CLIENT (nur Client, z. B. Anzeige), SERVER (pro Welt, wird an Clients geschickt).
+
+=== Eigener Mob
+Ein Mob braucht mehrere Teile:
+1. Klasse, die z. B. von PathfinderMob oder Animal erbt. In registerGoals() bekommt er sein Verhalten (Goals): herumlaufen, angreifen, Spieler ansehen ...
+2. EntityType registrieren:
+EntityType.Builder.of(Rubinkaefer::new, MobCategory.CREATURE).sized(0.6f, 0.4f).build("rubinkaefer")
+3. Attribute (Leben, Tempo) im EntityAttributeCreationEvent (Mod-Bus).
+4. Modell und Renderer (nur Client) im EntityRenderersEvent.RegisterRenderers. Modelle baut man in Blockbench und exportiert sie als Java.
+5. Optional ein Spawn-Ei: ForgeSpawnEggItem.
+Am Anfang einen Vanilla-Mob als Vorbild nehmen, z. B. Chicken.
+
+=== Netzwerk-Pakete
+Client und Server sind getrennt. Drückt der Spieler eine Taste (Client), muss der Server davon erfahren: Dafür schickt man ein Paket.
+In 1.20.1 mit SimpleChannel:
+- Kanal anlegen: NetworkRegistry.newSimpleChannel(...)
+- Paket-Klasse mit encode (Daten in einen Puffer schreiben), decode (lesen) und handle (was passiert).
+- registerMessage(...) für jede Paket-Klasse.
+- Senden: KANAL.sendToServer(new ZauberPaket()).
+In handle mit ctx.get().enqueueWork(...) arbeiten, dann läuft es im richtigen Thread.
+Wichtig: Der Server darf dem Client nicht blind glauben. Immer prüfen (Abstand, Item in der Hand, Cooldown), sonst kann man schummeln.
+
+=== Capabilities
+Capabilities hängen zusätzliche Fähigkeiten oder Daten an Dinge, ohne deren Klasse zu ändern.
+Forge hat fertige:
+- ForgeCapabilities.ITEM_HANDLER: Inventar (Trichter können hinein)
+- ForgeCapabilities.ENERGY: Energie (FE, wie in vielen Technik-Mods)
+- ForgeCapabilities.FLUID_HANDLER: Flüssigkeiten
+Ein BlockEntity bietet sie über getCapability an.
+Eigene Capabilities (z. B. Mana für jeden Spieler) hängt man im AttachCapabilitiesEvent an.
+In NeoForge ab 1.20.4 und Forge ab 1.21 wurde das System umgebaut. Anleitungen genau für 1.20.1 benutzen!
+
+=== Mixins
+Manches lässt sich mit Events nicht ändern. Mixins verändern dann direkt Minecraft-Methoden beim Laden: Code am Anfang oder Ende einer Methode einfügen (@Inject), Rückgabewerte ändern und mehr.
+Sehr mächtig, aber:
+- Fehler darin lassen das Spiel beim Start abstürzen.
+- Zwei Mods, die dieselbe Stelle ändern, vertragen sich oft nicht.
+Darum gilt: Erst nach einem Event suchen, Mixins nur, wenn es keins gibt.
+Forge 1.20.1 hat Mixin schon eingebaut, man braucht eine rubin.mixins.json und einen Eintrag in build.gradle.
+
+=== Access Transformer
+Manche Felder und Methoden von Minecraft sind private, und man kommt nicht an sie heran.
+Ein Access Transformer macht sie public:
+Datei src/main/resources/META-INF/accesstransformer.cfg, in build.gradle eingeschaltet.
+Eine Zeile pro Feld oder Methode: public, dann der volle Klassenname, dann der interne Name des Feldes (SRG-Name, sieht aus wie f_12345_).
+Den genauen Eintrag nicht von Hand suchen: Das Minecraft-Development-Plugin von IntelliJ erzeugt ihn per Rechtsklick auf das Feld → "Copy AT Entry".
+Nach Änderungen Gradle neu laden.
+
+=== GUI und Menüs
+Ein Block mit eigenem Fenster (wie ein Ofen) braucht:
+- Menu (Server und Client): welche Slots es gibt, Verbindung zum Inventar des BlockEntity. Registriert als MenuType.
+- Screen (nur Client): zeichnet das Hintergrundbild und Text. Wird im FMLClientSetupEvent mit MenuScreens.register(...) verbunden.
+- Hintergrundbild: assets/rubin/textures/gui/rubin_ofen.png (meist 256 × 256, das Fenster selbst 176 × 166).
+Öffnen auf dem Server mit NetworkHooks.openScreen(...).
+Vorbild: der Ofen (AbstractFurnaceMenu, FurnaceScreen).
+
+=== Gute Gewohnheiten
+- Git benutzen (z. B. mit GitHub): Jede funktionierende Version speichern.
+- Kleine Schritte: ein Item, testen, dann das nächste.
+- Klassen ordnen: ModItems, ModBlocks, ModEvents, ModSounds ...
+- Alle Texte über die lang-Datei.
+- Spiellogik nur auf dem Server, Client-Code getrennt.
+- Kein .get() von RegistryObject in static-Feldern.
+- Lizenz in mods.toml angeben (z. B. MIT), bevor du die Mod veröffentlichst.
+- Veröffentlichen: CurseForge oder Modrinth.

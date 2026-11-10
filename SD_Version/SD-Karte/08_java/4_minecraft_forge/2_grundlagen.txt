@@ -1,0 +1,152 @@
+titel: GRUNDLAGEN
+art: lernkarten
+
+# Minecraft 1.20.1, Forge 47. Mod-ID: rubin
+
+=== Die Hauptklasse
+code:
+    @Mod(Rubin.MODID)
+    public class Rubin {
+      public static final String
+          MODID = "rubin";
+
+      public Rubin() {
+        IEventBus bus =
+          FMLJavaModLoadingContext
+            .get().getModEventBus();
+        ModItems.ITEMS
+            .register(bus);
+        MinecraftForge.EVENT_BUS
+            .register(this);
+      }
+    }
+@Mod sagt Forge: Das ist meine Mod. Der Konstruktor läuft beim Laden des Spiels genau einmal.
+Hier meldet man seine Register (ITEMS, BLOCKS ...) am Mod-Bus an.
+EVENT_BUS.register(this) meldet die @SubscribeEvent-Methoden dieser Klasse für Spiel-Events an.
+
+=== mods.toml
+code:
+    modLoader="javafml"
+    loaderVersion="[47,)"
+    license="MIT"
+
+    [[mods]]
+    modId="rubin"
+    version="1.0.0"
+    displayName="Rubin Mod"
+    description="Rubine!"
+Liegt in src/main/resources/META-INF/mods.toml. Forge liest daraus Name, Version und Beschreibung (für die Mod-Liste) und welche anderen Mods oder Forge-Versionen gebraucht werden ([[dependencies.rubin]]).
+Im MDK stehen dort Platzhalter wie ${mod_id}, die Gradle aus gradle.properties füllt.
+
+=== Zwei Event-Busse
+Forge meldet Ereignisse über zwei "Busse":
+MOD-BUS: Ereignisse beim Laden der Mod: Registrieren, Setup, Kreativ-Tabs, Tastenbelegungen, Renderer. Den holt man mit FMLJavaModLoadingContext.get().getModEventBus().
+FORGE-BUS (MinecraftForge.EVENT_BUS): Ereignisse im laufenden Spiel: Block abgebaut, Spieler betritt Welt, Schaden, Tick, Befehle.
+Häufiger Anfängerfehler: Ein Event am falschen Bus anmelden. Dann passiert einfach nichts.
+
+=== Registries
+Alles, was Minecraft kennt (Items, Blöcke, Mobs, Sounds, Effekte, Verzauberungen ...), steht in einer Registry: einer großen Liste mit Namen wie minecraft:diamond.
+Eigene Dinge muss man dort eintragen, sonst kennt das Spiel sie nicht.
+Das darf nur zu einem bestimmten Zeitpunkt beim Laden passieren. Forge regelt das mit DeferredRegister: Man sagt, WAS registriert werden soll, Forge macht es zur richtigen Zeit.
+
+=== DeferredRegister
+code:
+    public class ModItems {
+      public static final
+        DeferredRegister<Item>
+          ITEMS = DeferredRegister
+            .create(ForgeRegistries
+              .ITEMS, Rubin.MODID);
+
+      public static final
+        RegistryObject<Item> RUBIN
+          = ITEMS.register("rubin",
+            () -> new Item(new
+              Item.Properties()));
+    }
+Ein DeferredRegister pro Art (ITEMS, BLOCKS ...).
+register("rubin", ...) ergibt den Namen rubin:rubin.
+Das () -> new Item(...) ist ein Supplier: Forge erzeugt das Item erst, wenn es so weit ist.
+Nicht vergessen: ModItems.ITEMS.register(bus) im Konstruktor der Hauptklasse.
+
+=== RegistryObject
+code:
+    // im Code später:
+    Item i = ModItems.RUBIN.get();
+    ItemStack s =
+        new ItemStack(i, 3);
+RegistryObject ist ein Platzhalter für das registrierte Ding. Mit .get() holt man das echte Item.
+.get() darf man erst NACH dem Registrieren aufrufen, also nicht in einem static-Feld oder im Konstruktor der Hauptklasse. Sonst: "Registry Object not present".
+In Events, Item-Methoden und Rezepten ist es immer schon da.
+
+=== ResourceLocation
+code:
+    ResourceLocation id =
+      new ResourceLocation(
+        "rubin", "rubin");
+    // rubin:rubin
+Eine ResourceLocation ist ein Name aus zwei Teilen: Namensraum (Mod-ID) und Pfad, geschrieben namensraum:pfad.
+Ohne Namensraum gilt minecraft: also stone = minecraft:stone.
+Erlaubt sind nur Kleinbuchstaben, Ziffern, _ - . und im Pfad auch /.
+Ab 1.21: ResourceLocation.fromNamespaceAndPath("rubin", "rubin").
+
+=== Client und Server
+Minecraft besteht immer aus einem Server (Spiellogik, Welt) und einem Client (Bild, Ton, Eingaben). Im Einzelspieler läuft der Server unsichtbar mit.
+Spiellogik (Items geben, Blöcke setzen) gehört auf den Server:
+if (!level.isClientSide()) { ... }
+Client-Klassen (Minecraft, Rendering, Tasten) gibt es auf einem echten Server nicht. Wer sie in normalem Code benutzt, lässt den Server abstürzen. Client-Code kommt in eigene Klassen.
+
+=== Setup-Events
+code:
+    // im Konstruktor:
+    bus.addListener(this::setup);
+
+    private void setup(
+        FMLCommonSetupEvent e) {
+      e.enqueueWork(() -> {
+        // nach dem Registrieren
+      });
+    }
+FMLCommonSetupEvent: läuft auf Client und Server, nachdem alles registriert ist.
+FMLClientSetupEvent: nur auf dem Client (z. B. für Render-Einstellungen).
+Code, der Vanilla-Listen ändert, gehört in enqueueWork, weil Forge die Mods parallel lädt.
+
+=== Logger
+code:
+    private static final
+      Logger LOGGER =
+        LogUtils.getLogger();
+
+    LOGGER.info("Rubin geladen");
+    LOGGER.warn("Achtung: {}", x);
+Der Logger schreibt in die Konsole und in logs/latest.log. Besser als System.out.println, weil man sieht, von welcher Mod und wann die Meldung kommt.
+{} wird durch den Wert dahinter ersetzt.
+Logger kommt aus org.slf4j, LogUtils aus com.mojang.logging.
+
+=== Ticks
+Minecraft rechnet in Ticks: 20 Ticks pro Sekunde, also alle 50 ms einer.
+In jedem Tick bewegen sich Mobs, wachsen Pflanzen, laufen Öfen.
+Zeiten gibt man deshalb in Ticks an: 200 Ticks = 10 Sekunden, 1200 Ticks = 1 Minute, ein Minecraft-Tag hat 24000 Ticks.
+Wer in jedem Tick zu viel rechnet, macht das Spiel langsam (Lag).
+
+=== Texte (Component)
+code:
+    Component a =
+      Component.literal("Hallo");
+    Component b =
+      Component.translatable(
+        "msg.rubin.hallo");
+    player.sendSystemMessage(a);
+Texte im Spiel sind Components.
+literal: fester Text, immer gleich.
+translatable: Schlüssel, den Minecraft in der lang-Datei der eingestellten Sprache nachschlägt (de_de.json, en_us.json). Besser für alles, was Spieler sehen.
+Farbe: Component.literal("Rot").withStyle(ChatFormatting.RED)
+
+=== Wichtige Klassen
+Level: eine Welt (Oberwelt, Nether, End). Früher World.
+BlockPos: eine Position x, y, z.
+BlockState: ein Block mit seinen Eigenschaften (z. B. Treppe nach Norden).
+Block / Item: die Art (gibt es je einmal).
+ItemStack: ein Stapel im Inventar (Item + Anzahl + Daten).
+Entity / LivingEntity / Player: alles, was sich bewegt.
+Direction: NORTH, SOUTH, EAST, WEST, UP, DOWN.

@@ -1,0 +1,387 @@
+titel: BEFEHLE
+art: karteikarten
+umkehrbar: nein
+vorne_code: ja
+
+# Java-Befehle und Schlüsselwörter: vorne der Code, hinten die Erklärung.
+
+=== System.out.println("Hi");
+gibt Text aus und springt danach in eine neue Zeile
+
+=== System.out.print("Hi");
+gibt Text aus, ohne neue Zeile
+
+=== System.out.printf("%d", x);
+formatierte Ausgabe: %d ganze Zahl, %.2f Kommazahl mit 2 Stellen, %s Text, %n neue Zeile
+
+=== // Kommentar
+einzeiliger Kommentar, Java ignoriert den Rest der Zeile
+
+=== /* ... */
+Kommentar über mehrere Zeilen
+
+=== /** ... */
+Javadoc-Kommentar: erklärt Klassen und Methoden, daraus wird die Dokumentation erzeugt
+
+=== int x = 5;
+ganze Zahl (32 Bit, ca. ±2,1 Milliarden)
+
+=== long n = 5L;
+große ganze Zahl (64 Bit), Zahlen mit L am Ende
+
+=== double d = 2.5;
+Kommazahl (64 Bit), der Standard für Kommazahlen
+
+=== float f = 2.5f;
+Kommazahl (32 Bit), braucht ein f am Ende
+
+=== boolean ok = true;
+Wahrheitswert: true oder false
+
+=== char c = 'A';
+ein einzelnes Zeichen, in einfachen Anführungszeichen
+
+=== byte b = 10;
+sehr kleine ganze Zahl (8 Bit, -128 bis 127)
+
+=== short s = 1000;
+kleine ganze Zahl (16 Bit)
+
+=== String s = "Hallo";
+Text (kein einfacher Datentyp, sondern ein Objekt), in doppelten Anführungszeichen
+
+=== var x = 5;
+der Compiler erkennt den Typ selbst (hier int), geht nur bei lokalen Variablen (ab Java 10)
+
+=== final int MAX = 10;
+Konstante: der Wert kann nicht mehr geändert werden
+
+=== (int) 3.9
+Typumwandlung (Cast): schneidet die Kommastellen ab, ergibt 3
+
+=== Integer.parseInt("42")
+wandelt Text in eine ganze Zahl um
+
+=== Double.parseDouble("2.5")
+wandelt Text in eine Kommazahl um
+
+=== String.valueOf(42)
+wandelt eine Zahl in Text um
+
+=== x++;
+erhöht x um 1 (wie x = x + 1)
+
+=== x += 3;
+erhöht x um 3 (wie x = x + 3)
+
+=== a % b
+Rest der Division, z. B. 7 % 3 ist 1
+
+=== 7 / 2
+ganzzahlige Division bei zwei int: Ergebnis 3, nicht 3.5
+
+=== a == b
+Vergleich auf gleich. Bei Objekten (z. B. String) vergleicht == nur, ob es dasselbe Objekt ist!
+
+=== a != b
+Vergleich auf ungleich
+
+=== a && b
+UND: wahr, wenn beide wahr sind
+
+=== a || b
+ODER: wahr, wenn mindestens eins wahr ist
+
+=== !a
+NICHT: dreht true und false um
+
+=== x > 0 ? "pos" : "neg"
+Kurzform von if/else (ternärer Operator): Bedingung ? Wert wenn wahr : Wert wenn falsch
+
+=== if (x > 0) { ... }
+führt den Block nur aus, wenn die Bedingung wahr ist
+
+=== else if (x == 0) { ... }
+weitere Bedingung, wenn die vorherige falsch war
+
+=== else { ... }
+wird ausgeführt, wenn keine Bedingung davor wahr war
+
+=== switch (tag) { ... }
+wählt je nach Wert einen Fall (case). Ohne break läuft es in den nächsten Fall weiter
+
+=== case 1 -> "Mo";
+neuer switch-Ausdruck (ab Java 14): kein break nötig
+
+=== for (int i = 0; i < 5; i++)
+Zählschleife: Start; Bedingung; Schritt. Läuft hier mit i = 0 bis 4
+
+=== for (String s : liste)
+for-each-Schleife: geht jedes Element der Liste oder des Arrays durch
+
+=== while (x < 10) { ... }
+wiederholt, solange die Bedingung wahr ist (prüft vorher)
+
+=== do { ... } while (x < 10);
+wiederholt, prüft aber erst danach: läuft mindestens einmal
+
+=== break;
+beendet die Schleife (oder den switch-Fall) sofort
+
+=== continue;
+springt zum nächsten Schleifendurchlauf
+
+=== return x;
+beendet die Methode und gibt x zurück
+
+=== int[] a = new int[5];
+Array mit 5 Plätzen für int, alle mit 0 gefüllt
+
+=== int[] a = {1, 2, 3};
+Array mit festen Werten anlegen
+
+=== a.length
+Anzahl der Elemente eines Arrays (ohne Klammern!)
+
+=== a[0]
+erstes Element eines Arrays (Zählung beginnt bei 0)
+
+=== s.length()
+Anzahl der Zeichen eines Strings (mit Klammern!)
+
+=== s.charAt(0)
+erstes Zeichen eines Strings
+
+=== s.equals("Hi")
+vergleicht den Inhalt zweier Strings (richtig, statt ==)
+
+=== s.equalsIgnoreCase("hi")
+vergleicht Strings ohne Groß/klein
+
+=== s.substring(0, 3)
+Teil des Strings von Stelle 0 bis vor Stelle 3
+
+=== s.indexOf("a")
+Stelle, an der "a" zuerst vorkommt, -1 wenn nicht
+
+=== s.contains("ab")
+true, wenn "ab" im String vorkommt
+
+=== s.toUpperCase()
+alles in Großbuchstaben (toLowerCase: klein)
+
+=== s.trim()
+entfernt Leerzeichen am Anfang und Ende
+
+=== s.split(",")
+zerlegt den String am Komma in ein String-Array
+
+=== s.replace("a", "b")
+ersetzt jedes "a" durch "b" (neuer String)
+
+=== s.isEmpty()
+true, wenn der String leer ist ("")
+
+=== String.join("-", liste)
+fügt Texte mit "-" dazwischen zusammen
+
+=== new StringBuilder()
+baut Text schnell Stück für Stück zusammen: sb.append("x"), am Ende sb.toString()
+
+=== Math.max(a, b)
+größere der beiden Zahlen (Math.min: kleinere)
+
+=== Math.abs(x)
+Betrag (ohne Minus)
+
+=== Math.pow(2, 3)
+Potenz: 2 hoch 3 = 8.0 (immer double)
+
+=== Math.sqrt(16)
+Wurzel: 4.0
+
+=== Math.round(2.5)
+rundet kaufmännisch: 3
+
+=== Math.random()
+Zufallszahl von 0.0 bis unter 1.0
+
+=== new Random().nextInt(6)
+Zufallszahl 0 bis 5 (import java.util.Random)
+
+=== new Scanner(System.in)
+liest Eingaben von der Tastatur (import java.util.Scanner), z. B. sc.nextLine(), sc.nextInt()
+
+=== import java.util.*;
+holt alle Klassen aus dem Paket java.util (ArrayList, HashMap, Scanner ...)
+
+=== package de.ich.app;
+sagt, in welchem Paket (Ordner) die Klasse liegt. Steht ganz oben in der Datei
+
+=== public class Main { }
+eine Klasse. Der Name muss gleich dem Dateinamen sein (Main.java)
+
+=== public static void main(String[] args)
+Startpunkt jedes Java-Programms
+
+=== new Hund("Bello")
+erzeugt ein neues Objekt der Klasse Hund (ruft den Konstruktor auf)
+
+=== this.name = name;
+this ist das eigene Objekt: Feld name bekommt den Wert des Parameters name
+
+=== public
+von überall sichtbar
+
+=== private
+nur innerhalb der eigenen Klasse sichtbar
+
+=== protected
+sichtbar in der Klasse, im gleichen Paket und in Unterklassen
+
+=== static
+gehört zur Klasse, nicht zu einem Objekt. Aufruf über den Klassennamen, z. B. Math.max()
+
+=== void
+die Methode gibt nichts zurück
+
+=== class Hund extends Tier
+Vererbung: Hund übernimmt alles von Tier und kann es erweitern
+
+=== super(name);
+ruft den Konstruktor der Oberklasse auf (muss die erste Zeile sein)
+
+=== @Override
+zeigt an, dass eine Methode der Oberklasse überschrieben wird. Der Compiler prüft, ob es sie wirklich gibt
+
+=== interface Fliegbar { }
+Schnittstelle: legt fest, welche Methoden eine Klasse haben muss
+
+=== class Vogel implements Fliegbar
+die Klasse erfüllt das Interface und muss dessen Methoden schreiben
+
+=== abstract class Tier
+abstrakte Klasse: davon kann man kein Objekt erzeugen, nur Unterklassen
+
+=== enum Farbe { ROT, GRUEN }
+Aufzählung fester Werte
+
+=== record Punkt(int x, int y) {}
+kurze Klasse nur für Daten (ab Java 16): Konstruktor, Getter, equals und toString kommen automatisch
+
+=== x instanceof Hund
+true, wenn x ein Hund ist (oder eine Unterklasse davon)
+
+=== new ArrayList<>()
+Liste, die mitwächst (import java.util.ArrayList)
+
+=== liste.add("x")
+fügt am Ende der Liste ein Element an
+
+=== liste.get(0)
+holt das erste Element der Liste
+
+=== liste.size()
+Anzahl der Elemente in der Liste
+
+=== liste.remove(0)
+entfernt das Element an Stelle 0
+
+=== liste.contains("x")
+true, wenn "x" in der Liste ist
+
+=== List.of(1, 2, 3)
+feste Liste, die man nicht mehr ändern kann
+
+=== new HashMap<>()
+Zuordnung Schlüssel → Wert (import java.util.HashMap)
+
+=== map.put("a", 1)
+speichert den Wert 1 unter dem Schlüssel "a"
+
+=== map.get("a")
+holt den Wert zum Schlüssel "a" (null, wenn es ihn nicht gibt)
+
+=== map.getOrDefault("a", 0)
+Wert zum Schlüssel, oder 0, wenn es ihn nicht gibt
+
+=== map.containsKey("a")
+true, wenn es den Schlüssel gibt
+
+=== new HashSet<>()
+Menge: jedes Element nur einmal, ohne Reihenfolge
+
+=== Collections.sort(liste)
+sortiert die Liste
+
+=== Arrays.toString(a)
+macht aus einem Array lesbaren Text, z. B. "[1, 2, 3]"
+
+=== Arrays.sort(a)
+sortiert ein Array
+
+=== x -> x * 2
+Lambda: eine kurze Funktion ohne Namen (x rein, x * 2 raus)
+
+=== liste.forEach(System.out::println)
+gibt jedes Element aus. :: ist eine Methodenreferenz
+
+=== liste.stream()
+Stream: Daten verarbeiten mit filter, map, sorted, collect ...
+
+=== .filter(x -> x > 0)
+lässt im Stream nur Elemente durch, für die die Bedingung wahr ist
+
+=== .map(x -> x * 2)
+wandelt im Stream jedes Element um
+
+=== .collect(Collectors.toList())
+sammelt das Ergebnis eines Streams in einer Liste (ab Java 16 auch kurz .toList())
+
+=== try { ... } catch (Exception e)
+fängt Fehler (Exceptions) ab, damit das Programm nicht abstürzt
+
+=== finally { ... }
+wird nach try/catch immer ausgeführt, auch nach einem Fehler
+
+=== throw new IllegalArgumentException()
+löst selbst einen Fehler aus
+
+=== throws IOException
+steht an der Methode: sie kann diesen Fehler werfen, der Aufrufer muss sich darum kümmern
+
+=== e.printStackTrace();
+gibt den Fehler mit allen Zeilennummern aus
+
+=== null
+"kein Objekt". Ein Methodenaufruf auf null ergibt eine NullPointerException
+
+=== Optional.ofNullable(x)
+Hülle für einen Wert, der fehlen kann: isPresent(), orElse(...)
+
+=== Thread.sleep(1000);
+wartet 1000 ms = 1 Sekunde (wirft InterruptedException)
+
+=== new Thread(() -> {...}).start();
+startet Code in einem eigenen Thread (läuft parallel)
+
+=== Files.readAllLines(Path.of("a.txt"))
+liest eine Textdatei als Liste von Zeilen (java.nio.file)
+
+=== Files.writeString(Path.of("a.txt"), s)
+schreibt Text in eine Datei (ab Java 11)
+
+=== javac Main.java
+kompiliert den Quelltext zu Main.class (Bytecode)
+
+=== java Main
+startet das Programm in der JVM (Java Virtual Machine)
+
+=== java Main.java
+startet eine einzelne Datei direkt, ohne javac (ab Java 11)
+
+=== java -jar app.jar
+startet ein Programm, das als .jar-Datei verpackt ist
+
+=== java -version
+zeigt, welche Java-Version installiert ist

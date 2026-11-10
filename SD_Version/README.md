@@ -29,7 +29,8 @@ SD_Version/
 │   ├── 04_informatik/
 │   ├── 05_python/
 │   ├── 06_bash/
-│   └── 07_mikrocontroller/
+│   ├── 07_mikrocontroller/
+│   └── 08_java/                   ← mit Unterordner Minecraft Forge
 ├── CYD_2.8_Zoll/Lernhelper_SD_CYD/                ← Programm für das CYD
 ├── Waveshare_4.3_Zoll/Lernhelper_SD_Waveshare/    ← Programm für das Waveshare
 └── Werkzeuge/                     ← Python-Skripte zum Prüfen (für den PC)
@@ -269,6 +270,7 @@ Am Ende steht `… Karten geprüft: 0 Fehler, 0 Warnungen`, dann ist alles gut.
 
 Das Programm wurde im PC-Simulator mit beiden Bildschirmgrößen geprüft: alle 3635 Karten,
 alle Menüs, Quiz, Suche und Öffnen aus der Suche, ohne Überlappungen und ohne Speicherfehler.
+Der später dazugekommene Bereich Java (320 Karten) ist nur mit `pruefen.py` geprüft, nicht im Simulator.
 Die **SD-Karte selbst** konnte dabei nicht getestet werden:
 
 - **Waveshare:** Der CS-Pin der SD-Karte hängt am IO-Expander (EXIO4). Er wird einmal auf LOW gestellt und bleibt so.
