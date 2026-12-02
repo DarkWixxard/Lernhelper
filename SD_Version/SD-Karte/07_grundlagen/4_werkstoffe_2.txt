@@ -120,3 +120,34 @@ loesung:
     Vorteile: sehr hohe Festigkeit bei geringem Gewicht (Leichtbau), korrosionsbeständig, Eigenschaften gezielt an die Belastung anpassbar.
     Nachteile: hohe Herstellkosten, schwieriges Recycling (Materialtrennung kaum möglich), aufwendige Schadensprüfung.
     Beispiele: CFK, GFK, Stahlbeton.
+
+=== Schwermetalle im Einsatz
+Dichte über 5 g/cm³. Wichtig: Kupfer, Zinn, Zink und ihre Legierungen. Chrom, Nickel, Vanadium dienen zum Legieren von Stahl.
+Stromleitung: Kupfer, sehr gute elektrische Leitfähigkeit (Elektrotechnik).
+Druckluftanschluss: Messing (Cu + Zn), leitfähig, korrosionsbeständig, gut formbar (Sanitär, Klimatechnik).
+Lagerschale Gelenk: Bronze (Cu + Sn), verschleißfest, gute Feder- und Gleiteigenschaften (Getriebe, Pumpen).
+
+=== E360 und C15E
+Was bedeuten E360 und C15E?
+loesung:
+    E360: Stahl für den Maschinenbau (E = Engineering steel), Mindeststreckgrenze Re = 360 N/mm².
+    C15E: unlegierter Stahl mit 15/100 = 0,15 % Kohlenstoff, E = vorgeschriebener maximaler Schwefelgehalt.
+
+=== Stähle entschlüsseln 1
+X38CrMo16, 50CrMo4, 32CrMoV12-28, 21MnCr5, 11SMn30
+loesung:
+    X38CrMo16: hochlegiert, 0,38 % C, 16 % Cr, etwas Mo
+    50CrMo4: niedriglegiert, 0,5 % C, 4/4 = 1 % Cr, etwas Mo
+    32CrMoV12-28: niedriglegiert, 0,32 % C, 12/4 = 3 % Cr, 28/10 = 2,8 % Mo, etwas V
+    21MnCr5: niedriglegiert, 0,21 % C, 5/4 = 1,25 % Mn, etwas Cr
+    11SMn30: niedriglegiert (Automatenstahl), 0,11 % C, 30/100 = 0,3 % S, etwas Mn
+
+=== Stähle entschlüsseln 2
+HS10-4-3-10, C45, X5CrNi18-10, X6Cr13, S275JR, HS2-9-2
+loesung:
+    HS10-4-3-10: Schnellarbeitsstahl, 10 % W, 4 % Mo, 3 % V, 10 % Co
+    C45: unlegiert, 0,45 % C
+    X5CrNi18-10: hochlegiert, 0,05 % C, 18 % Cr, 10 % Ni
+    X6Cr13: hochlegiert, 0,06 % C, 13 % Cr
+    S275JR: Stahlbau, Re = 275 N/mm², JR: Kerbschlagarbeit 27 J bei 20 °C
+    HS2-9-2: Schnellarbeitsstahl, 2 % W, 9 % Mo, 2 % V

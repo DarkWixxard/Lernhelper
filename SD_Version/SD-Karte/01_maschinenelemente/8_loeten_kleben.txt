@@ -51,6 +51,23 @@ Aufwendige konstruktive Gestaltung einer Lötverbindung.
 Korrosionsgefahr schon bei geringer Feuchtigkeit.
 Sorgfältige Vorbereitung der Lötflächen: sauber, fettfrei und mechanisch blank.
 
+=== Kleben
+Kleben ist ein stoffschlüssiges Fügeverfahren mit dauerhafter, meist unlösbarer Verbindung.
+Vorteile: auch unterschiedliche Werkstoffe (Metall mit Kunststoff), keine Gefügeveränderung oder Wärmespannung, dichte Verbindungen, Gewicht sparend, gleichmäßige Spannungsverteilung.
+Nachteile: große Fügeflächen nötig, gründliche Vorbereitung der Oberflächen, Aushärtung braucht Zeit.
+Anwendung: Buchsen, Schrauben sichern, Klebstoff bei Türen und Fenstern, Rohre, Bremsbeläge, Flugzeugbau.
+
+=== Adhäsion und Kohäsion
+Adhäsion: Anhangskraft zwischen Klebstoff und Oberfläche des Fügeteils (Haften).
+Kohäsion: innerer Zusammenhalt im Klebstoff selbst (Eigenfestigkeit).
+Nur wenn beide ausreichend stark sind, entsteht eine stabile Verbindung.
+
+=== Arbeitsregeln Kleben
+• Reinigung: Staub, Fett, Öl vermindern die Adhäsion, Flächen reinigen, anrauen, trocknen
+• Klebspaltbreite gering, ideal 0,05 bis 0,3 mm
+• erschütterungsfrei aushärten lassen
+• richtige Beanspruchung: am besten Schub/Scherung (Kraft parallel zur Klebefuge). Zug-, Biege- oder Schälbeanspruchung führen zum vorzeitigen Versagen.
+
 === Klebstoffe für Metalle
 Physikalisch härtend (ohne chemische Reaktion):
 • Schmelzklebstoffe: lösungsmittelfrei, heiß aufgetragen, nach dem Abkühlen fest

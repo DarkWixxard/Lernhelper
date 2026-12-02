@@ -136,7 +136,7 @@ Automatisch erzeugt von `Werkzeuge/bilder_liste.py`.
 | `et.oszi` | 03_wechselstrom/2_oszilloskop.txt: Was zeigt ein Oszi?; 03_wechselstrom/2_oszilloskop.txt: Ablesen |
 | `et.leistung_r` | 03_wechselstrom/3_effektivwert.txt: Leistungskurve; 03_wechselstrom/6_leistung.txt: Wirkleistung |
 | `et.leistung_l` | 03_wechselstrom/6_leistung.txt: Blindleistung |
-| `et.dreieck` | 03_wechselstrom/4_zeiger.txt: Sinus und Cosinus |
+| `et.dreieck` | 03_wechselstrom/4_zeiger.txt: Sinus und Cosinus; 08_mechanik/1_winkelfunktionen.txt: Seiten im Dreieck |
 | `et.phase_r` | 03_wechselstrom/5_r_l_c.txt: Widerstand an AC |
 | `et.phase_l` | 03_wechselstrom/5_r_l_c.txt: Spule: Phase |
 | `et.phase_c` | 03_wechselstrom/5_r_l_c.txt: Kondensator: Phase |
@@ -183,6 +183,16 @@ Automatisch erzeugt von `Werkzeuge/bilder_liste.py`.
 | `gr.elastisch` | 07_grundlagen/5_festigkeit.txt: Elastische Verformung |
 | `gr.kettenglied` | 07_grundlagen/5_festigkeit.txt: Kette: Fläche |
 | `mech.pressverband` | 01_maschinenelemente/8_loeten_kleben.txt: Pressverband |
+| `mech.keilkraefte` | 06_fertigungsverfahren/7_spanen.txt: Kräfte am Keil |
+| `mech.schneidkeil` | 06_fertigungsverfahren/7_spanen.txt: Flächen am Schneidkeil; 06_fertigungsverfahren/7_spanen.txt: Winkel am Schneidkeil |
+| `fv.umformen` | 06_fertigungsverfahren/9_umformen_schweissen.txt: DIN 8582 |
+| `fv.lichtbogen` | 06_fertigungsverfahren/9_umformen_schweissen.txt: E-Hand-Schweißen |
+| `mech.kraftpfeil` | 08_mechanik/2_kraefte.txt: Darstellung |
+| `mech.parallelogramm` | 08_mechanik/2_kraefte.txt: Kräfteparallelogramm |
+| `mech.zerlegung` | 08_mechanik/2_kraefte.txt: Zerlegung |
+| `mech.hebel` | 08_mechanik/3_hebelgesetz.txt: Hebelgesetz |
+| `gr.hochofen` | 07_grundlagen/6_stahlherstellung.txt: Hochofen |
+| `gr.stahlweg` | 07_grundlagen/6_stahlherstellung.txt: Überblick |
 
 ## Schnittstellen-Bilder (`verbindung:`)
 

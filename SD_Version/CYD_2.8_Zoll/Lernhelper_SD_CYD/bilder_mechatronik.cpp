@@ -2084,6 +2084,210 @@ void mech_pressverband(lv_obj_t *f)
 }
 
 
+// ============================================================
+// KEIL, SPANEN, UMFORMEN, SCHWEISSEN, MECHANIK, STAHL
+// ============================================================
+
+// Keil im Werkstück: Vortriebskraft und zwei Seitenkräfte
+void mech_keilkraefte(lv_obj_t *f)
+{
+    schraffur(f, 10, 64, 260, 44);
+    // Keil: Spitze bei (140, 80), Öffnung oben 70°
+    linie(f, { P(112, 2), P(140, 80), P(168, 2), P(112, 2) }, 2);
+    umfaerben(f, 1, BLAU);
+    farbpfeil(f, P(140, 20), P(140, 62), ROT);
+    beschriftung(f, "Fv", 146, 22, ROT);
+    // Seitenkräfte senkrecht zu den Flanken
+    farbpfeil(f, P(128, 50), P(92, 62), GELB);
+    farbpfeil(f, P(152, 50), P(188, 62), GELB);
+    beschriftung(f, "F1", 72, 42, GELB);
+    beschriftung(f, "F2", 192, 42, GELB);
+    beschriftung(f, "Keilwinkel β", 176, 4, BLAU);
+}
+
+// Schneidkeil mit Frei-, Keil- und Spanwinkel
+void mech_schneidkeil(lv_obj_t *f)
+{
+    schraffur(f, 4, 78, 272, 30);
+    // Werkzeug: Freifläche (unten, um α geneigt), Spanfläche (links, um γ geneigt)
+    linie(f, { P(150, 78), P(250, 64), P(250, 4), P(128, 4), P(150, 78) }, 2);
+    umfaerben(f, 1, BLAU);
+    // Senkrechte und Waagrechte durch die Schneide
+    gestrichelt(f, P(150, 78), P(150, 4), 1);
+    gestrichelt(f, P(150, 78), P(262, 78), 1);
+    umfaerben(f, 2, GRAU);
+    beschriftung(f, "γ", 132, 30, ORANGE);
+    beschriftung(f, "β", 168, 50, ROT);
+    beschriftung(f, "α", 226, 64, GELB);
+    // Span läuft über die Spanfläche ab
+    bogen(f, 116, 64, 22, 22, 90, 220, GRAU, false);
+    beschriftung(f, "Span", 60, 34, GRAU);
+    beschriftung(f, "Spanfläche", 40, 4, ORANGE);
+    beschriftung(f, "Freifläche", 184, 86);
+}
+
+// Fünf Umformarten als Symbole
+void fv_umformen(lv_obj_t *f)
+{
+    // Walzen
+    kreis(f, 26, 24, 14);
+    kreis(f, 26, 66, 14);
+    feld(f, 4, 40, 44, 10, ORANGE);
+    beschriftung(f, "Druck", 6, 88, GELB);
+    // Zug (Streckziehen)
+    linie(f, { P(64, 50), P(80, 30), P(100, 30), P(116, 50) }, 3);
+    umfaerben(f, 1, ORANGE);
+    farbpfeil(f, P(90, 0), P(90, 26), ROT);
+    beschriftung(f, "Zug", 76, 88, GELB);
+    // Zugdruck (Tiefziehen)
+    linie(f, { P(124, 30), P(140, 30), P(140, 66), P(160, 66), P(160, 30), P(176, 30) }, 3);
+    umfaerben(f, 1, ORANGE);
+    feld(f, 142, 10, 16, 52, BLAU);
+    beschriftung(f, "Zugdr.", 132, 72, GELB);
+    // Biegen
+    linie(f, { P(186, 30), P(206, 30), P(206, 70) }, 3);
+    umfaerben(f, 1, ORANGE);
+    beschriftung(f, "Biegen", 180, 88, GELB);
+    // Schub (Verdrehen)
+    feld(f, 232, 40, 44, 10, ORANGE);
+    bogen(f, 254, 45, 6, 18, -90, 180, ROT);
+    beschriftung(f, "Schub", 236, 72, GELB);
+}
+
+// Lichtbogenhandschweißen
+void fv_lichtbogen(lv_obj_t *f)
+{
+    feld(f, 4, 10, 60, 40, GRAU);
+    beschriftung(f, "Strom-", 10, 12);
+    beschriftung(f, "quelle", 10, 28);
+    // Werkstück
+    schraffur(f, 120, 80, 150, 26);
+    // Kabel
+    linie(f, { P(34, 50), P(34, 96), P(120, 96) }, 1);
+    beschriftung(f, "Masse", 40, 76, GRAU);
+    linie(f, { P(64, 24), P(150, 24) }, 1);
+    // Elektrodenhalter und Elektrode
+    feld(f, 150, 16, 36, 14, BLAU);
+    linie(f, { P(186, 24), P(200, 74) }, 4);
+    umfaerben(f, 1, ORANGE);
+    // Lichtbogen
+    farblinie(f, { P(200, 74), P(196, 78), P(203, 80) }, GELB, 2);
+    beschriftung(f, "Lichtbogen", 120, 56, GELB);
+    beschriftung(f, "Elektrode", 202, 18, ORANGE);
+}
+
+// Ein Kraftpfeil mit Angriffspunkt und Wirklinie
+void mech_kraftpfeil(lv_obj_t *f)
+{
+    gestrichelt(f, P(10, 70), P(270, 70), 1);
+    umfaerben(f, 1, GRAU);
+    punkt(f, 60, 70);
+    farbpfeil(f, P(60, 70), P(180, 70), ROT);
+    beschriftung(f, "F = 3 kN", 96, 46, ROT);
+    beschriftung(f, "Angriffspunkt", 10, 80, GELB);
+    beschriftung(f, "Wirklinie", 196, 74, GRAU);
+    masspfeil(f, P(60, 96), P(180, 96), BLAU);
+    beschriftung(f, "l = 3 cm (MK = 1 kN/cm)", 52, 14, BLAU);
+}
+
+// Kräfteparallelogramm: F1, F2, Resultierende
+void mech_parallelogramm(lv_obj_t *f)
+{
+    punkt(f, 30, 90);
+    farbpfeil(f, P(30, 90), P(170, 90), ROT);
+    farbpfeil(f, P(30, 90), P(110, 20), BLAU);
+    gestrichelt(f, P(170, 90), P(250, 20), 1);
+    gestrichelt(f, P(110, 20), P(250, 20), 1);
+    umfaerben(f, 2, GRAU);
+    farbpfeil(f, P(30, 90), P(250, 20), GELB);
+    beschriftung(f, "F1", 96, 92, ROT);
+    beschriftung(f, "F2", 44, 42, BLAU);
+    beschriftung(f, "FR", 150, 36, GELB);
+}
+
+// Zerlegung: Last hängt an zwei Ketten
+void mech_zerlegung(lv_obj_t *f)
+{
+    feld(f, 100, 80, 80, 28, GRAU);
+    linie(f, { P(110, 80), P(140, 30), P(170, 80) }, 2);
+    linie(f, { P(140, 30), P(140, 2) }, 2);
+    farbpfeil(f, P(140, 94), P(140, 110), ROT);
+    beschriftung(f, "FG", 148, 92, ROT);
+    beschriftung(f, "70°", 128, 40, GELB);
+    farbpfeil(f, P(140, 30), P(120, 64), BLAU);
+    farbpfeil(f, P(140, 30), P(160, 64), BLAU);
+    beschriftung(f, "F1", 92, 50, BLAU);
+    beschriftung(f, "F2", 170, 50, BLAU);
+    beschriftung(f, "F = 5 kN", 150, 2, ROT);
+}
+
+// Zweiseitiger Hebel mit Drehpunkt
+void mech_hebel(lv_obj_t *f)
+{
+    linie(f, { P(20, 50), P(260, 50) }, 4);
+    linie(f, { P(100, 52), P(90, 72), P(110, 72), P(100, 52) }, 2);
+    umfaerben(f, 1, GRAU);
+    schraffur(f, 80, 72, 40, 8);
+    farbpfeil(f, P(30, 14), P(30, 46), ROT);
+    farbpfeil(f, P(250, 14), P(250, 46), BLAU);
+    beschriftung(f, "F1", 38, 12, ROT);
+    beschriftung(f, "F2", 222, 12, BLAU);
+    masspfeil(f, P(30, 92), P(100, 92), ROT);
+    masspfeil(f, P(100, 92), P(250, 92), BLAU);
+    beschriftung(f, "l1", 58, 74, ROT);
+    beschriftung(f, "l2", 170, 74, BLAU);
+    beschriftung(f, "Drehpunkt", 112, 56, GRAU);
+}
+
+// Hochofen schematisch
+void gr_hochofen(lv_obj_t *f)
+{
+    // Umriss: oben schmal (Gicht), Schacht weiter, Kohlensack, Rast, Gestell
+    linie(f, { P(110, 2), P(90, 50), P(84, 62), P(100, 84), P(100, 104), P(180, 104),
+               P(180, 84), P(196, 62), P(190, 50), P(170, 2) }, 2);
+    beschriftung(f, "Schacht", 206, 20, GRAU);
+    beschriftung(f, "Kohlens.", 206, 50, GRAU);
+    beschriftung(f, "Rast", 206, 70, GRAU);
+    beschriftung(f, "Gestell", 206, 88, GRAU);
+    beschriftung(f, "Erz, Koks", 4, 2, GELB);
+    farbpfeil(f, P(90, 10), P(118, 10), GELB);
+    farbpfeil(f, P(40, 92), P(98, 92), ROT);
+    beschriftung(f, "Heißwind", 4, 74, ROT);
+    feld(f, 102, 92, 76, 10, ORANGE);
+    beschriftung(f, "Roheisen", 4, 96, ORANGE);
+    farblinie(f, { P(70, 100), P(102, 98) }, ORANGE, 1);
+}
+
+// Weg vom Erz zum Halbzeug
+void gr_stahlweg(lv_obj_t *f)
+{
+    // zwei Zeilen: Erz -> Hochofen -> Konverter, darunter
+    // Schrott -> E-Ofen, beide -> Sekundärmetallurgie -> Strangguss
+    feld(f, 2, 6, 60, 22, GRAU);
+    beschriftung(f, "Erz+Koks", 4, 8);
+    feld(f, 80, 6, 76, 22, ORANGE);
+    beschriftung(f, "Hochofen", 86, 8);
+    feld(f, 176, 6, 96, 22, BLAU);
+    beschriftung(f, "Konverter", 186, 8);
+    farbpfeil(f, P(62, 17), P(78, 17), GELB);
+    farbpfeil(f, P(156, 17), P(174, 17), GELB);
+    beschriftung(f, "Roheisen", 96, 30, GRAU);
+    feld(f, 2, 50, 60, 22, GRAU);
+    beschriftung(f, "Schrott", 6, 52);
+    feld(f, 80, 50, 76, 22, 0x43A047);
+    beschriftung(f, "E-Ofen", 92, 52);
+    farbpfeil(f, P(62, 61), P(78, 61), GELB);
+    feld(f, 176, 50, 96, 22, BLAU);
+    beschriftung(f, "Sek.-Metall.", 178, 52);
+    farbpfeil(f, P(156, 61), P(174, 61), GELB);
+    farbpfeil(f, P(224, 28), P(224, 48), GELB);
+    feld(f, 176, 86, 96, 22, ORANGE);
+    beschriftung(f, "Strangguss", 182, 88);
+    farbpfeil(f, P(224, 72), P(224, 84), GELB);
+    beschriftung(f, "Rohstahl", 92, 90, GRAU);
+}
+
+
 // ------------------------------------------------------------
 // Namen der Bilder
 // ------------------------------------------------------------
@@ -2184,6 +2388,16 @@ extern const BildEintrag BILDER_MECHATRONIK[] =
     { "gr.elastisch", gr_elastisch },
     { "gr.kettenglied", gr_kettenglied },
     { "mech.pressverband", mech_pressverband },
+    { "mech.keilkraefte", mech_keilkraefte },
+    { "mech.schneidkeil", mech_schneidkeil },
+    { "fv.umformen", fv_umformen },
+    { "fv.lichtbogen", fv_lichtbogen },
+    { "mech.kraftpfeil", mech_kraftpfeil },
+    { "mech.parallelogramm", mech_parallelogramm },
+    { "mech.zerlegung", mech_zerlegung },
+    { "mech.hebel", mech_hebel },
+    { "gr.hochofen", gr_hochofen },
+    { "gr.stahlweg", gr_stahlweg },
 };
 
 extern const int ANZAHL_BILDER_MECHATRONIK = ANZAHL_VON(BILDER_MECHATRONIK);

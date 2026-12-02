@@ -1,0 +1,73 @@
+titel: FEILEN, SÄGEN
+art: lernkarten
+
+# Quelle: AB "Feilen" und "Sägen"
+
+=== Aufbau der Feile
+Feilenblatt (gehärtet), Feilenheft (Griff), Feilenlänge, Zwinge, Feilenangel (angelassen, also weicher, damit sie nicht bricht).
+
+=== Hiebarten
+Die Schneidenreihe auf dem Feilenblatt heißt Hieb.
+Einhieb: für weiche Werkstoffe (Cu, CuZn, Pb).
+Kreuzhieb (Ober- und Unterhieb): Stahl, Stahlguss.
+Raspelhieb (Pocken): Holz, Kunststoff.
+Außerdem gerader, schräger und bogenförmiger Hieb.
+
+=== Hiebzahl
+Die Hiebzahl ist die Anzahl der Einkerbungen pro cm Feilenlänge, ihr Kurzzeichen ist die Hiebnummer. Mit steigender Hiebnummer und kürzerer Feile wird die Feile „feiner“.
+code:
+    Hieb Name        Kerben/cm
+    0    grob        4,5-16
+    1    mittelgrob  5,3-16
+    2    mittelfein  10-25
+    3    halbfein    14-35
+    4    fein        25-50
+    5    sehr fein   40-71
+
+=== Herstellung
+Gefräste Feilen: positiver Spanwinkel γ, schneidende Wirkung. Für weiche Stoffe.
+Gehauene Feilen: negativer Spanwinkel, schabende Wirkung. Für harte Stoffe.
+
+=== Feilenformen
+Form A: Flachfeile
+Form C: Dreikantfeile
+Form D: Vierkantfeile
+Form G: Messerfeile
+Form F: Rundfeile
+Form E: Halbrundfeile
+Die Feilenform richtet sich nach der Kontur (Ecken, Rundungen) des Werkstücks.
+
+=== Feilenbezeichnung
+Werkstattfeile E 250 - 3 DIN 7261
+Werkstattfeile: Name
+E: Form der Feile (Halbrund)
+250: Länge des Feilenblatts in mm
+3: Hiebnummer (Feinheitsgrad)
+DIN 7261: Norm für Werkstattfeilen
+
+=== Sägen
+Sägen ist ein spanendes Arbeitsverfahren mit geradliniger oder kreisförmiger Schnittbewegung.
+Handsägen: Bügelsäge, Einstreichsäge.
+Maschinensägen: Maschinenbügelsäge, Metallbandsäge, Metallkreissäge.
+
+=== Zahnteilung
+Die Zahnteilung t ist der Abstand von Zahn zu Zahn. Die Größe des Spanraums wird von t und dem Freiwinkel α bestimmt.
+Feine Zahnteilung: kleiner Spanraum, mehrere Zähne im Eingriff, die Säge schneidet einwandfrei.
+Grobe Zahnteilung: großer Spanraum, bei dünnen Teilen hakt die Säge, Zähne können ausbrechen.
+Merke: Grobe Teilung für weiche Werkstoffe, feine Teilung für harte Werkstoffe und kurze Schnittfugen.
+
+=== Sägeblätter
+Angabe in Zähnen je Zoll (1 Zoll = 25,4 mm):
+code:
+    Teilung Zähne/Zoll
+    grob    10-16
+    mittel  18-24
+    fein    28-32
+Grob: Al, Cu, Kunststoff, Vollmaterial.
+Mittel: Baustahl, Messing, Gusseisen, dickwandige Rohre.
+Fein: Werkzeugstahl, Stahlguss, Bleche, dünnwandige Rohre.
+Zähne einer 38 cm langen Säge (15 Zoll): grob ca. 150-240, mittel 270-360, fein 420-480.
+
+=== Freischneiden
+Damit das Sägeblatt nicht klemmt, ist der Schnitt breiter als das Blatt: Die Zähne sind geschränkt (abwechselnd nach links und rechts gebogen) oder gewellt (das ganze Blatt ist wellenförmig).
+So entsteht Platz, die Reibung sinkt und das Blatt wird nicht heiß.

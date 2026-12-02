@@ -1,0 +1,82 @@
+titel: KEIL, SPANEN
+art: lernkarten
+
+# Quelle: AB "Der Keil als Werkzeugschneide", "Kräfte am Schneidkeil",
+# "Grundlagen zum Spanen", "Aufbau der Werkzeugschneide"
+
+=== Trennverfahren
+Beispiele für Trennen: Trennen durch eine Schneide (Messer), Scherschneiden (Blechschere, Zange), Meißeln bzw. Zerspanen.
+Merke: Die Grundform jeder Werkzeugschneide ist ein Keil.
+
+=== Bestimmt, unbestimmt
+Geometrisch bestimmte Schneiden: Form, Anzahl und Lage der Schneiden sind bekannt. Beispiele: Bohrer, Fräskopf, Säge, Feile, Raspel.
+Geometrisch unbestimmte Schneiden: Form, Anzahl und Lage sind unbekannt. Beispiele: Schleifpapier, Schleifscheibe, Stahlwolle.
+code:
+    Werkzeug  Schneiden   Lage
+    Meißel    1           bekannt
+    Bohrer    2 (Haupt-)  bekannt
+    Säge      viele       bekannt
+    Schleifen sehr viele  unbekannt
+
+=== Kräfte am Keil
+bild: mech.keilkraefte
+Die Vortriebskraft Fv wirkt in Bewegungsrichtung des Keils und lässt ihn in das Werkstück eindringen.
+Die Seitenkräfte (Trennkräfte) wirken immer senkrecht zu den Seitenflächen des Keils und trennen das Werkstück.
+Fv wird mit einem Kräfteparallelogramm in die beiden Seitenkräfte zerlegt.
+
+=== Keilwinkel und Kraft
+Wie hängen Keilwinkel, Trennkraft und Vortriebskraft zusammen?
+loesung:
+    Je stumpfer der Keil, desto geringer die Trennkraft und desto höher die Vortriebskraft zum Zerteilen.
+    Je spitzer der Keil, desto größer die Trennkraft und desto geringer die Vortriebskraft.
+    Harter Werkstoff → großer Keilwinkel (stabil). Weicher Werkstoff → kleiner Keilwinkel.
+
+=== Aufgabe: Keil 80°/40°
+Ein Keil wird mit F = 500 N eingetrieben. Wie groß sind die Normalkräfte FN bei β = 80° und bei β = 40°?
+loesung:
+    FN = (F / 2) / sin(β / 2)
+    β = 80°: FN = 250 N / sin 40° ≈ 389 N
+    β = 40°: FN = 250 N / sin 20° ≈ 731 N
+    Zeichnerisch im Unterricht: 380 N bzw. 730 N.
+    Spitzerer Keil → größere Trennkraft.
+
+=== Spanen
+Spanen ist das Abtrennen von Werkstoffteilchen (Späne) unter Einwirkung äußerer Kräfte. Die Spanabnahme erfolgt durch die Schnittbewegung zwischen Werkzeug und Werkstück.
+Verfahren: Meißeln, Fräsen, Drehen, Schaben.
+Voraussetzung: Der Schneidstoff muss härter sein als das Werkstück.
+
+=== Spanabnahme
+1. Der Werkstoff wird zusammengedrängt und elastisch und plastisch verformt.
+2. Mit zunehmender Belastung bildet sich ein Riss, der Werkstoff wird abgetrennt.
+3. Der abgetrennte Werkstoff gleitet über die Spanfläche nach oben weg.
+
+=== Flächen am Schneidkeil
+bild: mech.schneidkeil
+Spanfläche: über sie gleiten die Späne ab.
+Freifläche: erforderlich, damit das Werkzeug nicht auf der bearbeiteten Werkstückoberfläche reibt.
+
+=== Winkel am Schneidkeil
+bild: mech.schneidkeil
+α Freiwinkel: zwischen Freifläche und bearbeiteter Fläche, verringert die Reibung, meist 6° bis 12°.
+β Keilwinkel: zwischen Spanfläche und Freifläche, bestimmt durch den Werkstoff.
+γ Spanwinkel: zwischen Spanfläche und einer Senkrechten zur Bearbeitungsfläche, beeinflusst Spanbildung, Standzeit und Schnittkraft.
+α + β + γ = 90°
+
+=== Keilwinkel β
+Je größer der Keilwinkel, desto größer die Stabilität der Schneide, aber desto größer die nötige Eindringkraft.
+Je kleiner der Keilwinkel, desto leichter dringt die Schneide in den Werkstoff ein.
+
+=== Negativer Spanwinkel
+Was passiert, wenn α + β mehr als 90° ergibt?
+loesung:
+    Dann ist der Spanwinkel γ negativ.
+    Positiver Spanwinkel: schneidende Wirkung.
+    Negativer Spanwinkel: schabende Wirkung (z. B. gehauene Feile, Schaber).
+
+=== Welcher Winkel wofür?
+β groß: harte, feste Werkstoffe (Gusseisen)
+β klein: weiche Werkstoffe (Al, Cu)
+γ klein: harte, spröde Werkstoffe, Schruppen
+γ groß: weiche Werkstoffe, Schlichten
+α klein: harte, kurzspanende Werkstoffe (hochlegierter Stahl)
+α groß: weiche, plastisch verformbare Werkstoffe (Kunststoff)

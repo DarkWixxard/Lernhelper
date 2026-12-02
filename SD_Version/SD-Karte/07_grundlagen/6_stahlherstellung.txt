@@ -1,0 +1,59 @@
+titel: STAHLHERSTELLUNG
+art: lernkarten
+
+# Quelle: Leittext "Stahlherstellung" (8 Seiten), "Der Stahlherstellungs-
+# prozess im Überblick", Mitschrift
+
+=== Überblick
+bild: gr.stahlweg
+Feinerz → Sinteranlage, dazu Stückerz und Erzpellets
+Steinkohle → Kokerei → Koks
+Erz und Koks → Hochofen → Roheisen
+Roheisen → Konverter → Rohstahl
+Schrott → Elektrostahlwerk → Rohstahl
+Rohstahl → Sekundärmetallurgie → gewünschter Stahl
+→ Stranggießanlage → Bramme → Halbzeug
+
+=== Sinteranlage
+Eisenerz dient als Grundstoff (Eisenlieferant) für die Stahlherstellung, als Stückerz, Feinerz oder Erzpellets.
+Feines Erz muss stückig gemacht werden: Eine Mischung aus Feinerzen läuft auf einem Sinterband durch einen Ofen (Zündtemperatur ca. 1200 °C). Die Pulverpartikel verbinden sich durch Diffusion, die Mischung backt zu groben Erzklumpen zusammen (Sinter), die in den Hochofen kommen.
+Ablauf: Feinerz-Mischung → anschmelzen → verbacken → brechen.
+
+=== Kokerei
+Koks ist entgaste Steinkohle, der wichtigste Kohlenstoffträger.
+Verkoken: Erhitzen der Steinkohle auf 900 bis 1400 °C unter Luftabschluss. Dabei werden Koksofengas, Teer, Benzol, Schwefelwasserstoff und Ammoniak frei.
+Es entsteht ein poröser, stark kohlenstoffhaltiger Brennstoff mit großer Oberfläche.
+Aufgaben des Kokses im Hochofen: Brennstoff (Wärme), Reduktionsmittel (entfernt den Sauerstoff aus dem Erz) und Stütze der Materialsäule.
+
+=== Hochofen
+bild: gr.hochofen
+Im Hochofen wird durch Reduktion aus Eisenerzen Roheisen gewonnen. Zuschläge (Quarzsand, Kalk) erleichtern die Schlackebildung und senken die Schmelztemperatur.
+Aufbau von unten nach oben: Gestell → Rast → Kohlensack → Schacht. Höhe 30 bis 75 m.
+Heißwind (ca. 1200 bis 1300 °C) wird unten eingeblasen, bis 2000 °C.
+
+=== Ablauf im Hochofen
+1. Reduktion: Der Sauerstoff wird aus dem Erz entfernt (durch Koks und CO).
+2. Bildung eines Eisen-Kohlenstoff-Gemischs.
+3. Schmelzen zu flüssigem Roheisen.
+4. Abstechen des Roheisens und Trennen von der Schlacke.
+Erzeugnis: Roheisen mit ca. 3 bis 4 % Kohlenstoff, spröde und nicht schmiedbar.
+
+=== Konverter
+Das Roheisen enthält ca. 4 % Kohlenstoff und zu viel Silicium, Mangan, Schwefel und Phosphor.
+Frischen (Sauerstoffaufblasverfahren): Sauerstoff wird ca. 20 min aufgeblasen, die Verunreinigungen oxidieren und schwimmen als Schlacke auf. Bis 25 % Schrott kühlt, Kalk hilft bei der Schlackebildung.
+Ergebnis: Rohstahl mit weniger als 2,06 % Kohlenstoff.
+
+=== Sekundärmetallurgie
+Der Rohstahl enthält noch unerwünschte Elemente und Gase, oder es fehlen Elemente.
+Ziele: die gewünschte chemische Zusammensetzung, Gießtemperatur und Reinheit einstellen.
+Ablauf: Legierungselemente (Mangan, Chrom, Nickel …) im Pfannenofen zugeben, Schwefel und Einschlüsse entfernen, im Vakuum Gase (Wasserstoff, Stickstoff) entziehen.
+
+=== Stranggießanlage
+Ca. 96 % des Stahls in Deutschland werden stranggegossen.
+Der flüssige Stahl läuft aus der Gießpfanne über den Verteiler in die wassergekühlte Durchlaufkokille. Die Kokille bestimmt das Format. Der Strang wird mit Wasser gekühlt, von Rollen gestützt und danach mit Schneidbrennern abgelängt.
+Ergebnis: Brammen, Knüppel oder Röhrenrund für Bleche, Träger, Rohre.
+
+=== Elektrostahlverfahren
+Einsatzgut: Schrott (in Deutschland ca. 32 % des Stahls).
+Im Elektrolichtbogenofen brennt ein Lichtbogen zwischen den Kohleelektroden und dem Schrott, bis 3000 °C, der Schrott schmilzt.
+Vorteile: sehr geringe Verunreinigung des Stahls, genaue Einstellung, große Energieersparnis (Recycling).

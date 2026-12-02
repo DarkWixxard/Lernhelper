@@ -41,19 +41,23 @@ void fv_freies_biegen(lv_obj_t *f);
 void fv_gegenlauf(lv_obj_t *f);
 void fv_gestreckte_laenge(lv_obj_t *f);
 void fv_kastenprofil(lv_obj_t *f);
+void fv_lichtbogen(lv_obj_t *f);
 void fv_rohrschelle(lv_obj_t *f);
 void fv_schneide(lv_obj_t *f);
 void fv_spiralbohrer(lv_obj_t *f);
 void fv_spitzenwinkel(lv_obj_t *f);
+void fv_umformen(lv_obj_t *f);
 void fv_verbindungswinkel(lv_obj_t *f);
 void fv_vorbohren(lv_obj_t *f);
 void gr_belastungsarten(lv_obj_t *f);
 void gr_elastisch(lv_obj_t *f);
 void gr_flaechen(lv_obj_t *f);
+void gr_hochofen(lv_obj_t *f);
 void gr_kettenglied(lv_obj_t *f);
 void gr_laufschiene(lv_obj_t *f);
 void gr_pleuel(lv_obj_t *f);
 void gr_spannung_dehnung(lv_obj_t *f);
+void gr_stahlweg(lv_obj_t *f);
 void gr_werkstoffe(lv_obj_t *f);
 void mech_achse_fest(lv_obj_t *f);
 void mech_achse_umlaufend(lv_obj_t *f);
@@ -78,17 +82,22 @@ void mech_grenz_spiel(lv_obj_t *f);
 void mech_grenz_uebergang(lv_obj_t *f);
 void mech_grenz_uebermass(lv_obj_t *f);
 void mech_halszapfen(lv_obj_t *f);
+void mech_hebel(lv_obj_t *f);
+void mech_keilkraefte(lv_obj_t *f);
 void mech_kerbe(lv_obj_t *f);
+void mech_kraftpfeil(lv_obj_t *f);
 void mech_kugelzapfen(lv_obj_t *f);
 void mech_kurbelwelle(lv_obj_t *f);
 void mech_lage_felder(lv_obj_t *f);
 void mech_lamellenkupplung(lv_obj_t *f);
 void mech_masstoleranz(lv_obj_t *f);
+void mech_parallelogramm(lv_obj_t *f);
 void mech_passungsangabe(lv_obj_t *f);
 void mech_planlauf(lv_obj_t *f);
 void mech_pressverband(lv_obj_t *f);
 void mech_profilschiene(lv_obj_t *f);
 void mech_rundlauf(lv_obj_t *f);
+void mech_schneidkeil(lv_obj_t *f);
 void mech_schraube(lv_obj_t *f);
 void mech_spielpassung(lv_obj_t *f);
 void mech_spurzapfen(lv_obj_t *f);
@@ -101,6 +110,7 @@ void mech_uebermasspassung(lv_obj_t *f);
 void mech_welle_abgesetzt(lv_obj_t *f);
 void mech_welle_biegsam(lv_obj_t *f);
 void mech_welle_glatt(lv_obj_t *f);
+void mech_zerlegung(lv_obj_t *f);
 void pol_grundgesetz(lv_obj_t *f);
 void pol_grundrechte(lv_obj_t *f);
 
@@ -962,6 +972,35 @@ static const Thema T_0_8_loeten_kleben[] =
         "Aufwendige konstruktive Gestaltung einer Lötverbindung.\n"
         "Korrosionsgefahr schon bei geringer Feuchtigkeit.\n"
         "Sorgfältige Vorbereitung der Lötflächen: sauber, fettfrei und mechanisch blank.",
+        nullptr
+    },
+    {
+        "Kleben",
+        nullptr,
+        nullptr,
+        "Kleben ist ein stoffschlüssiges Fügeverfahren mit dauerhafter, meist unlösbarer Verbindung.\n"
+        "Vorteile: auch unterschiedliche Werkstoffe (Metall mit Kunststoff), keine Gefügeveränderung oder Wärmespannung, dichte Verbindungen, Gewicht sparend, gleichmäßige Spannungsverteilung.\n"
+        "Nachteile: große Fügeflächen nötig, gründliche Vorbereitung der Oberflächen, Aushärtung braucht Zeit.\n"
+        "Anwendung: Buchsen, Schrauben sichern, Klebstoff bei Türen und Fenstern, Rohre, Bremsbeläge, Flugzeugbau.",
+        nullptr
+    },
+    {
+        "Adhäsion und Kohäsion",
+        nullptr,
+        nullptr,
+        "Adhäsion: Anhangskraft zwischen Klebstoff und Oberfläche des Fügeteils (Haften).\n"
+        "Kohäsion: innerer Zusammenhalt im Klebstoff selbst (Eigenfestigkeit).\n"
+        "Nur wenn beide ausreichend stark sind, entsteht eine stabile Verbindung.",
+        nullptr
+    },
+    {
+        "Arbeitsregeln Kleben",
+        nullptr,
+        nullptr,
+        "• Reinigung: Staub, Fett, Öl vermindern die Adhäsion, Flächen reinigen, anrauen, trocknen\n"
+        "• Klebspaltbreite gering, ideal 0,05 bis 0,3 mm\n"
+        "• erschütterungsfrei aushärten lassen\n"
+        "• richtige Beanspruchung: am besten Schub/Scherung (Kraft parallel zur Klebefuge). Zug-, Biege- oder Schälbeanspruchung führen zum vorzeitigen Versagen.",
         nullptr
     },
     {
@@ -3492,6 +3531,24 @@ static const Karte K_5_5_fragen[] =
     { "Arbeitseingriff", "ae" },
     { "Schnitttiefe", "ap" },
     { "Gestreckte Länge mit Ausgleichswert", "L = a + b + c - n · v" },
+    { "Grundform jeder Werkzeugschneide", "Keil" },
+    { "Schleifpapier, Schleifscheibe", "geometrisch unbestimmte Schneide" },
+    { "Winkelsumme am Schneidkeil", "α + β + γ = 90°" },
+    { "Winkel zwischen Span- und Freifläche", "Keilwinkel β" },
+    { "Negativer Spanwinkel", "schabende Wirkung" },
+    { "Schneidstoff gegenüber Werkstück", "härter" },
+    { "Hieb für weiche Werkstoffe", "Einhieb" },
+    { "Feile Form E", "Halbrundfeile" },
+    { "Feile Form C", "Dreikantfeile" },
+    { "Grobe Zahnteilung für", "weiche Werkstoffe" },
+    { "Feine Zahnteilung für", "harte Werkstoffe, dünne Bleche" },
+    { "Damit das Sägeblatt nicht klemmt", "geschränkt oder gewellt" },
+    { "Walzen, Schmieden", "Druckumformen" },
+    { "Tiefziehen", "Zugdruckumformen" },
+    { "Elektrode und Zusatzwerkstoff zugleich", "Stabelektrode" },
+    { "Schweißen im Freien, ohne Schutzgas", "Lichtbogenhandschweißen" },
+    { "Schutzgas Argon, für Aluminium", "MIG" },
+    { "Schutzgas CO2, für Baustahl", "MAG" },
 };
 static uint16_t R_5_5_fragen[ANZAHL_VON(K_5_5_fragen)];
 static uint8_t  G_5_5_fragen[(ANZAHL_VON(K_5_5_fragen) + 7) / 8];
@@ -3533,6 +3590,309 @@ static const Thema T_5_6_kunststoff_formgebung[] =
     },
 };
 static Lernstapel L_5_6_kunststoff_formgebung = { "KUNSTSTOFF FORMEN", ANZAHL_VON(T_5_6_kunststoff_formgebung), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_5_6_kunststoff_formgebung };
+
+// 06_fertigungsverfahren/7_spanen.txt
+static const Thema T_5_7_spanen[] =
+{
+    {
+        "Trennverfahren",
+        nullptr,
+        nullptr,
+        "Beispiele für Trennen: Trennen durch eine Schneide (Messer), Scherschneiden (Blechschere, Zange), Meißeln bzw. Zerspanen.\n"
+        "Merke: Die Grundform jeder Werkzeugschneide ist ein Keil.",
+        nullptr
+    },
+    {
+        "Bestimmt, unbestimmt",
+        nullptr,
+        "Werkzeug  Schneiden   Lage\n"
+        "Meißel    1           bekannt\n"
+        "Bohrer    2 (Haupt-)  bekannt\n"
+        "Säge      viele       bekannt\n"
+        "Schleifen sehr viele  unbekannt",
+        "Geometrisch bestimmte Schneiden: Form, Anzahl und Lage der Schneiden sind bekannt. Beispiele: Bohrer, Fräskopf, Säge, Feile, Raspel.\n"
+        "Geometrisch unbestimmte Schneiden: Form, Anzahl und Lage sind unbekannt. Beispiele: Schleifpapier, Schleifscheibe, Stahlwolle.",
+        nullptr
+    },
+    {
+        "Kräfte am Keil",
+        mech_keilkraefte,
+        nullptr,
+        "Die Vortriebskraft Fv wirkt in Bewegungsrichtung des Keils und lässt ihn in das Werkstück eindringen.\n"
+        "Die Seitenkräfte (Trennkräfte) wirken immer senkrecht zu den Seitenflächen des Keils und trennen das Werkstück.\n"
+        "Fv wird mit einem Kräfteparallelogramm in die beiden Seitenkräfte zerlegt.",
+        nullptr
+    },
+    {
+        "Keilwinkel und Kraft",
+        nullptr,
+        nullptr,
+        "Wie hängen Keilwinkel, Trennkraft und Vortriebskraft zusammen?",
+        "Je stumpfer der Keil, desto geringer die Trennkraft und desto höher die Vortriebskraft zum Zerteilen.\n"
+        "Je spitzer der Keil, desto größer die Trennkraft und desto geringer die Vortriebskraft.\n"
+        "Harter Werkstoff → großer Keilwinkel (stabil). Weicher Werkstoff → kleiner Keilwinkel."
+    },
+    {
+        "Aufgabe: Keil 80°/40°",
+        nullptr,
+        nullptr,
+        "Ein Keil wird mit F = 500 N eingetrieben. Wie groß sind die Normalkräfte FN bei β = 80° und bei β = 40°?",
+        "FN = (F / 2) / sin(β / 2)\n"
+        "β = 80°: FN = 250 N / sin 40° ≈ 389 N\n"
+        "β = 40°: FN = 250 N / sin 20° ≈ 731 N\n"
+        "Zeichnerisch im Unterricht: 380 N bzw. 730 N.\n"
+        "Spitzerer Keil → größere Trennkraft."
+    },
+    {
+        "Spanen",
+        nullptr,
+        nullptr,
+        "Spanen ist das Abtrennen von Werkstoffteilchen (Späne) unter Einwirkung äußerer Kräfte. Die Spanabnahme erfolgt durch die Schnittbewegung zwischen Werkzeug und Werkstück.\n"
+        "Verfahren: Meißeln, Fräsen, Drehen, Schaben.\n"
+        "Voraussetzung: Der Schneidstoff muss härter sein als das Werkstück.",
+        nullptr
+    },
+    {
+        "Spanabnahme",
+        nullptr,
+        nullptr,
+        "1. Der Werkstoff wird zusammengedrängt und elastisch und plastisch verformt.\n"
+        "2. Mit zunehmender Belastung bildet sich ein Riss, der Werkstoff wird abgetrennt.\n"
+        "3. Der abgetrennte Werkstoff gleitet über die Spanfläche nach oben weg.",
+        nullptr
+    },
+    {
+        "Flächen am Schneidkeil",
+        mech_schneidkeil,
+        nullptr,
+        "Spanfläche: über sie gleiten die Späne ab.\n"
+        "Freifläche: erforderlich, damit das Werkzeug nicht auf der bearbeiteten Werkstückoberfläche reibt.",
+        nullptr
+    },
+    {
+        "Winkel am Schneidkeil",
+        mech_schneidkeil,
+        nullptr,
+        "α Freiwinkel: zwischen Freifläche und bearbeiteter Fläche, verringert die Reibung, meist 6° bis 12°.\n"
+        "β Keilwinkel: zwischen Spanfläche und Freifläche, bestimmt durch den Werkstoff.\n"
+        "γ Spanwinkel: zwischen Spanfläche und einer Senkrechten zur Bearbeitungsfläche, beeinflusst Spanbildung, Standzeit und Schnittkraft.\n"
+        "α + β + γ = 90°",
+        nullptr
+    },
+    {
+        "Keilwinkel β",
+        nullptr,
+        nullptr,
+        "Je größer der Keilwinkel, desto größer die Stabilität der Schneide, aber desto größer die nötige Eindringkraft.\n"
+        "Je kleiner der Keilwinkel, desto leichter dringt die Schneide in den Werkstoff ein.",
+        nullptr
+    },
+    {
+        "Negativer Spanwinkel",
+        nullptr,
+        nullptr,
+        "Was passiert, wenn α + β mehr als 90° ergibt?",
+        "Dann ist der Spanwinkel γ negativ.\n"
+        "Positiver Spanwinkel: schneidende Wirkung.\n"
+        "Negativer Spanwinkel: schabende Wirkung (z. B. gehauene Feile, Schaber)."
+    },
+    {
+        "Welcher Winkel wofür?",
+        nullptr,
+        nullptr,
+        "β groß: harte, feste Werkstoffe (Gusseisen)\n"
+        "β klein: weiche Werkstoffe (Al, Cu)\n"
+        "γ klein: harte, spröde Werkstoffe, Schruppen\n"
+        "γ groß: weiche Werkstoffe, Schlichten\n"
+        "α klein: harte, kurzspanende Werkstoffe (hochlegierter Stahl)\n"
+        "α groß: weiche, plastisch verformbare Werkstoffe (Kunststoff)",
+        nullptr
+    },
+};
+static Lernstapel L_5_7_spanen = { "KEIL, SPANEN", ANZAHL_VON(T_5_7_spanen), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_5_7_spanen };
+
+// 06_fertigungsverfahren/8_feilen_saegen.txt
+static const Thema T_5_8_feilen_saegen[] =
+{
+    {
+        "Aufbau der Feile",
+        nullptr,
+        nullptr,
+        "Feilenblatt (gehärtet), Feilenheft (Griff), Feilenlänge, Zwinge, Feilenangel (angelassen, also weicher, damit sie nicht bricht).",
+        nullptr
+    },
+    {
+        "Hiebarten",
+        nullptr,
+        nullptr,
+        "Die Schneidenreihe auf dem Feilenblatt heißt Hieb.\n"
+        "Einhieb: für weiche Werkstoffe (Cu, CuZn, Pb).\n"
+        "Kreuzhieb (Ober- und Unterhieb): Stahl, Stahlguss.\n"
+        "Raspelhieb (Pocken): Holz, Kunststoff.\n"
+        "Außerdem gerader, schräger und bogenförmiger Hieb.",
+        nullptr
+    },
+    {
+        "Hiebzahl",
+        nullptr,
+        "Hieb Name        Kerben/cm\n"
+        "0    grob        4,5-16\n"
+        "1    mittelgrob  5,3-16\n"
+        "2    mittelfein  10-25\n"
+        "3    halbfein    14-35\n"
+        "4    fein        25-50\n"
+        "5    sehr fein   40-71",
+        "Die Hiebzahl ist die Anzahl der Einkerbungen pro cm Feilenlänge, ihr Kurzzeichen ist die Hiebnummer. Mit steigender Hiebnummer und kürzerer Feile wird die Feile „feiner“.",
+        nullptr
+    },
+    {
+        "Herstellung",
+        nullptr,
+        nullptr,
+        "Gefräste Feilen: positiver Spanwinkel γ, schneidende Wirkung. Für weiche Stoffe.\n"
+        "Gehauene Feilen: negativer Spanwinkel, schabende Wirkung. Für harte Stoffe.",
+        nullptr
+    },
+    {
+        "Feilenformen",
+        nullptr,
+        nullptr,
+        "Form A: Flachfeile\n"
+        "Form C: Dreikantfeile\n"
+        "Form D: Vierkantfeile\n"
+        "Form G: Messerfeile\n"
+        "Form F: Rundfeile\n"
+        "Form E: Halbrundfeile\n"
+        "Die Feilenform richtet sich nach der Kontur (Ecken, Rundungen) des Werkstücks.",
+        nullptr
+    },
+    {
+        "Feilenbezeichnung",
+        nullptr,
+        nullptr,
+        "Werkstattfeile E 250 - 3 DIN 7261\n"
+        "Werkstattfeile: Name\n"
+        "E: Form der Feile (Halbrund)\n"
+        "250: Länge des Feilenblatts in mm\n"
+        "3: Hiebnummer (Feinheitsgrad)\n"
+        "DIN 7261: Norm für Werkstattfeilen",
+        nullptr
+    },
+    {
+        "Sägen",
+        nullptr,
+        nullptr,
+        "Sägen ist ein spanendes Arbeitsverfahren mit geradliniger oder kreisförmiger Schnittbewegung.\n"
+        "Handsägen: Bügelsäge, Einstreichsäge.\n"
+        "Maschinensägen: Maschinenbügelsäge, Metallbandsäge, Metallkreissäge.",
+        nullptr
+    },
+    {
+        "Zahnteilung",
+        nullptr,
+        nullptr,
+        "Die Zahnteilung t ist der Abstand von Zahn zu Zahn. Die Größe des Spanraums wird von t und dem Freiwinkel α bestimmt.\n"
+        "Feine Zahnteilung: kleiner Spanraum, mehrere Zähne im Eingriff, die Säge schneidet einwandfrei.\n"
+        "Grobe Zahnteilung: großer Spanraum, bei dünnen Teilen hakt die Säge, Zähne können ausbrechen.\n"
+        "Merke: Grobe Teilung für weiche Werkstoffe, feine Teilung für harte Werkstoffe und kurze Schnittfugen.",
+        nullptr
+    },
+    {
+        "Sägeblätter",
+        nullptr,
+        "Teilung Zähne/Zoll\n"
+        "grob    10-16\n"
+        "mittel  18-24\n"
+        "fein    28-32",
+        "Angabe in Zähnen je Zoll (1 Zoll = 25,4 mm):\n"
+        "Grob: Al, Cu, Kunststoff, Vollmaterial.\n"
+        "Mittel: Baustahl, Messing, Gusseisen, dickwandige Rohre.\n"
+        "Fein: Werkzeugstahl, Stahlguss, Bleche, dünnwandige Rohre.\n"
+        "Zähne einer 38 cm langen Säge (15 Zoll): grob ca. 150-240, mittel 270-360, fein 420-480.",
+        nullptr
+    },
+    {
+        "Freischneiden",
+        nullptr,
+        nullptr,
+        "Damit das Sägeblatt nicht klemmt, ist der Schnitt breiter als das Blatt: Die Zähne sind geschränkt (abwechselnd nach links und rechts gebogen) oder gewellt (das ganze Blatt ist wellenförmig).\n"
+        "So entsteht Platz, die Reibung sinkt und das Blatt wird nicht heiß.",
+        nullptr
+    },
+};
+static Lernstapel L_5_8_feilen_saegen = { "FEILEN, SÄGEN", ANZAHL_VON(T_5_8_feilen_saegen), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_5_8_feilen_saegen };
+
+// 06_fertigungsverfahren/9_umformen_schweissen.txt
+static const Thema T_5_9_umformen_schweissen[] =
+{
+    {
+        "Umformen",
+        nullptr,
+        nullptr,
+        "Umformen ist ein spanloses Fertigungsverfahren, bei dem ein fester Körper (meist Metall) durch plastische Verformung gezielt in seiner Form verändert wird. Masse und Materialzusammenhalt bleiben erhalten.\n"
+        "Plastisch: irreversibel, das Material bleibt dauerhaft verformt.\n"
+        "Elastisch: reversibel, nach Wegfall der Kraft geht das Teil zurück.",
+        nullptr
+    },
+    {
+        "Vorteile Umformen",
+        nullptr,
+        nullptr,
+        "• Materialeffizienz: kaum oder gar kein Materialverlust (anders als beim Drehen oder Fräsen)\n"
+        "• Schnelle Fertigung, wirtschaftlich in der Massenproduktion\n"
+        "• Vielfalt an Formen: komplexe Geometrien und große Bauteile möglich",
+        nullptr
+    },
+    {
+        "DIN 8582",
+        fv_umformen,
+        nullptr,
+        "Nach der Beanspruchung des Werkstückquerschnitts:\n"
+        "1. Druckumformen: Walzen (Bleche, Drähte, Profile), Gesenkformen (Schmieden)\n"
+        "2. Zugumformen: Streckziehen, Tiefen, Längen\n"
+        "3. Zugdruckumformen: Tiefziehen (Becher, Karosserieteile), Durchziehen (Drähte, Rohre)\n"
+        "4. Biegeumformen: Schwenkbiegen\n"
+        "5. Schubumformen: Verdrehen (Steinbohrer), Verschieben (Verzahnungen)",
+        nullptr
+    },
+    {
+        "E-Hand-Schweißen",
+        fv_lichtbogen,
+        nullptr,
+        "Der Schweißer spannt die Stabelektrode (Elektrode und Zusatzwerkstoff) in den Elektrodenhalter, das Werkstück ist mit dem Massekabel verbunden. Beim Kontakt entsteht ein Lichtbogen, dessen Hitze Metall und Elektrode schmilzt.\n"
+        "Die Umhüllung schmilzt mit, setzt Gase frei, die den Lichtbogen stabilisieren und das Schweißbad vor Oxidation schützen. Legierungselemente verbessern die Naht.\n"
+        "Danach die Schlackeschicht mit Schlackehammer und Drahtbürste entfernen.",
+        nullptr
+    },
+    {
+        "E-Hand: Bewertung",
+        nullptr,
+        nullptr,
+        "Wärmequelle: Lichtbogen (Gleichstromgenerator bzw. Schweißgerät).\n"
+        "Vorteile: kein Schutzgas nötig, kompaktes Gerät, mit einer Hand tragbar, unempfindlich gegen Wind (Schweißen im Freien), viele Werkstoffe und Blechdicken.\n"
+        "Nachteile: ausreichend dimensionierter Stromanschluss nötig, Qualitätsschwankungen, Gesundheitsrisiken durch Rauch und Licht.\n"
+        "Anwendung: Stahlbau, Rohrleitungen, Schiffbau, Reparaturen, Handwerk. Vorwiegend niedrig legierte Stähle.",
+        nullptr
+    },
+    {
+        "Schutzgasschweißen",
+        nullptr,
+        nullptr,
+        "Metallschutzgasschweißen (MSG): Ein Schweißdraht wird automatisch durch den Brenner zugeführt. Er ist Elektrode und Zusatzwerkstoff. Zwischen Draht und Werkstück brennt der Lichtbogen, Schutzgas strömt aus der Gasdüse.\n"
+        "Vorteile: leichte Handhabung, schnelles Arbeiten, hochwertige Naht, Schutz vor Oxidation.\n"
+        "Nachteile: Schutzgas nötig, windempfindlich, technischer Aufwand (Gasflasche, Drahtvorschub).",
+        nullptr
+    },
+    {
+        "MAG und MIG",
+        nullptr,
+        nullptr,
+        "MAG (Metall-Aktivgas): Aktivgas, z. B. CO2 (preisgünstig). Für unlegierte und niedriglegierte Stähle, häufig in Autoindustrie und Schiffbau.\n"
+        "MIG (Metall-Inertgas): inertes Gas, z. B. Argon oder Helium. Für korrosionsbeständige CrNi-Stähle und NE-Metalle (Aluminium, Magnesium, Titan).",
+        nullptr
+    },
+};
+static Lernstapel L_5_9_umformen_schweissen = { "UMFORMEN, SCHWEISSEN", ANZAHL_VON(T_5_9_umformen_schweissen), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_5_9_umformen_schweissen };
 
 // 07_grundlagen/1_werkstoffe.txt
 static const Thema T_6_1_werkstoffe[] =
@@ -3704,6 +4064,17 @@ static const Karte K_6_3_fragen[] =
     { "Sicherheit", "v = Re / σzul" },
     { "Teil federt vollständig zurück", "elastische Verformung" },
     { "Bleibende Formänderung", "plastische Verformung" },
+    { "Feinerz wird stückig gemacht", "Sinteranlage" },
+    { "Entgaste Steinkohle", "Koks" },
+    { "Erzeugnis des Hochofens", "Roheisen (3-4 % C)" },
+    { "Sauerstoff aus dem Erz entfernen", "Reduktion" },
+    { "Kohlenstoff im Konverter senken", "Frischen" },
+    { "Kohlenstoffgehalt von Stahl", "unter 2,06 %" },
+    { "Stahl aus Schrott", "Elektrostahlverfahren" },
+    { "Legieren und Entgasen nach dem Konverter", "Sekundärmetallurgie" },
+    { "Bestimmt das Format beim Stranggießen", "Kokille" },
+    { "Messing", "Kupfer + Zink" },
+    { "Bronze", "Kupfer + Zinn" },
 };
 static uint16_t R_6_3_fragen[ANZAHL_VON(K_6_3_fragen)];
 static uint8_t  G_6_3_fragen[(ANZAHL_VON(K_6_3_fragen) + 7) / 8];
@@ -3884,6 +4255,47 @@ static const Thema T_6_4_werkstoffe_2[] =
         "Nachteile: hohe Herstellkosten, schwieriges Recycling (Materialtrennung kaum möglich), aufwendige Schadensprüfung.\n"
         "Beispiele: CFK, GFK, Stahlbeton."
     },
+    {
+        "Schwermetalle im Einsatz",
+        nullptr,
+        nullptr,
+        "Dichte über 5 g/cm³. Wichtig: Kupfer, Zinn, Zink und ihre Legierungen. Chrom, Nickel, Vanadium dienen zum Legieren von Stahl.\n"
+        "Stromleitung: Kupfer, sehr gute elektrische Leitfähigkeit (Elektrotechnik).\n"
+        "Druckluftanschluss: Messing (Cu + Zn), leitfähig, korrosionsbeständig, gut formbar (Sanitär, Klimatechnik).\n"
+        "Lagerschale Gelenk: Bronze (Cu + Sn), verschleißfest, gute Feder- und Gleiteigenschaften (Getriebe, Pumpen).",
+        nullptr
+    },
+    {
+        "E360 und C15E",
+        nullptr,
+        nullptr,
+        "Was bedeuten E360 und C15E?",
+        "E360: Stahl für den Maschinenbau (E = Engineering steel), Mindeststreckgrenze Re = 360 N/mm².\n"
+        "C15E: unlegierter Stahl mit 15/100 = 0,15 % Kohlenstoff, E = vorgeschriebener maximaler Schwefelgehalt."
+    },
+    {
+        "Stähle entschlüsseln 1",
+        nullptr,
+        nullptr,
+        "X38CrMo16, 50CrMo4, 32CrMoV12-28, 21MnCr5, 11SMn30",
+        "X38CrMo16: hochlegiert, 0,38 % C, 16 % Cr, etwas Mo\n"
+        "50CrMo4: niedriglegiert, 0,5 % C, 4/4 = 1 % Cr, etwas Mo\n"
+        "32CrMoV12-28: niedriglegiert, 0,32 % C, 12/4 = 3 % Cr, 28/10 = 2,8 % Mo, etwas V\n"
+        "21MnCr5: niedriglegiert, 0,21 % C, 5/4 = 1,25 % Mn, etwas Cr\n"
+        "11SMn30: niedriglegiert (Automatenstahl), 0,11 % C, 30/100 = 0,3 % S, etwas Mn"
+    },
+    {
+        "Stähle entschlüsseln 2",
+        nullptr,
+        nullptr,
+        "HS10-4-3-10, C45, X5CrNi18-10, X6Cr13, S275JR, HS2-9-2",
+        "HS10-4-3-10: Schnellarbeitsstahl, 10 % W, 4 % Mo, 3 % V, 10 % Co\n"
+        "C45: unlegiert, 0,45 % C\n"
+        "X5CrNi18-10: hochlegiert, 0,05 % C, 18 % Cr, 10 % Ni\n"
+        "X6Cr13: hochlegiert, 0,06 % C, 13 % Cr\n"
+        "S275JR: Stahlbau, Re = 275 N/mm², JR: Kerbschlagarbeit 27 J bei 20 °C\n"
+        "HS2-9-2: Schnellarbeitsstahl, 2 % W, 9 % Mo, 2 % V"
+    },
 };
 static Lernstapel L_6_4_werkstoffe_2 = { "STAHL, NE, KUNSTSTOFF", ANZAHL_VON(T_6_4_werkstoffe_2), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_6_4_werkstoffe_2 };
 
@@ -3999,6 +4411,449 @@ static const Thema T_6_5_festigkeit[] =
 };
 static Lernstapel L_6_5_festigkeit = { "FESTIGKEIT", ANZAHL_VON(T_6_5_festigkeit), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_6_5_festigkeit };
 
+// 07_grundlagen/6_stahlherstellung.txt
+static const Thema T_6_6_stahlherstellung[] =
+{
+    {
+        "Überblick",
+        gr_stahlweg,
+        nullptr,
+        "Feinerz → Sinteranlage, dazu Stückerz und Erzpellets\n"
+        "Steinkohle → Kokerei → Koks\n"
+        "Erz und Koks → Hochofen → Roheisen\n"
+        "Roheisen → Konverter → Rohstahl\n"
+        "Schrott → Elektrostahlwerk → Rohstahl\n"
+        "Rohstahl → Sekundärmetallurgie → gewünschter Stahl\n"
+        "→ Stranggießanlage → Bramme → Halbzeug",
+        nullptr
+    },
+    {
+        "Sinteranlage",
+        nullptr,
+        nullptr,
+        "Eisenerz dient als Grundstoff (Eisenlieferant) für die Stahlherstellung, als Stückerz, Feinerz oder Erzpellets.\n"
+        "Feines Erz muss stückig gemacht werden: Eine Mischung aus Feinerzen läuft auf einem Sinterband durch einen Ofen (Zündtemperatur ca. 1200 °C). Die Pulverpartikel verbinden sich durch Diffusion, die Mischung backt zu groben Erzklumpen zusammen (Sinter), die in den Hochofen kommen.\n"
+        "Ablauf: Feinerz-Mischung → anschmelzen → verbacken → brechen.",
+        nullptr
+    },
+    {
+        "Kokerei",
+        nullptr,
+        nullptr,
+        "Koks ist entgaste Steinkohle, der wichtigste Kohlenstoffträger.\n"
+        "Verkoken: Erhitzen der Steinkohle auf 900 bis 1400 °C unter Luftabschluss. Dabei werden Koksofengas, Teer, Benzol, Schwefelwasserstoff und Ammoniak frei.\n"
+        "Es entsteht ein poröser, stark kohlenstoffhaltiger Brennstoff mit großer Oberfläche.\n"
+        "Aufgaben des Kokses im Hochofen: Brennstoff (Wärme), Reduktionsmittel (entfernt den Sauerstoff aus dem Erz) und Stütze der Materialsäule.",
+        nullptr
+    },
+    {
+        "Hochofen",
+        gr_hochofen,
+        nullptr,
+        "Im Hochofen wird durch Reduktion aus Eisenerzen Roheisen gewonnen. Zuschläge (Quarzsand, Kalk) erleichtern die Schlackebildung und senken die Schmelztemperatur.\n"
+        "Aufbau von unten nach oben: Gestell → Rast → Kohlensack → Schacht. Höhe 30 bis 75 m.\n"
+        "Heißwind (ca. 1200 bis 1300 °C) wird unten eingeblasen, bis 2000 °C.",
+        nullptr
+    },
+    {
+        "Ablauf im Hochofen",
+        nullptr,
+        nullptr,
+        "1. Reduktion: Der Sauerstoff wird aus dem Erz entfernt (durch Koks und CO).\n"
+        "2. Bildung eines Eisen-Kohlenstoff-Gemischs.\n"
+        "3. Schmelzen zu flüssigem Roheisen.\n"
+        "4. Abstechen des Roheisens und Trennen von der Schlacke.\n"
+        "Erzeugnis: Roheisen mit ca. 3 bis 4 % Kohlenstoff, spröde und nicht schmiedbar.",
+        nullptr
+    },
+    {
+        "Konverter",
+        nullptr,
+        nullptr,
+        "Das Roheisen enthält ca. 4 % Kohlenstoff und zu viel Silicium, Mangan, Schwefel und Phosphor.\n"
+        "Frischen (Sauerstoffaufblasverfahren): Sauerstoff wird ca. 20 min aufgeblasen, die Verunreinigungen oxidieren und schwimmen als Schlacke auf. Bis 25 % Schrott kühlt, Kalk hilft bei der Schlackebildung.\n"
+        "Ergebnis: Rohstahl mit weniger als 2,06 % Kohlenstoff.",
+        nullptr
+    },
+    {
+        "Sekundärmetallurgie",
+        nullptr,
+        nullptr,
+        "Der Rohstahl enthält noch unerwünschte Elemente und Gase, oder es fehlen Elemente.\n"
+        "Ziele: die gewünschte chemische Zusammensetzung, Gießtemperatur und Reinheit einstellen.\n"
+        "Ablauf: Legierungselemente (Mangan, Chrom, Nickel …) im Pfannenofen zugeben, Schwefel und Einschlüsse entfernen, im Vakuum Gase (Wasserstoff, Stickstoff) entziehen.",
+        nullptr
+    },
+    {
+        "Stranggießanlage",
+        nullptr,
+        nullptr,
+        "Ca. 96 % des Stahls in Deutschland werden stranggegossen.\n"
+        "Der flüssige Stahl läuft aus der Gießpfanne über den Verteiler in die wassergekühlte Durchlaufkokille. Die Kokille bestimmt das Format. Der Strang wird mit Wasser gekühlt, von Rollen gestützt und danach mit Schneidbrennern abgelängt.\n"
+        "Ergebnis: Brammen, Knüppel oder Röhrenrund für Bleche, Träger, Rohre.",
+        nullptr
+    },
+    {
+        "Elektrostahlverfahren",
+        nullptr,
+        nullptr,
+        "Einsatzgut: Schrott (in Deutschland ca. 32 % des Stahls).\n"
+        "Im Elektrolichtbogenofen brennt ein Lichtbogen zwischen den Kohleelektroden und dem Schrott, bis 3000 °C, der Schrott schmilzt.\n"
+        "Vorteile: sehr geringe Verunreinigung des Stahls, genaue Einstellung, große Energieersparnis (Recycling).",
+        nullptr
+    },
+};
+static Lernstapel L_6_6_stahlherstellung = { "STAHLHERSTELLUNG", ANZAHL_VON(T_6_6_stahlherstellung), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_6_6_stahlherstellung };
+
+// 08_mechanik/1_winkelfunktionen.txt
+static const Thema T_7_1_winkelfunktionen[] =
+{
+    {
+        "Seiten im Dreieck",
+        et_dreieck,
+        nullptr,
+        "Im rechtwinkligen Dreieck:\n"
+        "Ankathete (A): liegt am gegebenen Winkel an.\n"
+        "Gegenkathete (G): liegt dem gegebenen Winkel gegenüber.\n"
+        "Hypotenuse (H): liegt dem 90°-Winkel gegenüber und ist die längste Seite.\n"
+        "Die Bezeichnungen hängen von der Aufgabenstellung ab (welcher Winkel gegeben ist)!",
+        nullptr
+    },
+    {
+        "Die vier Funktionen",
+        nullptr,
+        nullptr,
+        "sin α = G / H\n"
+        "cos α = A / H\n"
+        "tan α = G / A\n"
+        "cot α = A / G = 1 / tan α\n"
+        "Merkhilfe: GAGA HHAG (sin = G/H, cos = A/H, tan = G/A, cot = A/G).\n"
+        "Winkel aus einem Wert: arcsin, arccos, arctan (Taschenrechner: SHIFT + sin, cos, tan).",
+        nullptr
+    },
+    {
+        "Pythagoras",
+        nullptr,
+        nullptr,
+        "Nur für rechtwinklige Dreiecke:\n"
+        "a² + b² = c² (c ist die Hypotenuse)\n"
+        "Kathete² + Kathete² = Hypotenuse²\n"
+        "Damit berechnet man die dritte Seite aus zwei Seiten. Winkel braucht man dafür nicht.",
+        nullptr
+    },
+    {
+        "Wozu?",
+        nullptr,
+        nullptr,
+        "Winkelfunktionen braucht man, um aus einem Winkel und einer Seite eine unbekannte Seite zu berechnen, oder aus zwei Seiten einen Winkel.\n"
+        "Anwendungen: Grundrisse, Dachneigung, Sinuslineal, Kräftezerlegung, Wechselstrom.",
+        nullptr
+    },
+    {
+        "Werte merken",
+        nullptr,
+        "Wkl  sin    cos    tan\n"
+        "30°  0,5    0,866  0,577\n"
+        "45°  0,707  0,707  1\n"
+        "60°  0,866  0,5    1,732\n"
+        "15°  0,259  0,966  0,268\n"
+        "7°   0,122  0,993  0,123\n"
+        "20°  0,342  0,940  0,364\n"
+        "38°  0,616  0,788  0,781",
+        nullptr,
+        nullptr
+    },
+    {
+        "Aufgabe: Winkel",
+        nullptr,
+        nullptr,
+        "Bestimme α:\n"
+        "sin α = 0,4226; 0,9848; 0,8910; 0,1564\n"
+        "cos α = 0,9063; 0,9962; 0,5736; 0,3256\n"
+        "tan α = 0,4663; 2,7475; 2,1445; 0,3443",
+        "sin: 25°, 80°, 63°, 9°\n"
+        "cos: 25°, 5°, 55°, 71°\n"
+        "tan: 25°, 70°, 65°, 19°"
+    },
+    {
+        "Aufgabe: Seiten I",
+        nullptr,
+        nullptr,
+        "Hypotenuse 52 mm, α = 50°. Berechne Gegen- und Ankathete.",
+        "Gegenkathete = 52 mm · sin 50° ≈ 39,83 mm\n"
+        "Ankathete = 52 mm · cos 50° ≈ 33,42 mm\n"
+        "(Mit gerundeten Werten 0,76 und 0,64 kommt man auf 39,52 und 33,28 mm. Besser mit dem Taschenrechner ungerundet rechnen.)"
+    },
+    {
+        "Aufgabe: Seiten II-IV",
+        nullptr,
+        nullptr,
+        "II: Gegenkathete 40 mm, Ankathete 30 mm\n"
+        "III: Hypotenuse 250 mm, Ankathete 168 mm\n"
+        "IV: Gegenkathete 650 mm, α = 39°",
+        "II: H = √(40² + 30²) = 50 mm, α = arctan(40/30) ≈ 53,1°\n"
+        "III: G = √(250² - 168²) ≈ 185,1 mm, α = arccos(168/250) ≈ 47,8°\n"
+        "IV: H = 650 / sin 39° ≈ 1033 mm, A = 650 / tan 39° ≈ 803 mm"
+    },
+    {
+        "Schiefer Turm",
+        nullptr,
+        nullptr,
+        "Der Schiefe Turm von Pisa war 55 m hoch und ist heute um 10° geneigt. Wie weit steht er über?",
+        "Überstand = 55 m · sin 10° ≈ 9,55 m"
+    },
+    {
+        "Stahldach",
+        nullptr,
+        nullptr,
+        "Ein Satteldach ist 9 m breit, die Dachneigung beträgt 32°. Höhe und Sparrenlänge?",
+        "Halbe Breite: 4,5 m (Ankathete)\n"
+        "Höhe = 4,5 m · tan 32° ≈ 2,81 m\n"
+        "Sparren = 4,5 m / cos 32° ≈ 5,31 m"
+    },
+    {
+        "Sinuslineal",
+        nullptr,
+        nullptr,
+        "Ein Sinuslineal hat einen Rollenabstand von 200 mm. Welches Endmaß E braucht man für 22° und für 8°?",
+        "E = 200 mm · sin α\n"
+        "22°: E ≈ 74,92 mm\n"
+        "8°: E ≈ 27,83 mm"
+    },
+};
+static Lernstapel L_7_1_winkelfunktionen = { "WINKELFUNKTIONEN", ANZAHL_VON(T_7_1_winkelfunktionen), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_7_1_winkelfunktionen };
+
+// 08_mechanik/2_kraefte.txt
+static const Thema T_7_2_kraefte[] =
+{
+    {
+        "Gewichtskraft",
+        nullptr,
+        nullptr,
+        "FG = m · g\n"
+        "g = 9,81 m/s² (Erdbeschleunigung, Fallbeschleunigung). Auf dem Mond: 1,62 m/s².\n"
+        "Die Gewichtskraft wirkt stets zum Mittelpunkt der Erde.\n"
+        "Einheit: 1 N = 1 kg · m/s²",
+        nullptr
+    },
+    {
+        "Aufgabe: Gewicht",
+        nullptr,
+        nullptr,
+        "a) An einer Kette hängt ein Stahlblock mit 500 kg. Mit welcher Kraft wird sie auf Zug beansprucht?\n"
+        "b) Ein Werkstück hat eine Gewichtskraft von 100 N. Masse?",
+        "a) FG = 500 kg · 9,81 m/s² = 4905 N\n"
+        "b) m = FG / g = 100 N / 9,81 m/s² ≈ 10,19 kg"
+    },
+    {
+        "Darstellung",
+        mech_kraftpfeil,
+        nullptr,
+        "Eine Kraft wird durch einen Pfeil (Vektor) dargestellt:\n"
+        "1. Größe: die Länge des Pfeils, mit dem Kräftemaßstab MK = F / l\n"
+        "2. Richtung: die Pfeilrichtung. Die Wirklinie (WL) ist die gedachte Gerade, auf der die Kraft wirkt.\n"
+        "3. Angriffspunkt: Ursprung des Pfeils, dort wirkt die Kraft.\n"
+        "Beispiel: MK = 1 kN/cm, Pfeil 3 cm lang: F = 3 kN.",
+        nullptr
+    },
+    {
+        "Zusammensetzen",
+        nullptr,
+        nullptr,
+        "Mehrere Kräfte auf einen Körper lassen sich durch eine resultierende Kraft FR gleichwertig ersetzen.\n"
+        "Gleiche Richtung, gleiche Wirklinie: FR = F1 + F2\n"
+        "Entgegengesetzt: FR = F1 - F2 (Richtung der größeren Kraft)\n"
+        "Schneidende Wirklinien: Kräfteparallelogramm.",
+        nullptr
+    },
+    {
+        "Aufgaben: gleiche WL",
+        nullptr,
+        nullptr,
+        "a) Zwei Mechaniker: Zugkraft 320 N und Schiebkraft 250 N in die gleiche Richtung.\n"
+        "b) Tauziehen: 750 N + 450 N gegen 500 N + 600 N.\n"
+        "c) Spannzylinder: Kolben 320 N, Rückholfeder 80 N dagegen.",
+        "a) FR = 320 N + 250 N = 570 N\n"
+        "b) links 1200 N, rechts 1100 N: FR = 100 N, die linke Gruppe gewinnt\n"
+        "c) FR = 320 N - 80 N = 240 N"
+    },
+    {
+        "Kräfteparallelogramm",
+        mech_parallelogramm,
+        nullptr,
+        "Man verschiebt die Wirklinie der einen Kraft parallel bis zur Pfeilspitze der zweiten Kraft. Anschließend wird die Wirklinie der zweiten Kraft parallel verschoben. Im Parallelogramm ergibt nun die Diagonale vom Angriffspunkt der Kräfte bis zur gegenüberliegenden Ecke die gesuchte Resultierende FR.\n"
+        "Beispiel: 300 N und 400 N unter einem Winkel ergeben zeichnerisch FR ≈ 680 N.",
+        nullptr
+    },
+    {
+        "Zerlegung",
+        mech_zerlegung,
+        nullptr,
+        "Merke: Jede Kraft kann mithilfe eines Kräfteparallelogramms in zwei Teilkräfte zerlegt werden, wenn die Wirklinien der Teilkräfte bekannt sind.\n"
+        "Rechnerisch bei symmetrischer Aufhängung mit dem Winkel α zwischen Seil und Senkrechter:\n"
+        "F1 = F2 = (F / 2) / cos α",
+        nullptr
+    },
+    {
+        "Aufgabe: Kiste",
+        nullptr,
+        nullptr,
+        "Eine Kiste (FG = 5 kN) hängt an einer Krankette. Kette 1 und 2 bilden 70° zueinander. Kräfte F1 und F2?",
+        "Jede Kette ist 35° gegen die Senkrechte geneigt.\n"
+        "F1 = F2 = 2,5 kN / cos 35° ≈ 3,05 kN\n"
+        "Zeichnerisch im Unterricht: ca. 3,1 kN."
+    },
+    {
+        "Aufgabe: Weihnachtsstern",
+        nullptr,
+        nullptr,
+        "Ein Stern mit 20 kg hängt an zwei Seilen, jeweils 10° gegen die Waagrechte geneigt. Die Dübel halten Fmax = 500 N. Der alte Stern wog 12 kg. (g = 10 m/s²)",
+        "FG = 20 kg · 10 m/s² = 200 N\n"
+        "Je Seil: F = (FG / 2) / sin 10° = 100 N / 0,1736 ≈ 576 N\n"
+        "576 N > 500 N: Die Dübel werden ausgezogen!\n"
+        "Alter Stern: 120 N → F ≈ 346 N < 500 N, deshalb hielt er.\n"
+        "(Mit g = 9,81: 565 N bzw. 339 N.)"
+    },
+    {
+        "Aufgabe: Mauerhaken",
+        nullptr,
+        nullptr,
+        "An einem Mauerhaken ziehen zwei Spannseile: F1 = 2,5 kN unter 30° nach oben und F2 = 1,5 kN unter 40° nach unten (gegen die Waagrechte). Resultierende?",
+        "Zeichnerisch (MK = 0,5 kN/cm): FR = 6,7 cm · 0,5 kN/cm ≈ 3,35 kN.\n"
+        "Gerechnet: waagrecht 2,5·cos 30° + 1,5·cos 40° ≈ 3,31 kN, senkrecht 2,5·sin 30° - 1,5·sin 40° ≈ 0,29 kN\n"
+        "FR ≈ 3,32 kN, ca. 5° nach oben."
+    },
+};
+static Lernstapel L_7_2_kraefte = { "KRÄFTE", ANZAHL_VON(T_7_2_kraefte), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_7_2_kraefte };
+
+// 08_mechanik/3_hebelgesetz.txt
+static const Thema T_7_3_hebelgesetz[] =
+{
+    {
+        "Drehmoment",
+        nullptr,
+        nullptr,
+        "Ein Drehmoment entsteht, wenn eine Kraft im Abstand zu einem Drehpunkt wirkt:\n"
+        "M = F · l\n"
+        "F: Kraft in N, l: Hebelarm (senkrechter Abstand der Wirklinie zum Drehpunkt) in m oder mm.\n"
+        "Einheit: Nm (bzw. Nmm)",
+        nullptr
+    },
+    {
+        "Hebelgesetz",
+        mech_hebel,
+        nullptr,
+        "Ein Hebel ist im Gleichgewicht, wenn die Summe aller linksdrehenden Drehmomente gleich der Summe aller rechtsdrehenden Drehmomente ist:\n"
+        "∑Ml = ∑Mr\n"
+        "Bei zwei Kräften: F1 · l1 = F2 · l2\n"
+        "Einarmiger Hebel: alle Kräfte auf einer Seite des Drehpunkts. Zweiseitiger Hebel: Kräfte auf beiden Seiten.",
+        nullptr
+    },
+    {
+        "Aufgabe 1",
+        nullptr,
+        nullptr,
+        "Einarmiger Hebel: F1 = 1,64 kN wirkt 180 mm vom Drehpunkt. In welcher Entfernung muss die Kraft 240 N wirken?",
+        "1640 N · 180 mm = 240 N · l2\n"
+        "l2 = 1640 N · 180 mm / 240 N = 1230 mm"
+    },
+    {
+        "Aufgabe 2",
+        nullptr,
+        nullptr,
+        "Hebel: Kraft 2800 N bei 420 mm, gesuchte Kraft F1 bei 1580 mm.",
+        "F1 · 1580 mm = 2800 N · 420 mm\n"
+        "F1 = 2800 N · 420 mm / 1580 mm ≈ 744,3 N"
+    },
+    {
+        "Aufgabe 3: Spanneisen",
+        nullptr,
+        nullptr,
+        "Ein Spanneisen drückt das Werkstück auf den Tisch. Schraubenkraft F1 = 12 kN, Abstände 35 mm (Werkstück) und 74 mm (Auflage). Kraft F2 auf das Werkstück?",
+        "Drehpunkt ist die Auflage, Hebelarme 74 mm und 35 + 74 = 109 mm.\n"
+        "F2 · 109 mm = 12000 N · 74 mm\n"
+        "F2 = 12000 N · 74 mm / 109 mm ≈ 8147 N"
+    },
+    {
+        "Aufgabe 4: Beißzange",
+        nullptr,
+        nullptr,
+        "Handkraft F1 = 120 N bei 150 mm, Schneide bei 37,5 mm. Kraft an der Schneide?",
+        "F2 = 120 N · 150 mm / 37,5 mm = 480 N"
+    },
+    {
+        "Aufgabe 5: Gleichgewicht",
+        nullptr,
+        nullptr,
+        "Zweiseitiger Hebel: links F2 = 400 N bei 350 mm, rechts F1 = 300 N bei 500 mm. In welchem Abstand l3 muss F3 = 40 N wirken?",
+        "rechtsdrehend: 300 N · 500 mm = 150000 Nmm\n"
+        "linksdrehend: 400 N · 350 mm = 140000 Nmm\n"
+        "Es fehlen links 10000 Nmm: 40 N · l3 = 10000 Nmm\n"
+        "l3 = 250 mm (auf der Seite von F2)"
+    },
+    {
+        "Aufgabe 6: Kran, Portal",
+        nullptr,
+        nullptr,
+        "a) Kran: Last F1 = 2100 N bei 600 mm, F2 bei 1400 mm.\n"
+        "b) Umlenkportal: F1 = 1450 N bei 145 mm, F2 bei 225 mm.",
+        "a) F2 = 2100 N · 600 mm / 1400 mm = 900 N\n"
+        "b) F2 = 1450 N · 145 mm / 225 mm ≈ 934,4 N"
+    },
+    {
+        "Aufgabe 7: Gelenk",
+        nullptr,
+        nullptr,
+        "Gelenk in zwei Lagen: F1 = 250 N bei l1 = 200 mm, F2 bei l2 = 250 mm. In Lage b liegt F1 genau auf dem Drehpunkt (l1 = 0).",
+        "Lage a: F2 = 250 N · 200 mm / 250 mm = 200 N\n"
+        "Lage b: l1 = 0, also F1 · 0 = 0: F2 = 0 N"
+    },
+    {
+        "Aufgabe 8: Bremshebel",
+        nullptr,
+        nullptr,
+        "Gewicht m = 200 kg bei 150 mm, Hebel l1 = 1200 mm. Welche Kraft F1 am Hebel?",
+        "F2 = 200 kg · 9,81 m/s² = 1962 N\n"
+        "F1 · 1200 mm = 1962 N · 150 mm\n"
+        "F1 ≈ 245,3 N"
+    },
+    {
+        "Aufgabe 9: Spanner",
+        nullptr,
+        nullptr,
+        "F1 = 2,2 kN bei 118 mm, F2 bei 140 mm.",
+        "F2 = 2200 N · 118 mm / 140 mm ≈ 1854 N"
+    },
+};
+static Lernstapel L_7_3_hebelgesetz = { "HEBELGESETZ", ANZAHL_VON(T_7_3_hebelgesetz), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_7_3_hebelgesetz };
+
+// 08_mechanik/4_fragen.txt
+static const Karte K_7_4_fragen[] =
+{
+    { "Sinus", "G / H" },
+    { "Kosinus", "A / H" },
+    { "Tangens", "G / A" },
+    { "Kotangens", "A / G" },
+    { "Pythagoras", "a² + b² = c²" },
+    { "Längste Seite im Dreieck", "Hypotenuse" },
+    { "Liegt am Winkel an", "Ankathete" },
+    { "Gewichtskraft", "FG = m · g" },
+    { "Erdbeschleunigung", "9,81 m/s²" },
+    { "Kräftemaßstab", "MK = F / l" },
+    { "Drei Bestimmungsstücke einer Kraft", "Größe, Richtung, Angriffspunkt" },
+    { "Gedachte Gerade, auf der die Kraft wirkt", "Wirklinie" },
+    { "Ersetzt mehrere Kräfte", "Resultierende" },
+    { "Kräfte mit schneidenden Wirklinien", "Kräfteparallelogramm" },
+    { "Drehmoment", "M = F · l" },
+    { "Hebelgesetz", "∑Ml = ∑Mr" },
+    { "Alle Kräfte auf einer Seite des Drehpunkts", "einarmiger Hebel" },
+    { "5 kg in Newton", "ca. 49 N" },
+};
+static uint16_t R_7_4_fragen[ANZAHL_VON(K_7_4_fragen)];
+static uint8_t  G_7_4_fragen[(ANZAHL_VON(K_7_4_fragen) + 7) / 8];
+static Stapel S_7_4_fragen = { "FRAGEN", K_7_4_fragen, ANZAHL_VON(K_7_4_fragen), R_7_4_fragen, G_7_4_fragen, "g7_4_fragen", false, false, 0, false, false, false };
+static AuswahlQuiz Q_7_4_fragen = { "QUIZ", 0, nullptr, nullptr, 0, 0 };
+
 
 // ------------------------------------------------------------
 // Bereiche (Knöpfe im Hauptmenü)
@@ -4064,6 +4919,9 @@ static const BereichEintrag E_5[] =
     { E_KARTEIKARTEN, "FRAGEN", "FRAGEN", nullptr, &S_5_5_fragen, nullptr },
     { E_QUIZ, "QUIZ", "QUIZ", nullptr, &S_5_5_fragen, &Q_5_5_fragen },
     { E_LERNKARTEN, "KUNSTSTOFF FORMEN", "KUNSTSTOFF FORMEN", &L_5_6_kunststoff_formgebung, nullptr, nullptr },
+    { E_LERNKARTEN, "KEIL, SPANEN", "KEIL, SPANEN", &L_5_7_spanen, nullptr, nullptr },
+    { E_LERNKARTEN, "FEILEN, SÄGEN", "FEILEN, SÄGEN", &L_5_8_feilen_saegen, nullptr, nullptr },
+    { E_LERNKARTEN, "UMFORMEN, SCHWEISSEN", "UMFORMEN, SCHWEISSEN", &L_5_9_umformen_schweissen, nullptr, nullptr },
 };
 
 static const BereichEintrag E_6[] =
@@ -4074,6 +4932,16 @@ static const BereichEintrag E_6[] =
     { E_QUIZ, "QUIZ", "QUIZ", nullptr, &S_6_3_fragen, &Q_6_3_fragen },
     { E_LERNKARTEN, "STAHL, NE, KUNSTSTOFF", "STAHL, NE, KUNSTSTOFF", &L_6_4_werkstoffe_2, nullptr, nullptr },
     { E_LERNKARTEN, "FESTIGKEIT", "FESTIGKEIT", &L_6_5_festigkeit, nullptr, nullptr },
+    { E_LERNKARTEN, "STAHLHERSTELLUNG", "STAHLHERSTELLUNG", &L_6_6_stahlherstellung, nullptr, nullptr },
+};
+
+static const BereichEintrag E_7[] =
+{
+    { E_LERNKARTEN, "WINKELFUNKTIONEN", "WINKELFUNKTIONEN", &L_7_1_winkelfunktionen, nullptr, nullptr },
+    { E_LERNKARTEN, "KRÄFTE", "KRÄFTE", &L_7_2_kraefte, nullptr, nullptr },
+    { E_LERNKARTEN, "HEBELGESETZ", "HEBELGESETZ", &L_7_3_hebelgesetz, nullptr, nullptr },
+    { E_KARTEIKARTEN, "FRAGEN", "FRAGEN", nullptr, &S_7_4_fragen, nullptr },
+    { E_QUIZ, "QUIZ", "QUIZ", nullptr, &S_7_4_fragen, &Q_7_4_fragen },
 };
 
 extern const Bereich BEREICHE[] =
@@ -4092,6 +4960,8 @@ extern const Bereich BEREICHE[] =
       "VERFAHREN", E_5, ANZAHL_VON(E_5) },
     { "GRUNDLAGEN", "WERKSTOFFE\n"
       "UND MATHE", E_6, ANZAHL_VON(E_6) },
+    { "MECHANIK", "KRÄFTE UND\n"
+      "WINKEL", E_7, ANZAHL_VON(E_7) },
 };
 
 extern const int ANZAHL_BEREICHE = ANZAHL_VON(BEREICHE);

@@ -106,3 +106,38 @@ elastische Verformung
 
 === Bleibende Formänderung
 plastische Verformung
+
+# --- Stahlherstellung (hinten) ---
+
+=== Feinerz wird stückig gemacht
+Sinteranlage
+
+=== Entgaste Steinkohle
+Koks
+
+=== Erzeugnis des Hochofens
+Roheisen (3-4 % C)
+
+=== Sauerstoff aus dem Erz entfernen
+Reduktion
+
+=== Kohlenstoff im Konverter senken
+Frischen
+
+=== Kohlenstoffgehalt von Stahl
+unter 2,06 %
+
+=== Stahl aus Schrott
+Elektrostahlverfahren
+
+=== Legieren und Entgasen nach dem Konverter
+Sekundärmetallurgie
+
+=== Bestimmt das Format beim Stranggießen
+Kokille
+
+=== Messing
+Kupfer + Zink
+
+=== Bronze
+Kupfer + Zinn

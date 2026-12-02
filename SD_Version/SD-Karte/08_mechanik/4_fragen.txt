@@ -1,0 +1,58 @@
+titel: FRAGEN
+art: karteikarten
+quiz: QUIZ
+umkehrbar: nein
+
+=== Sinus
+G / H
+
+=== Kosinus
+A / H
+
+=== Tangens
+G / A
+
+=== Kotangens
+A / G
+
+=== Pythagoras
+a² + b² = c²
+
+=== Längste Seite im Dreieck
+Hypotenuse
+
+=== Liegt am Winkel an
+Ankathete
+
+=== Gewichtskraft
+FG = m · g
+
+=== Erdbeschleunigung
+9,81 m/s²
+
+=== Kräftemaßstab
+MK = F / l
+
+=== Drei Bestimmungsstücke einer Kraft
+Größe, Richtung, Angriffspunkt
+
+=== Gedachte Gerade, auf der die Kraft wirkt
+Wirklinie
+
+=== Ersetzt mehrere Kräfte
+Resultierende
+
+=== Kräfte mit schneidenden Wirklinien
+Kräfteparallelogramm
+
+=== Drehmoment
+M = F · l
+
+=== Hebelgesetz
+∑Ml = ∑Mr
+
+=== Alle Kräfte auf einer Seite des Drehpunkts
+einarmiger Hebel
+
+=== 5 kg in Newton
+ca. 49 N

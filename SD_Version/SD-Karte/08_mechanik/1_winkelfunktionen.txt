@@ -1,0 +1,87 @@
+titel: WINKELFUNKTIONEN
+art: lernkarten
+
+# Quelle: "Winkelfunktionen", "Die Winkelfunktionen", Übungsblätter,
+# Mitschrift
+
+=== Seiten im Dreieck
+bild: et.dreieck
+Im rechtwinkligen Dreieck:
+Ankathete (A): liegt am gegebenen Winkel an.
+Gegenkathete (G): liegt dem gegebenen Winkel gegenüber.
+Hypotenuse (H): liegt dem 90°-Winkel gegenüber und ist die längste Seite.
+Die Bezeichnungen hängen von der Aufgabenstellung ab (welcher Winkel gegeben ist)!
+
+=== Die vier Funktionen
+sin α = G / H
+cos α = A / H
+tan α = G / A
+cot α = A / G = 1 / tan α
+Merkhilfe: GAGA HHAG (sin = G/H, cos = A/H, tan = G/A, cot = A/G).
+Winkel aus einem Wert: arcsin, arccos, arctan (Taschenrechner: SHIFT + sin, cos, tan).
+
+=== Pythagoras
+Nur für rechtwinklige Dreiecke:
+a² + b² = c² (c ist die Hypotenuse)
+Kathete² + Kathete² = Hypotenuse²
+Damit berechnet man die dritte Seite aus zwei Seiten. Winkel braucht man dafür nicht.
+
+=== Wozu?
+Winkelfunktionen braucht man, um aus einem Winkel und einer Seite eine unbekannte Seite zu berechnen, oder aus zwei Seiten einen Winkel.
+Anwendungen: Grundrisse, Dachneigung, Sinuslineal, Kräftezerlegung, Wechselstrom.
+
+=== Werte merken
+code:
+    Wkl  sin    cos    tan
+    30°  0,5    0,866  0,577
+    45°  0,707  0,707  1
+    60°  0,866  0,5    1,732
+    15°  0,259  0,966  0,268
+    7°   0,122  0,993  0,123
+    20°  0,342  0,940  0,364
+    38°  0,616  0,788  0,781
+
+=== Aufgabe: Winkel
+Bestimme α:
+sin α = 0,4226; 0,9848; 0,8910; 0,1564
+cos α = 0,9063; 0,9962; 0,5736; 0,3256
+tan α = 0,4663; 2,7475; 2,1445; 0,3443
+loesung:
+    sin: 25°, 80°, 63°, 9°
+    cos: 25°, 5°, 55°, 71°
+    tan: 25°, 70°, 65°, 19°
+
+=== Aufgabe: Seiten I
+Hypotenuse 52 mm, α = 50°. Berechne Gegen- und Ankathete.
+loesung:
+    Gegenkathete = 52 mm · sin 50° ≈ 39,83 mm
+    Ankathete = 52 mm · cos 50° ≈ 33,42 mm
+    (Mit gerundeten Werten 0,76 und 0,64 kommt man auf 39,52 und 33,28 mm. Besser mit dem Taschenrechner ungerundet rechnen.)
+
+=== Aufgabe: Seiten II-IV
+II: Gegenkathete 40 mm, Ankathete 30 mm
+III: Hypotenuse 250 mm, Ankathete 168 mm
+IV: Gegenkathete 650 mm, α = 39°
+loesung:
+    II: H = √(40² + 30²) = 50 mm, α = arctan(40/30) ≈ 53,1°
+    III: G = √(250² - 168²) ≈ 185,1 mm, α = arccos(168/250) ≈ 47,8°
+    IV: H = 650 / sin 39° ≈ 1033 mm, A = 650 / tan 39° ≈ 803 mm
+
+=== Schiefer Turm
+Der Schiefe Turm von Pisa war 55 m hoch und ist heute um 10° geneigt. Wie weit steht er über?
+loesung:
+    Überstand = 55 m · sin 10° ≈ 9,55 m
+
+=== Stahldach
+Ein Satteldach ist 9 m breit, die Dachneigung beträgt 32°. Höhe und Sparrenlänge?
+loesung:
+    Halbe Breite: 4,5 m (Ankathete)
+    Höhe = 4,5 m · tan 32° ≈ 2,81 m
+    Sparren = 4,5 m / cos 32° ≈ 5,31 m
+
+=== Sinuslineal
+Ein Sinuslineal hat einen Rollenabstand von 200 mm. Welches Endmaß E braucht man für 22° und für 8°?
+loesung:
+    E = 200 mm · sin α
+    22°: E ≈ 74,92 mm
+    8°: E ≈ 27,83 mm

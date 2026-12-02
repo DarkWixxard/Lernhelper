@@ -1,0 +1,45 @@
+titel: UMFORMEN, SCHWEISSEN
+art: lernkarten
+
+# Quelle: "Wir lernen das Umformen kennen", Infotext "Umformen",
+# "Lichtbogenhandschweißen", "Metallschutzgasschweißen"
+
+=== Umformen
+Umformen ist ein spanloses Fertigungsverfahren, bei dem ein fester Körper (meist Metall) durch plastische Verformung gezielt in seiner Form verändert wird. Masse und Materialzusammenhalt bleiben erhalten.
+Plastisch: irreversibel, das Material bleibt dauerhaft verformt.
+Elastisch: reversibel, nach Wegfall der Kraft geht das Teil zurück.
+
+=== Vorteile Umformen
+• Materialeffizienz: kaum oder gar kein Materialverlust (anders als beim Drehen oder Fräsen)
+• Schnelle Fertigung, wirtschaftlich in der Massenproduktion
+• Vielfalt an Formen: komplexe Geometrien und große Bauteile möglich
+
+=== DIN 8582
+bild: fv.umformen
+Nach der Beanspruchung des Werkstückquerschnitts:
+1. Druckumformen: Walzen (Bleche, Drähte, Profile), Gesenkformen (Schmieden)
+2. Zugumformen: Streckziehen, Tiefen, Längen
+3. Zugdruckumformen: Tiefziehen (Becher, Karosserieteile), Durchziehen (Drähte, Rohre)
+4. Biegeumformen: Schwenkbiegen
+5. Schubumformen: Verdrehen (Steinbohrer), Verschieben (Verzahnungen)
+
+=== E-Hand-Schweißen
+bild: fv.lichtbogen
+Der Schweißer spannt die Stabelektrode (Elektrode und Zusatzwerkstoff) in den Elektrodenhalter, das Werkstück ist mit dem Massekabel verbunden. Beim Kontakt entsteht ein Lichtbogen, dessen Hitze Metall und Elektrode schmilzt.
+Die Umhüllung schmilzt mit, setzt Gase frei, die den Lichtbogen stabilisieren und das Schweißbad vor Oxidation schützen. Legierungselemente verbessern die Naht.
+Danach die Schlackeschicht mit Schlackehammer und Drahtbürste entfernen.
+
+=== E-Hand: Bewertung
+Wärmequelle: Lichtbogen (Gleichstromgenerator bzw. Schweißgerät).
+Vorteile: kein Schutzgas nötig, kompaktes Gerät, mit einer Hand tragbar, unempfindlich gegen Wind (Schweißen im Freien), viele Werkstoffe und Blechdicken.
+Nachteile: ausreichend dimensionierter Stromanschluss nötig, Qualitätsschwankungen, Gesundheitsrisiken durch Rauch und Licht.
+Anwendung: Stahlbau, Rohrleitungen, Schiffbau, Reparaturen, Handwerk. Vorwiegend niedrig legierte Stähle.
+
+=== Schutzgasschweißen
+Metallschutzgasschweißen (MSG): Ein Schweißdraht wird automatisch durch den Brenner zugeführt. Er ist Elektrode und Zusatzwerkstoff. Zwischen Draht und Werkstück brennt der Lichtbogen, Schutzgas strömt aus der Gasdüse.
+Vorteile: leichte Handhabung, schnelles Arbeiten, hochwertige Naht, Schutz vor Oxidation.
+Nachteile: Schutzgas nötig, windempfindlich, technischer Aufwand (Gasflasche, Drahtvorschub).
+
+=== MAG und MIG
+MAG (Metall-Aktivgas): Aktivgas, z. B. CO2 (preisgünstig). Für unlegierte und niedriglegierte Stähle, häufig in Autoindustrie und Schiffbau.
+MIG (Metall-Inertgas): inertes Gas, z. B. Argon oder Helium. Für korrosionsbeständige CrNi-Stähle und NE-Metalle (Aluminium, Magnesium, Titan).

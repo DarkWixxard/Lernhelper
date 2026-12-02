@@ -1,0 +1,74 @@
+titel: KRÄFTE
+art: lernkarten
+
+# Quelle: "Kräfte und ihre Darstellung" (Seite 1 bis 9), Weihnachtsfeier
+
+=== Gewichtskraft
+FG = m · g
+g = 9,81 m/s² (Erdbeschleunigung, Fallbeschleunigung). Auf dem Mond: 1,62 m/s².
+Die Gewichtskraft wirkt stets zum Mittelpunkt der Erde.
+Einheit: 1 N = 1 kg · m/s²
+
+=== Aufgabe: Gewicht
+a) An einer Kette hängt ein Stahlblock mit 500 kg. Mit welcher Kraft wird sie auf Zug beansprucht?
+b) Ein Werkstück hat eine Gewichtskraft von 100 N. Masse?
+loesung:
+    a) FG = 500 kg · 9,81 m/s² = 4905 N
+    b) m = FG / g = 100 N / 9,81 m/s² ≈ 10,19 kg
+
+=== Darstellung
+bild: mech.kraftpfeil
+Eine Kraft wird durch einen Pfeil (Vektor) dargestellt:
+1. Größe: die Länge des Pfeils, mit dem Kräftemaßstab MK = F / l
+2. Richtung: die Pfeilrichtung. Die Wirklinie (WL) ist die gedachte Gerade, auf der die Kraft wirkt.
+3. Angriffspunkt: Ursprung des Pfeils, dort wirkt die Kraft.
+Beispiel: MK = 1 kN/cm, Pfeil 3 cm lang: F = 3 kN.
+
+=== Zusammensetzen
+Mehrere Kräfte auf einen Körper lassen sich durch eine resultierende Kraft FR gleichwertig ersetzen.
+Gleiche Richtung, gleiche Wirklinie: FR = F1 + F2
+Entgegengesetzt: FR = F1 - F2 (Richtung der größeren Kraft)
+Schneidende Wirklinien: Kräfteparallelogramm.
+
+=== Aufgaben: gleiche WL
+a) Zwei Mechaniker: Zugkraft 320 N und Schiebkraft 250 N in die gleiche Richtung.
+b) Tauziehen: 750 N + 450 N gegen 500 N + 600 N.
+c) Spannzylinder: Kolben 320 N, Rückholfeder 80 N dagegen.
+loesung:
+    a) FR = 320 N + 250 N = 570 N
+    b) links 1200 N, rechts 1100 N: FR = 100 N, die linke Gruppe gewinnt
+    c) FR = 320 N - 80 N = 240 N
+
+=== Kräfteparallelogramm
+bild: mech.parallelogramm
+Man verschiebt die Wirklinie der einen Kraft parallel bis zur Pfeilspitze der zweiten Kraft. Anschließend wird die Wirklinie der zweiten Kraft parallel verschoben. Im Parallelogramm ergibt nun die Diagonale vom Angriffspunkt der Kräfte bis zur gegenüberliegenden Ecke die gesuchte Resultierende FR.
+Beispiel: 300 N und 400 N unter einem Winkel ergeben zeichnerisch FR ≈ 680 N.
+
+=== Zerlegung
+bild: mech.zerlegung
+Merke: Jede Kraft kann mithilfe eines Kräfteparallelogramms in zwei Teilkräfte zerlegt werden, wenn die Wirklinien der Teilkräfte bekannt sind.
+Rechnerisch bei symmetrischer Aufhängung mit dem Winkel α zwischen Seil und Senkrechter:
+F1 = F2 = (F / 2) / cos α
+
+=== Aufgabe: Kiste
+Eine Kiste (FG = 5 kN) hängt an einer Krankette. Kette 1 und 2 bilden 70° zueinander. Kräfte F1 und F2?
+loesung:
+    Jede Kette ist 35° gegen die Senkrechte geneigt.
+    F1 = F2 = 2,5 kN / cos 35° ≈ 3,05 kN
+    Zeichnerisch im Unterricht: ca. 3,1 kN.
+
+=== Aufgabe: Weihnachtsstern
+Ein Stern mit 20 kg hängt an zwei Seilen, jeweils 10° gegen die Waagrechte geneigt. Die Dübel halten Fmax = 500 N. Der alte Stern wog 12 kg. (g = 10 m/s²)
+loesung:
+    FG = 20 kg · 10 m/s² = 200 N
+    Je Seil: F = (FG / 2) / sin 10° = 100 N / 0,1736 ≈ 576 N
+    576 N > 500 N: Die Dübel werden ausgezogen!
+    Alter Stern: 120 N → F ≈ 346 N < 500 N, deshalb hielt er.
+    (Mit g = 9,81: 565 N bzw. 339 N.)
+
+=== Aufgabe: Mauerhaken
+An einem Mauerhaken ziehen zwei Spannseile: F1 = 2,5 kN unter 30° nach oben und F2 = 1,5 kN unter 40° nach unten (gegen die Waagrechte). Resultierende?
+loesung:
+    Zeichnerisch (MK = 0,5 kN/cm): FR = 6,7 cm · 0,5 kN/cm ≈ 3,35 kN.
+    Gerechnet: waagrecht 2,5·cos 30° + 1,5·cos 40° ≈ 3,31 kN, senkrecht 2,5·sin 30° - 1,5·sin 40° ≈ 0,29 kN
+    FR ≈ 3,32 kN, ca. 5° nach oben.

@@ -148,3 +148,59 @@ ap
 
 === Gestreckte Länge mit Ausgleichswert
 L = a + b + c - n · v
+
+# --- Keil, Spanen, Feilen, Sägen, Umformen, Schweißen (hinten) ---
+
+=== Grundform jeder Werkzeugschneide
+Keil
+
+=== Schleifpapier, Schleifscheibe
+geometrisch unbestimmte Schneide
+
+=== Winkelsumme am Schneidkeil
+α + β + γ = 90°
+
+=== Winkel zwischen Span- und Freifläche
+Keilwinkel β
+
+=== Negativer Spanwinkel
+schabende Wirkung
+
+=== Schneidstoff gegenüber Werkstück
+härter
+
+=== Hieb für weiche Werkstoffe
+Einhieb
+
+=== Feile Form E
+Halbrundfeile
+
+=== Feile Form C
+Dreikantfeile
+
+=== Grobe Zahnteilung für
+weiche Werkstoffe
+
+=== Feine Zahnteilung für
+harte Werkstoffe, dünne Bleche
+
+=== Damit das Sägeblatt nicht klemmt
+geschränkt oder gewellt
+
+=== Walzen, Schmieden
+Druckumformen
+
+=== Tiefziehen
+Zugdruckumformen
+
+=== Elektrode und Zusatzwerkstoff zugleich
+Stabelektrode
+
+=== Schweißen im Freien, ohne Schutzgas
+Lichtbogenhandschweißen
+
+=== Schutzgas Argon, für Aluminium
+MIG
+
+=== Schutzgas CO2, für Baustahl
+MAG

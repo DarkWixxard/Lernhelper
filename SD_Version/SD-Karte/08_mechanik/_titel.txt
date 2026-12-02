@@ -1,0 +1,4 @@
+titel: MECHANIK
+knopf:
+    KRÄFTE UND
+    WINKEL

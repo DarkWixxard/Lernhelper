@@ -1,0 +1,74 @@
+titel: HEBELGESETZ
+art: lernkarten
+
+# Quelle: "Hebelgesetz" (Aufgaben 1 bis 9), Mitschrift
+
+=== Drehmoment
+Ein Drehmoment entsteht, wenn eine Kraft im Abstand zu einem Drehpunkt wirkt:
+M = F · l
+F: Kraft in N, l: Hebelarm (senkrechter Abstand der Wirklinie zum Drehpunkt) in m oder mm.
+Einheit: Nm (bzw. Nmm)
+
+=== Hebelgesetz
+bild: mech.hebel
+Ein Hebel ist im Gleichgewicht, wenn die Summe aller linksdrehenden Drehmomente gleich der Summe aller rechtsdrehenden Drehmomente ist:
+∑Ml = ∑Mr
+Bei zwei Kräften: F1 · l1 = F2 · l2
+Einarmiger Hebel: alle Kräfte auf einer Seite des Drehpunkts. Zweiseitiger Hebel: Kräfte auf beiden Seiten.
+
+=== Aufgabe 1
+Einarmiger Hebel: F1 = 1,64 kN wirkt 180 mm vom Drehpunkt. In welcher Entfernung muss die Kraft 240 N wirken?
+loesung:
+    1640 N · 180 mm = 240 N · l2
+    l2 = 1640 N · 180 mm / 240 N = 1230 mm
+
+=== Aufgabe 2
+Hebel: Kraft 2800 N bei 420 mm, gesuchte Kraft F1 bei 1580 mm.
+loesung:
+    F1 · 1580 mm = 2800 N · 420 mm
+    F1 = 2800 N · 420 mm / 1580 mm ≈ 744,3 N
+
+=== Aufgabe 3: Spanneisen
+Ein Spanneisen drückt das Werkstück auf den Tisch. Schraubenkraft F1 = 12 kN, Abstände 35 mm (Werkstück) und 74 mm (Auflage). Kraft F2 auf das Werkstück?
+loesung:
+    Drehpunkt ist die Auflage, Hebelarme 74 mm und 35 + 74 = 109 mm.
+    F2 · 109 mm = 12000 N · 74 mm
+    F2 = 12000 N · 74 mm / 109 mm ≈ 8147 N
+
+=== Aufgabe 4: Beißzange
+Handkraft F1 = 120 N bei 150 mm, Schneide bei 37,5 mm. Kraft an der Schneide?
+loesung:
+    F2 = 120 N · 150 mm / 37,5 mm = 480 N
+
+=== Aufgabe 5: Gleichgewicht
+Zweiseitiger Hebel: links F2 = 400 N bei 350 mm, rechts F1 = 300 N bei 500 mm. In welchem Abstand l3 muss F3 = 40 N wirken?
+loesung:
+    rechtsdrehend: 300 N · 500 mm = 150000 Nmm
+    linksdrehend: 400 N · 350 mm = 140000 Nmm
+    Es fehlen links 10000 Nmm: 40 N · l3 = 10000 Nmm
+    l3 = 250 mm (auf der Seite von F2)
+
+=== Aufgabe 6: Kran, Portal
+a) Kran: Last F1 = 2100 N bei 600 mm, F2 bei 1400 mm.
+b) Umlenkportal: F1 = 1450 N bei 145 mm, F2 bei 225 mm.
+loesung:
+    a) F2 = 2100 N · 600 mm / 1400 mm = 900 N
+    b) F2 = 1450 N · 145 mm / 225 mm ≈ 934,4 N
+
+=== Aufgabe 7: Gelenk
+Gelenk in zwei Lagen: F1 = 250 N bei l1 = 200 mm, F2 bei l2 = 250 mm. In Lage b liegt F1 genau auf dem Drehpunkt (l1 = 0).
+loesung:
+    Lage a: F2 = 250 N · 200 mm / 250 mm = 200 N
+    Lage b: l1 = 0, also F1 · 0 = 0: F2 = 0 N
+
+=== Aufgabe 8: Bremshebel
+Gewicht m = 200 kg bei 150 mm, Hebel l1 = 1200 mm. Welche Kraft F1 am Hebel?
+loesung:
+    F2 = 200 kg · 9,81 m/s² = 1962 N
+    F1 · 1200 mm = 1962 N · 150 mm
+    F1 ≈ 245,3 N
+
+=== Aufgabe 9: Spanner
+F1 = 2,2 kN bei 118 mm, F2 bei 140 mm.
+loesung:
+    F2 = 2200 N · 118 mm / 140 mm ≈ 1854 N
