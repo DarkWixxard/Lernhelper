@@ -1830,11 +1830,22 @@ static const Thema T_3_1_organisationsformen[] =
         nullptr
     },
     {
+        "Nach Stückzahl",
+        nullptr,
+        "Einmalfertigung   1 Stück\n"
+        "Einzelfertigung   1 bis 3\n"
+        "Kleinserie        3 bis 100\n"
+        "Serie             ab ca. 100\n"
+        "Massenfertigung   unbegrenzt",
+        "Beispiele: Freiheitsstatue, Satellit, Sondermaschine (einmal); Formel-1-Wagen (einzeln); ICE, Ferrari, limitierte Editionen (Kleinserie); Kleinwagen, Serienautos (Serie); Schrauben, Widerstände, LEDs (Masse).",
+        nullptr
+    },
+    {
         "Einzelfertigung",
         nullptr,
         nullptr,
-        "In der Regel wird nur eine Einheit eines Produkts gleichzeitig hergestellt.\n"
-        "Einmalfertigung: sehr geringe Auflage, keine Wiederholung (z. B. Golden Gate Bridge).\n"
+        "In der Regel wird nur eine Einheit eines Produkts gleichzeitig hergestellt, insgesamt etwa 1 bis 3 Stück (z. B. Formel-1-Wagen).\n"
+        "Einmalfertigung: das Produkt wird nur ein einziges Mal hergestellt, keine Wiederholung (z. B. Golden Gate Bridge, Freiheitsstatue, Satellit).\n"
         "Wiederholte Einzelfertigung: das Produkt wird wieder gefertigt, aber mit so großen Pausen, dass die Einrichtungen dazwischen abgebaut werden (z. B. Schiffbau).",
         nullptr
     },
@@ -1858,8 +1869,8 @@ static const Thema T_3_1_organisationsformen[] =
         "Serie und Masse",
         nullptr,
         nullptr,
-        "Serienfertigung: eine begrenzte Stückzahl gleicher Produkte, höherer Automatisierungsgrad und größere Arbeitsteilung.\n"
-        "Massenfertigung: sehr hohe Stückzahlen ununterbrochen nacheinander, die Auflagenhöhe ist unbegrenzt (z. B. Schrauben, Getränkedosen, Glühlampen).\n"
+        "Serienfertigung: große, aber begrenzte Stückzahl gleicher Produkte (ab ca. 100), höherer Automatisierungsgrad und größere Arbeitsteilung (z. B. Kleinwagen).\n"
+        "Massenfertigung: sehr hohe Stückzahlen ununterbrochen nacheinander, die Auflagenhöhe ist fast unbegrenzt (z. B. Schrauben, Widerstände, LEDs).\n"
         "Je größer die Stückzahl, desto kleiner die Stückkosten und die Lieferzeit, aber desto weniger Varianten.",
         nullptr
     },
@@ -1871,15 +1882,15 @@ static const Thema T_3_1_organisationsformen[] =
         "a) Mittelklasse-Pkw\n"
         "b) Luxuslimousine\n"
         "c) Formel-1-Rennwagen",
-        "a) Großserien- bis Massenfertigung: sehr viele gleiche Fahrzeuge, stark automatisiert.\n"
-        "b) Kleinserie (oder kleine Serie): wenige Fahrzeuge, viele Sonderwünsche.\n"
+        "a) Serienfertigung (Großserie): sehr viele gleiche Fahrzeuge, stark automatisiert, aber nicht unbegrenzt (neue Modelle).\n"
+        "b) Kleinserie: wenige Fahrzeuge (3 bis 100 je Ausführung), viele Sonderwünsche, z. B. Ferrari.\n"
         "c) Einzelfertigung: jedes Auto ist eine Einzelanfertigung, ständig weiterentwickelt."
     },
     {
         "Lagerfertigung",
         nullptr,
         nullptr,
-        "Die Produktion folgt einem Produktionsprogramm aus Prognosen und Erfahrungswerten, nicht einem Kundenauftrag. Die Güter werden eingelagert und bei Bedarf aus dem Lager geliefert. Typisch für Konsumgüter.",
+        "Die Produktion folgt einem Produktionsprogramm aus Prognosen und Erfahrungswerten, nicht einem Kundenauftrag. Die Ware wird auf Vorrat produziert, eingelagert und bei Bedarf aus dem Lager geliefert. Kein Eingehen auf Kundenwünsche. Geeignet für Ware mit geringen Stückkosten, z. B. Tabletten, Reifen, Konsumgüter.",
         "Vorteile: gleichmäßig ausgelastete Fertigung, hohe Lieferbereitschaft, kurze Lieferzeit.\n"
         "Nachteile: hohe Lagerkosten, Risiko, auf der Ware sitzen zu bleiben."
     },
@@ -1887,7 +1898,7 @@ static const Thema T_3_1_organisationsformen[] =
         "Auftragsfertigung",
         nullptr,
         nullptr,
-        "Die Produktion beginnt erst, wenn ein konkreter Kundenauftrag eintrifft. Meist Werkstatt- oder Einzelfertigung.",
+        "Die Produktion beginnt erst, wenn ein konkreter Kundenauftrag eintrifft. Kundenindividuelle Fertigung, meist teure Produkte, z. B. Züge, Flugzeuge, Sondermaschinen. Meist Werkstatt- oder Einzelfertigung.",
         "Vorteile: niedrige Lagerkosten (Material erst bei Bedarf), schnelle Reaktion auf den Markt.\n"
         "Nachteile: ungleich ausgelastete Fertigung, längere Lieferzeiten."
     },
@@ -1896,8 +1907,9 @@ static const Thema T_3_1_organisationsformen[] =
         nullptr,
         nullptr,
         "Auch Programmfertigung: eine Kombination aus Auftrags- und Lagerfertigung.\n"
-        "Standardteile werden kundenneutral auf Lager vorgefertigt. Endmontage und Anpassen an Kundenwünsche erfolgen erst nach dem Auftragseingang.\n"
-        "Ziel: ein gesundes Mittelmaß der Vor- und Nachteile.",
+        "Standardteile und Hauptbaugruppen werden kundenneutral auf Lager vorgefertigt. Endmontage und Anpassen an Kundenwünsche erfolgen erst nach dem Auftragseingang.\n"
+        "Beispiele: Pkw mit Sonderausstattung, Computer nach Kundenwunsch konfiguriert.\n"
+        "Ziel: ein gesundes Mittelmaß, also mittlere Lieferbereitschaft und mittlere Anpassung an Kundenwünsche.",
         nullptr
     },
     {
@@ -1915,8 +1927,8 @@ static const Thema T_3_1_organisationsformen[] =
         fert_werkstatt,
         nullptr,
         "Maschinen mit gleichen Bearbeitungsverfahren stehen zusammen (z. B. alle Drehmaschinen). Ein Teil muss alle nötigen Bereiche nacheinander durchlaufen: große Transportwege.\n"
-        "Für kleine Stückzahlen und häufig wechselnde Aufträge (Einzel- und Kleinserienfertigung).",
-        "Vorteile: sehr flexibel, Störungen und Änderungen lassen sich gut ausgleichen.\n"
+        "Für kleine Stückzahlen und häufig wechselnde Aufträge (Einzel- und Kleinserienfertigung). Beispiel: Lehrwerkstatt.",
+        "Vorteile: sehr flexibel, auch bei Maschinenausfall (andere Maschine gleicher Art), Änderungen lassen sich gut ausgleichen.\n"
         "Nachteile: lange Transportwege, hohe Liege- und Transportzeiten, lange Durchlaufzeiten."
     },
     {
@@ -1925,7 +1937,7 @@ static const Thema T_3_1_organisationsformen[] =
         nullptr,
         "Die Maschinen stehen in der Reihenfolge der Arbeitsgänge (produktbezogen). Bei Großserien werden sie zu starren Transferstraßen verkettet. Typisch: Automobilbau.",
         "Vorteile: kurze Wege und Durchlaufzeiten, hohe Stückzahlen, niedrige Stückkosten.\n"
-        "Nachteile: wenig flexibel, braucht hohe Stückzahlen zur Auslastung, mehr Kapazität nur durch eine zusätzliche Linie, fällt eine Station aus, steht alles."
+        "Nachteile: unflexibel bei Produktänderungen, anfällig bei Störungen (fällt eine Station aus, steht alles), braucht hohe Stückzahlen zur Auslastung, mehr Kapazität nur durch eine zusätzliche Linie."
     },
     {
         "Gruppenfertigung",
@@ -1943,6 +1955,35 @@ static const Thema T_3_1_organisationsformen[] =
         "Vorteile: Fertigbearbeitung in der Insel, weniger Transporte, kürzere Durchlaufzeiten, viele Varianten möglich, Mitarbeiter behalten den Überblick, höhere Motivation, Selbstverantwortung, bessere Qualität.\n"
         "Nachteile: braucht eine Grundauslastung mit der Werkstückgruppe, hohe fachliche Qualifikation, Kommunikations- und Teamfähigkeit nötig."
     },
+    {
+        "Wovon hängt es ab?",
+        nullptr,
+        nullptr,
+        "Von welchen Faktoren hängt die Form der Fertigungsorganisation ab?",
+        "• Stückzahl und Wiederholhäufigkeit\n"
+        "• Zahl der Varianten, Kundenwünsche\n"
+        "• Art, Größe und Preis des Produkts\n"
+        "• geforderte Lieferzeit, Lagerkosten\n"
+        "• vorhandene Maschinen, Platz, Kosten für Anlagen\n"
+        "• Qualifikation der Mitarbeiter"
+    },
+    {
+        "Eigener Betrieb",
+        nullptr,
+        nullptr,
+        "Beschreibe den Fertigungsablauf eines Produkts deines Ausbildungsbetriebs. Welcher Organisationsform entspricht er? Wären andere denkbar?",
+        "Beispiel Pneumatikventile: Gehäuse, Kolben und Dichtungen werden in einer Fertigungsinsel gefertigt (Gruppenfertigung), die Ventile in mittleren Serien auf Lager produziert und Sonderausführungen nach Auftrag montiert (Mischfertigung).\n"
+        "Reine Fließfertigung wäre bei den vielen Varianten zu unflexibel. Reine Werkstattfertigung hätte zu lange Wege und Durchlaufzeiten."
+    },
+    {
+        "Layout planen",
+        nullptr,
+        nullptr,
+        "Plane die Anordnung für eine Produktionsstätte mit Lager, Produktion, Qualitätsprüfung, Versand, Werkstatt und Pausenraum.",
+        "Den Materialfluss in einer Richtung planen: Wareneingang/Lager → Produktion → Qualitätsprüfung → Versand.\n"
+        "Kurze Wege zwischen den Stationen, keine Kreuzungen und Rückwege.\n"
+        "Werkstatt (Instandhaltung) nahe an der Produktion, Pausenraum abseits vom Materialfluss."
+    },
 };
 static Lernstapel L_3_1_organisationsformen = { "ORGANISATIONSFORMEN", ANZAHL_VON(T_3_1_organisationsformen), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_3_1_organisationsformen };
 
@@ -1954,7 +1995,7 @@ static const Karte K_3_2_fragen[] =
     { "3 bis 100 Stück", "Kleinserie" },
     { "Unbegrenzte Auflage, ununterbrochen", "Massenfertigung" },
     { "Formel-1-Rennwagen", "Einzelfertigung" },
-    { "Mittelklasse-Pkw", "Großserie / Massenfertigung" },
+    { "Mittelklasse-Pkw", "Serienfertigung" },
     { "Produktion nach Prognose, auf Vorrat", "Lagerfertigung" },
     { "Produktion erst nach Kundenauftrag", "Auftragsfertigung" },
     { "Vorfertigung auf Lager, Endmontage nach Auftrag", "Mischfertigung" },
@@ -1967,6 +2008,18 @@ static const Karte K_3_2_fragen[] =
     { "Nachteil der Fließfertigung", "wenig flexibel" },
     { "Nachteil der Lagerfertigung", "hohe Lagerkosten" },
     { "Nachteil der Auftragsfertigung", "lange Lieferzeiten" },
+    { "1 bis 3 Stück", "Einzelfertigung" },
+    { "Ab ca. 100 Stück", "Serienfertigung" },
+    { "Freiheitsstatue, Satellit", "Einmalfertigung" },
+    { "Schrauben, Widerstände, LEDs", "Massenfertigung" },
+    { "Tabletten", "Lagerfertigung" },
+    { "Züge, Flugzeuge", "Auftragsfertigung" },
+    { "Pkw mit Sonderausstattung", "Mischfertigung" },
+    { "Lehrwerkstatt", "Werkstattfertigung" },
+    { "Automobilproduktion (Montageband)", "Fließfertigung" },
+    { "Fertigungsinsel", "Gruppenfertigung" },
+    { "Vorteil der Lagerfertigung", "kurze Lieferzeiten" },
+    { "Vorteil der Werkstattfertigung", "flexibel bei Maschinenausfall" },
 };
 static uint16_t R_3_2_fragen[ANZAHL_VON(K_3_2_fragen)];
 static uint8_t  G_3_2_fragen[(ANZAHL_VON(K_3_2_fragen) + 7) / 8];

@@ -15,9 +15,18 @@ Die Fertigungsart ist das Maß für die Häufigkeit der Leistungswiederholung in
 Kriterien: die durchschnittliche Auflagenhöhe (Stückzahl) und die durchschnittliche Wiederholhäufigkeit pro Jahr.
 Man unterscheidet Einzel- und Kleinserienfertigung sowie Serien- und Massenfertigung.
 
+=== Nach Stückzahl
+code:
+    Einmalfertigung   1 Stück
+    Einzelfertigung   1 bis 3
+    Kleinserie        3 bis 100
+    Serie             ab ca. 100
+    Massenfertigung   unbegrenzt
+Beispiele: Freiheitsstatue, Satellit, Sondermaschine (einmal); Formel-1-Wagen (einzeln); ICE, Ferrari, limitierte Editionen (Kleinserie); Kleinwagen, Serienautos (Serie); Schrauben, Widerstände, LEDs (Masse).
+
 === Einzelfertigung
-In der Regel wird nur eine Einheit eines Produkts gleichzeitig hergestellt.
-Einmalfertigung: sehr geringe Auflage, keine Wiederholung (z. B. Golden Gate Bridge).
+In der Regel wird nur eine Einheit eines Produkts gleichzeitig hergestellt, insgesamt etwa 1 bis 3 Stück (z. B. Formel-1-Wagen).
+Einmalfertigung: das Produkt wird nur ein einziges Mal hergestellt, keine Wiederholung (z. B. Golden Gate Bridge, Freiheitsstatue, Satellit).
 Wiederholte Einzelfertigung: das Produkt wird wieder gefertigt, aber mit so großen Pausen, dass die Einrichtungen dazwischen abgebaut werden (z. B. Schiffbau).
 
 === Einzelfertigung: Folgen
@@ -31,8 +40,8 @@ Produktion einer besonderen Produktgruppe in begrenzter Anzahl. Nach kaufmännis
 Sie unterscheidet sich vom gleichbleibenden Massenprodukt, z. B. Sonderfahrzeuge, Prototypen, Luxusartikel.
 
 === Serie und Masse
-Serienfertigung: eine begrenzte Stückzahl gleicher Produkte, höherer Automatisierungsgrad und größere Arbeitsteilung.
-Massenfertigung: sehr hohe Stückzahlen ununterbrochen nacheinander, die Auflagenhöhe ist unbegrenzt (z. B. Schrauben, Getränkedosen, Glühlampen).
+Serienfertigung: große, aber begrenzte Stückzahl gleicher Produkte (ab ca. 100), höherer Automatisierungsgrad und größere Arbeitsteilung (z. B. Kleinwagen).
+Massenfertigung: sehr hohe Stückzahlen ununterbrochen nacheinander, die Auflagenhöhe ist fast unbegrenzt (z. B. Schrauben, Widerstände, LEDs).
 Je größer die Stückzahl, desto kleiner die Stückkosten und die Lieferzeit, aber desto weniger Varianten.
 
 === Aufgabe: Autos
@@ -41,26 +50,27 @@ a) Mittelklasse-Pkw
 b) Luxuslimousine
 c) Formel-1-Rennwagen
 loesung:
-    a) Großserien- bis Massenfertigung: sehr viele gleiche Fahrzeuge, stark automatisiert.
-    b) Kleinserie (oder kleine Serie): wenige Fahrzeuge, viele Sonderwünsche.
+    a) Serienfertigung (Großserie): sehr viele gleiche Fahrzeuge, stark automatisiert, aber nicht unbegrenzt (neue Modelle).
+    b) Kleinserie: wenige Fahrzeuge (3 bis 100 je Ausführung), viele Sonderwünsche, z. B. Ferrari.
     c) Einzelfertigung: jedes Auto ist eine Einzelanfertigung, ständig weiterentwickelt.
 
 === Lagerfertigung
-Die Produktion folgt einem Produktionsprogramm aus Prognosen und Erfahrungswerten, nicht einem Kundenauftrag. Die Güter werden eingelagert und bei Bedarf aus dem Lager geliefert. Typisch für Konsumgüter.
+Die Produktion folgt einem Produktionsprogramm aus Prognosen und Erfahrungswerten, nicht einem Kundenauftrag. Die Ware wird auf Vorrat produziert, eingelagert und bei Bedarf aus dem Lager geliefert. Kein Eingehen auf Kundenwünsche. Geeignet für Ware mit geringen Stückkosten, z. B. Tabletten, Reifen, Konsumgüter.
 loesung:
     Vorteile: gleichmäßig ausgelastete Fertigung, hohe Lieferbereitschaft, kurze Lieferzeit.
     Nachteile: hohe Lagerkosten, Risiko, auf der Ware sitzen zu bleiben.
 
 === Auftragsfertigung
-Die Produktion beginnt erst, wenn ein konkreter Kundenauftrag eintrifft. Meist Werkstatt- oder Einzelfertigung.
+Die Produktion beginnt erst, wenn ein konkreter Kundenauftrag eintrifft. Kundenindividuelle Fertigung, meist teure Produkte, z. B. Züge, Flugzeuge, Sondermaschinen. Meist Werkstatt- oder Einzelfertigung.
 loesung:
     Vorteile: niedrige Lagerkosten (Material erst bei Bedarf), schnelle Reaktion auf den Markt.
     Nachteile: ungleich ausgelastete Fertigung, längere Lieferzeiten.
 
 === Mischfertigung
 Auch Programmfertigung: eine Kombination aus Auftrags- und Lagerfertigung.
-Standardteile werden kundenneutral auf Lager vorgefertigt. Endmontage und Anpassen an Kundenwünsche erfolgen erst nach dem Auftragseingang.
-Ziel: ein gesundes Mittelmaß der Vor- und Nachteile.
+Standardteile und Hauptbaugruppen werden kundenneutral auf Lager vorgefertigt. Endmontage und Anpassen an Kundenwünsche erfolgen erst nach dem Auftragseingang.
+Beispiele: Pkw mit Sonderausstattung, Computer nach Kundenwunsch konfiguriert.
+Ziel: ein gesundes Mittelmaß, also mittlere Lieferbereitschaft und mittlere Anpassung an Kundenwünsche.
 
 === Aufgabe: Absatz
 Welches Absatzprinzip?
@@ -73,9 +83,9 @@ loesung:
 === Werkstattfertigung
 bild: fert.werkstatt
 Maschinen mit gleichen Bearbeitungsverfahren stehen zusammen (z. B. alle Drehmaschinen). Ein Teil muss alle nötigen Bereiche nacheinander durchlaufen: große Transportwege.
-Für kleine Stückzahlen und häufig wechselnde Aufträge (Einzel- und Kleinserienfertigung).
+Für kleine Stückzahlen und häufig wechselnde Aufträge (Einzel- und Kleinserienfertigung). Beispiel: Lehrwerkstatt.
 loesung:
-    Vorteile: sehr flexibel, Störungen und Änderungen lassen sich gut ausgleichen.
+    Vorteile: sehr flexibel, auch bei Maschinenausfall (andere Maschine gleicher Art), Änderungen lassen sich gut ausgleichen.
     Nachteile: lange Transportwege, hohe Liege- und Transportzeiten, lange Durchlaufzeiten.
 
 === Fließfertigung
@@ -83,7 +93,7 @@ bild: fert.fliess
 Die Maschinen stehen in der Reihenfolge der Arbeitsgänge (produktbezogen). Bei Großserien werden sie zu starren Transferstraßen verkettet. Typisch: Automobilbau.
 loesung:
     Vorteile: kurze Wege und Durchlaufzeiten, hohe Stückzahlen, niedrige Stückkosten.
-    Nachteile: wenig flexibel, braucht hohe Stückzahlen zur Auslastung, mehr Kapazität nur durch eine zusätzliche Linie, fällt eine Station aus, steht alles.
+    Nachteile: unflexibel bei Produktänderungen, anfällig bei Störungen (fällt eine Station aus, steht alles), braucht hohe Stückzahlen zur Auslastung, mehr Kapazität nur durch eine zusätzliche Linie.
 
 === Gruppenfertigung
 bild: fert.gruppe
@@ -95,3 +105,26 @@ Vor- und Nachteile der Gruppenfertigung (Fertigungsinsel)?
 loesung:
     Vorteile: Fertigbearbeitung in der Insel, weniger Transporte, kürzere Durchlaufzeiten, viele Varianten möglich, Mitarbeiter behalten den Überblick, höhere Motivation, Selbstverantwortung, bessere Qualität.
     Nachteile: braucht eine Grundauslastung mit der Werkstückgruppe, hohe fachliche Qualifikation, Kommunikations- und Teamfähigkeit nötig.
+
+=== Wovon hängt es ab?
+Von welchen Faktoren hängt die Form der Fertigungsorganisation ab?
+loesung:
+    • Stückzahl und Wiederholhäufigkeit
+    • Zahl der Varianten, Kundenwünsche
+    • Art, Größe und Preis des Produkts
+    • geforderte Lieferzeit, Lagerkosten
+    • vorhandene Maschinen, Platz, Kosten für Anlagen
+    • Qualifikation der Mitarbeiter
+
+=== Eigener Betrieb
+Beschreibe den Fertigungsablauf eines Produkts deines Ausbildungsbetriebs. Welcher Organisationsform entspricht er? Wären andere denkbar?
+loesung:
+    Beispiel Pneumatikventile: Gehäuse, Kolben und Dichtungen werden in einer Fertigungsinsel gefertigt (Gruppenfertigung), die Ventile in mittleren Serien auf Lager produziert und Sonderausführungen nach Auftrag montiert (Mischfertigung).
+    Reine Fließfertigung wäre bei den vielen Varianten zu unflexibel. Reine Werkstattfertigung hätte zu lange Wege und Durchlaufzeiten.
+
+=== Layout planen
+Plane die Anordnung für eine Produktionsstätte mit Lager, Produktion, Qualitätsprüfung, Versand, Werkstatt und Pausenraum.
+loesung:
+    Den Materialfluss in einer Richtung planen: Wareneingang/Lager → Produktion → Qualitätsprüfung → Versand.
+    Kurze Wege zwischen den Stationen, keine Kreuzungen und Rückwege.
+    Werkstatt (Instandhaltung) nahe an der Produktion, Pausenraum abseits vom Materialfluss.

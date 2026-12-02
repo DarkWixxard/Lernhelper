@@ -19,7 +19,7 @@ Massenfertigung
 Einzelfertigung
 
 === Mittelklasse-Pkw
-Großserie / Massenfertigung
+Serienfertigung
 
 === Produktion nach Prognose, auf Vorrat
 Lagerfertigung
@@ -56,3 +56,41 @@ hohe Lagerkosten
 
 === Nachteil der Auftragsfertigung
 lange Lieferzeiten
+
+# --- aus Tafelbild und Notiz (hinten angefügt) ---
+
+=== 1 bis 3 Stück
+Einzelfertigung
+
+=== Ab ca. 100 Stück
+Serienfertigung
+
+=== Freiheitsstatue, Satellit
+Einmalfertigung
+
+=== Schrauben, Widerstände, LEDs
+Massenfertigung
+
+=== Tabletten
+Lagerfertigung
+
+=== Züge, Flugzeuge
+Auftragsfertigung
+
+=== Pkw mit Sonderausstattung
+Mischfertigung
+
+=== Lehrwerkstatt
+Werkstattfertigung
+
+=== Automobilproduktion (Montageband)
+Fließfertigung
+
+=== Fertigungsinsel
+Gruppenfertigung
+
+=== Vorteil der Lagerfertigung
+kurze Lieferzeiten
+
+=== Vorteil der Werkstattfertigung
+flexibel bei Maschinenausfall

@@ -37,7 +37,7 @@ Das Gerät startet mit einem Hauptmenü mit sechs Feldern:
 | **Maschinenelemente** | Achsen und Wellen (29 Lernkarten), Führungen (10), Kupplungen (9), 36 Fragen als Karteikarten, Quiz |
 | **Toleranzen / Passungen** | Grundbegriffe (12), Toleranzangaben (13), Passungsarten (10), Grenzpassungen mit Rechenbeispielen (10), 27 Abkürzungen als Karteikarten, Quiz |
 | **Wechselstrom** | AC-Modul: 63 Lernkarten (Grundlagen, Oszilloskop, Effektivwert, Zeiger, R, L und C, Leistung, 16 Übungen mit Lösung), 24 Formeln als Karteikarten, Quiz |
-| **Fertigungsorganisation** | 15 Lernkarten (Fertigungsarten, Absatz, Werkstatt-, Fließ- und Gruppenfertigung), 18 Fragen, Quiz |
+| **Fertigungsorganisation** | 19 Lernkarten (Fertigungsarten nach Stückzahl, Absatz, Werkstatt-, Fließ- und Gruppenfertigung, Einflussfaktoren, Layout), 30 Fragen, Quiz |
 | **Politik und Gesellschaft** | Grundgesetz (16 Lernkarten), 17 Grundrechte als Karteikarten, Quiz |
 | **Einstellungen** | Abfragerichtung, Mischen, Gewusste überspringen, Zurücksetzen, Helligkeit, Bildschirm aus, Button-Farbe, Touch kalibrieren, Info |
 
@@ -404,5 +404,6 @@ Für das Waveshare ESP32-S3-Touch-LCD-4.3 gibt es ein eigenes Projekt im Ordner 
 | 19 | Neu: **Java** (127 Befehle, 33 Themen, 32 Quizfragen) mit Unterpunkt **Minecraft Forge** (1.20.1 mit Forge 47: Einrichten, Grundlagen, Items, Blöcke, Ressourcen, Events und Befehle, Fortgeschrittenes, 44 Begriffe, dazu 20 Karten zu Minecraft 26.3 mit Forge 66). Das Hauptmenü hat jetzt 9 Felder und lässt sich nach oben schieben. Simulation auf beiden Boards: 0 Fehler. |
 | 20 | **Branch `Mechatronik`:** alle bisherigen Themen entfernt, Code für Mechatroniker umgebaut. Neue allgemeine Bereich-Seite (`bereich.cpp`), alle Inhalte in `inhalt.cpp`, erzeugt aus den Textdateien der SD-Version (`flash_inhalt.py`). Neu: **Maschinenelemente** (Achsen und Wellen, 29 Lernkarten, 25 Fragen, Quiz) und **Toleranzen / Passungen** (45 Lernkarten, 27 Abkürzungen, Quiz), 34 neue Zeichnungen. Simulation auf beiden Boards, normal und SD-Version: alle Karten durchgeblättert, Bilder pixelgleich. |
 | 21 | Neue Arbeitsblätter eingearbeitet: **Führungen** und **Kupplungen** (Metallbalgkupplung, Lamellenkupplung mit Berechnung) bei den Maschinenelementen, neue Bereiche **Wechselstrom** (AC-Modul, 87 Karten), **Fertigungsorganisation** (33) und **Politik und Gesellschaft** (33). 28 neue Zeichnungen. Schriften neu erzeugt, mit γ und δ. Simulation auf beiden Boards, normal und SD-Version: alle 309 Karten, Bilder pixelgleich. |
+| 22 | Fertigungsorganisation mit Tafelbild und Notiz ergänzt: Einteilung nach Stückzahl (Einmal 1, Einzel 1 bis 3, Kleinserie 3 bis 100, Serie ab ca. 100, Masse), mehr Beispiele, Einflussfaktoren, eigener Betrieb, Layout. 12 neue Fragen. 325 Karten, Simulation ohne Unterschiede. |
 
 **Stand der Tests:** Bis Schritt 12 auf dem echten CYD getestet. Der Stand ab Schritt 13 läuft fehlerfrei in der PC-Simulation, auf dem echten Board aber noch nicht ausprobiert.
