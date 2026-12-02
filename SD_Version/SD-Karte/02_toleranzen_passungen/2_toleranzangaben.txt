@@ -1,0 +1,94 @@
+titel: TOLERANZANGABEN
+art: lernkarten
+
+# Quelle: Arbeitsblatt "Toleranzangaben in Zeichnungen" (Berufsschule)
+
+=== Wozu Toleranzen?
+Kein Teil kann genau auf das Maß gefertigt werden. Die Toleranz sagt, wie weit es abweichen darf.
+Sinn und Zweck von Toleranzangaben:
+• Sie garantieren die Austauschbarkeit von Teilen.
+• Sie ermöglichen die Serienfertigung bei gleichbleibenden Abmessungen.
+• Sie stellen die Funktion und das Zusammenpassen der Bauteile sicher.
+
+=== Maßtoleranz
+bild: mech.masstoleranz
+Beispiel einer Bohrung: 36 +0,5 / -0,1
+36 ist das Nennmaß N, +0,5 das obere Abmaß ES, -0,1 das untere Abmaß EI.
+Go = N + ES = 36,5 mm (Höchstmaß)
+Gu = N + EI = 35,9 mm (Mindestmaß)
+T = 0,6 mm (Toleranzfeld)
+
+=== Drei Arten
+bild: mech.form_lage
+In technischen Zeichnungen gibt es drei Arten von Toleranzangaben:
+1. Allgemeintoleranzen nach DIN ISO 2768
+2. Passungen nach DIN ISO 286-1
+3. Form- und Lagetoleranzen nach DIN ISO 1101
+
+=== Allgemeintoleranzen
+Allgemeintoleranzen nach DIN ISO 2768 beschreiben die zulässige Abweichung vom theoretisch genauen Maß in der Zeichnung.
+Alle Maße ohne eigene Toleranzangabe unterliegen den Allgemeintoleranzen. Sie stehen einmal im Schriftfeld, z. B. „ISO 2768-mK“.
+loesung:
+    m: Toleranzklasse mittel (für Längenmaße).
+    K: Toleranzklasse für Form und Lage.
+
+=== ISO 2768: Klassen
+Für Längenmaße gibt es vier Klassen:
+f = fein, m = mittel, c = grob, v = sehr grob.
+Für Form und Lage gibt es H, K und L (H am genauesten).
+code:
+    Nennmaß        f      m      c
+    über 3-6     ±0,05  ±0,1   ±0,3
+    über 6-30    ±0,1   ±0,2   ±0,5
+    über 30-120  ±0,15  ±0,3   ±0,8
+    über 120-400 ±0,2   ±0,5   ±1,2
+
+=== Allgemeintol. rechnen
+In der Zeichnung steht ein Maß 60 ohne Toleranz, im Schriftfeld „ISO 2768-mK“. Zwischen welchen Maßen muss das Teil liegen?
+loesung:
+    60 mm liegt im Bereich über 30 bis 120 mm.
+    Klasse m: ±0,3 mm
+    Höchstmaß 60,3 mm, Mindestmaß 59,7 mm.
+
+=== Passungen DIN ISO 286
+Passungen nach DIN ISO 286-1 beschreiben, um welchen Betrag das theoretisch genaue Maß abweichen darf. Die Abmaße stehen nicht in der Zeichnung, sondern in einer Tabelle.
+• Wellen werden mit kleinen Buchstaben gekennzeichnet, z. B. Ø30 k6.
+• Bohrungen werden mit großen Buchstaben gekennzeichnet, z. B. Ø30 H7.
+loesung:
+    Ø30 k6 aus der Tabelle: es = +15 µm, ei = +2 µm.
+    Also GoW = 30,015 mm, GuW = 30,002 mm.
+
+=== Form- und Lagetoleranz
+bild: mech.form_lage
+Form- und Lagetoleranzen nach DIN ISO 1101 beschreiben die zulässige Abweichung …
+Formtoleranz: … der Werkstückform von seiner geometrisch idealen Form (z. B. Rundheit, Ebenheit, Geradheit).
+Lagetoleranz: … von der idealen Lage zweier Teile oder Formelemente zueinander (z. B. Rundlauf, Parallelität).
+
+=== Toleranzrahmen lesen
+bild: mech.form_lage
+Links: Rundheit 0,01. Der Umfang des Ø40 muss zwischen zwei Kreisen liegen, die 0,01 mm auseinander sind.
+Rechts: Rundlauf 0,01 zu A. Beim Drehen um die Bezugsachse A darf die Messuhr am Ø30 höchstens 0,01 mm ausschlagen.
+Das Dreieck mit A markiert das Bezugselement.
+
+=== Fertigungsmaß Bohrung
+bild: mech.fertigungsmass
+Bohrung Ø40 +0,5 / +0,1. Auf welches Maß sollte man fertigen, damit die Bohrung sicher im Toleranzbereich liegt?
+loesung:
+    Nahe am unteren Abmaß, also knapp über 40,1 mm.
+    Ist die Bohrung noch zu klein, kann man nacharbeiten (weiter ausbohren). Eine zu große Bohrung ist Ausschuss.
+
+=== Fertigungsmaß Welle
+bild: mech.fertigungsmass
+Welle Ø40 -0,1 / -0,5. Auf welches Maß sollte man fertigen?
+loesung:
+    Nahe am oberen Abmaß, also knapp unter 39,9 mm.
+    Ist die Welle noch zu dick, kann man nacharbeiten (weiter abdrehen). Eine zu dünne Welle ist Ausschuss.
+
+=== Die sichere Seite
+Folge: Bohrungsmaß und Wellenmaß liegen beim Fertigen auf der „sicheren Seite“. Sie können noch nachgearbeitet werden, weil noch Material abgetragen werden kann.
+Bohrung: lieber zu klein als zu groß.
+Welle: lieber zu dick als zu dünn.
+
+=== Merke
+So grob wie möglich, so fein wie nötig!
+Jede engere Toleranz macht die Fertigung teurer (genauere Maschinen, mehr Prüfen, mehr Ausschuss). Deshalb bekommt ein Maß nur dann eine enge Toleranz, wenn die Funktion es verlangt.

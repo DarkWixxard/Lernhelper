@@ -12,8 +12,8 @@
 // Einrichtung: siehe README.md
 //
 // Diese Datei kümmert sich nur um die Hardware.
-// Die Seiten stehen in den .cpp-Dateien (menu.cpp, spanisch.cpp,
-// elektrotechnik.cpp, python.cpp, einstellungen.cpp, ...).
+// Die Seiten stehen in den .cpp-Dateien (menu.cpp, bereich.cpp,
+// karten.cpp, lernkarten.cpp, einstellungen.cpp, ...).
 // Diese .cpp-Dateien sind beim Waveshare-Projekt genau gleich,
 // nur board.h und diese .ino-Datei sind anders.
 // ============================================================

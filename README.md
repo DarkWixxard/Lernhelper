@@ -1,6 +1,8 @@
-# Lernhelper
+# Lernhelper Mechatronik
 
-Ein selbstgebautes Lerngerät mit Touch-Display für **Spanisch**, **Englisch**, **Elektrotechnik**, **Informatik**, **Python**, **Bash**, **Mikrocontroller** und **Java** (mit Minecraft-Modding), gebaut mit ESP32, LVGL 9 und der Arduino IDE.
+Ein selbstgebautes Lerngerät mit Touch-Display für die Ausbildung zum **Mechatroniker**, gebaut mit ESP32, LVGL 9 und der Arduino IDE.
+
+> Das ist der Branch **`Mechatronik`**. Der Code (Bedienung, Hardware, Gehäuse) ist derselbe wie im `main`-Branch, die Inhalte sind aber neu: nur Themen für Mechatroniker, erstellt aus den Arbeitsblättern der Berufsschule. Weitere Themen kommen dazu.
 
 Das Projekt gibt es für **zwei verschiedene Displays**. Jedes hat seinen eigenen Ordner mit eigenem Code und eigener Dokumentation:
 
@@ -17,7 +19,9 @@ Dazu gibt es den Ordner [`Gemeinsam/`](Gemeinsam/) mit der `lv_conf.h`, die beid
 
 ### SD-Karten-Version
 
-Im Ordner [`SD_Version/`](SD_Version/) gibt es ein **eigenes zweites Projekt**: Dort liegen alle Inhalte als Textdateien auf der **microSD-Karte**, im Flash ist nur das Programm, das sie liest. Neue Vokabeln oder Themen braucht man dann nicht mehr zu kompilieren, man ändert nur die Dateien auf der Karte. Anleitung und Dateiformat: [SD_Version/README.md](SD_Version/README.md). Das normale Projekt oben bleibt davon unberührt.
+Im Ordner [`SD_Version/`](SD_Version/) gibt es ein **eigenes zweites Projekt**: Dort liegen alle Inhalte als Textdateien auf der **microSD-Karte**, im Flash ist nur das Programm, das sie liest. Anleitung und Dateiformat: [SD_Version/README.md](SD_Version/README.md).
+
+**Die Inhalte werden nur einmal geschrieben**, als Textdateien in [`SD_Version/SD-Karte/`](SD_Version/SD-Karte/). Für das normale Projekt macht `python3 SD_Version/Werkzeuge/flash_inhalt.py` daraus die Datei `inhalt.cpp` (für beide Boards). So haben beide Versionen immer dieselben Karten.
 
 ## Welche Datei öffne ich?
 
@@ -28,7 +32,7 @@ Im Ordner [`SD_Version/`](SD_Version/) gibt es ein **eigenes zweites Projekt**: 
 
 ## Was beide Projekte gemeinsam haben
 
-- **Dieselben Seiten:** Alle Seiten-Dateien (`screens.h`, `zeichnen.h` und alle `.cpp`) sind in beiden Sketch-Ordnern **genau gleich**. Unterschiedlich sind nur `board.h`, die `.ino` und die Schriften. Wer eine Seite ändert, kopiert die Datei in den anderen Ordner.
+- **Dieselben Seiten:** Alle Seiten-Dateien (`screens.h`, `zeichnen.h`, `bilder.h` und alle `.cpp`) sind in beiden Sketch-Ordnern **genau gleich**. Unterschiedlich sind nur `board.h`, die `.ino` und die Schriften.
 - **LVGL 9.x:** Beide nutzen dieselbe LVGL-Installation.
 - **`lv_conf.h`**: eine Datei für beide Projekte. Die fertige Datei liegt in [`Gemeinsam/lv_conf.h`](Gemeinsam/lv_conf.h). Einfach in den `libraries`-Ordner deines Sketchbooks kopieren, **neben** den Ordner `lvgl`:
 
@@ -42,15 +46,9 @@ Im Ordner [`SD_Version/`](SD_Version/) gibt es ein **eigenes zweites Projekt**: 
 
   | Bereich | Inhalt |
   |---|---|
-  | Spanisch | 1070 Vokabeln, 277 Sätze, 40 Grammatik-Themen, Vokabel-Quiz mit 4 Antworten |
-  | Englisch | 959 Vokabeln (auch Technik-Englisch), 182 Alltagssätze, 41 Grammatik-Themen, Vokabel-Quiz |
-  | Elektrotechnik | 71 Bauteile mit Schaltzeichen und Quiz, 23 Schnittstellen (UART, I2C, SPI, CAN, USB, WLAN …), 36 Übungsschaltungen mit Lösung, 25 Karten Operationsverstärker, 28 Karten MOSFET (alle Arten), Oszilloskop: 33 Karten Grundlagen und 25 Karten „Bauteile messen“ |
-  | Informatik | 147 Karten: Zahlensysteme, Register, Netzwerk-Topologien, IPv4, IPv6, MAC-Adressen, Grundlagen (EVA, Von-Neumann, Logik, OSI, TCP/UDP, Verschlüsselung …), viele mit Übung und Lösung |
-  | Python | 162 Befehle, 68 Themen mit Beispielcode, 44 Quizfragen, 36 häufig verwendete Bibliotheken |
-  | Bash | 150 Befehle, 43 Skripte mit Erklärung, 33 Quizfragen (mit echter Bash geprüft) |
-  | Mikrocontroller | 142 Karten: Grundlagen (GPIO, ADC, PWM, Interrupts …), Arduino, ESP32, Raspberry Pi und Pico |
-  | Java | 127 Befehle, 33 Themen mit Beispielcode, 32 Quizfragen. Unterpunkt **Minecraft Forge** (146 Karten): Modding für Minecraft 1.20.1 mit Forge 47 (Einrichten, Grundlagen, Items, Blöcke, JSON-Ressourcen, Events und Befehle, Fortgeschrittenes, 44 Begriffe) und was sich für Minecraft 26.3 mit Forge 66 ändert (mit Vergleich zu NeoForge) |
-  | Suchen | Lupe in jedem Menü: Liste aller Einträge mit Suchfeld, Antippen öffnet die Karte |
+  | Maschinenelemente | **Achsen und Wellen:** 29 Lernkarten mit Zeichnungen (Achse oder Welle, Biegung und Torsion, glatte, abgesetzte, Kurbel-, Gelenk- und biegsame Welle, Durchmesser und Übergänge, Stirn-, Hals-, Kugel- und Spurzapfen, Fehlbewegungen, Sicht-, Maß-, Rundlauf-, Planlauf- und Symmetrieprüfung, feststehende und umlaufende Achse, Gelenkbolzen, Fallbeispiel Förderband), 25 Fragen als Karteikarten, Quiz |
+  | Toleranzen / Passungen | **Grundbegriffe** (Nennmaß, Grenzmaße, Abmaße, Toleranz, Passungsangabe, Rechenaufgaben), **Toleranzangaben** (ISO 2768, ISO 286, Form- und Lagetoleranzen, Fertigungsmaß), **Passungsarten** (Spiel, Übergang, Übermaß, Einheitsbohrung/-welle), **Grenzpassungen** (Höchst-/Mindestspiel, Höchst-/Mindestübermaß mit 4 Rechenbeispielen), 27 Abkürzungen als Karteikarten, Quiz |
+  | Suchen | Lupe in jedem Bereich: Liste aller Karten mit Suchfeld, Antippen öffnet die Karte |
   | Akku | Akkustand im Hauptmenü (Spannungsteiler an einem Analog-Pin) |
   | Lernfortschritt | „Gewusst“ / „Nochmal“ auf jeder Karteikarte, im Flash gespeichert, gewusste Karten überspringen |
   | Einstellungen | Abfragerichtung, Mischen, Zurücksetzen, Helligkeit (nur CYD), Bildschirm aus, Button-Farbe, Touch kalibrieren (nur CYD), Info |
@@ -60,11 +58,11 @@ Im Ordner [`SD_Version/`](SD_Version/) gibt es ein **eigenes zweites Projekt**: 
 | CYD 2,8" | Waveshare 4,3" |
 |---|---|
 | ![CYD Menü](CYD_2.8_Zoll/bilder/01_menu.png) | ![Waveshare Menü](Waveshare_4.3_Zoll/bilder/01_menu.png) |
-| ![CYD Schaltung](CYD_2.8_Zoll/bilder/13_schaltung_led.png) | ![Waveshare Schaltung](Waveshare_4.3_Zoll/bilder/13_schaltung_led.png) |
-| ![CYD Python](CYD_2.8_Zoll/bilder/17_python_thema.png) | ![Waveshare Python](Waveshare_4.3_Zoll/bilder/17_python_thema.png) |
+| ![CYD Achse](CYD_2.8_Zoll/bilder/03_lernkarte.png) | ![Waveshare Achse](Waveshare_4.3_Zoll/bilder/03_lernkarte.png) |
+| ![CYD Toleranzfeld](CYD_2.8_Zoll/bilder/05_toleranzfeld.png) | ![Waveshare Toleranzfeld](Waveshare_4.3_Zoll/bilder/05_toleranzfeld.png) |
 
 Die Bilder wurden auf dem PC mit dem echten Code und LVGL 9.2 gerendert. In Wirklichkeit ist das Waveshare-Bild gut doppelt so groß wie das CYD-Bild.
 
 ## Stand
 
-Beide Projekte kompilieren ohne Fehler und laufen in der PC-Simulation. Ein Testprogramm blättert dort durch jede Karte und prüft, ob Texte abgeschnitten werden oder sich überdecken: 0 Fehler. Auf echter Hardware lief der vorherige Stand auf beiden Boards. Der aktuelle Stand ist dort noch nicht getestet.
+Alle vier Programme (CYD und Waveshare, normal und SD-Version) kompilieren auf dem PC gegen LVGL 9.2 ohne Warnungen und laufen in der PC-Simulation: Ein Testprogramm blättert durch jede Karte, deckt jede Lösung auf und macht Bilder. Normal- und SD-Version zeigen pixelgleiche Bilder. Auf echter Hardware lief der Stand des `main`-Branch; der Hardware-Code ist hier unverändert, die neuen Inhalte sind dort aber noch nicht getestet.

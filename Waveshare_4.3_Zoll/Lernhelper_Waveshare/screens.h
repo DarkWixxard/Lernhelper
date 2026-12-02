@@ -2,9 +2,9 @@
 // BILDSCHIRME
 //
 // Gemeinsame Konstanten und Funktionen für alle Seiten.
-// Jede Seite (Menü, Spanisch, Englisch, Elektrotechnik,
-// Informatik, Python, Bash, Mikrocontroller, Einstellungen)
-// steckt in einer eigenen .cpp-Datei.
+// Jede Seite (Menü, Bereiche, Karteikarten, Lernkarten,
+// Einstellungen) steckt in einer eigenen .cpp-Datei. Die Inhalte
+// (Mechatronik) stehen in inhalt.cpp.
 //
 // Diese Datei und alle .cpp-Dateien sind beim CYD und beim
 // Waveshare GLEICH. Was sich unterscheidet, steht in board.h.
@@ -62,22 +62,8 @@ constexpr uint32_t COLOR_FALSCH     = 0xE53935;  // nochmal, falsche Antwort
 // ------------------------------------------------------------
 
 void show_menu();              // menu.cpp
-void show_spanisch();          // spanisch.cpp
-void show_englisch();          // englisch.cpp
-void show_elektrotechnik();    // elektrotechnik.cpp (Untermenü)
-void show_bauteile(lv_event_cb_t on_back = nullptr);  // bauteile.cpp
-void show_schnittstellen();    // schnittstellen.cpp
-void show_schaltungen();       // schaltungen.cpp
-void show_opv();               // opv.cpp
-void show_mosfet();            // mosfet.cpp
-void show_oszi();              // oszi.cpp (Untermenü)
-void show_informatik();        // informatik.cpp (Untermenü)
-void show_python();            // python.cpp
-void show_bash();              // bash.cpp
-void show_mikrocontroller();   // mikrocontroller.cpp (Untermenü)
-void show_java();              // java.cpp (Untermenü, mit Minecraft Forge)
+void show_bereich(int nummer); // bereich.cpp (Untermenü eines Bereichs)
 void show_einstellungen();     // einstellungen.cpp
-void show_bauteil_quiz();      // bauteile.cpp
 
 
 // ------------------------------------------------------------
@@ -343,46 +329,47 @@ uint32_t button_farbe();
 
 
 // ------------------------------------------------------------
-// Fortschritt und Anzahl (für Einstellungen > Lernen und Info)
+// Bereiche (bereich.cpp, Inhalte in inhalt.cpp)
 // ------------------------------------------------------------
+//
+// Ein Bereich ist ein Knopf im Hauptmenü, z. B. "Maschinenelemente".
+// Er öffnet ein Untermenü mit Lernkarten, Karteikarten und Quiz.
+// inhalt.cpp wird von Werkzeuge/flash_inhalt.py aus den Textdateien
+// in SD_Version/SD-Karte erzeugt, nicht von Hand ändern.
 
-void spanisch_fortschritt_zuruecksetzen();
-void englisch_fortschritt_zuruecksetzen();
-void elektro_fortschritt_zuruecksetzen();
-void informatik_fortschritt_zuruecksetzen();
-void python_fortschritt_zuruecksetzen();
-void bash_fortschritt_zuruecksetzen();
-void mikro_fortschritt_zuruecksetzen();
-void java_fortschritt_zuruecksetzen();
+enum EintragArt : uint8_t
+{
+    E_LERNKARTEN,     // Lernkarten mit Bild, Text und Lösung
+    E_KARTEIKARTEN,   // Karteikarten mit Gewusst / Nochmal
+    E_QUIZ,           // Quiz mit 4 Antworten zu den Karteikarten davor
+};
 
-void spanisch_gewusst_loeschen();
-void englisch_gewusst_loeschen();
-void python_gewusst_loeschen();
-void bash_gewusst_loeschen();
-void java_gewusst_loeschen();
-int  spanisch_anzahl_gewusst();
-int  englisch_anzahl_gewusst();
-int  python_anzahl_gewusst();
-int  bash_anzahl_gewusst();
-int  java_anzahl_gewusst();
+struct BereichEintrag
+{
+    EintragArt   art;
+    const char  *knopf;     // Text auf dem Knopf
+    const char  *kurz;      // Name rechts in der Suchliste
+    Lernstapel  *lern;      // bei E_LERNKARTEN
+    Stapel      *stapel;    // bei E_KARTEIKARTEN und E_QUIZ
+    AuswahlQuiz *quiz;      // bei E_QUIZ
+};
 
-int anzahl_vokabeln();
-int anzahl_saetze();
-int anzahl_grammatik();
-int anzahl_bauteile();
-int anzahl_schnittstellen();
-int anzahl_schaltungen();
-int anzahl_opv();
-int anzahl_mosfet();
-int anzahl_oszi();         // Grundlagen + Messen
-int anzahl_englisch_vokabeln();
-int anzahl_englisch_saetze();
-int anzahl_englisch_grammatik();
-int anzahl_informatik();   // alle Themen zusammen
-int anzahl_python();       // Befehle + Themen + Quiz + Bibliotheken
-int anzahl_bash();         // Befehle + Skripte + Quiz
-int anzahl_mikrocontroller();
-int anzahl_java();         // Befehle + Themen + Quiz + Minecraft Forge
+struct Bereich
+{
+    const char           *titel;    // Überschrift des Untermenüs
+    const char           *knopf;    // Text im Hauptmenü (mit \n)
+    const BereichEintrag *eintraege;
+    int                   anzahl;
+};
+
+extern const Bereich BEREICHE[];
+extern const int     ANZAHL_BEREICHE;
+
+// Für Einstellungen > Lernen und Info
+void bereiche_fortschritt_zuruecksetzen();   // alle wieder ab Karte 1
+void bereiche_gewusst_loeschen();            // alle "gewusst" löschen
+int  bereiche_anzahl_gewusst();
+int  bereich_anzahl_karten(int nummer);      // alle Karten eines Bereichs
 
 
 // ------------------------------------------------------------

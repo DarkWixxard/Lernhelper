@@ -1,0 +1,178 @@
+titel: ACHSEN UND WELLEN
+art: lernkarten
+
+# Quelle: Arbeitsblatt "Achsen und Wellen" (Berufsschule)
+
+=== Das Förderband
+bild: mech.foerderband
+Ein Förderband ist ausgefallen: Auf der Abtriebsseite ist die Achse gebrochen, und das Getriebe läuft ständig heiß.
+So funktioniert das Band:
+• Motor und Getriebe treiben über eine WELLE die Antriebsräder an.
+• Ein Riemen überträgt das Moment auf die Abtriebsräder.
+• Die Abtriebsräder sind über eine ACHSE miteinander verbunden.
+
+=== Achse oder Welle?
+Beide sind lange, runde Bauteile, die in Lagern sitzen. Der Unterschied ist ihre Aufgabe:
+ACHSE: trägt und stützt drehende Bauteile (z. B. Räder). Sie überträgt KEIN Drehmoment, also keine Energie.
+WELLE: überträgt Drehbewegungen und Drehmomente und damit Energie (Leistung).
+loesung:
+    Merksatz: Welle = Drehmoment übertragen, Achse = nur tragen.
+
+=== Achse: Belastung
+bild: mech.biegung
+Eine Achse wird auf BIEGUNG beansprucht: Die Kraft F (z. B. das Gewicht der Last) drückt quer auf die Achse, die beiden Lager stützen sie ab. Die Achse biegt sich dabei ein wenig durch.
+Beispiele: Achse eines Bollerwagens, Laufradachse eines Krans, die Abtriebsachse am Förderband. Man braucht sie, um die beiden Räder in zwei Lagern zu führen.
+
+=== Welle: Belastung
+bild: mech.torsion
+Eine Welle wird auf TORSION (Verdrehung) beansprucht: An einem Ende wird ein Drehmoment M eingeleitet, am anderen Ende abgenommen. Meist kommt noch Biegung dazu, z. B. durch Zahnräder oder Riemenscheiben.
+Beispiel: Sägewelle einer Kreissäge. Sie wird von der Riemenscheibe angetrieben und überträgt das Drehmoment auf das Sägeblatt (Antriebswelle).
+
+=== Glatte Welle
+bild: mech.welle_glatt
+Überall gleicher Durchmesser, einfach und billig herzustellen (z. B. aus gezogenem Rundstahl).
+Die Bauteile (Räder, Riemenscheiben) müssen mit Stellringen, Sicherungsringen oder Klemmungen gegen Verschieben gesichert werden.
+Beispiel: Transmissionswellen, einfache Antriebe.
+
+=== Abgesetzte Welle
+bild: mech.welle_abgesetzt
+Die Welle hat Absätze mit verschiedenen Durchmessern.
+Anforderungen:
+• Absätze dienen als Anschlag (axiale Position der Bauteile).
+• Leichte Montage: Die Bauteile werden von der Seite aufgeschoben, jedes bis zu seinem Absatz.
+Die häufigste Wellenart im Maschinenbau, z. B. Getriebewellen.
+
+=== Kurbelwelle
+bild: mech.kurbelwelle
+Die Kurbelwelle hat versetzte Kurbelzapfen, an denen Pleuel angreifen.
+Anforderung: Bewegungsumwandlung. Sie wandelt eine geradlinige Hin- und Herbewegung in eine Drehbewegung um (Verbrennungsmotor) oder umgekehrt (Kolbenpumpe, Kompressor).
+
+=== Gelenkwelle
+bild: mech.gelenkwelle
+Zwei Wellenstücke mit Kreuzgelenken (Kardangelenken) und meist einem Schiebestück dazwischen.
+Anforderung: Verbindet Baugruppen, die versetzt oder schräg zueinander sind, und gleicht Längenänderungen aus.
+Beispiel: Antrieb von Traktor zu Anbaugerät, Lkw-Antrieb.
+
+=== Biegsame Welle
+bild: mech.welle_biegsam
+Besteht aus mehreren Lagen gewickelter Stahldrähte in einer Schutzhülle.
+Anforderung: überträgt Drehmoment, auch wenn sich die Lage der Teile ständig ändert (fortlaufende Lageänderung).
+Beispiel: Biegewelle am Handschleifer, alte Tachowelle, Antrieb von Rohrreinigungsgeräten. Nur für kleine Drehmomente.
+
+=== Wellendurchmesser
+Der Durchmesser der Welle muss so groß sein, dass die zulässigen Spannungen für Biegung und Torsion nicht überschritten werden.
+Ist die Welle zu dünn, verdreht sie sich zu stark, biegt sich durch oder bricht (Dauerbruch).
+Größeres Drehmoment → größerer Durchmesser.
+
+=== Durchmesserabstufung
+bild: mech.welle_abgesetzt
+Wie die Durchmesser abgestuft werden, richtet sich nach:
+• den Innendurchmessern der Bauteile, die auf die Welle kommen (Kupplung, Dichtring, Lager, Zahnrad),
+• der Reihenfolge, in der diese Bauteile montiert werden sollen.
+Jedes Teil muss über die dünneren Stufen bis an seinen Platz geschoben werden können.
+
+=== Durchmesserübergänge
+bild: mech.kerbe
+An jedem Absatz entsteht eine Kerbe. Dort sammeln sich die Spannungen (Kerbwirkung), hier bricht eine Welle am ehesten.
+Deshalb Übergänge so gestalten, dass die Kerbwirkung vermindert wird:
+• Übergangsradius (Rundung) statt scharfer Kante,
+• Freistich, möglichst kleine Durchmessersprünge,
+• glatte Oberfläche im Übergang.
+
+=== Wellenzapfen
+Ein Zapfen ist der Teil einer Welle oder Achse, der im Lager läuft. Je nachdem, wo er sitzt und woher die Kraft kommt, gibt es vier Ausführungen:
+Stirnzapfen, Halszapfen, Kugelzapfen und Spurzapfen.
+loesung:
+    Stirn- und Halszapfen: Kraft quer zur Welle (radial).
+    Spurzapfen: Kraft längs zur Welle (axial).
+    Kugelzapfen: beweglich in alle Richtungen.
+
+=== Stirnzapfen
+bild: mech.stirnzapfen
+Der Zapfen sitzt am Ende (an der Stirnseite) der Welle.
+Die Lagerkraft F wirkt quer zur Welle (radial).
+Beispiel: Wellenende in einem Gleitlager.
+
+=== Halszapfen
+bild: mech.halszapfen
+Der Zapfen sitzt zwischen zwei Wellenabschnitten, die Welle geht also durch das Lager hindurch.
+Die Lagerkraft F wirkt quer zur Welle (radial).
+
+=== Kugelzapfen
+bild: mech.kugelzapfen
+Der Zapfen ist eine Kugel, die in einer Kugelpfanne sitzt.
+So kann sich das Teil in alle Richtungen schwenken, wie ein Kugelgelenk.
+Beispiel: Spurstange beim Auto, Gelenke an Gestängen.
+
+=== Spurzapfen
+bild: mech.spurzapfen
+Sitzt am unteren Ende einer meist senkrechten Welle und läuft auf einer Spurplatte.
+Er nimmt Kräfte in Richtung der Wellenachse auf (axial), z. B. das Gewicht der Welle.
+
+=== Fehler: Winkelversatz
+bild: mech.fehler_winkel
+Fehler: Das Ritzel führt Schwingungen aus (es taumelt).
+loesung:
+    Ursache: Die Mittelachsen von Welle und Zapfen sind winklig zueinander verschoben (Winkel).
+
+=== Fehler: Bauchiger Zapfen
+bild: mech.fehler_bauchig
+Fehler: Das Ritzel führt Schwingungen aus.
+loesung:
+    Ursache: Der Wellenzapfen ist rundlich bzw. bauchig, also nicht zylindrisch.
+
+=== Fehler: Parallelversatz
+bild: mech.fehler_parallel
+Fehler: Das Ritzel läuft unrund.
+loesung:
+    Ursache: Die Mittelachsen liegen nicht auf einer Linie, sondern sind parallel verschoben (Abstand e).
+
+=== Prüfung: Sichtprüfung
+Bevor gemessen wird, wird die Welle angeschaut:
+• Welle reinigen (Verschmutzungen entfernen) und die Kontaktstellen prüfen.
+• Die Oberflächen dürfen keine Beschädigungen haben: keine Riefen, Risse oder Brüche, keine Verfärbung durch Hitze.
+
+=== Prüfung: Maße
+Die maßliche Prüfung stellt sicher, dass die Montage und die Funktion störungsfrei sind.
+Werkzeuge: Grenzrachenlehre (Gut- und Ausschussseite) oder Bügelmessschraube.
+Geprüft wird vor allem an den Lagersitzen und Passungen.
+
+=== Prüfung: Rundlauf
+bild: mech.rundlauf
+Form- und Lageprüfung: Die Welle liegt mit ihren Lagerstellen auf zwei Prismen. Die Messuhr tastet den Umfang von der Seite (radial) ab. Dann wird die Welle einmal gedreht.
+Der Zeigerausschlag ist der Rundlauffehler. Er zeigt, ob der Absatz exzentrisch oder unrund ist.
+
+=== Prüfung: Planlauf
+bild: mech.planlauf
+Die Welle liegt wieder auf Prismen. Diesmal tastet die Messuhr die Stirnfläche eines Absatzes ab (in Richtung der Achse, axial). Dann wird gedreht.
+Der Zeigerausschlag ist der Planlauffehler: Die Stirnfläche steht nicht genau senkrecht zur Achse, sie „taumelt“.
+
+=== Prüfung: Symmetrie
+bild: mech.symmetrie
+Prüft, ob eine Nut (z. B. Passfedernut) genau in der Mitte der Welle liegt.
+Ein Endmaß wird in die Nut gesteckt, die Welle liegt im Prisma und wird mit einem Endmaß ausgerichtet. Die Messuhr misst das Endmaß von oben, dann wird die Welle um 180° gedreht und nochmal gemessen. Beide Werte müssen gleich sein.
+
+=== Feststehende Achse
+bild: mech.achse_fest
+Die Achse dreht sich nicht. Sie muss gegen Verdrehen und Verschieben gesichert sein.
+Das drehende Bauteil (z. B. ein Laufrad) ist mit einem Wälz- oder Gleitlager auf der Achse gelagert.
+Beispiel: Laufrad eines Krans auf der Kranschiene.
+
+=== Gelenkbolzen
+bild: mech.gelenkbolzen
+Ein Gelenkbolzen ist eine kurze, feststehende Achse.
+Er verbindet ein feststehendes Bauteil (z. B. einen Lagerbock) mit einem beweglichen Bauteil (Gelenkstück), das sich darum drehen kann. Oft mit Lagerbuchse.
+
+=== Umlaufende Achse
+bild: mech.achse_umlaufend
+Achse und Räder sind fest verbunden und drehen sich zusammen. Die Achse läuft in zwei Lagern außen.
+Vorteil: Achse und Räder bilden eine feste Einheit, die auch bei weit auseinanderliegenden Lagern sehr stabil ist.
+Beispiel: Radsatz eines Eisenbahnwagens.
+
+=== Zurück zum Förderband
+bild: mech.foerderband
+1. Die Achse an den Abtriebsrädern ist gebrochen. Worauf wird sie beansprucht?
+2. Das Getriebe läuft heiß. Was könnte an der Antriebswelle die Ursache sein?
+loesung:
+    1. Auf Biegung. Mögliche Ursachen für den Bruch: zu dünn ausgelegt, scharfe Kerbe am Absatz (Kerbwirkung), Überlast.
+    2. Z. B. Winkel- oder Parallelversatz zwischen Getriebe und Welle, eine verbogene Welle oder verschlissene, schlecht geschmierte Lager. Prüfen: Ausrichtung, Rundlauf, Planlauf und Lager.

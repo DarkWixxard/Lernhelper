@@ -19,7 +19,7 @@
 // - Gesucht wird in beiden Spalten, ohne Groß/klein und ohne
 //   Akzente: "nino" findet "el niño", "uber" findet "über".
 // - Es werden immer höchstens SEITE Einträge gleichzeitig angezeigt,
-//   sonst würde der LVGL-Speicher bei 693 Vokabeln nicht reichen.
+//   sonst würde der LVGL-Speicher bei sehr vielen Karten nicht reichen.
 //   Mit < und > blättert man durch die Seiten.
 // ============================================================
 

@@ -1,0 +1,89 @@
+titel: ABKÜRZUNGEN
+art: karteikarten
+quiz: QUIZ
+umkehrbar: ja
+
+# Vorderseite: Abkürzung oder Frage, Rückseite: Antwort (kurz).
+# "umkehrbar": Mit "Zuerst Deutsch" in den Einstellungen wird
+# zuerst die Antwort gezeigt.
+
+=== N
+Nennmaß
+
+=== GoB
+Höchstmaß Bohrung
+
+=== GuB
+Mindestmaß Bohrung
+
+=== ES
+oberes Grenzabmaß Bohrung
+
+=== EI
+unteres Grenzabmaß Bohrung
+
+=== TB
+Toleranz Bohrung
+
+=== GoW
+Höchstmaß Welle
+
+=== GuW
+Mindestmaß Welle
+
+=== es
+oberes Grenzabmaß Welle
+
+=== ei
+unteres Grenzabmaß Welle
+
+=== Tw
+Toleranz Welle
+
+=== PSH
+Höchstspiel
+
+=== PSM
+Mindestspiel
+
+=== PÜH
+Höchstübermaß
+
+=== PÜM
+Mindestübermaß
+
+=== H7: das H
+Grundabmaß (Lage des Feldes)
+
+=== H7: die 7
+Toleranzgrad (Größe des Feldes)
+
+=== Große Buchstaben
+Bohrungen
+
+=== Kleine Buchstaben
+Wellen
+
+=== H mit a bis h
+Spiel
+
+=== H mit j bis n
+Übergang
+
+=== H mit p bis zc
+Übermaß
+
+=== ISO 2768-mK: m
+Toleranzklasse mittel
+
+=== ISO 2768-mK: K
+Toleranzklasse Form und Lage
+
+=== DIN ISO 286
+Passungen
+
+=== DIN ISO 1101
+Form- und Lagetoleranzen
+
+=== DIN ISO 2768
+Allgemeintoleranzen

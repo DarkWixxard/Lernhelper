@@ -5,8 +5,7 @@
 // Zeichenfläche. Alle Angaben in Punkten (siehe screens.h),
 // beim Waveshare wird automatisch doppelt so groß gezeichnet.
 //
-// Genutzt von: bauteile.cpp, schnittstellen.cpp, schaltungen.cpp,
-// opv.cpp, mosfet.cpp, oszi.cpp, informatik.cpp
+// Genutzt von: den Bildern in bilder_mechatronik.cpp
 // ============================================================
 
 #pragma once

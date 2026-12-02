@@ -1,0 +1,78 @@
+titel: PASSUNGSARTEN
+art: lernkarten
+
+# Quelle: Arbeitsblatt "Passungsarten - nach Lage der Toleranzfelder"
+
+=== Drei Passungsarten
+Je nachdem, wie die Toleranzfelder von Bohrung und Welle zueinander liegen, gibt es drei Passungsarten:
+• Spielpassung
+• Übergangspassung
+• Übermaßpassung
+Spiel: Die Welle ist kleiner als die Bohrung.
+Übermaß: Die Welle ist größer als die Bohrung, sie muss hineingepresst werden.
+
+=== Spielpassung
+bild: mech.spielpassung
+Das Toleranzfeld der Bohrung liegt ganz ÜBER dem der Welle.
+Es ist stets Spiel vorhanden, auch wenn die Bohrung am kleinsten und die Welle am größten ist.
+Anwendung: Teile, die sich bewegen sollen, z. B. eine Welle im Gleitlager.
+
+=== Spiel: Buchstaben
+bild: mech.spielpassung
+Spielpassungen ergeben sich, wenn
+zu H die Buchstaben a bis h
+zu h die Buchstaben A bis H
+kommen.
+Beispiele: H7/f7, H7/g6, H7/h6, G7/h6.
+
+=== Übermaßpassung
+bild: mech.uebermasspassung
+Das Toleranzfeld der Bohrung liegt ganz UNTER dem der Welle.
+Es ist stets Übermaß vorhanden: Die Welle ist immer größer als die Bohrung. Die Teile werden eingepresst oder durch Erwärmen/Abkühlen gefügt (Schrumpfen).
+Anwendung: feste Verbindungen, z. B. Zahnkranz auf Radkörper, Lagerbuchse im Gehäuse.
+
+=== Übermaß: Buchstaben
+bild: mech.uebermasspassung
+Übermaßpassungen ergeben sich, wenn
+zu H die Buchstaben p bis zc
+zu h die Buchstaben P bis ZC
+kommen.
+Beispiele: H7/r6, H7/s6, H7/u6.
+Bei sehr groben Toleranzgraden kann es auch bei p noch Übergang sein, also immer die Grenzmaße nachrechnen.
+
+=== Übergangspassung
+bild: mech.uebergangspassung
+Die Toleranzfelder von Bohrung und Welle überdecken sich.
+Es ist Spiel oder Übermaß vorhanden, je nachdem, welche Teile zufällig zusammenkommen.
+Anwendung: Teile, die genau sitzen und sich trotzdem noch (mit leichtem Druck) montieren lassen sollen, z. B. Zahnräder, Riemenscheiben, Wälzlagerringe.
+
+=== Übergang: Buchstaben
+bild: mech.uebergangspassung
+Übergangspassungen ergeben sich, wenn
+zu H die Buchstaben j (js) bis n
+zu h die Buchstaben J (JS) bis N
+kommen.
+Beispiele: H7/k6, H7/n6, J7/h6.
+
+=== Einheitsbohrung
+bild: mech.lage_felder
+Damit man nicht zu viele Werkzeuge braucht, nimmt man für alle Bohrungen dasselbe Grundabmaß H und wählt nur die Welle passend aus. Das heißt System Einheitsbohrung.
+H7/f7 → Spiel, H7/k6 → Übergang, H7/s6 → Übermaß
+Vorteil: Bohrungen braucht man nur mit wenigen Reibahlen und Lehrdornen.
+
+=== Einheitswelle
+Umgekehrt: Alle Wellen haben das Grundabmaß h, die Art der Passung wird über die Bohrung gewählt. Das heißt System Einheitswelle.
+F7/h6 → Spiel, K7/h6 → Übergang, S7/h6 → Übermaß
+Sinnvoll bei langen, glatten Wellen (z. B. aus gezogenem Rundstahl), auf denen mehrere Teile mit verschiedenen Passungen sitzen.
+
+=== Welche Passungsart?
+Bestimme die Passungsart:
+a) H7/g6
+b) H7/s6
+c) H7/k6
+d) F8/h7
+loesung:
+    a) Spielpassung (g liegt zwischen a und h)
+    b) Übermaßpassung (s liegt zwischen p und zc)
+    c) Übergangspassung (k liegt zwischen j und n)
+    d) Spielpassung (F liegt zwischen A und H)

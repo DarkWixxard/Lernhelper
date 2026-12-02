@@ -1,7 +1,7 @@
 // ============================================================
 // KARTEIKARTEN
 //
-// Für Vokabeln, Sätze und Python-Befehle.
+// Für Begriffe und Fragen mit kurzer Antwort.
 //
 //   Zugedeckt:                          Aufgedeckt:
 //   +--------------------------------+  +--------------------------------+

@@ -23,12 +23,7 @@ PROJEKT = os.path.join(SD, 'Waveshare_4.3_Zoll', 'Lernhelper_SD_Waveshare')
 KARTE = os.path.join(SD, 'SD-Karte')
 
 GRUPPEN = [
-    ('bilder_schaltung.cpp', 'Schaltungen'),
-    ('bilder_opv.cpp', 'Operationsverstärker'),
-    ('bilder_mosfet.cpp', 'MOSFET'),
-    ('bilder_oszi.cpp', 'Oszilloskop'),
-    ('bilder_informatik.cpp', 'Informatik'),
-    ('bilder_mikro.cpp', 'Mikrocontroller'),
+    ('bilder_mechatronik.cpp', 'Mechatronik'),
 ]
 
 

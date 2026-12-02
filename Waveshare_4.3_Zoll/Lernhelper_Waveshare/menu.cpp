@@ -211,51 +211,34 @@ lv_obj_t *create_nav_bar(lv_obj_t *screen, lv_event_cb_t on_prev, lv_event_cb_t 
 // Hauptmenü
 // ------------------------------------------------------------
 
-// Die Bereiche im Hauptmenü, in dieser Reihenfolge
-static const MenuEintrag BEREICHE[] =
-{
-    { "SPANISCH",              [](lv_event_t *) { show_spanisch(); } },
-    { "ENGLISCH",              [](lv_event_t *) { show_englisch(); } },
-    { "ELEKTRO-\nTECHNIK",     [](lv_event_t *) { show_elektrotechnik(); } },
-    { "INFORMATIK",            [](lv_event_t *) { show_informatik(); } },
-    { "PYTHON",                [](lv_event_t *) { show_python(); } },
-    { "BASH",                  [](lv_event_t *) { show_bash(); } },
-    { "MIKRO-\nCONTROLLER",    [](lv_event_t *) { show_mikrocontroller(); } },
-    { "JAVA",                  [](lv_event_t *) { show_java(); } },
-    { "EINSTELLUNGEN",         [](lv_event_t *) { show_einstellungen(); } },
-};
-
-
 // Aufteilung (CYD 320 x 240, Waveshare 400 x 240 Punkte):
 //
 //   +--------------------------------+
-//   |        MEIN LERNGERÄT          |
+//   |          MECHATRONIK           |
 //   |  +-----------+ +-----------+   |
-//   |  | SPANISCH  | | ENGLISCH  |   |
+//   |  | MASCHINEN-| |TOLERANZEN |   |
+//   |  | ELEMENTE  | |PASSUNGEN  |   |
 //   |  +-----------+ +-----------+   |
-//   |  +-----------+ +-----------+   |
-//   |  | ELEKTRO-  | |INFORMATIK |   |
-//   |  | TECHNIK   | |           |   |
-//   |  +-----------+ +-----------+   |
-//   |  +-----------+ +-----------+   |
-//   |  |  PYTHON   | |   BASH    |   |
-//   |  +-----------+ +-----------+   |
-//   |  +-----------+ +-----------+   |
-//   |  |  MIKRO-   | |   JAVA    |   |
-//   |  +-----------+ +-----------+   |
-//   |  +-----------+                 |  <- nach oben schieben
+//   |  +-----------+                 |
 //   |  |EINSTELLUNG|                 |
+//   |  +-----------+                 |
 //   +--------------------------------+
 //
-// Es sind mehr Knöpfe, als auf eine Seite passen. Deshalb liegen
-// sie in einem Raster, das man mit dem Finger nach oben schieben
-// kann (wie in der SD-Karten-Version).
+// Die Knöpfe kommen aus der Tabelle BEREICHE (inhalt.cpp), dahinter
+// immer EINSTELLUNGEN. Sind es mehr, als auf eine Seite passen,
+// kann man das Raster mit dem Finger nach oben schieben.
+
+static void bereich_clicked(lv_event_t *event)
+{
+    show_bereich(menu_nummer(event));
+}
+
 void show_menu()
 {
     lv_obj_t *screen = create_screen();
 
     lv_obj_t *title = lv_label_create(screen);
-    lv_label_set_text(title, "MEIN LERNGERÄT");
+    lv_label_set_text(title, "MECHATRONIK");
     lv_obj_set_style_text_font(title, FONT_GROSS, 0);
     setze_ausrichtung(title, LV_ALIGN_TOP_MID, 0, 12);
 
@@ -278,10 +261,14 @@ void show_menu()
     lv_obj_set_style_bg_opa(raster, LV_OPA_COVER, LV_PART_SCROLLBAR);
     lv_obj_set_style_width(raster, px(3), LV_PART_SCROLLBAR);
 
-    for (const MenuEintrag &e : BEREICHE)
+    for (int i = 0; i < ANZAHL_BEREICHE; i++)
     {
-        create_button(raster, e.text, 0, 0, BTN_W, BTN_H, e.on_click);
+        lv_obj_t *button = create_button(raster, BEREICHE[i].knopf, 0, 0, BTN_W, BTN_H,
+                                         bereich_clicked);
+        lv_obj_set_user_data(button, (void *)(intptr_t)i);
     }
+    create_button(raster, "EINSTELLUNGEN", 0, 0, BTN_W, BTN_H,
+                  [](lv_event_t *) { show_einstellungen(); });
 
     // Akkustand oben rechts (nur wenn AKKU_PIN in board.h gesetzt ist)
     create_akku_anzeige(screen);

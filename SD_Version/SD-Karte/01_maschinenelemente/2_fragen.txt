@@ -1,0 +1,82 @@
+titel: FRAGEN
+art: karteikarten
+quiz: QUIZ
+umkehrbar: nein
+
+# Kurze Fragen zu Achsen und Wellen. Die Antwort (Rückseite)
+# ist kurz, damit sie im Quiz auf einen Knopf passt.
+
+=== Was überträgt eine Welle?
+Drehmoment und Drehbewegung
+
+=== Was macht eine Achse?
+Trägt drehende Bauteile
+
+=== Belastung einer Achse
+Biegung
+
+=== Belastung einer Welle
+Torsion (meist mit Biegung)
+
+=== Wandelt geradlinige Bewegung in Drehung um
+Kurbelwelle
+
+=== Verbindet versetzte Baugruppen
+Gelenkwelle
+
+=== Für fortlaufende Lageänderung
+Biegsame Welle
+
+=== Absätze als Anschlag, leichte Montage
+Abgesetzte Welle
+
+=== Gleicher Durchmesser über die ganze Länge
+Glatte Welle
+
+=== Wonach richtet sich der Wellendurchmesser?
+Zul. Spannung für Biegung und Torsion
+
+=== Wonach richtet sich die Durchmesserabstufung?
+Bauteile und Montagereihenfolge
+
+=== Warum Radien an Durchmesserübergängen?
+Kerbwirkung vermindern
+
+=== Zapfen am Wellenende, Kraft radial
+Stirnzapfen
+
+=== Zapfen zwischen zwei Wellenabschnitten
+Halszapfen
+
+=== Zapfen nimmt axiale Kraft auf
+Spurzapfen
+
+=== Zapfen, allseitig schwenkbar
+Kugelzapfen
+
+=== Ritzel schwingt, Achsen winklig verschoben
+Winkelversatz
+
+=== Ritzel läuft unrund, Achsen parallel verschoben
+Parallelversatz
+
+=== Messuhr radial am Umfang
+Rundlaufprüfung
+
+=== Messuhr axial an der Stirnfläche
+Planlaufprüfung
+
+=== Liegt die Passfedernut mittig?
+Symmetrieprüfung
+
+=== Prüfmittel für Wellendurchmesser
+Grenzrachenlehre, Bügelmessschraube
+
+=== Achse dreht nicht, Rad im Lager auf der Achse
+Feststehende Achse
+
+=== Achse und Räder drehen zusammen
+Umlaufende Achse
+
+=== Verbindet Lagerbock und Gelenkstück
+Gelenkbolzen

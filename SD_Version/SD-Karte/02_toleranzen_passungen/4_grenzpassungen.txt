@@ -1,0 +1,104 @@
+titel: GRENZPASSUNGEN
+art: lernkarten
+
+# Quelle: Arbeitsblatt "Passungsarten - gegliedert nach Grenzpassungen"
+# Vorzeichen: Spiel positiv, Übermaß negativ (wie in DIN ISO 286).
+
+=== Grenzpassungen
+Weil Bohrung und Welle Toleranzen haben, ist auch das Spiel bzw. Übermaß nicht genau festgelegt. Es liegt zwischen zwei Grenzen:
+Mindestmaß P(M) = jeweils kleinste zugelassene Passung.
+Höchstmaß P(H) = jeweils größte zugelassene Passung.
+Damit gibt es: Mindest- und Höchstspiel, Mindest- und Höchstübermaß.
+
+=== Spielpassung
+bild: mech.grenz_spiel
+Höchstspiel PSH: Die Bohrung ist am größten, die Welle am kleinsten.
+Mindestspiel PSM: Die Bohrung ist am kleinsten, die Welle am größten.
+code:
+    PSH = GoB - GuW
+    PSM = GuB - GoW
+
+=== Übergangspassung
+bild: mech.grenz_uebergang
+Bei der Übergangspassung kann es Spiel oder Übermaß geben. Deshalb rechnet man die beiden äußersten Fälle aus:
+code:
+    PSH = GoB - GuW  (Höchstspiel)
+    PÜH = GuB - GoW  (Höchstübermaß)
+Ein Ergebnis ist positiv (Spiel), das andere negativ (Übermaß).
+
+=== Übermaßpassung
+bild: mech.grenz_uebermass
+Mindestübermaß PÜM: Bohrung am größten, Welle am kleinsten.
+Höchstübermaß PÜH: Bohrung am kleinsten, Welle am größten.
+code:
+    PÜM = GoB - GuW
+    PÜH = GuB - GoW
+Das Ergebnis ist negativ, das Minus heißt „Übermaß“.
+
+=== Eine Formel für alles
+Alle Grenzpassungen kommen aus nur zwei Rechnungen:
+code:
+    GoB - GuW
+     = größtes Spiel
+       oder kleinstes Übermaß
+    GuB - GoW
+     = kleinstes Spiel
+       oder größtes Übermaß
+Positiv = Spiel, negativ = Übermaß.
+
+=== Beispiel Ø18 G7/h6
+Welle im Gleitlager. Aus der Tabelle:
+G7: ES = +24 µm, EI = +6 µm
+h6: es = 0 µm, ei = -11 µm
+Berechne die Grenzmaße, das Höchstspiel und das Mindestspiel.
+loesung:
+    GoB = 18 + 0,024 = 18,024 mm
+    GuB = 18 + 0,006 = 18,006 mm
+    GoW = 18 + 0 = 18,000 mm
+    GuW = 18 - 0,011 = 17,989 mm
+    PSH = GoB - GuW = 18,024 - 17,989 = 0,035 mm
+    PSM = GuB - GoW = 18,006 - 18,000 = 0,006 mm
+    Beide positiv: Spielpassung.
+
+=== Beispiel Ø22 H7/r6
+Bohrung mit eingepresster Gleitlagerbuchse. Aus der Tabelle:
+H7: ES = +21 µm, EI = 0 µm
+r6: es = +41 µm, ei = +28 µm
+Berechne Mindest- und Höchstübermaß.
+loesung:
+    GoB = 22,021 mm, GuB = 22,000 mm
+    GoW = 22,041 mm, GuW = 22,028 mm
+    PÜM = GoB - GuW = 22,021 - 22,028 = -0,007 mm
+    PÜH = GuB - GoW = 22,000 - 22,041 = -0,041 mm
+    Beide negativ: Übermaßpassung (7 bis 41 µm Übermaß).
+
+=== Beispiel Ø40 H7/n6
+Zahnrad auf einer Welle. Aus der Tabelle:
+H7: ES = +25 µm, EI = 0 µm
+n6: es = +33 µm, ei = +17 µm
+Berechne Höchstspiel und Höchstübermaß.
+loesung:
+    GoB = 40,025 mm, GuB = 40,000 mm
+    GoW = 40,033 mm, GuW = 40,017 mm
+    PSH = GoB - GuW = 40,025 - 40,017 = +0,008 mm
+    PÜH = GuB - GoW = 40,000 - 40,033 = -0,033 mm
+    Einmal Spiel, einmal Übermaß: Übergangspassung.
+
+=== Beispiel Ø25 H7/g6
+Aus der Tabelle:
+H7: ES = +21 µm, EI = 0 µm
+g6: es = -7 µm, ei = -20 µm
+Berechne Höchst- und Mindestspiel.
+loesung:
+    GoB = 25,021 mm, GuB = 25,000 mm
+    GoW = 24,993 mm, GuW = 24,980 mm
+    PSH = 25,021 - 24,980 = 0,041 mm
+    PSM = 25,000 - 24,993 = 0,007 mm
+    Spielpassung.
+
+=== Mit Abmaßen rechnen
+Man kann auch direkt mit den Abmaßen rechnen, das Nennmaß fällt weg:
+code:
+    PSH bzw. PÜM = ES - ei
+    PSM bzw. PÜH = EI - es
+Beispiel G7/h6: ES - ei = 24 - (-11) = 35 µm, EI - es = 6 - 0 = 6 µm. Gleiches Ergebnis wie mit den Grenzmaßen.

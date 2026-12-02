@@ -19,7 +19,7 @@
 //
 // Richtig angetippt: grün. Falsch: rot, und die richtige wird grün.
 // Die übrigen Antworten werden grau.
-// Genutzt von: Vokabel-Quiz (spanisch.cpp), Bauteil-Quiz (bauteile.cpp)
+// Genutzt von: Quiz zu den Karteikarten (bereich.cpp)
 // ============================================================
 
 #include <stdlib.h>

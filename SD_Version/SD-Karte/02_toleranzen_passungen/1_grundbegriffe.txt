@@ -1,0 +1,95 @@
+titel: GRUNDBEGRIFFE
+art: lernkarten
+
+# Quelle: Arbeitsblatt "Grundbegriffe an Passungen" (Berufsschule)
+
+=== Wozu Passungen?
+Eine Passung beschreibt, wie zwei Teile zueinander passen, z. B. eine Welle in einer Bohrung.
+Zweck von Passungen:
+• Austauschbarkeit von Einzelteilen: Jedes Ersatzteil passt, egal wo es gefertigt wurde.
+• Die Passung gibt an, wie die Teile zueinander passen (lose, fest, dazwischen).
+• Garantie der Teile: Die Funktion ist sicher, wenn die Maße stimmen.
+
+=== Nennmaß N
+bild: mech.toleranzfeld
+Das Nennmaß N ist das Maß, das in der Zeichnung steht, z. B. Ø50. Bohrung und Welle haben bei einer Passung dasselbe Nennmaß.
+Die Nulllinie im Bild gehört zum Nennmaß. Kein Teil wird genau auf das Nennmaß gefertigt, es darf in einem Bereich (Toleranzfeld) davon abweichen.
+
+=== Bohrung: Begriffe
+bild: mech.toleranzfeld
+code:
+    GoB  Höchstmaß Bohrung
+    GuB  Mindestmaß Bohrung
+    ES   oberes Grenzabmaß
+    EI   unteres Grenzabmaß
+    TB   Toleranz Bohrung
+Bei der Bohrung werden die Abmaße ES und EI groß geschrieben. Das Toleranzfeld der Bohrung liegt zwischen GuB und GoB.
+
+=== Bohrung: Formeln
+code:
+    GoB = N + ES
+    GuB = N + EI
+    TB  = ES - EI
+    TB  = GoB - GuB
+Die Abmaße werden mit ihrem Vorzeichen zum Nennmaß addiert. Ist ein Abmaß negativ, wird das Grenzmaß kleiner als das Nennmaß.
+
+=== Welle: Begriffe
+bild: mech.toleranzfeld
+code:
+    GoW  Höchstmaß Welle
+    GuW  Mindestmaß Welle
+    es   oberes Grenzabmaß
+    ei   unteres Grenzabmaß
+    Tw   Toleranz Welle
+Bei der Welle werden die Abmaße es und ei klein geschrieben. Das Toleranzfeld der Welle liegt zwischen GuW und GoW.
+
+=== Welle: Formeln
+code:
+    GoW = N + es
+    GuW = N + ei
+    Tw  = es - ei
+    Tw  = GoW - GuW
+Genau wie bei der Bohrung, nur mit kleinen Buchstaben für die Abmaße.
+
+=== Rechnen: Bohrung
+Eine Bohrung hat das Maß Ø40 +0,5 / +0,1. Berechne GoB, GuB und TB.
+loesung:
+    N = 40 mm, ES = +0,5 mm, EI = +0,1 mm
+    GoB = N + ES = 40 + 0,5 = 40,5 mm
+    GuB = N + EI = 40 + 0,1 = 40,1 mm
+    TB = ES - EI = 0,5 - 0,1 = 0,4 mm
+
+=== Rechnen: Welle
+Eine Welle hat das Maß Ø40 -0,1 / -0,5. Berechne GoW, GuW und Tw.
+loesung:
+    N = 40 mm, es = -0,1 mm, ei = -0,5 mm
+    GoW = N + es = 40 - 0,1 = 39,9 mm
+    GuW = N + ei = 40 - 0,5 = 39,5 mm
+    Tw = es - ei = -0,1 - (-0,5) = 0,4 mm
+
+=== Passungsangabe
+bild: mech.passungsangabe
+Eine ISO-Passung wird so angegeben: 50 H7 (Bohrung) oder 50 s7 (Welle).
+50: Nennmaß in mm
+H bzw. s: Grundabmaß. Der Buchstabe sagt, wo das Toleranzfeld zur Nulllinie liegt.
+7: Toleranzgrad (Qualität). Die Zahl sagt, wie groß das Toleranzfeld ist.
+
+=== Groß oder klein?
+Große Buchstaben (A bis ZC) gelten für Bohrungen (Innenmaße).
+Kleine Buchstaben (a bis zc) gelten für Wellen (Außenmaße).
+Eine Passung schreibt man als Bruch oder mit Schrägstrich: Ø22 H7/r6. Oben bzw. zuerst steht immer die Bohrung, dann die Welle.
+
+=== Merke: Toleranzgrad
+Je größer das Nennmaß und je größer die Qualitätszahl (Toleranzgrad), desto größer das Toleranzfeld.
+code:
+    IT-Grad   18-30 mm   30-50 mm
+    IT6        13 µm      16 µm
+    IT7        21 µm      25 µm
+    IT8        33 µm      39 µm
+Kleine Zahl = genau (teuer), große Zahl = grob (billig).
+
+=== Merke: Buchstabe
+bild: mech.lage_felder
+Je weiter die Buchstaben von H bzw. h entfernt sind, desto weiter ist das Toleranzfeld von der Nulllinie entfernt.
+H: Das Toleranzfeld der Bohrung beginnt genau an der Nulllinie (EI = 0).
+h: Das Toleranzfeld der Welle endet genau an der Nulllinie (es = 0).

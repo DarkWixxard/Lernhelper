@@ -1,4 +1,0 @@
-titel: µCONTROLLER
-knopf:
-    MIKRO-
-    CONTROLLER

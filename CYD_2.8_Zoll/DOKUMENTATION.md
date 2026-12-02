@@ -1,13 +1,13 @@
 # Lernhelper – Dokumentation: CYD 2,8"
 
-Ein selbstgebautes Lerngerät mit Touch-Display für **Spanisch**, **Elektrotechnik** und **Python**.
+Ein selbstgebautes Lerngerät mit Touch-Display für die Ausbildung zum **Mechatroniker**: Maschinenelemente (Achsen und Wellen) sowie Toleranzen und Passungen.
 
 > Diese Dokumentation gilt für das **ESP32-2432S028R („Cheap Yellow Display“, 2,8")**.
 > Für das Waveshare 4,3" gibt es eine eigene: [../Waveshare_4.3_Zoll/DOKUMENTATION.md](../Waveshare_4.3_Zoll/DOKUMENTATION.md)
 >
 > **Die Seiten, den Code und wie man Inhalte einträgt** beschreibt eine gemeinsame Datei für beide Boards: [../Gemeinsam/SEITEN_UND_CODE.md](../Gemeinsam/SEITEN_UND_CODE.md)
 
-**Stand:** Oktober 2026
+**Stand:** Dezember 2026 (Branch `Mechatronik`)
 
 ---
 
@@ -30,19 +30,15 @@ Ein selbstgebautes Lerngerät mit Touch-Display für **Spanisch**, **Elektrotech
 
 ## 1. Überblick
 
-Das Gerät startet mit einem Hauptmenü mit neun Feldern (für EINSTELLUNGEN das Menü nach oben schieben):
+Das Gerät startet mit einem Hauptmenü mit drei Feldern:
 
 | Bereich | Inhalt |
 |---|---|
-| **Spanisch** | 1070 Vokabeln, 277 Sätze, 40 Grammatik-Themen, Vokabel-Quiz |
-| **Englisch** | 959 Vokabeln, 182 Sätze, 41 Grammatik-Themen, Vokabel-Quiz |
-| **Elektrotechnik** | 71 Bauteile mit Quiz, 23 Schnittstellen (UART, I2C, SPI, CAN, USB, WLAN ...), 36 Übungsschaltungen mit Lösung, OPV (25), MOSFET (28), Oszilloskop (33 Grundlagen, 25 Bauteile messen) |
-| **Informatik** | 147 Karten: Zahlensysteme, Register, Netzwerk-Topologien, IPv4, IPv6, MAC-Adressen, Grundlagen |
-| **Python** | 162 Befehle, 68 Themen mit Beispielcode, 44 Quizfragen, 36 Bibliotheken |
-| **Bash** | 150 Befehle, 43 Skripte, 33 Quizfragen |
-| **Mikrocontroller** | 142 Karten: Grundlagen, Arduino, ESP32, Raspberry Pi |
-| **Java** | 127 Befehle, 33 Themen mit Beispielcode, 32 Quizfragen, Unterpunkt **Minecraft Forge** (146 Karten: Modding für 1.20.1 mit Forge, dazu was sich bei 26.3 mit Forge 66 ändert) |
+| **Maschinenelemente** | Achsen und Wellen: 29 Lernkarten mit Zeichnungen (Aufgaben, Belastung, Wellenarten, Gestaltung, Zapfen, Fehlbewegungen, Prüfung, Achsenarten), 25 Fragen als Karteikarten, Quiz |
+| **Toleranzen / Passungen** | Grundbegriffe (12), Toleranzangaben (13), Passungsarten (10), Grenzpassungen mit Rechenbeispielen (10), 27 Abkürzungen als Karteikarten, Quiz |
 | **Einstellungen** | Abfragerichtung, Mischen, Gewusste überspringen, Zurücksetzen, Helligkeit, Bildschirm aus, Button-Farbe, Touch kalibrieren, Info |
+
+Weitere Themen kommen als Textdateien dazu, siehe [SEITEN_UND_CODE.md](../Gemeinsam/SEITEN_UND_CODE.md#5-neue-inhalte-eintragen).
 
 ![Hauptmenü](bilder/01_menu.png)
 
@@ -198,7 +194,7 @@ Was in den Seiten-Dateien steht, erklärt [SEITEN_UND_CODE.md](../Gemeinsam/SEIT
 
 **Grundidee:** Nur `Lernhelper_CYD.ino` und `board.h` wissen, welches Display verbaut ist. Alle Seiten benutzen ausschließlich LVGL und die Funktionen `hw_...()` aus der `.ino`. Deshalb laufen dieselben Seiten-Dateien auch auf dem Waveshare.
 
-> **Wichtig:** Wer eine Seiten-Datei ändert (z. B. eine Vokabel in `spanisch.cpp` einträgt), kopiert sie danach auch in den Ordner `Waveshare_4.3_Zoll/Lernhelper_Waveshare/`.
+> **Wichtig:** Wer eine Seiten-Datei ändert (z. B. `bereich.cpp`), kopiert sie danach auch in den Ordner `Waveshare_4.3_Zoll/Lernhelper_Waveshare/`. Die Inhalte (`inhalt.cpp`) nicht von Hand ändern: Sie werden aus den Textdateien in `SD_Version/SD-Karte/` erzeugt.
 
 ---
 
@@ -260,20 +256,20 @@ Ein resistiver Touch liefert keine Pixel, sondern Messwerte. Diese werden mit `m
 ### Wie ein Seitenwechsel funktioniert
 
 1. Ein Button wird angetippt, z. B. „SPANISCH“.
-2. LVGL ruft die zugehörige Funktion auf, z. B. `spanisch_clicked()`.
-3. Diese ruft `show_spanisch()` auf, das eine **neue Seite** baut.
+2. LVGL ruft die zugehörige Funktion auf, z. B. `bereich_clicked()` im Hauptmenü.
+3. Diese ruft `show_bereich()` auf, das eine **neue Seite** baut.
 4. `show_screen()` zeigt die neue Seite an und **löscht die alte**, damit der Speicher nicht vollläuft.
 
 ---
 
 ## 7. Seiten und Inhalte
 
-Alle Seiten mit Bildern, die Liste aller Inhalte und die Anleitung zum Eintragen neuer Vokabeln, Bauteile, Schaltungen und Python-Karten stehen in **[SEITEN_UND_CODE.md](../Gemeinsam/SEITEN_UND_CODE.md)**.
+Alle Seiten mit Bildern, die Liste aller Inhalte und die Anleitung zum Eintragen neuer Themen stehen in **[SEITEN_UND_CODE.md](../Gemeinsam/SEITEN_UND_CODE.md)**.
 
 | | |
 |---|---|
-| ![Vokabel](bilder/03_vokabel.png) | ![Bauteil](bilder/07_bauteil_transistor.png) |
-| ![Schaltung](bilder/13_schaltung_led.png) | ![Python](bilder/17_python_thema.png) |
+| ![Achse](bilder/03_lernkarte.png) | ![Toleranzfeld](bilder/05_toleranzfeld.png) |
+| ![Grenzpassung](bilder/07_grenzpassung.png) | ![Karteikarte](bilder/09_karteikarte.png) |
 
 Speziell beim CYD:
 
@@ -374,7 +370,8 @@ Für das Waveshare ESP32-S3-Touch-LCD-4.3 gibt es ein eigenes Projekt im Ordner 
 - [x] Suchliste in jedem Menü (Lupe oben rechts)
 - [x] Englisch, Informatik, OPV, MOSFET, Oszilloskop, Python-Bibliotheken
 - [x] Bash und Mikrocontroller (Arduino, ESP32, Raspberry Pi)
-- [ ] Vokabeln von der **SD-Karte** laden statt im Code (Karte als **FAT32** formatieren; größer als 32 GB geht, dann aber mit einem Extra-Programm, weil Windows sie sonst als exFAT formatiert)
+- [x] Inhalte von der **SD-Karte** laden statt im Code (siehe `SD_Version/`)
+- [ ] Weitere Mechatronik-Themen (Lager, Kupplungen, Pneumatik, Steuerungstechnik …)
 - [ ] RGB-LED als Feedback: grün für richtig, rot für falsch
 
 ---
@@ -402,5 +399,6 @@ Für das Waveshare ESP32-S3-Touch-LCD-4.3 gibt es ein eigenes Projekt im Ordner 
 | 17 | **Viel mehr Inhalt:** Hauptmenü mit 6 Bereichen. Neu: **Englisch** (959 Vokabeln, 182 Sätze, 41 Grammatik-Themen) und **Informatik** (147 Karten: Zahlensysteme, Register, Netzwerke, IPv4, IPv6, MAC, Grundlagen). Elektrotechnik: 71 Bauteile, 36 Schaltungen, neu **OPV** (25), **MOSFET** (28) und **Oszilloskop** (33 Grundlagen, 25 Bauteile messen). Spanisch: 1070 Vokabeln, 277 Sätze. Python: 162 Befehle, 68 Themen, neu 36 **Bibliotheken**. Lange Untermenüs kann man schieben. Schrift um α β π ω ∞ ∑ ∧ ∨ ⊕ ↑ ↓ ergänzt. Der Lernfortschritt bleibt erhalten, wenn hinten neue Karten dazukommen. Alles in der Simulation auf beiden Boards geprüft (0 Fehler), jedes Vokabel-Quiz mit 5 × so vielen Fragen wie Vokabeln. |
 | 18 | Hauptmenü mit 8 Feldern. Neu: **Bash** (150 Befehle, 43 Skripte, 33 Quizfragen, mit echter Bash geprüft) und **Mikrocontroller** (Grundlagen 29, Arduino 38, ESP32 40, Raspberry Pi 35). Simulation auf beiden Boards: 0 Fehler. |
 | 19 | Neu: **Java** (127 Befehle, 33 Themen, 32 Quizfragen) mit Unterpunkt **Minecraft Forge** (1.20.1 mit Forge 47: Einrichten, Grundlagen, Items, Blöcke, Ressourcen, Events und Befehle, Fortgeschrittenes, 44 Begriffe, dazu 20 Karten zu Minecraft 26.3 mit Forge 66). Das Hauptmenü hat jetzt 9 Felder und lässt sich nach oben schieben. Simulation auf beiden Boards: 0 Fehler. |
+| 20 | **Branch `Mechatronik`:** alle bisherigen Themen entfernt, Code für Mechatroniker umgebaut. Neue allgemeine Bereich-Seite (`bereich.cpp`), alle Inhalte in `inhalt.cpp`, erzeugt aus den Textdateien der SD-Version (`flash_inhalt.py`). Neu: **Maschinenelemente** (Achsen und Wellen, 29 Lernkarten, 25 Fragen, Quiz) und **Toleranzen / Passungen** (45 Lernkarten, 27 Abkürzungen, Quiz), 34 neue Zeichnungen. Simulation auf beiden Boards, normal und SD-Version: alle Karten durchgeblättert, Bilder pixelgleich. |
 
 **Stand der Tests:** Bis Schritt 12 auf dem echten CYD getestet. Der Stand ab Schritt 13 läuft fehlerfrei in der PC-Simulation, auf dem echten Board aber noch nicht ausprobiert.

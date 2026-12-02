@@ -1,25 +1,14 @@
 // ============================================================
 // BILDER NACH NAMEN SUCHEN
 //
-// Automatisch erzeugt von SD_Version/Werkzeuge/aus_altem_projekt.py.
 // Kommt eine neue bilder_*.cpp dazu, hier ihre Tabelle eintragen.
 // ============================================================
 
 #include <string.h>
 #include "bilder.h"
 
-extern const BildEintrag BILDER_SCHALTUNG[];
-extern const int ANZAHL_BILDER_SCHALTUNG;
-extern const BildEintrag BILDER_OPV[];
-extern const int ANZAHL_BILDER_OPV;
-extern const BildEintrag BILDER_MOSFET[];
-extern const int ANZAHL_BILDER_MOSFET;
-extern const BildEintrag BILDER_OSZI[];
-extern const int ANZAHL_BILDER_OSZI;
-extern const BildEintrag BILDER_INFORMATIK[];
-extern const int ANZAHL_BILDER_INFORMATIK;
-extern const BildEintrag BILDER_MIKRO[];
-extern const int ANZAHL_BILDER_MIKRO;
+extern const BildEintrag BILDER_MECHATRONIK[];
+extern const int ANZAHL_BILDER_MECHATRONIK;
 
 struct Tabelle
 {
@@ -29,12 +18,7 @@ struct Tabelle
 
 static const Tabelle TABELLEN[] =
 {
-    { BILDER_SCHALTUNG, &ANZAHL_BILDER_SCHALTUNG },
-    { BILDER_OPV, &ANZAHL_BILDER_OPV },
-    { BILDER_MOSFET, &ANZAHL_BILDER_MOSFET },
-    { BILDER_OSZI, &ANZAHL_BILDER_OSZI },
-    { BILDER_INFORMATIK, &ANZAHL_BILDER_INFORMATIK },
-    { BILDER_MIKRO, &ANZAHL_BILDER_MIKRO },
+    { BILDER_MECHATRONIK, &ANZAHL_BILDER_MECHATRONIK },
 };
 
 BildFunktion bild_suchen(const char *name)

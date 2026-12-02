@@ -1,6 +1,6 @@
 # Lernhelper – SD-Karten-Version
 
-Das ist ein **eigenes Projekt**, getrennt vom normalen Lernhelper. Der alte Code in
+Das ist ein **eigenes Projekt**, getrennt vom normalen Lernhelper. Der Code in
 `CYD_2.8_Zoll/` und `Waveshare_4.3_Zoll/` bleibt unverändert und funktioniert weiter.
 
 **Der Unterschied:**
@@ -23,14 +23,8 @@ SD_Version/
 ├── README.md                      ← diese Anleitung
 ├── BILDER.md                      ← alle Bild- und Schaltzeichen-Namen
 ├── SD-Karte/                      ← DAS kommt auf die microSD-Karte
-│   ├── 01_spanisch/
-│   ├── 02_englisch/
-│   ├── 03_elektrotechnik/
-│   ├── 04_informatik/
-│   ├── 05_python/
-│   ├── 06_bash/
-│   ├── 07_mikrocontroller/
-│   └── 08_java/                   ← mit Unterordner Minecraft Forge
+│   ├── 01_maschinenelemente/      ← Achsen und Wellen
+│   └── 02_toleranzen_passungen/   ← Grundbegriffe, Toleranzangaben, Passungsarten, Grenzpassungen
 ├── CYD_2.8_Zoll/Lernhelper_SD_CYD/                ← Programm für das CYD
 ├── Waveshare_4.3_Zoll/Lernhelper_SD_Waveshare/    ← Programm für das Waveshare
 └── Werkzeuge/                     ← Python-Skripte zum Prüfen (für den PC)
@@ -43,11 +37,11 @@ SD_Version/
 1. Eine **microSD-Karte** nehmen (2 bis 32 GB sind am sichersten).
 2. Am PC als **FAT32** formatieren. Unter Windows: Rechtsklick auf das Laufwerk → *Formatieren* → Dateisystem *FAT32*.
    Karten über 32 GB bietet Windows oft nur als exFAT an, das kann der ESP32 **nicht** lesen.
-3. Den **Inhalt** des Ordners `SD_Version/SD-Karte/` auf die Karte kopieren, also die Ordner `01_spanisch`, `02_englisch` … direkt ins Hauptverzeichnis der Karte:
+3. Den **Inhalt** des Ordners `SD_Version/SD-Karte/` auf die Karte kopieren, also die Ordner `01_maschinenelemente`, `02_toleranzen_passungen` … direkt ins Hauptverzeichnis der Karte:
 
    ```
    E:\                     ← die SD-Karte
-   ├── 01_spanisch\
+   ├── 01_maschinenelemente\
    ├── 02_englisch\
    └── ...
    ```
@@ -156,7 +150,7 @@ Regeln:
 
 ### Die drei Arten (`art:`)
 
-| `art:` | Wie es aussieht | Beispiel auf der Karte |
+| `art:` | Wie es aussieht | Beispiel |
 |---|---|---|
 | `karteikarten` | Vorne der Titel, umdrehen zeigt den Text. „Gewusst“ / „Nochmal“, Fortschritt wird gespeichert | Vokabeln, Sätze, Befehle |
 | `lernkarten` | Eine Seite mit Titel, Bild, Code und Text. Mit `loesung:` erscheint ein Feld „Tippen für die Lösung“ | Grammatik, Schaltungen, Oszi, Informatik |
@@ -191,13 +185,11 @@ Regeln:
 Beispiel Lernkarte mit Bild und Lösung:
 
 ```
-=== Ohmsches Gesetz
-bild: schaltung.s_ohm
-Eine Batterie mit 9 V treibt Strom durch einen Widerstand mit 470 Ω. Wie groß ist der Strom I?
-
+=== Fehler: Parallelversatz
+bild: mech.fehler_parallel
+Fehler: Das Ritzel läuft unrund.
 loesung:
-    I = U / R
-    I = 9 V / 470 Ω ≈ 0,019 A = 19 mA
+    Ursache: Die Mittelachsen liegen nicht auf einer Linie, sondern sind parallel verschoben (Abstand e).
 ```
 
 Beispiel Bauteil:
@@ -252,7 +244,7 @@ Am Ende steht `… Karten geprüft: 0 Fehler, 0 Warnungen`, dann ist alles gut.
 ## Lernfortschritt
 
 - „Gewusst“ und die Stelle, an der man aufgehört hat, werden wie beim normalen Lernhelper im **Flash des ESP32** gespeichert, nicht auf der Karte.
-- Der Fortschritt gehört zum **Pfad** der Datei (z. B. `/01_spanisch/1_vokabeln.txt`).
+- Der Fortschritt gehört zum **Pfad** der Datei (z. B. `/01_maschinenelemente/2_fragen.txt`).
   - Neue Karten **am Ende** der Datei anfügen: Der Fortschritt der alten bleibt.
   - Karten **in der Mitte** einfügen oder löschen: Die „Gewusst“-Haken verrutschen.
   - Datei **umbenennen** oder verschieben: Sie fängt wieder bei null an.
@@ -261,16 +253,15 @@ Am Ende steht `… Karten geprüft: 0 Fehler, 0 Warnungen`, dann ist alles gut.
 
 ## Grenzen
 
-- Es ist immer nur **eine Datei** im Arbeitsspeicher. Beim CYD (wenig RAM) eine Datei lieber nicht größer als etwa **40 KB** bzw. **1500 Karten** machen. Die größte mitgelieferte Datei (Spanisch-Vokabeln) hat 28 KB.
+- Es ist immer nur **eine Datei** im Arbeitsspeicher. Beim CYD (wenig RAM) eine Datei lieber nicht größer als etwa **40 KB** bzw. **1500 Karten** machen. Die größte mitgelieferte Datei (Achsen und Wellen) hat 10 KB.
 - Die Suche (Lupe) durchsucht den Ordner und bis zu 4 Unterordner-Ebenen darunter. Sie zeigt 15 Einträge pro Seite.
-- Neue **Bilder** und **Schaltzeichen** gehen nur im Programm (`bilder_*.cpp`, `bauteile.cpp`), nicht über die Karte.
+- Neue **Bilder** und **Schaltzeichen** gehen nur im Programm (`bilder_mechatronik.cpp`, `bauteile.cpp`), nicht über die Karte.
   Danach `python3 SD_Version/Werkzeuge/bilder_liste.py` ausführen, damit BILDER.md stimmt.
 
 ## Was noch nicht auf echter Hardware getestet ist
 
-Das Programm wurde im PC-Simulator mit beiden Bildschirmgrößen geprüft: alle 3635 Karten,
-alle Menüs, Quiz, Suche und Öffnen aus der Suche, ohne Überlappungen und ohne Speicherfehler.
-Der später dazugekommene Bereich Java (340 Karten) ist mit `pruefen.py` geprüft und im Simulator des normalen Projekts durchgeblättert (dort sind es dieselben Karten).
+Das Programm wurde im PC-Simulator mit beiden Bildschirmgrößen geprüft: alle 126 Karten der Mechatronik-Inhalte,
+alle Menüs, Quiz, Suche und Einstellungen. Die Bilder sind pixelgleich mit dem normalen Lernhelper (der seine Inhalte aus denselben Textdateien erzeugt).
 Die **SD-Karte selbst** konnte dabei nicht getestet werden:
 
 - **Waveshare:** Der CS-Pin der SD-Karte hängt am IO-Expander (EXIO4). Er wird einmal auf LOW gestellt und bleibt so.
@@ -290,4 +281,4 @@ sag Bescheid, was auf dem Bildschirm steht.
 | `Werkzeuge/pruefen.py` | Dateien vor dem Kopieren prüfen |
 | `Werkzeuge/bilder_liste.py` | BILDER.md neu schreiben |
 | `Werkzeuge/kartenformat.py` | liest eine Datei genauso wie der Lernhelper (wird von den anderen benutzt) |
-| `Werkzeuge/aus_altem_projekt.py` | hat einmal alle Inhalte aus dem normalen Lernhelper in Textdateien umgewandelt. Nur nötig, wenn man das wiederholen will (überschreibt `SD-Karte/` und die `bilder_*.cpp`) |
+| `Werkzeuge/flash_inhalt.py` | schreibt aus den Textdateien `inhalt.cpp` für den normalen Lernhelper (beide Boards). Nach jeder Änderung an den Textdateien ausführen |

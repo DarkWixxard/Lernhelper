@@ -3,7 +3,7 @@
 //
 // Das ist die einzige Datei (neben der .ino und den Schriften),
 // die sich zwischen CYD und Waveshare unterscheidet. Alle Seiten
-// (menu.cpp, spanisch.cpp, ...) sind bei beiden Boards gleich.
+// (menu.cpp, bereich.cpp, ...) sind bei beiden Boards gleich.
 // ============================================================
 
 #pragma once

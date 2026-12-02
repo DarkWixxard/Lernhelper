@@ -6,7 +6,7 @@
 // zusammen zu hoch, kann man den Bereich mit dem Finger nach
 // oben schieben (scrollen).
 //
-// Genutzt von: Grammatik, Schnittstellen, Schaltungen, Python
+// Genutzt von: allen Lernkarten-Stapeln der Bereiche (bereich.cpp)
 // ============================================================
 
 #include "screens.h"

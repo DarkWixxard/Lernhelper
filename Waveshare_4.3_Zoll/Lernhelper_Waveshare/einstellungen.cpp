@@ -200,14 +200,7 @@ static void ueberspringen_changed(lv_event_t *event)
 
 static void zuruecksetzen_clicked(lv_event_t *event)
 {
-    spanisch_fortschritt_zuruecksetzen();
-    englisch_fortschritt_zuruecksetzen();
-    elektro_fortschritt_zuruecksetzen();
-    informatik_fortschritt_zuruecksetzen();
-    python_fortschritt_zuruecksetzen();
-    bash_fortschritt_zuruecksetzen();
-    mikro_fortschritt_zuruecksetzen();
-    java_fortschritt_zuruecksetzen();
+    bereiche_fortschritt_zuruecksetzen();
 
     // Rückmeldung direkt auf dem Button
     lv_obj_t *button = (lv_obj_t *)lv_event_get_target(event);
@@ -231,11 +224,7 @@ static void gewusst_loeschen_clicked(lv_event_t *event)
         return;
     }
 
-    spanisch_gewusst_loeschen();
-    englisch_gewusst_loeschen();
-    python_gewusst_loeschen();
-    bash_gewusst_loeschen();
-    java_gewusst_loeschen();
+    bereiche_gewusst_loeschen();
     loeschen_gefragt = false;
     lv_label_set_text(text, LV_SYMBOL_OK " Gelöscht");
 }
@@ -579,42 +568,31 @@ static void show_info()
     auto mb_rest = [](uint32_t b) { return (unsigned long)(b % 1048576 * 100 / 1048576); };
 
     char text[820];
-    snprintf(text, sizeof(text),
+    int n = snprintf(text, sizeof(text),
              "Akku: %s\n"
              "Programm: %lu,%02lu / %lu,%02lu MB (%d %%)\n"
-             "Freier Arbeitsspeicher: %lu KB\n"
-             "Spanisch: %d Vokabeln, %d Sätze,\n"
-             "   %d Grammatik-Themen\n"
-             "Englisch: %d Vokabeln, %d Sätze,\n"
-             "   %d Grammatik-Themen\n"
-             "Elektro: %d Bauteile, %d Schnittstellen,\n"
-             "   %d Schaltungen, %d OPV, %d MOSFET,\n"
-             "   %d Oszi\n"
-             "Informatik: %d Karten\n"
-             "Python: %d Karten\n"
-             "Bash: %d Karten\n"
-             "Mikrocontroller: %d Karten\n"
-             "Java: %d Karten\n"
-             "Gewusst: %d Karteikarten\n"
-             "Board: %s\n"
-             "LVGL-Version: %d.%d.%d",
+             "Freier Arbeitsspeicher: %lu KB\n",
              akku,
              mb_ganz(groesse), mb_rest(groesse), mb_ganz(platz), mb_rest(platz),
              platz > 0 ? (int)((uint64_t)groesse * 100 / platz) : 0,
-             (unsigned long)(hw_freier_speicher() / 1024),
-             anzahl_vokabeln(), anzahl_saetze(), anzahl_grammatik(),
-             anzahl_englisch_vokabeln(), anzahl_englisch_saetze(), anzahl_englisch_grammatik(),
-             anzahl_bauteile(), anzahl_schnittstellen(), anzahl_schaltungen(),
-             anzahl_opv(), anzahl_mosfet(), anzahl_oszi(),
-             anzahl_informatik(),
-             anzahl_python(),
-             anzahl_bash(),
-             anzahl_mikrocontroller(),
-             anzahl_java(),
-             spanisch_anzahl_gewusst() + englisch_anzahl_gewusst() + python_anzahl_gewusst() +
-                 bash_anzahl_gewusst() + java_anzahl_gewusst(),
-             BOARD_NAME,
-             LVGL_VERSION_MAJOR, LVGL_VERSION_MINOR, LVGL_VERSION_PATCH);
+             (unsigned long)(hw_freier_speicher() / 1024));
+
+    // Eine Zeile pro Bereich, z. B. "Maschinenelemente: 40 Karten"
+    for (int i = 0; i < ANZAHL_BEREICHE && n < (int)sizeof(text); i++)
+    {
+        n += snprintf(text + n, sizeof(text) - n, "%s: %d Karten\n",
+                      BEREICHE[i].titel, bereich_anzahl_karten(i));
+    }
+    if (n < (int)sizeof(text))
+    {
+        snprintf(text + n, sizeof(text) - n,
+                 "Gewusst: %d Karteikarten\n"
+                 "Board: %s\n"
+                 "LVGL-Version: %d.%d.%d",
+                 bereiche_anzahl_gewusst(),
+                 BOARD_NAME,
+                 LVGL_VERSION_MAJOR, LVGL_VERSION_MINOR, LVGL_VERSION_PATCH);
+    }
 
     // Der Text ist länger als die Seite: in einen Bereich, den man
     // mit dem Finger nach oben schieben kann

@@ -698,8 +698,14 @@ static bool kk_umgedreht()
 static void kk_frage(lv_obj_t *bereich, int i)
 {
     lv_obj_t *label = lv_label_create(bereich);
-    lv_label_set_text(label, kk_umgedreht() ? kk_karten[i].hinten : kk_karten[i].vorne);
-    lv_obj_set_style_text_font(label, kk_stapel.vorne_code && !kk_umgedreht() ? FONT_CODE : FONT_GROSS, 0);
+    const char *frage = kk_umgedreht() ? kk_karten[i].hinten : kk_karten[i].vorne;
+    lv_label_set_text(label, frage);
+    // Kurze Fragen (Wörter, Abkürzungen) groß, lange Fragen normal
+    const lv_font_t *schrift = strlen(frage) <= 20 ? FONT_GROSS : FONT_NORMAL;
+    lv_obj_set_style_text_font(label, kk_stapel.vorne_code && !kk_umgedreht() ? FONT_CODE : schrift, 0);
+    lv_obj_set_style_text_align(label, LV_TEXT_ALIGN_CENTER, 0);
+    lv_label_set_long_mode(label, LV_LABEL_LONG_WRAP);
+    lv_obj_set_width(label, lv_pct(100));
     lv_obj_center(label);
 }
 
@@ -1126,7 +1132,7 @@ static bool haupt_lesen()
 // Aufteilung (CYD 320 x 240, Waveshare 400 x 240 Punkte):
 //
 //   +--------------------------------+
-//   |        MEIN LERNGERÄT          |
+//   |          MECHATRONIK           |
 //   |  +-----------+ +-----------+   |
 //   |  | SPANISCH  | | ENGLISCH  |   |    <- ein Knopf pro Ordner
 //   |  +-----------+ +-----------+   |       auf der SD-Karte
@@ -1151,7 +1157,7 @@ void show_menu()
     lv_obj_remove_flag(screen, LV_OBJ_FLAG_SCROLLABLE);
 
     lv_obj_t *title = lv_label_create(screen);
-    lv_label_set_text(title, "MEIN LERNGERÄT");
+    lv_label_set_text(title, "MECHATRONIK");
     lv_obj_set_style_text_font(title, FONT_GROSS, 0);
     setze_ausrichtung(title, LV_ALIGN_TOP_MID, 0, 12);
 
