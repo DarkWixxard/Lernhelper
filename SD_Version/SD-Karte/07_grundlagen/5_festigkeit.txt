@@ -1,0 +1,78 @@
+titel: FESTIGKEIT
+art: lernkarten
+
+# Quelle: Skript "Mechanische Spannung" (TEM), "Festigkeitsberechnung"
+# (Kette am Werkstattkran), "Wiederholung Werkstoffe"
+
+=== Belastungsarten
+bild: gr.belastungsarten
+Werkstoffe sind nicht vollkommen starr, unter einer Spannung verformen sie sich. Je nach Belastung:
+Zug (Dehnung), Druck (Stauchung), Scherung (Abscheren), Biegung, Torsion (Verdrehung).
+
+=== Mechanische Spannung
+Bauteile werden durch Kräfte oder Drehmomente belastet. Dadurch entstehen im Werkstoff Spannungen: eine Kraft wirkt auf eine Fläche.
+σ = F / A (Einheit N/mm²)
+Große Fläche → kleine Spannung.
+Kleine Fläche → große Spannung.
+
+=== Elastische Verformung
+bild: gr.elastisch
+Das Bauteil kehrt nach der Belastung vollständig in den Ausgangszustand zurück. Das Atomgitter wird nur verzerrt, nach der Entlastung gehen alle Atome in ihre ursprüngliche Lage zurück.
+Bauteile sollen grundsätzlich nur elastisch belastet werden. Berechnet wird das mit dem hookeschen Gesetz.
+
+=== Plastische Verformung
+Ist die Spannung zu groß, verformt sich das Bauteil plastisch: Es kehrt nicht wieder zu 100 % in die ursprüngliche Form zurück (bleibende Formänderung). Ein Teil der Verformung ist elastisch und federt zurück. Bei noch größerer Kraft kommt es zum Bruch.
+Beispiel: Dehnschraube (nutzt gezielt die plastische Verformung).
+
+=== Streckgrenze Re
+bild: gr.spannung_dehnung
+Die Streckgrenze ist die Spannung, bis zu der ein Werkstoff bei Zug keine dauerhafte plastische Verformung zeigt. Sie ist der Übergang von elastischer zu plastischer Verformung.
+Unter Re: elastisch, das Teil federt zurück.
+Über Re: bleibende Verlängerung.
+Formelzeichen Re, Einheit N/mm².
+
+=== Zugfestigkeit Rm
+bild: gr.spannung_dehnung
+Die Zugfestigkeit ist die maximale mechanische Zugspannung, die der Werkstoff aushält. Wird sie überschritten, versagt das Bauteil (Bruch, Riss).
+Duktile (zähe) Werkstoffe wie Stahl dehnen sich nach Rm noch weiter, der Querschnitt wird dünner (Einschnürung).
+Spröde Werkstoffe wie Gusseisen brechen sofort.
+Formelzeichen Rm, Einheit N/mm².
+
+=== Re bewusst überschreiten
+Wann wird die Streckgrenze bewusst überschritten?
+loesung:
+    Beim Umformen: Biegen, Walzen, Schmieden, Tiefziehen. Dort will man eine bleibende Formänderung.
+    Auch bei Dehnschrauben.
+
+=== Sicherheit
+Plastische Verformung ist meist unerwünscht. Deshalb muss die auftretende Spannung kleiner als Re sein, mit einer Sicherheit v:
+v = Re / σzul
+σzul = Re / v
+Die Sicherheit hat keine Einheit.
+
+=== Kette: Fläche
+bild: gr.kettenglied
+Ein Werkstattkran hebt einen Motor (FG = 1500 N). Die neuen Kettenglieder sind aus S235JR, Drahtdurchmesser d = 3 mm. Auf welche Fläche wirkt die Kraft je Kettenglied?
+loesung:
+    Ein Kettenglied trägt mit zwei Querschnitten.
+    r = 1,5 mm, A = 2 · π · r² = 2 · π · (1,5 mm)² ≈ 14,14 mm²
+
+=== Kette: Spannung
+Welche Spannung herrscht im Kettenglied? Wird es plastisch verformt?
+loesung:
+    σ = F / A = 1500 N / 14,14 mm² ≈ 106,1 N/mm²
+    S235JR: Re = 235 N/mm²
+    106,1 < 235: keine plastische Verformung.
+
+=== Kette: Sicherheit
+Wie groß ist die zulässige Spannung bei einer Sicherheit v = 3? Darf die Kette verwendet werden?
+loesung:
+    σzul = Re / v = 235 / 3 ≈ 78,3 N/mm²
+    Vorhanden sind 106,1 N/mm² > 78,3 N/mm².
+    Die Kette darf nicht zum Heben des Motors verwendet werden!
+
+=== Kette: Bruchkraft
+Mit welcher Kraft darf das Kettenglied höchstens belastet werden, ohne zu zerreißen? (Rm = 360 N/mm²)
+loesung:
+    Fmax = Rm · A = 360 N/mm² · 14,14 mm² ≈ 5090 N
+    Das entspricht etwa 519 kg.

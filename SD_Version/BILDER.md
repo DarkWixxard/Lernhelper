@@ -178,6 +178,11 @@ Automatisch erzeugt von `Werkzeuge/bilder_liste.py`.
 | `gr.flaechen` | 07_grundlagen/2_flaechen.txt: Formeln |
 | `gr.pleuel` | 07_grundlagen/2_flaechen.txt: Aufgabe 3: Pleuelstange |
 | `gr.laufschiene` | 07_grundlagen/2_flaechen.txt: Aufgabe 4: Laufschiene |
+| `gr.belastungsarten` | 07_grundlagen/5_festigkeit.txt: Belastungsarten |
+| `gr.spannung_dehnung` | 07_grundlagen/5_festigkeit.txt: Streckgrenze Re; 07_grundlagen/5_festigkeit.txt: Zugfestigkeit Rm |
+| `gr.elastisch` | 07_grundlagen/5_festigkeit.txt: Elastische Verformung |
+| `gr.kettenglied` | 07_grundlagen/5_festigkeit.txt: Kette: Fläche |
+| `mech.pressverband` | 01_maschinenelemente/8_loeten_kleben.txt: Pressverband |
 
 ## Schnittstellen-Bilder (`verbindung:`)
 

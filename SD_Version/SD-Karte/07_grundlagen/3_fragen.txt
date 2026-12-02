@@ -50,3 +50,59 @@ A = l · b
 
 === 14 % Neigung auf 40 mm
 5,6 mm
+
+# --- Werkstoffe 2 und Festigkeit (hinten angefügt) ---
+
+=== S in S235JR
+Stahlbau
+
+=== 235 in S235JR
+Re = 235 N/mm²
+
+=== C-Gehalt von C45
+0,45 %
+
+=== Faktor für Mn, Cr, Ni
+4
+
+=== X am Anfang
+hochlegierter Stahl
+
+=== HS
+Schnellarbeitsstahl
+
+=== W in EN AW
+Knetlegierung
+
+=== C in EN AC
+Gusslegierung
+
+=== NE-Metall: Eisengehalt
+unter 50 %
+
+=== Linear, nicht vernetzt, schmelzbar
+Thermoplast
+
+=== Engmaschig vernetzt, Leiterplatte
+Duroplast
+
+=== Weitmaschig vernetzt, Gummi
+Elastomer
+
+=== Mechanische Spannung
+σ = F / A
+
+=== Übergang elastisch zu plastisch
+Streckgrenze Re
+
+=== Maximale Zugspannung
+Zugfestigkeit Rm
+
+=== Sicherheit
+v = Re / σzul
+
+=== Teil federt vollständig zurück
+elastische Verformung
+
+=== Bleibende Formänderung
+plastische Verformung

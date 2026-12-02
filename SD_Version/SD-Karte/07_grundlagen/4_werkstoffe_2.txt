@@ -1,0 +1,122 @@
+titel: STAHL, NE, KUNSTSTOFF
+art: lernkarten
+
+# Quelle: "Wir entschlüsseln Stahlbezeichnungen", "Wir unterscheiden
+# und entschlüsseln Nichteisenmetalle", "Wiederholung Werkstoffe"
+
+=== Stahlbezeichnungen
+Stähle werden auf zwei Arten bezeichnet (DIN EN 10027-1):
+1. nach dem Verwendungszweck, z. B. S235JR
+2. nach der chemischen Zusammensetzung:
+• unlegierte Stähle, z. B. C45
+• niedriglegierte Stähle (jedes Legierungselement < 5 %), z. B. 16MnCr5
+• hochlegierte Stähle (mindestens ein Element ≥ 5 %), z. B. X12CrNi18-8
+• Schnellarbeitsstähle, z. B. HS6-5-2-5
+
+=== Verwendung: S235JR+C
+S: Stahl für den Stahlbau (E: Maschinenbau)
+235: Mindeststreckgrenze Re = 235 N/mm² (für die kleinste Erzeugnisdicke)
+JR: Kerbschlagarbeit 27 J bei 20 °C
++C: kaltverfestigt (besondere Behandlung)
+
+=== Unlegiert: C45+U
+C: unlegierter Kohlenstoffstahl
+45: Kohlenstoffgehalt 45 / 100 = 0,45 %
++U: unbehandelt
+Die Kennzahl für Kohlenstoff wird immer durch 100 geteilt.
+
+=== Niedriglegiert: 16MnCr5
+16: Kohlenstoffgehalt 16 / 100 = 0,16 %
+Mn, Cr: Legierungselemente, nach fallendem Gehalt
+5: Gehalt des ersten Elements, geteilt durch den Faktor: Mn 5 / 4 = 1,25 %
+Cr ist nur in kleiner Menge enthalten (keine Zahl).
++H: mit besonderer Härtbarkeit
+
+=== Faktoren
+Bei niedriglegierten Stählen werden die Zahlen der Legierungselemente durch einen Faktor geteilt:
+code:
+    Faktor  Elemente
+    4       Cr Co Mn Ni Si W
+    10      Al Cu Mo Nb Pb Ta
+            Ti V Zr
+    100     C N P S Ce
+    1000    B
+Beispiel 27MnCrB5-2: 0,27 % C, Mn 5/4 = 1,25 %, Cr 2/4 = 0,5 %, etwas Bor.
+
+=== Hochlegiert: X12CrNi18-8
+X: hochlegierter Stahl (ein Element ≥ 5 %)
+12: Kohlenstoff 12 / 100 = 0,12 %
+CrNi 18-8: 18 % Chrom, 8 % Nickel. Hier gibt es keinen Faktor, die Zahlen sind direkt Prozent!
++A: weichgeglüht
+Typisch: nichtrostender Edelstahl.
+
+=== Schnellarbeitsstahl
+HS (High Speed): Werkzeugstahl für Bohrer, Fräser usw.
+Die Zahlen sind die Gehalte in Prozent in fester Reihenfolge: Wolfram - Molybdän - Vanadium - Kobalt.
+Beispiel HS6-5-2-5: 6 % W, 5 % Mo, 2 % V, 5 % Co.
+Kohlenstoff wird nicht angegeben.
+
+=== NE-Metalle
+Nichteisenmetalle sind alle Metalle außer Eisen bzw. Metalllegierungen, die weniger als 50 % Eisen enthalten.
+Leichtmetalle: Dichte < 5 kg/dm³ (z. B. Aluminium, Magnesium, Titan)
+Schwermetalle: Dichte > 5 kg/dm³ (z. B. Kupfer, Blei, Chrom, Zink)
+
+=== Leichtmetalle im Einsatz
+PKW-Felge: Aluminium, korrosionsbeständig, gute Wärme- und elektrische Leitfähigkeit, gut zerspanbar und formbar (auch Fensterrahmen, Leitungen).
+Kettensägengehäuse: Magnesium, sehr geringe Dichte, niedrige Schmelztemperatur, Späne können sich entzünden (auch Gehäuse, Behälter).
+Triebwerksaufhängung: Titan, Festigkeit ähnlich Stahl, nicht magnetisch, hoher Schmelzpunkt (auch Raumfahrt, Medizintechnik).
+
+=== Aluminiumbezeichnung
+EN AW-Al MgSiCu-H111
+EN: Europäische Norm
+A: Aluminium
+W: Knetlegierung (wrought, umgeformt), C: Gusslegierung (cast)
+MgSiCu: Legierungselemente Magnesium, Silizium, Kupfer
+H111: Werkstoffzustand: geglüht mit nachfolgender geringer Kaltverfestigung
+
+=== Schwermetallbezeichnung
+CuZn38MnAl1R420: Kupferlegierung (Basismetall zuerst), 38 % Zink, Mangan, 1 % Aluminium, R420: Mindestzugfestigkeit Rm = 420 N/mm².
+Bei Guss steht vorne die Gussart, z. B. G (Sandguss), GD (Druckguss).
+Nummer: CW716R: C Kupferwerkstoff, W Knetwerkstoff, 716 Zählnummer, R Kupfer-Zink-Mehrstofflegierung.
+
+=== Übung NE-Metalle
+Entschlüssele:
+1. EN AC-AlSi7Mg
+2. EN AW-AlSi1MgMn
+3. CuAl10Ni5Fe4
+4. CW452K
+5. TiAl6V4
+loesung:
+    1. Aluminium-Gusslegierung, 7 % Si, etwas Mg
+    2. Aluminium-Knetlegierung, 1 % Si, etwas Mg und Mn
+    3. Kupferlegierung mit 10 % Al, 5 % Ni, 4 % Fe
+    4. Kupfer-Knetwerkstoff, Zählnummer 452, K = Kupfer-Zinn-Legierung
+    5. Titanlegierung mit 6 % Al und 4 % V
+
+=== Aluminium-Knetlegierung
+Wann werden Aluminium-Knetlegierungen verwendet?
+loesung:
+    Wenn Bauteile durch Umformen (plastische Verformung) hergestellt werden. Sie verbinden geringes Gewicht mit hoher Festigkeit.
+    Fertigung: Walzen, Schmieden, Biegen, Tiefziehen, Strangpressen.
+    Legierungselemente: Mg, Mn, Cu, Si, Zn.
+    Beispiele: AlMg3 (gut schweißbar, meerwasserbeständig), AlCuMg1 (hohe Festigkeit).
+
+=== Kunststoffe
+Drei Hauptgruppen nach dem inneren Aufbau:
+Thermoplaste: lineare oder verzweigte Molekülketten, untereinander nicht vernetzt. Beispiele: Folien, Tüten, Rohre, Gehäuse.
+Duroplaste: engmaschig, räumlich vernetzt, durch feste Atombindungen verbunden. Beispiele: Leiterplatten, Topfgriffe.
+Elastomere: weitmaschig vernetzt, gummielastisch. Beispiele: Gummi, Silikon, Dichtungen.
+
+=== Thermoplaste
+Welche fertigungstechnische Besonderheit haben Thermoplaste?
+loesung:
+    Sie sind schmelzbar: Durch Erwärmen lassen sie sich immer wieder plastisch verformen und schweißen, solange die Zersetzungstemperatur nicht erreicht wird. Deshalb sind sie gut recycelbar.
+    Duroplaste und Elastomere schmelzen nicht, sie zersetzen sich.
+
+=== Verbundwerkstoffe
+Vor- und Nachteile? Zwei Beispiele?
+loesung:
+    Sie kombinieren die positiven Eigenschaften verschiedener Materialien.
+    Vorteile: sehr hohe Festigkeit bei geringem Gewicht (Leichtbau), korrosionsbeständig, Eigenschaften gezielt an die Belastung anpassbar.
+    Nachteile: hohe Herstellkosten, schwieriges Recycling (Materialtrennung kaum möglich), aufwendige Schadensprüfung.
+    Beispiele: CFK, GFK, Stahlbeton.

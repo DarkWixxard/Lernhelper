@@ -1,0 +1,101 @@
+titel: LÖTEN, KLEBEN, PRESSEN
+art: lernkarten
+
+# Quelle: Stationen "Löten und Kleben", "Wir lernen Kleben kennen",
+# "Berechnungen zur Herstellung eines Pressverbands"
+
+=== Löten
+Löten ist ein stoffschlüssiges Fügeverfahren: Die Werkstücke werden mit einem geschmolzenen Zusatzmetall (Lot) verbunden. Die Werkstücke selbst schmelzen nicht, das Lot hat eine niedrigere Schmelztemperatur.
+Weichlöten: unter 450 °C (z. B. Elektronik)
+Hartlöten: über 450 °C (feste Verbindungen, z. B. Rohre)
+
+=== Lötbarkeit
+Die Lötbarkeit eines Metalls ist gegeben, wenn es dafür ein geeignetes Lot und ein geeignetes Flussmittel gibt und das Metall die Löttemperaturen ohne nachteilige Gefügeänderungen aushält.
+Bei der Lotauswahl beachten: Temperaturbeständigkeit, geforderte Festigkeit, Unbedenklichkeit der Lotzusammensetzung (z. B. bleifrei bei Trinkwasser).
+
+=== Weichlote
+code:
+    Gruppe        Kurzz.     °C
+    Zinn-Blei     S-Sn63Pb37 183
+    Zinn-Blei-Cu  S-Sn60Pb39 183-215
+    Blei-Zinn-Ag  S-Pb95Ag5  304-370
+Sn63Pb37: Feinwerktechnik. Mit Kupfer: Elektrogerätebau. Blei-Silber: hohe Betriebstemperaturen, Elektromotoren.
+
+=== Hartlote
+Silberhaltige Hartlote für Schwermetalle:
+code:
+    Gruppe        ISO 3677       °C
+    AgCuZn(Sn)    B-Cu36AgZnSn   710
+    Ag < 20 %     B-Cu55ZnAg(Si) 860
+    Sonderhartlot B-Ag50CdZnCuNi 660
+Für Stähle, Temperguss, Kupfer, Kupfer- und Nickellegierungen.
+
+=== Flussmittel
+Aufgaben: Flussmittel lösen Oxide und verhindern eine weitere Oxidation der Lötstelle.
+Auswahl nach: Arbeitstemperatur des Lots, Grundwerkstoff, Lötverfahren.
+Der Wirktemperaturbereich des Flussmittels muss die Arbeitstemperatur einschließen und bis zur maximalen Löttemperatur reichen.
+Beispiel: Hartlöten bei ca. 800 °C: Flussmittel FH21 (750 bis 1100 °C).
+Nach dem Löten müssen Flussmittelreste entfernt werden, sonst Korrosion.
+
+=== Löten: Vorteile
+Gelötete Verbindungen sind dicht und fest.
+Sie sind thermisch und elektrisch leitfähig.
+Sicheres Verbinden von dünnen mit dicken Teilen, ohne die dünneren zu beschädigen.
+Keine nachteiligen Veränderungen an den Grundwerkstoffen.
+Keine Zerstörung von metallischen Oberflächenschutzschichten.
+In den Werkstücken treten keine Wärmespannungen auf.
+
+=== Löten: Nachteile
+Geringe Festigkeit von Weichlötverbindungen (50 bis 100 N/mm²). Beim Hartlöten bis 500 N/mm².
+Aufwendige konstruktive Gestaltung einer Lötverbindung.
+Korrosionsgefahr schon bei geringer Feuchtigkeit.
+Sorgfältige Vorbereitung der Lötflächen: sauber, fettfrei und mechanisch blank.
+
+=== Klebstoffe für Metalle
+Physikalisch härtend (ohne chemische Reaktion):
+• Schmelzklebstoffe: lösungsmittelfrei, heiß aufgetragen, nach dem Abkühlen fest
+• Lösungsmittelkleber: härten durch Verdunsten des Lösungsmittels. Für Metall mit porösen Stoffen (Holz, Leder)
+Chemisch härtend (Reaktionskleber):
+• Zweikomponentenkleber, Einkomponentenkleber (Warmkleber)
+
+=== Zweikomponentenkleber
+Der Kleber wird zur Aushärtung mit einer zweiten Komponente (Härter) gemischt.
+Topfzeit: die Zeit, in der man den angemischten Kleber verarbeiten kann.
+Einkomponentenkleber (Warmkleber): Vorteil: weniger Arbeit (kein Härter), hohe Festigkeit. Nachteil: begrenzte Verarbeitungszeit, hoher technischer Aufwand (Wärme und Druck).
+
+=== Klebstoff auswählen
+Kriterien beim Vergleich von Klebstoffen:
+Temperaturbeständigkeit, Beständigkeiten (Wasser, Öl, UV, Alterung, Schlag), Verarbeitungszeit, Zeit bis zur Endfestigkeit.
+Im Unterricht passten UHU Plus schnellfest (-40 bis 100 °C, 5 min, nach 1 h fest) und UHU Plus Multifest, nicht aber der Montagekleber (nur bis 80 °C, 24 h).
+
+=== Pressverband
+bild: mech.pressverband
+Ein Pressverband ist eine Übermaßpassung: Die Welle ist größer als die Bohrung. Kraftschlüssig.
+Schrumpfpressverband: die Nabe (Bohrung) wird erwärmt und dehnt sich aus.
+Dehnpressverband: die Welle wird abgekühlt (z. B. mit Stickstoff) und zieht sich zusammen.
+
+=== Pressverband: Vorgehen
+1. Übermaßpassung berechnen: Grenzabmaße, Grenzmaße, PÜH und PÜM
+2. Δd = SF + |PÜH| (Fügespiel plus Höchstübermaß, ohne Vorzeichen)
+3. ΔT = Δd / (α1 · d1), mit d1 = GuB
+4. Schrumpfen: Tmin = TRaum + ΔT. Dehnen: Tmin = TRaum - ΔT (TRaum = 20 °C)
+5. Auf die Zehnerstelle aufrunden (152 °C → 160 °C, -81 °C → -90 °C)
+6. Maximale Fügetemperatur und Medium prüfen
+Fügespiel SF: 10-20 mm: 0,010; 20-30 mm: 0,020; 30-40 mm: 0,030 mm.
+
+=== Aufgabe: Ø25 H8/u8
+Berechne PÜH und PÜM. Tabellenbuch: H8: ES = +33 µm, EI = 0; u8: es = +81 µm, ei = +48 µm.
+loesung:
+    GoB = 25,033 mm, GuB = 25,000 mm
+    GoW = 25,081 mm, GuW = 25,048 mm
+    PÜH = GuB - GoW = -0,081 mm
+    PÜM = GoB - GuW = -0,015 mm (= -15 µm, nicht -15 mm!)
+    Für die Fügetemperatur wird PÜH genutzt.
+
+=== Aufgabe: Fügetemperatur
+Die Nabe (Stahl, α1 = 0,0000119 1/°C, d1 = 25 mm) wird erwärmt. Berechne die einzustellende Fügetemperatur.
+loesung:
+    Δd = SF + PÜH = 0,020 mm + 0,081 mm = 0,101 mm
+    ΔT = Δd / (α1 · d1) = 0,101 / (0,0000119 · 25) ≈ 339,5 °C
+    Tmin = 20 °C + 339,5 °C = 359,5 °C
+    Eingestellt: T = 360 °C

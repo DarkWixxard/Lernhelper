@@ -1952,6 +1952,138 @@ void gr_laufschiene(lv_obj_t *f)
 }
 
 
+// ============================================================
+// FESTIGKEIT, PRESSVERBAND
+// ============================================================
+
+// Fünf Belastungsarten nebeneinander
+void gr_belastungsarten(lv_obj_t *f)
+{
+    // Zug
+    feld(f, 14, 40, 30, 14, BLAU);
+    farbpfeil(f, P(14, 47), P(2, 47), ROT);
+    farbpfeil(f, P(44, 47), P(56, 47), ROT);
+    beschriftung(f, "Zug", 16, 70, GELB);
+    // Druck
+    feld(f, 74, 40, 30, 14, BLAU);
+    farbpfeil(f, P(62, 47), P(74, 47), ROT);
+    farbpfeil(f, P(116, 47), P(104, 47), ROT);
+    beschriftung(f, "Druck", 70, 88, GELB);
+    // Scherung
+    feld(f, 126, 30, 28, 12, BLAU);
+    feld(f, 140, 46, 28, 12, BLAU);
+    farbpfeil(f, P(124, 20), P(140, 20), ROT);
+    farbpfeil(f, P(170, 68), P(154, 68), ROT);
+    beschriftung(f, "Scherung", 112, 70, GELB);
+    // Biegung
+    lv_point_precise_t p[9];
+    for (int i = 0; i < 9; i++) { p[i].x = 182 + i * 5; p[i].y = 50 + (int)(8 * sinf(3.14159f * i / 8)); }
+    linie(f, p, 9, 5);
+    umfaerben(f, 1, BLAU);
+    farbpfeil(f, P(202, 24), P(202, 44), ROT);
+    beschriftung(f, "Biegung", 176, 88, GELB);
+    // Torsion
+    feld(f, 238, 42, 36, 10, BLAU);
+    bogen(f, 240, 47, 4, 14, -90, 180, ROT);
+    bogen(f, 272, 47, 4, 14, 90, -180, ROT);
+    beschriftung(f, "Torsion", 226, 70, GELB);
+}
+
+// Spannungs-Dehnungs-Diagramm mit Re und Rm
+void gr_spannung_dehnung(lv_obj_t *f)
+{
+    pfeil(f, P(30, 100), P(30, 4), 1);
+    pfeil(f, P(30, 100), P(272, 100), 1);
+    beschriftung(f, "σ", 36, 0, GRAU);
+    beschriftung(f, "ε", 262, 82, GRAU);
+    // elastisch gerade, dann Streckgrenze, Bogen bis Rm, Abfall bis Bruch
+    lv_point_precise_t p[20];
+    int n = 0;
+    p[n].x = 30; p[n].y = 100; n++;
+    p[n].x = 40; p[n].y = 44; n++;   // Re
+    p[n].x = 46; p[n].y = 48; n++;
+    for (int i = 0; i <= 12; i++)
+    {
+        float t = i / 12.0f;
+        p[n].x = 46 + 180 * t;
+        p[n].y = 48 - 34 * sinf(3.14159f * t * 0.75f);
+        n++;
+    }
+    p[n].x = 232; p[n].y = 60; n++;
+    linie(f, p, n, 2);
+    umfaerben(f, 1, GELB);
+    gestrichelt(f, P(30, 15), P(156, 15), 1);
+    umfaerben(f, 1, ROT);
+    beschriftung(f, "Rm", 4, 8, ROT);
+    gestrichelt(f, P(30, 44), P(40, 44), 1);
+    umfaerben(f, 1, BLAU);
+    beschriftung(f, "Re", 4, 36, BLAU);
+    beschriftung(f, "elastisch", 34, 74, BLAU);
+    beschriftung(f, "plastisch", 120, 58, ORANGE);
+    beschriftung(f, "Bruch", 216, 66, ROT);
+}
+
+// Balken eingespannt, biegt sich unter F und federt zurück
+void gr_elastisch(lv_obj_t *f)
+{
+    schraffur(f, 10, 20, 14, 70);
+    farblinie(f, { P(24, 40), P(240, 40) }, GRAU, 3);
+    lv_point_precise_t p[10];
+    for (int i = 0; i < 10; i++)
+    {
+        float t = i / 9.0f;
+        p[i].x = 24 + 216 * t;
+        p[i].y = 40 + 34 * t * t;
+    }
+    linie(f, p, 10, 3);
+    umfaerben(f, 1, BLAU);
+    farbpfeil(f, P(240, 44), P(240, 72), ROT);
+    beschriftung(f, "F", 248, 50, ROT);
+    beschriftung(f, "ohne Last", 120, 20, GRAU);
+    beschriftung(f, "unter Last", 104, 76, BLAU);
+    beschriftung(f, "danach wieder gerade", 40, 96, GELB);
+}
+
+// Kettenglied mit zwei tragenden Querschnitten
+void gr_kettenglied(lv_obj_t *f)
+{
+    rechteck(f, 100, 4, 50, 102, 6);
+    lv_obj_set_style_radius(lv_obj_get_child(f, -1), px(25), 0);
+    randfarbe(f, GRAU);
+    farbpfeil(f, P(125, 18), P(125, 2), ROT);
+    farbpfeil(f, P(125, 92), P(125, 108), ROT);
+    beschriftung(f, "F", 136, 2, ROT);
+    // Schnitt in der Mitte
+    gestrichelt(f, P(80, 55), P(170, 55), 1);
+    umfaerben(f, 1, GELB);
+    kreis(f, 220, 40, 12);
+    randfarbe(f, GELB);
+    kreis(f, 250, 40, 12);
+    randfarbe(f, GELB);
+    beschriftung(f, "2 · A", 214, 60, GELB);
+    beschriftung(f, "d = 3", 30, 46, GRAU);
+}
+
+// Schrumpfpressverband: Nabe wird erwärmt, Welle passt hinein
+void mech_pressverband(lv_obj_t *f)
+{
+    // Nabe im Schnitt
+    schraffur(f, 40, 10, 70, 30);
+    schraffur(f, 40, 70, 70, 30);
+    // Welle (etwas dicker als die Bohrung)
+    feld(f, 130, 36, 120, 38, ORANGE);
+    beschriftung(f, "Welle", 170, 46);
+    farbpfeil(f, P(126, 55), P(112, 55), GELB);
+    beschriftung(f, "Nabe", 56, 44, BLAU);
+    // Wärme
+    bogen(f, 20, 25, 6, 10, -90, 90, ROT, false);
+    bogen(f, 20, 85, 6, 10, -90, 90, ROT, false);
+    beschriftung(f, "erwärmen", 0, 0, ROT);
+    beschriftung(f, "Δd", 116, 80, GELB);
+    masspfeil(f, P(120, 40), P(120, 70), GELB);
+}
+
+
 // ------------------------------------------------------------
 // Namen der Bilder
 // ------------------------------------------------------------
@@ -2047,6 +2179,11 @@ extern const BildEintrag BILDER_MECHATRONIK[] =
     { "gr.flaechen", gr_flaechen },
     { "gr.pleuel", gr_pleuel },
     { "gr.laufschiene", gr_laufschiene },
+    { "gr.belastungsarten", gr_belastungsarten },
+    { "gr.spannung_dehnung", gr_spannung_dehnung },
+    { "gr.elastisch", gr_elastisch },
+    { "gr.kettenglied", gr_kettenglied },
+    { "mech.pressverband", mech_pressverband },
 };
 
 extern const int ANZAHL_BILDER_MECHATRONIK = ANZAHL_VON(BILDER_MECHATRONIK);

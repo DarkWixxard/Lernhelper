@@ -86,3 +86,35 @@ Flügelmutter
 
 === Setz-, Losdreh- und ...
 Verliersicherung
+
+# --- Löten, Kleben, Pressverband (hinten angefügt) ---
+
+=== Grenze Weich-/Hartlöten
+450 °C
+
+=== Aufgabe des Flussmittels
+löst Oxide, verhindert Oxidation
+
+=== Warum Flussmittel entfernen?
+Korrosionsgefahr
+
+=== Festigkeit Weichlötverbindung
+50 bis 100 N/mm²
+
+=== Zeit zum Verarbeiten des angemischten Klebers
+Topfzeit
+
+=== Kleber mit Härter
+Zweikomponentenkleber
+
+=== Kleber härtet durch Verdunsten
+Lösungsmittelkleber
+
+=== Nabe wird erwärmt
+Schrumpfpressverband
+
+=== Welle wird abgekühlt
+Dehnpressverband
+
+=== Temperaturänderung beim Pressverband
+ΔT = Δd / (α1 · d1)

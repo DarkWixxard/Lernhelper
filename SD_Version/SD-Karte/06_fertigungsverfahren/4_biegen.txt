@@ -86,6 +86,12 @@ loesung:
     Bogen 180°: π · 20 ≈ 62,8 mm
     L = 65 + 40 + 62,8 ≈ 167,8 mm
 
+=== Welche Methode?
+Zuerst das Verhältnis r / s berechnen (r: Biegeradius, s: Dicke):
+r / s < 5: mit Ausgleichswerten rechnen. Außenmaße benutzen, je Biegestelle v abziehen: L = L1 + L2 + … - n · v
+r / s ≥ 5: über die neutrale Faser rechnen. In Geraden und Bögen teilen: l = π · rm · α / 180°
+Beim engen Biegen verschiebt sich die neutrale Faser nach innen, deshalb dann die Ausgleichswerte.
+
 === Ausgleichswert
 Bei Blechen mit 90°-Biegungen kann man auch mit den Außenmaßen rechnen und je Biegestelle einen Ausgleichswert v abziehen (Tabellenbuch):
 L = a + b + c + … - n · v

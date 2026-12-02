@@ -47,9 +47,13 @@ void fv_spiralbohrer(lv_obj_t *f);
 void fv_spitzenwinkel(lv_obj_t *f);
 void fv_verbindungswinkel(lv_obj_t *f);
 void fv_vorbohren(lv_obj_t *f);
+void gr_belastungsarten(lv_obj_t *f);
+void gr_elastisch(lv_obj_t *f);
 void gr_flaechen(lv_obj_t *f);
+void gr_kettenglied(lv_obj_t *f);
 void gr_laufschiene(lv_obj_t *f);
 void gr_pleuel(lv_obj_t *f);
+void gr_spannung_dehnung(lv_obj_t *f);
 void gr_werkstoffe(lv_obj_t *f);
 void mech_achse_fest(lv_obj_t *f);
 void mech_achse_umlaufend(lv_obj_t *f);
@@ -82,6 +86,7 @@ void mech_lamellenkupplung(lv_obj_t *f);
 void mech_masstoleranz(lv_obj_t *f);
 void mech_passungsangabe(lv_obj_t *f);
 void mech_planlauf(lv_obj_t *f);
+void mech_pressverband(lv_obj_t *f);
 void mech_profilschiene(lv_obj_t *f);
 void mech_rundlauf(lv_obj_t *f);
 void mech_schraube(lv_obj_t *f);
@@ -869,11 +874,170 @@ static const Karte K_0_7_fragen_schrauben[] =
     { "Mutter für Wälzlager auf Wellen", "Nutmutter" },
     { "Mutter von Hand lösen", "Flügelmutter" },
     { "Setz-, Losdreh- und ...", "Verliersicherung" },
+    { "Grenze Weich-/Hartlöten", "450 °C" },
+    { "Aufgabe des Flussmittels", "löst Oxide, verhindert Oxidation" },
+    { "Warum Flussmittel entfernen?", "Korrosionsgefahr" },
+    { "Festigkeit Weichlötverbindung", "50 bis 100 N/mm²" },
+    { "Zeit zum Verarbeiten des angemischten Klebers", "Topfzeit" },
+    { "Kleber mit Härter", "Zweikomponentenkleber" },
+    { "Kleber härtet durch Verdunsten", "Lösungsmittelkleber" },
+    { "Nabe wird erwärmt", "Schrumpfpressverband" },
+    { "Welle wird abgekühlt", "Dehnpressverband" },
+    { "Temperaturänderung beim Pressverband", "ΔT = Δd / (α1 · d1)" },
 };
 static uint16_t R_0_7_fragen_schrauben[ANZAHL_VON(K_0_7_fragen_schrauben)];
 static uint8_t  G_0_7_fragen_schrauben[(ANZAHL_VON(K_0_7_fragen_schrauben) + 7) / 8];
 static Stapel S_0_7_fragen_schrauben = { "FRAGEN FÜGEN", K_0_7_fragen_schrauben, ANZAHL_VON(K_0_7_fragen_schrauben), R_0_7_fragen_schrauben, G_0_7_fragen_schrauben, "g0_7_fragen_sch", false, false, 0, false, false, false };
 static AuswahlQuiz Q_0_7_fragen_schrauben = { "QUIZ FÜGEN", 0, nullptr, nullptr, 0, 0 };
+
+// 01_maschinenelemente/8_loeten_kleben.txt
+static const Thema T_0_8_loeten_kleben[] =
+{
+    {
+        "Löten",
+        nullptr,
+        nullptr,
+        "Löten ist ein stoffschlüssiges Fügeverfahren: Die Werkstücke werden mit einem geschmolzenen Zusatzmetall (Lot) verbunden. Die Werkstücke selbst schmelzen nicht, das Lot hat eine niedrigere Schmelztemperatur.\n"
+        "Weichlöten: unter 450 °C (z. B. Elektronik)\n"
+        "Hartlöten: über 450 °C (feste Verbindungen, z. B. Rohre)",
+        nullptr
+    },
+    {
+        "Lötbarkeit",
+        nullptr,
+        nullptr,
+        "Die Lötbarkeit eines Metalls ist gegeben, wenn es dafür ein geeignetes Lot und ein geeignetes Flussmittel gibt und das Metall die Löttemperaturen ohne nachteilige Gefügeänderungen aushält.\n"
+        "Bei der Lotauswahl beachten: Temperaturbeständigkeit, geforderte Festigkeit, Unbedenklichkeit der Lotzusammensetzung (z. B. bleifrei bei Trinkwasser).",
+        nullptr
+    },
+    {
+        "Weichlote",
+        nullptr,
+        "Gruppe        Kurzz.     °C\n"
+        "Zinn-Blei     S-Sn63Pb37 183\n"
+        "Zinn-Blei-Cu  S-Sn60Pb39 183-215\n"
+        "Blei-Zinn-Ag  S-Pb95Ag5  304-370",
+        "Sn63Pb37: Feinwerktechnik. Mit Kupfer: Elektrogerätebau. Blei-Silber: hohe Betriebstemperaturen, Elektromotoren.",
+        nullptr
+    },
+    {
+        "Hartlote",
+        nullptr,
+        "Gruppe        ISO 3677       °C\n"
+        "AgCuZn(Sn)    B-Cu36AgZnSn   710\n"
+        "Ag < 20 %     B-Cu55ZnAg(Si) 860\n"
+        "Sonderhartlot B-Ag50CdZnCuNi 660",
+        "Silberhaltige Hartlote für Schwermetalle:\n"
+        "Für Stähle, Temperguss, Kupfer, Kupfer- und Nickellegierungen.",
+        nullptr
+    },
+    {
+        "Flussmittel",
+        nullptr,
+        nullptr,
+        "Aufgaben: Flussmittel lösen Oxide und verhindern eine weitere Oxidation der Lötstelle.\n"
+        "Auswahl nach: Arbeitstemperatur des Lots, Grundwerkstoff, Lötverfahren.\n"
+        "Der Wirktemperaturbereich des Flussmittels muss die Arbeitstemperatur einschließen und bis zur maximalen Löttemperatur reichen.\n"
+        "Beispiel: Hartlöten bei ca. 800 °C: Flussmittel FH21 (750 bis 1100 °C).\n"
+        "Nach dem Löten müssen Flussmittelreste entfernt werden, sonst Korrosion.",
+        nullptr
+    },
+    {
+        "Löten: Vorteile",
+        nullptr,
+        nullptr,
+        "Gelötete Verbindungen sind dicht und fest.\n"
+        "Sie sind thermisch und elektrisch leitfähig.\n"
+        "Sicheres Verbinden von dünnen mit dicken Teilen, ohne die dünneren zu beschädigen.\n"
+        "Keine nachteiligen Veränderungen an den Grundwerkstoffen.\n"
+        "Keine Zerstörung von metallischen Oberflächenschutzschichten.\n"
+        "In den Werkstücken treten keine Wärmespannungen auf.",
+        nullptr
+    },
+    {
+        "Löten: Nachteile",
+        nullptr,
+        nullptr,
+        "Geringe Festigkeit von Weichlötverbindungen (50 bis 100 N/mm²). Beim Hartlöten bis 500 N/mm².\n"
+        "Aufwendige konstruktive Gestaltung einer Lötverbindung.\n"
+        "Korrosionsgefahr schon bei geringer Feuchtigkeit.\n"
+        "Sorgfältige Vorbereitung der Lötflächen: sauber, fettfrei und mechanisch blank.",
+        nullptr
+    },
+    {
+        "Klebstoffe für Metalle",
+        nullptr,
+        nullptr,
+        "Physikalisch härtend (ohne chemische Reaktion):\n"
+        "• Schmelzklebstoffe: lösungsmittelfrei, heiß aufgetragen, nach dem Abkühlen fest\n"
+        "• Lösungsmittelkleber: härten durch Verdunsten des Lösungsmittels. Für Metall mit porösen Stoffen (Holz, Leder)\n"
+        "Chemisch härtend (Reaktionskleber):\n"
+        "• Zweikomponentenkleber, Einkomponentenkleber (Warmkleber)",
+        nullptr
+    },
+    {
+        "Zweikomponentenkleber",
+        nullptr,
+        nullptr,
+        "Der Kleber wird zur Aushärtung mit einer zweiten Komponente (Härter) gemischt.\n"
+        "Topfzeit: die Zeit, in der man den angemischten Kleber verarbeiten kann.\n"
+        "Einkomponentenkleber (Warmkleber): Vorteil: weniger Arbeit (kein Härter), hohe Festigkeit. Nachteil: begrenzte Verarbeitungszeit, hoher technischer Aufwand (Wärme und Druck).",
+        nullptr
+    },
+    {
+        "Klebstoff auswählen",
+        nullptr,
+        nullptr,
+        "Kriterien beim Vergleich von Klebstoffen:\n"
+        "Temperaturbeständigkeit, Beständigkeiten (Wasser, Öl, UV, Alterung, Schlag), Verarbeitungszeit, Zeit bis zur Endfestigkeit.\n"
+        "Im Unterricht passten UHU Plus schnellfest (-40 bis 100 °C, 5 min, nach 1 h fest) und UHU Plus Multifest, nicht aber der Montagekleber (nur bis 80 °C, 24 h).",
+        nullptr
+    },
+    {
+        "Pressverband",
+        mech_pressverband,
+        nullptr,
+        "Ein Pressverband ist eine Übermaßpassung: Die Welle ist größer als die Bohrung. Kraftschlüssig.\n"
+        "Schrumpfpressverband: die Nabe (Bohrung) wird erwärmt und dehnt sich aus.\n"
+        "Dehnpressverband: die Welle wird abgekühlt (z. B. mit Stickstoff) und zieht sich zusammen.",
+        nullptr
+    },
+    {
+        "Pressverband: Vorgehen",
+        nullptr,
+        nullptr,
+        "1. Übermaßpassung berechnen: Grenzabmaße, Grenzmaße, PÜH und PÜM\n"
+        "2. Δd = SF + |PÜH| (Fügespiel plus Höchstübermaß, ohne Vorzeichen)\n"
+        "3. ΔT = Δd / (α1 · d1), mit d1 = GuB\n"
+        "4. Schrumpfen: Tmin = TRaum + ΔT. Dehnen: Tmin = TRaum - ΔT (TRaum = 20 °C)\n"
+        "5. Auf die Zehnerstelle aufrunden (152 °C → 160 °C, -81 °C → -90 °C)\n"
+        "6. Maximale Fügetemperatur und Medium prüfen\n"
+        "Fügespiel SF: 10-20 mm: 0,010; 20-30 mm: 0,020; 30-40 mm: 0,030 mm.",
+        nullptr
+    },
+    {
+        "Aufgabe: Ø25 H8/u8",
+        nullptr,
+        nullptr,
+        "Berechne PÜH und PÜM. Tabellenbuch: H8: ES = +33 µm, EI = 0; u8: es = +81 µm, ei = +48 µm.",
+        "GoB = 25,033 mm, GuB = 25,000 mm\n"
+        "GoW = 25,081 mm, GuW = 25,048 mm\n"
+        "PÜH = GuB - GoW = -0,081 mm\n"
+        "PÜM = GoB - GuW = -0,015 mm (= -15 µm, nicht -15 mm!)\n"
+        "Für die Fügetemperatur wird PÜH genutzt."
+    },
+    {
+        "Aufgabe: Fügetemperatur",
+        nullptr,
+        nullptr,
+        "Die Nabe (Stahl, α1 = 0,0000119 1/°C, d1 = 25 mm) wird erwärmt. Berechne die einzustellende Fügetemperatur.",
+        "Δd = SF + PÜH = 0,020 mm + 0,081 mm = 0,101 mm\n"
+        "ΔT = Δd / (α1 · d1) = 0,101 / (0,0000119 · 25) ≈ 339,5 °C\n"
+        "Tmin = 20 °C + 339,5 °C = 359,5 °C\n"
+        "Eingestellt: T = 360 °C"
+    },
+};
+static Lernstapel L_0_8_loeten_kleben = { "LÖTEN, KLEBEN, PRESSEN", ANZAHL_VON(T_0_8_loeten_kleben), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_0_8_loeten_kleben };
 
 // 02_toleranzen_passungen/1_grundbegriffe.txt
 static const Thema T_1_1_grundbegriffe[] =
@@ -3245,6 +3409,16 @@ static const Thema T_5_4_biegen[] =
         "L = 65 + 40 + 62,8 ≈ 167,8 mm"
     },
     {
+        "Welche Methode?",
+        nullptr,
+        nullptr,
+        "Zuerst das Verhältnis r / s berechnen (r: Biegeradius, s: Dicke):\n"
+        "r / s < 5: mit Ausgleichswerten rechnen. Außenmaße benutzen, je Biegestelle v abziehen: L = L1 + L2 + … - n · v\n"
+        "r / s ≥ 5: über die neutrale Faser rechnen. In Geraden und Bögen teilen: l = π · rm · α / 180°\n"
+        "Beim engen Biegen verschiebt sich die neutrale Faser nach innen, deshalb dann die Ausgleichswerte.",
+        nullptr
+    },
+    {
         "Ausgleichswert",
         nullptr,
         nullptr,
@@ -3323,6 +3497,42 @@ static uint16_t R_5_5_fragen[ANZAHL_VON(K_5_5_fragen)];
 static uint8_t  G_5_5_fragen[(ANZAHL_VON(K_5_5_fragen) + 7) / 8];
 static Stapel S_5_5_fragen = { "FRAGEN", K_5_5_fragen, ANZAHL_VON(K_5_5_fragen), R_5_5_fragen, G_5_5_fragen, "g5_5_fragen", false, false, 0, false, false, false };
 static AuswahlQuiz Q_5_5_fragen = { "QUIZ", 0, nullptr, nullptr, 0, 0 };
+
+// 06_fertigungsverfahren/6_kunststoff_formgebung.txt
+static const Thema T_5_6_kunststoff_formgebung[] =
+{
+    {
+        "Hohlkörperblasen",
+        nullptr,
+        nullptr,
+        "Ein schlauchförmiger, warmer Rohling aus Thermoplast (Vorformling) wird in eine geteilte Form gelegt. Druckluft bläst ihn auf, bis er an der kalten Formwand anliegt und erstarrt.\n"
+        "Produkte: Flaschen, Kanister, Tanks, Spielzeugbälle.\n"
+        "Werkstoffe: PE, PP, PET.\n"
+        "Vorteile: hohle Teile in einem Stück, schnell, billig. Nachteile: ungleichmäßige Wanddicke, teure Formen.",
+        nullptr
+    },
+    {
+        "Kalandrieren",
+        nullptr,
+        nullptr,
+        "Der plastische (warme) Kunststoff läuft durch mehrere beheizte Walzen (Kalander) und wird zu Folien oder Platten ausgewalzt.\n"
+        "Produkte: Folien, Bodenbeläge, Kunstleder, Platten.\n"
+        "Werkstoffe: vor allem PVC.\n"
+        "Vorteile: sehr gleichmäßige Dicke, große Mengen. Nachteile: sehr teure Anlage, nur flache Produkte.",
+        nullptr
+    },
+    {
+        "3D-Druck",
+        nullptr,
+        nullptr,
+        "Additives Verfahren: Das Teil wird Schicht für Schicht aufgebaut, z. B. FDM (geschmolzener Kunststoffdraht wird durch eine Düse abgelegt) oder SLA (flüssiges Harz wird mit Licht gehärtet).\n"
+        "Produkte: Prototypen, Ersatzteile, Vorrichtungen, Einzelteile.\n"
+        "Werkstoffe: PLA, PETG, ABS, Harze.\n"
+        "Vorteile: keine Form nötig, komplizierte Formen, schnell geändert. Nachteile: langsam, raue Oberfläche, geringere Festigkeit zwischen den Schichten.",
+        nullptr
+    },
+};
+static Lernstapel L_5_6_kunststoff_formgebung = { "KUNSTSTOFF FORMEN", ANZAHL_VON(T_5_6_kunststoff_formgebung), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_5_6_kunststoff_formgebung };
 
 // 07_grundlagen/1_werkstoffe.txt
 static const Thema T_6_1_werkstoffe[] =
@@ -3476,11 +3686,318 @@ static const Karte K_6_3_fragen[] =
     { "Fläche Parallelogramm", "A = l · b" },
     { "1 m² in mm²", "1 000 000 mm²" },
     { "14 % Neigung auf 40 mm", "5,6 mm" },
+    { "S in S235JR", "Stahlbau" },
+    { "235 in S235JR", "Re = 235 N/mm²" },
+    { "C-Gehalt von C45", "0,45 %" },
+    { "Faktor für Mn, Cr, Ni", "4" },
+    { "X am Anfang", "hochlegierter Stahl" },
+    { "HS", "Schnellarbeitsstahl" },
+    { "W in EN AW", "Knetlegierung" },
+    { "C in EN AC", "Gusslegierung" },
+    { "NE-Metall: Eisengehalt", "unter 50 %" },
+    { "Linear, nicht vernetzt, schmelzbar", "Thermoplast" },
+    { "Engmaschig vernetzt, Leiterplatte", "Duroplast" },
+    { "Weitmaschig vernetzt, Gummi", "Elastomer" },
+    { "Mechanische Spannung", "σ = F / A" },
+    { "Übergang elastisch zu plastisch", "Streckgrenze Re" },
+    { "Maximale Zugspannung", "Zugfestigkeit Rm" },
+    { "Sicherheit", "v = Re / σzul" },
+    { "Teil federt vollständig zurück", "elastische Verformung" },
+    { "Bleibende Formänderung", "plastische Verformung" },
 };
 static uint16_t R_6_3_fragen[ANZAHL_VON(K_6_3_fragen)];
 static uint8_t  G_6_3_fragen[(ANZAHL_VON(K_6_3_fragen) + 7) / 8];
 static Stapel S_6_3_fragen = { "FRAGEN", K_6_3_fragen, ANZAHL_VON(K_6_3_fragen), R_6_3_fragen, G_6_3_fragen, "g6_3_fragen", false, false, 0, false, false, false };
 static AuswahlQuiz Q_6_3_fragen = { "QUIZ", 0, nullptr, nullptr, 0, 0 };
+
+// 07_grundlagen/4_werkstoffe_2.txt
+static const Thema T_6_4_werkstoffe_2[] =
+{
+    {
+        "Stahlbezeichnungen",
+        nullptr,
+        nullptr,
+        "Stähle werden auf zwei Arten bezeichnet (DIN EN 10027-1):\n"
+        "1. nach dem Verwendungszweck, z. B. S235JR\n"
+        "2. nach der chemischen Zusammensetzung:\n"
+        "• unlegierte Stähle, z. B. C45\n"
+        "• niedriglegierte Stähle (jedes Legierungselement < 5 %), z. B. 16MnCr5\n"
+        "• hochlegierte Stähle (mindestens ein Element ≥ 5 %), z. B. X12CrNi18-8\n"
+        "• Schnellarbeitsstähle, z. B. HS6-5-2-5",
+        nullptr
+    },
+    {
+        "Verwendung: S235JR+C",
+        nullptr,
+        nullptr,
+        "S: Stahl für den Stahlbau (E: Maschinenbau)\n"
+        "235: Mindeststreckgrenze Re = 235 N/mm² (für die kleinste Erzeugnisdicke)\n"
+        "JR: Kerbschlagarbeit 27 J bei 20 °C\n"
+        "+C: kaltverfestigt (besondere Behandlung)",
+        nullptr
+    },
+    {
+        "Unlegiert: C45+U",
+        nullptr,
+        nullptr,
+        "C: unlegierter Kohlenstoffstahl\n"
+        "45: Kohlenstoffgehalt 45 / 100 = 0,45 %\n"
+        "+U: unbehandelt\n"
+        "Die Kennzahl für Kohlenstoff wird immer durch 100 geteilt.",
+        nullptr
+    },
+    {
+        "Niedriglegiert: 16MnCr5",
+        nullptr,
+        nullptr,
+        "16: Kohlenstoffgehalt 16 / 100 = 0,16 %\n"
+        "Mn, Cr: Legierungselemente, nach fallendem Gehalt\n"
+        "5: Gehalt des ersten Elements, geteilt durch den Faktor: Mn 5 / 4 = 1,25 %\n"
+        "Cr ist nur in kleiner Menge enthalten (keine Zahl).\n"
+        "+H: mit besonderer Härtbarkeit",
+        nullptr
+    },
+    {
+        "Faktoren",
+        nullptr,
+        "Faktor  Elemente\n"
+        "4       Cr Co Mn Ni Si W\n"
+        "10      Al Cu Mo Nb Pb Ta\n"
+        "        Ti V Zr\n"
+        "100     C N P S Ce\n"
+        "1000    B",
+        "Bei niedriglegierten Stählen werden die Zahlen der Legierungselemente durch einen Faktor geteilt:\n"
+        "Beispiel 27MnCrB5-2: 0,27 % C, Mn 5/4 = 1,25 %, Cr 2/4 = 0,5 %, etwas Bor.",
+        nullptr
+    },
+    {
+        "Hochlegiert: X12CrNi18-8",
+        nullptr,
+        nullptr,
+        "X: hochlegierter Stahl (ein Element ≥ 5 %)\n"
+        "12: Kohlenstoff 12 / 100 = 0,12 %\n"
+        "CrNi 18-8: 18 % Chrom, 8 % Nickel. Hier gibt es keinen Faktor, die Zahlen sind direkt Prozent!\n"
+        "+A: weichgeglüht\n"
+        "Typisch: nichtrostender Edelstahl.",
+        nullptr
+    },
+    {
+        "Schnellarbeitsstahl",
+        nullptr,
+        nullptr,
+        "HS (High Speed): Werkzeugstahl für Bohrer, Fräser usw.\n"
+        "Die Zahlen sind die Gehalte in Prozent in fester Reihenfolge: Wolfram - Molybdän - Vanadium - Kobalt.\n"
+        "Beispiel HS6-5-2-5: 6 % W, 5 % Mo, 2 % V, 5 % Co.\n"
+        "Kohlenstoff wird nicht angegeben.",
+        nullptr
+    },
+    {
+        "NE-Metalle",
+        nullptr,
+        nullptr,
+        "Nichteisenmetalle sind alle Metalle außer Eisen bzw. Metalllegierungen, die weniger als 50 % Eisen enthalten.\n"
+        "Leichtmetalle: Dichte < 5 kg/dm³ (z. B. Aluminium, Magnesium, Titan)\n"
+        "Schwermetalle: Dichte > 5 kg/dm³ (z. B. Kupfer, Blei, Chrom, Zink)",
+        nullptr
+    },
+    {
+        "Leichtmetalle im Einsatz",
+        nullptr,
+        nullptr,
+        "PKW-Felge: Aluminium, korrosionsbeständig, gute Wärme- und elektrische Leitfähigkeit, gut zerspanbar und formbar (auch Fensterrahmen, Leitungen).\n"
+        "Kettensägengehäuse: Magnesium, sehr geringe Dichte, niedrige Schmelztemperatur, Späne können sich entzünden (auch Gehäuse, Behälter).\n"
+        "Triebwerksaufhängung: Titan, Festigkeit ähnlich Stahl, nicht magnetisch, hoher Schmelzpunkt (auch Raumfahrt, Medizintechnik).",
+        nullptr
+    },
+    {
+        "Aluminiumbezeichnung",
+        nullptr,
+        nullptr,
+        "EN AW-Al MgSiCu-H111\n"
+        "EN: Europäische Norm\n"
+        "A: Aluminium\n"
+        "W: Knetlegierung (wrought, umgeformt), C: Gusslegierung (cast)\n"
+        "MgSiCu: Legierungselemente Magnesium, Silizium, Kupfer\n"
+        "H111: Werkstoffzustand: geglüht mit nachfolgender geringer Kaltverfestigung",
+        nullptr
+    },
+    {
+        "Schwermetallbezeichnung",
+        nullptr,
+        nullptr,
+        "CuZn38MnAl1R420: Kupferlegierung (Basismetall zuerst), 38 % Zink, Mangan, 1 % Aluminium, R420: Mindestzugfestigkeit Rm = 420 N/mm².\n"
+        "Bei Guss steht vorne die Gussart, z. B. G (Sandguss), GD (Druckguss).\n"
+        "Nummer: CW716R: C Kupferwerkstoff, W Knetwerkstoff, 716 Zählnummer, R Kupfer-Zink-Mehrstofflegierung.",
+        nullptr
+    },
+    {
+        "Übung NE-Metalle",
+        nullptr,
+        nullptr,
+        "Entschlüssele:\n"
+        "1. EN AC-AlSi7Mg\n"
+        "2. EN AW-AlSi1MgMn\n"
+        "3. CuAl10Ni5Fe4\n"
+        "4. CW452K\n"
+        "5. TiAl6V4",
+        "1. Aluminium-Gusslegierung, 7 % Si, etwas Mg\n"
+        "2. Aluminium-Knetlegierung, 1 % Si, etwas Mg und Mn\n"
+        "3. Kupferlegierung mit 10 % Al, 5 % Ni, 4 % Fe\n"
+        "4. Kupfer-Knetwerkstoff, Zählnummer 452, K = Kupfer-Zinn-Legierung\n"
+        "5. Titanlegierung mit 6 % Al und 4 % V"
+    },
+    {
+        "Aluminium-Knetlegierung",
+        nullptr,
+        nullptr,
+        "Wann werden Aluminium-Knetlegierungen verwendet?",
+        "Wenn Bauteile durch Umformen (plastische Verformung) hergestellt werden. Sie verbinden geringes Gewicht mit hoher Festigkeit.\n"
+        "Fertigung: Walzen, Schmieden, Biegen, Tiefziehen, Strangpressen.\n"
+        "Legierungselemente: Mg, Mn, Cu, Si, Zn.\n"
+        "Beispiele: AlMg3 (gut schweißbar, meerwasserbeständig), AlCuMg1 (hohe Festigkeit)."
+    },
+    {
+        "Kunststoffe",
+        nullptr,
+        nullptr,
+        "Drei Hauptgruppen nach dem inneren Aufbau:\n"
+        "Thermoplaste: lineare oder verzweigte Molekülketten, untereinander nicht vernetzt. Beispiele: Folien, Tüten, Rohre, Gehäuse.\n"
+        "Duroplaste: engmaschig, räumlich vernetzt, durch feste Atombindungen verbunden. Beispiele: Leiterplatten, Topfgriffe.\n"
+        "Elastomere: weitmaschig vernetzt, gummielastisch. Beispiele: Gummi, Silikon, Dichtungen.",
+        nullptr
+    },
+    {
+        "Thermoplaste",
+        nullptr,
+        nullptr,
+        "Welche fertigungstechnische Besonderheit haben Thermoplaste?",
+        "Sie sind schmelzbar: Durch Erwärmen lassen sie sich immer wieder plastisch verformen und schweißen, solange die Zersetzungstemperatur nicht erreicht wird. Deshalb sind sie gut recycelbar.\n"
+        "Duroplaste und Elastomere schmelzen nicht, sie zersetzen sich."
+    },
+    {
+        "Verbundwerkstoffe",
+        nullptr,
+        nullptr,
+        "Vor- und Nachteile? Zwei Beispiele?",
+        "Sie kombinieren die positiven Eigenschaften verschiedener Materialien.\n"
+        "Vorteile: sehr hohe Festigkeit bei geringem Gewicht (Leichtbau), korrosionsbeständig, Eigenschaften gezielt an die Belastung anpassbar.\n"
+        "Nachteile: hohe Herstellkosten, schwieriges Recycling (Materialtrennung kaum möglich), aufwendige Schadensprüfung.\n"
+        "Beispiele: CFK, GFK, Stahlbeton."
+    },
+};
+static Lernstapel L_6_4_werkstoffe_2 = { "STAHL, NE, KUNSTSTOFF", ANZAHL_VON(T_6_4_werkstoffe_2), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_6_4_werkstoffe_2 };
+
+// 07_grundlagen/5_festigkeit.txt
+static const Thema T_6_5_festigkeit[] =
+{
+    {
+        "Belastungsarten",
+        gr_belastungsarten,
+        nullptr,
+        "Werkstoffe sind nicht vollkommen starr, unter einer Spannung verformen sie sich. Je nach Belastung:\n"
+        "Zug (Dehnung), Druck (Stauchung), Scherung (Abscheren), Biegung, Torsion (Verdrehung).",
+        nullptr
+    },
+    {
+        "Mechanische Spannung",
+        nullptr,
+        nullptr,
+        "Bauteile werden durch Kräfte oder Drehmomente belastet. Dadurch entstehen im Werkstoff Spannungen: eine Kraft wirkt auf eine Fläche.\n"
+        "σ = F / A (Einheit N/mm²)\n"
+        "Große Fläche → kleine Spannung.\n"
+        "Kleine Fläche → große Spannung.",
+        nullptr
+    },
+    {
+        "Elastische Verformung",
+        gr_elastisch,
+        nullptr,
+        "Das Bauteil kehrt nach der Belastung vollständig in den Ausgangszustand zurück. Das Atomgitter wird nur verzerrt, nach der Entlastung gehen alle Atome in ihre ursprüngliche Lage zurück.\n"
+        "Bauteile sollen grundsätzlich nur elastisch belastet werden. Berechnet wird das mit dem hookeschen Gesetz.",
+        nullptr
+    },
+    {
+        "Plastische Verformung",
+        nullptr,
+        nullptr,
+        "Ist die Spannung zu groß, verformt sich das Bauteil plastisch: Es kehrt nicht wieder zu 100 % in die ursprüngliche Form zurück (bleibende Formänderung). Ein Teil der Verformung ist elastisch und federt zurück. Bei noch größerer Kraft kommt es zum Bruch.\n"
+        "Beispiel: Dehnschraube (nutzt gezielt die plastische Verformung).",
+        nullptr
+    },
+    {
+        "Streckgrenze Re",
+        gr_spannung_dehnung,
+        nullptr,
+        "Die Streckgrenze ist die Spannung, bis zu der ein Werkstoff bei Zug keine dauerhafte plastische Verformung zeigt. Sie ist der Übergang von elastischer zu plastischer Verformung.\n"
+        "Unter Re: elastisch, das Teil federt zurück.\n"
+        "Über Re: bleibende Verlängerung.\n"
+        "Formelzeichen Re, Einheit N/mm².",
+        nullptr
+    },
+    {
+        "Zugfestigkeit Rm",
+        gr_spannung_dehnung,
+        nullptr,
+        "Die Zugfestigkeit ist die maximale mechanische Zugspannung, die der Werkstoff aushält. Wird sie überschritten, versagt das Bauteil (Bruch, Riss).\n"
+        "Duktile (zähe) Werkstoffe wie Stahl dehnen sich nach Rm noch weiter, der Querschnitt wird dünner (Einschnürung).\n"
+        "Spröde Werkstoffe wie Gusseisen brechen sofort.\n"
+        "Formelzeichen Rm, Einheit N/mm².",
+        nullptr
+    },
+    {
+        "Re bewusst überschreiten",
+        nullptr,
+        nullptr,
+        "Wann wird die Streckgrenze bewusst überschritten?",
+        "Beim Umformen: Biegen, Walzen, Schmieden, Tiefziehen. Dort will man eine bleibende Formänderung.\n"
+        "Auch bei Dehnschrauben."
+    },
+    {
+        "Sicherheit",
+        nullptr,
+        nullptr,
+        "Plastische Verformung ist meist unerwünscht. Deshalb muss die auftretende Spannung kleiner als Re sein, mit einer Sicherheit v:\n"
+        "v = Re / σzul\n"
+        "σzul = Re / v\n"
+        "Die Sicherheit hat keine Einheit.",
+        nullptr
+    },
+    {
+        "Kette: Fläche",
+        gr_kettenglied,
+        nullptr,
+        "Ein Werkstattkran hebt einen Motor (FG = 1500 N). Die neuen Kettenglieder sind aus S235JR, Drahtdurchmesser d = 3 mm. Auf welche Fläche wirkt die Kraft je Kettenglied?",
+        "Ein Kettenglied trägt mit zwei Querschnitten.\n"
+        "r = 1,5 mm, A = 2 · π · r² = 2 · π · (1,5 mm)² ≈ 14,14 mm²"
+    },
+    {
+        "Kette: Spannung",
+        nullptr,
+        nullptr,
+        "Welche Spannung herrscht im Kettenglied? Wird es plastisch verformt?",
+        "σ = F / A = 1500 N / 14,14 mm² ≈ 106,1 N/mm²\n"
+        "S235JR: Re = 235 N/mm²\n"
+        "106,1 < 235: keine plastische Verformung."
+    },
+    {
+        "Kette: Sicherheit",
+        nullptr,
+        nullptr,
+        "Wie groß ist die zulässige Spannung bei einer Sicherheit v = 3? Darf die Kette verwendet werden?",
+        "σzul = Re / v = 235 / 3 ≈ 78,3 N/mm²\n"
+        "Vorhanden sind 106,1 N/mm² > 78,3 N/mm².\n"
+        "Die Kette darf nicht zum Heben des Motors verwendet werden!"
+    },
+    {
+        "Kette: Bruchkraft",
+        nullptr,
+        nullptr,
+        "Mit welcher Kraft darf das Kettenglied höchstens belastet werden, ohne zu zerreißen? (Rm = 360 N/mm²)",
+        "Fmax = Rm · A = 360 N/mm² · 14,14 mm² ≈ 5090 N\n"
+        "Das entspricht etwa 519 kg."
+    },
+};
+static Lernstapel L_6_5_festigkeit = { "FESTIGKEIT", ANZAHL_VON(T_6_5_festigkeit), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_6_5_festigkeit };
 
 
 // ------------------------------------------------------------
@@ -3498,6 +4015,7 @@ static const BereichEintrag E_0[] =
     { E_LERNKARTEN, "SCHRAUBEN, MUTTERN", "SCHRAUBEN, MUTTERN", &L_0_6_schrauben, nullptr, nullptr },
     { E_KARTEIKARTEN, "FRAGEN FÜGEN", "FRAGEN FÜGEN", nullptr, &S_0_7_fragen_schrauben, nullptr },
     { E_QUIZ, "QUIZ FÜGEN", "QUIZ FÜGEN", nullptr, &S_0_7_fragen_schrauben, &Q_0_7_fragen_schrauben },
+    { E_LERNKARTEN, "LÖTEN, KLEBEN, PRESSEN", "LÖTEN, KLEBEN, PRESSEN", &L_0_8_loeten_kleben, nullptr, nullptr },
 };
 
 static const BereichEintrag E_1[] =
@@ -3545,6 +4063,7 @@ static const BereichEintrag E_5[] =
     { E_LERNKARTEN, "BIEGEN", "BIEGEN", &L_5_4_biegen, nullptr, nullptr },
     { E_KARTEIKARTEN, "FRAGEN", "FRAGEN", nullptr, &S_5_5_fragen, nullptr },
     { E_QUIZ, "QUIZ", "QUIZ", nullptr, &S_5_5_fragen, &Q_5_5_fragen },
+    { E_LERNKARTEN, "KUNSTSTOFF FORMEN", "KUNSTSTOFF FORMEN", &L_5_6_kunststoff_formgebung, nullptr, nullptr },
 };
 
 static const BereichEintrag E_6[] =
@@ -3553,6 +4072,8 @@ static const BereichEintrag E_6[] =
     { E_LERNKARTEN, "FLÄCHEN", "FLÄCHEN", &L_6_2_flaechen, nullptr, nullptr },
     { E_KARTEIKARTEN, "FRAGEN", "FRAGEN", nullptr, &S_6_3_fragen, nullptr },
     { E_QUIZ, "QUIZ", "QUIZ", nullptr, &S_6_3_fragen, &Q_6_3_fragen },
+    { E_LERNKARTEN, "STAHL, NE, KUNSTSTOFF", "STAHL, NE, KUNSTSTOFF", &L_6_4_werkstoffe_2, nullptr, nullptr },
+    { E_LERNKARTEN, "FESTIGKEIT", "FESTIGKEIT", &L_6_5_festigkeit, nullptr, nullptr },
 };
 
 extern const Bereich BEREICHE[] =

@@ -1,0 +1,24 @@
+titel: KUNSTSTOFF FORMEN
+art: lernkarten
+
+# Quelle: Arbeitsauftrag "Kunststoffformgebung durch Hohlkörperblasen,
+# Kalandrieren und 3D-Druck". Das Blatt enthält nur den Auftrag, die
+# Inhalte sind allgemeines Fachwissen als Grundlage für die Präsentation.
+
+=== Hohlkörperblasen
+Ein schlauchförmiger, warmer Rohling aus Thermoplast (Vorformling) wird in eine geteilte Form gelegt. Druckluft bläst ihn auf, bis er an der kalten Formwand anliegt und erstarrt.
+Produkte: Flaschen, Kanister, Tanks, Spielzeugbälle.
+Werkstoffe: PE, PP, PET.
+Vorteile: hohle Teile in einem Stück, schnell, billig. Nachteile: ungleichmäßige Wanddicke, teure Formen.
+
+=== Kalandrieren
+Der plastische (warme) Kunststoff läuft durch mehrere beheizte Walzen (Kalander) und wird zu Folien oder Platten ausgewalzt.
+Produkte: Folien, Bodenbeläge, Kunstleder, Platten.
+Werkstoffe: vor allem PVC.
+Vorteile: sehr gleichmäßige Dicke, große Mengen. Nachteile: sehr teure Anlage, nur flache Produkte.
+
+=== 3D-Druck
+Additives Verfahren: Das Teil wird Schicht für Schicht aufgebaut, z. B. FDM (geschmolzener Kunststoffdraht wird durch eine Düse abgelegt) oder SLA (flüssiges Harz wird mit Licht gehärtet).
+Produkte: Prototypen, Ersatzteile, Vorrichtungen, Einzelteile.
+Werkstoffe: PLA, PETG, ABS, Harze.
+Vorteile: keine Form nötig, komplizierte Formen, schnell geändert. Nachteile: langsam, raue Oberfläche, geringere Festigkeit zwischen den Schichten.
