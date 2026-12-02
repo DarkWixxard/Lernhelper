@@ -1,0 +1,45 @@
+titel: WERKSTOFFE
+art: lernkarten
+
+# Quelle: Infoblatt "Werkstoffe und ihre Einteilung" und
+# Arbeitsblatt "Wir unterscheiden folgende Werkstoffe"
+
+=== Was sind Werkstoffe?
+Werkstoffe sind Stoffe, die zur Herstellung von Werkstücken, Werkzeugen und Halbzeugen verwendet werden. Sie sind von anderen Stoffen wie Rohstoffen oder Hilfsstoffen zu unterscheiden.
+
+=== Stoffe in der Technik
+Naturstoffe: kommen in der Natur vor (Holz, Erdöl, Kohle, Wolle, gediegene Metalle wie Gold)
+Rohstoffe: Ausgangsstoffe für Werkstoffe (Erze, gefördertes Erdöl, Schrott)
+Werkstoffe: Metalle, Nichtmetalle, Verbundwerkstoffe
+Fertigprodukte: Werkstücke, Werkzeuge, Halbzeuge (Motorblock, Hammer, Rohr, Blech)
+Hilfsstoffe: halten den Prozess aufrecht, gehen nicht ins Produkt ein (Schmierstoffe, Schleifmittel, Kühlmittel, Brennstoffe, Reinigungsmittel)
+
+=== Vom Naturstoff zum Teil
+Naturstoff → (menschliche oder maschinelle Arbeit) → Rohstoff → (Produktionsprozess) → Werkstoff → (Fertigungsprozess) → Fertigprodukt.
+Hilfsstoffe werden in allen Schritten gebraucht.
+
+=== Einteilung
+bild: gr.werkstoffe
+Nach dem stofflichen Aufbau gibt es drei Gruppen:
+1. Metalle
+2. Nichtmetalle
+3. Verbundwerkstoffe
+
+=== Metalle
+Metalle haben die größte technische Bedeutung, wegen ihrer hohen Festigkeit und Verformbarkeit.
+Eisenwerkstoffe (Hauptbestandteil Eisen, Fe):
+• Stähle: Kohlenstoffgehalt C ≤ 2,06 %, z. B. Baustahl, Federstahl
+• Gusswerkstoffe: C > 2,06 %, z. B. Gusseisen
+
+=== Nichteisenmetalle
+Enthalten kein Eisen als Hauptbestandteil. Unterschieden nach der Dichte, Grenze 5 kg/dm³:
+Leichtmetalle (Dichte ≤ 5 kg/dm³): Aluminium (Al), Magnesium (Mg), Titan (Ti)
+Schwermetalle (Dichte > 5 kg/dm³): Kupfer (Cu), Blei (Pb), Zink (Zn), Zinn (Sn)
+
+=== Nichtmetalle
+Natürliche Werkstoffe: Holz, Leder, Stein, Graphit
+Künstliche Werkstoffe: Kunststoffe, Keramik, Glas. Die wichtigste Gruppe sind synthetisch hergestellte Kunststoffe.
+
+=== Verbundwerkstoffe
+Entstehen durch eine Kombination aus mindestens zwei Werkstoffen aus gleichen oder unterschiedlichen Gruppen. So erhält man Eigenschaften, die ein Werkstoff allein nicht hat.
+Beispiele: Stahlbeton (Stahl für Zug, Beton für Druck), GFK und CFK (glas- bzw. kohlenstofffaserverstärkter Kunststoff), Hartmetall.

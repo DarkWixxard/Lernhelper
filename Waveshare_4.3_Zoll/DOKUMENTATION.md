@@ -1,6 +1,6 @@
 # Lernhelper – Dokumentation: Waveshare 4,3"
 
-Ein selbstgebautes Lerngerät mit Touch-Display für die Ausbildung zum **Mechatroniker**: Maschinenelemente, Toleranzen und Passungen, Wechselstrom, Fertigungsorganisation, Fertigungsverfahren sowie Politik und Gesellschaft.
+Ein selbstgebautes Lerngerät mit Touch-Display für die Ausbildung zum **Mechatroniker**: Maschinenelemente, Toleranzen und Passungen, Wechselstrom, Fertigungsorganisation, Fertigungsverfahren, Werkstoffe und Mathe sowie Politik und Gesellschaft.
 
 > Diese Dokumentation gilt für das **Waveshare ESP32-S3-Touch-LCD-4.3**.
 > Für das CYD 2,8" gibt es eine eigene: [../CYD_2.8_Zoll/DOKUMENTATION.md](../CYD_2.8_Zoll/DOKUMENTATION.md)
@@ -30,15 +30,16 @@ Ein selbstgebautes Lerngerät mit Touch-Display für die Ausbildung zum **Mechat
 
 ## 1. Überblick
 
-Das Gerät startet mit einem Hauptmenü mit sieben Feldern (für EINSTELLUNGEN das Menü nach oben schieben):
+Das Gerät startet mit einem Hauptmenü mit acht Feldern (für EINSTELLUNGEN das Menü nach oben schieben):
 
 | Bereich | Inhalt |
 |---|---|
-| **Maschinenelemente** | Achsen und Wellen (29 Lernkarten), Führungen (10), Kupplungen (9), 36 Fragen als Karteikarten, Quiz |
+| **Maschinenelemente** | Achsen und Wellen (29 Lernkarten), Führungen (10), Kupplungen (9), Fügen (7), Schrauben und Muttern (17), 64 Fragen als Karteikarten, zwei Quiz |
 | **Toleranzen / Passungen** | Grundbegriffe (12), Toleranzangaben (13), Passungsarten (10), Grenzpassungen mit Rechenbeispielen (10), 27 Abkürzungen als Karteikarten, Quiz |
 | **Wechselstrom** | AC-Modul: 63 Lernkarten (Grundlagen, Oszilloskop, Effektivwert, Zeiger, R, L und C, Leistung, 16 Übungen mit Lösung), 24 Formeln als Karteikarten, Quiz |
 | **Fertigungsorganisation** | 19 Lernkarten (Fertigungsarten nach Stückzahl, Absatz, Werkstatt-, Fließ- und Gruppenfertigung, Einflussfaktoren, Layout), 30 Fragen, Quiz |
-| **Fertigungsverfahren** | Bohren (16 Lernkarten), Drehen (8), Fräsen (5), Biegen mit gestreckter Länge (8), 29 Fragen, Quiz |
+| **Fertigungsverfahren** | Bohren (16 Lernkarten), Drehen (25), Fräsen (20), Biegen mit gestreckter Länge (11), 48 Fragen, Quiz |
+| **Werkstoffe und Mathe** | Werkstoffe (8 Lernkarten), Flächenberechnung (5), 16 Fragen, Quiz |
 | **Politik und Gesellschaft** | Grundgesetz (16 Lernkarten), 17 Grundrechte als Karteikarten, Quiz |
 | **Einstellungen** | Abfragerichtung, Mischen, Gewusste überspringen, Zurücksetzen, Helligkeit, Bildschirm aus, Button-Farbe, Touch kalibrieren, Info |
 
@@ -431,5 +432,6 @@ Gehäuse, Einkaufsliste und Schaltplan: **[../Gehaeuse/ANLEITUNG.md](../Gehaeuse
 | 16 | Neue Arbeitsblätter eingearbeitet: **Führungen** und **Kupplungen** (Metallbalgkupplung, Lamellenkupplung mit Berechnung) bei den Maschinenelementen, neue Bereiche **Wechselstrom** (AC-Modul, 87 Karten), **Fertigungsorganisation** (33) und **Politik und Gesellschaft** (33). 28 neue Zeichnungen. Schriften neu erzeugt, mit γ und δ. Simulation auf beiden Boards, normal und SD-Version: alle 309 Karten, Bilder pixelgleich. |
 | 17 | Fertigungsorganisation mit Tafelbild und Notiz ergänzt: Einteilung nach Stückzahl (Einmal 1, Einzel 1 bis 3, Kleinserie 3 bis 100, Serie ab ca. 100, Masse), mehr Beispiele, Einflussfaktoren, eigener Betrieb, Layout. 12 neue Fragen. 325 Karten, Simulation ohne Unterschiede. |
 | 18 | Neuer Bereich **Fertigungsverfahren** aus den Blättern Bohren, Drehen, Fräsen und Biegen (66 Karten, 13 Zeichnungen). Korrigiert gegenüber den ausgefüllten Blättern: gestreckte Länge Abflussrohr 658,5 mm (nicht 846,8), Spitzenwinkel-Fazit (kleiner Winkel = lange Schneiden), Drehzahl 111,4 1/min, Messing ist Bohrertyp H. Schriften mit σ und ψ. 391 Karten, Simulation pixelgleich. |
+| 19 | Drehen und Fräsen stark erweitert (Drehmaschine, Schneidengeometrie, Spanungsgrößen, Fräsverfahren, Werkzeuge, Rechenübungen), Biegen II mit Ausgleichswert, bei den Maschinenelementen **Fügen** und **Schrauben/Muttern**, neuer Bereich **Werkstoffe und Mathe**. Korrigiert: Flächenaufgabe 1 13 m² (Schlitz), Pleuelstange x = 22 mm, Gewindelänge M3 b = 12 mm, Einheit von f ist mm. Schriften mit allen griechischen Kleinbuchstaben. 526 Karten, Simulation pixelgleich. |
 
 **Stand der Tests:** Der Stand aus Schritt 5 lief auf dem echten Board. Der Stand ab Schritt 7 läuft fehlerfrei in der PC-Simulation, auf dem echten Board aber noch nicht ausprobiert. Neu für die Hardware sind nur das Hintergrundlicht (`getBacklight()`, `on()`, `off()`) und das Speichern mit `Preferences`. Beides wurde gegen den Quellcode der Bibliothek geprüft.

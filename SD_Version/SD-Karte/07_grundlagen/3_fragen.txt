@@ -1,0 +1,52 @@
+titel: FRAGEN
+art: karteikarten
+quiz: QUIZ
+umkehrbar: nein
+
+=== Holz, Erdöl, Wolle, Gold
+Naturstoffe
+
+=== Erze, Schrott
+Rohstoffe
+
+=== Schmierstoffe, Kühlmittel
+Hilfsstoffe
+
+=== Motorblock, Hammer, Blech
+Fertigprodukte
+
+=== Stahl: Kohlenstoffgehalt
+C ≤ 2,06 %
+
+=== Gusswerkstoffe: Kohlenstoffgehalt
+C > 2,06 %
+
+=== Grenze Leicht-/Schwermetall
+5 kg/dm³
+
+=== Aluminium, Magnesium, Titan
+Leichtmetalle
+
+=== Kupfer, Blei, Zink
+Schwermetalle
+
+=== Kunststoff, Keramik, Glas
+künstliche Nichtmetalle
+
+=== Stahlbeton, GFK, CFK
+Verbundwerkstoffe
+
+=== Fläche Trapez
+A = (l1 + l2) / 2 · b
+
+=== Fläche Dreieck
+A = l · b / 2
+
+=== Fläche Parallelogramm
+A = l · b
+
+=== 1 m² in mm²
+1 000 000 mm²
+
+=== 14 % Neigung auf 40 mm
+5,6 mm

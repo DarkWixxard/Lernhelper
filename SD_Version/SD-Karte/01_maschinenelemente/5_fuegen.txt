@@ -1,0 +1,41 @@
+titel: FÜGEN
+art: lernkarten
+
+# Quelle: Infoblatt "Fügen" und "Wir lernen die Fügeverfahren kennen"
+
+=== Was ist Fügen?
+Maschinen und Vorrichtungen bestehen aus Einzelteilen. Das Verbinden von Einzelteilen zu Funktionseinheiten heißt Fügen. Gefügte Teile können Kräfte oder Drehmomente übertragen.
+Durch Fügen wird der Zusammenhalt der Einzelteile an der Fügestelle hergestellt oder verstärkt.
+
+=== Nach der Wirkungsweise
+bild: mech.fuegearten
+Formschlüssig: Verbindung durch ineinanderpassende Formen, z. B. Nieten, Passfeder, Stifte, Bolzen.
+Kraftschlüssig: Verbindung durch Reibungskräfte durch das Aufeinanderpressen der Bauteile, z. B. Schrauben, Pressverband, Klemmverbindung.
+Stoffschlüssig: durch einen weiteren formlosen Stoff, Kohäsions- und Adhäsionskräfte, z. B. Schweißen, Löten, Kleben.
+Dazu vorgespannt formschlüssig: Kraft- und Formschluss, z. B. Keilverbindung.
+
+=== Formschlüssig
+Beispiele aus der Übersicht:
+Passfederverbindung (Nabe, Passfeder, Welle)
+Keilwellenverbindung (Keilnabe, Keilwelle)
+Stiftverbindungen (Zylinderstift, Kegelstift)
+Bolzenverbindung, Passschraubenverbindung
+
+=== Kraftschlüssig
+Kräfte und Drehmomente werden durch Reibkräfte übertragen, die durch das Aufeinanderpressen der Bauteile entstehen.
+Beispiele: Schraubenverbindung, Kegelverbindung, Klemmverbindung (geschlitzte Nabe), Einscheibenkupplung.
+
+=== Stoffschlüssig
+Die Verbindungspartner werden durch atomare oder molekulare Kräfte zusammengehalten.
+Schweißen: Stahl mit Stahl
+Löten: z. B. Kupfer mit Zinn als Lot
+Kleben: z. B. Metall mit Kunststoff
+Meist unlösbar.
+
+=== Nach der Beweglichkeit
+Feste Verbindungen: Die Werkstücke haben stets die gleiche Lage zueinander.
+Bewegliche Verbindungen: Die Lage der gefügten Teile zueinander kann sich ändern, z. B. Schraubstock, Messschieber, Schaltgetriebe (Ritzel auf Keilwelle).
+
+=== Nach der Lösbarkeit
+Lösbare Verbindungen: Teile können zerstörungsfrei zerlegt werden, z. B. Schrauben. Vorteile: kompakter Transport der Einzelteile, austauschbar.
+Unlösbare Verbindungen: Teile müssen zum Zerlegen zerstört werden, z. B. Nieten, Schweißen. Vorteile: stabiler, die Teile haben stets die gleiche Lage zueinander.

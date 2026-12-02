@@ -1,0 +1,44 @@
+titel: FLÄCHEN
+art: lernkarten
+
+# Quelle: Arbeitsblatt "Flächenberechnung von geradlinig
+# begrenzten Flächen" (Aufgaben 1 bis 4)
+
+=== Formeln
+bild: gr.flaechen
+Quadrat: A = l²
+Rechteck: A = l · b
+Parallelogramm: A = l · b (b ist die senkrechte Höhe)
+Trapez: A = (l1 + l2) / 2 · b
+Dreieck: A = l · b / 2
+
+=== Zusammengesetzte Flächen
+Zusammengesetzte Flächen teilt man in einfache Teilflächen (Rechteck, Dreieck, Trapez …), berechnet jede einzeln und addiert sie:
+A = A1 + A2 + A3 + …
+Ausschnitte (Löcher, Schlitze) werden abgezogen.
+Einheiten: 1 m² = 100 dm² = 10 000 cm² = 1 000 000 mm²
+
+=== Aufgabe 1: Platte
+Trapez mit l1 = 6000 mm unten, l2 = 4000 mm oben, Höhe 3000 mm. Von unten ist ein Schlitz 1000 mm breit und 2000 mm hoch ausgeschnitten. Fläche in m²?
+loesung:
+    Trapez: A = (6000 + 4000) / 2 · 3000 mm² = 15 000 000 mm² = 15 m²
+    Schlitz: 1000 · 2000 mm² = 2 m²
+    A = 15 m² - 2 m² = 13 m²
+    (Den Schlitz nicht vergessen!)
+
+=== Aufgabe 3: Pleuelstange
+bild: gr.pleuel
+I-Querschnitt: Breite 60 mm, Gesamthöhe 100 mm, Steg 45 mm hoch. Wie groß muss die Stegbreite x sein, damit die Fläche 42,9 cm² ist?
+loesung:
+    Flansche: je 60 · (100 - 45)/2 = 60 · 27,5 = 1650 mm², zusammen 3300 mm²
+    Gesamt: 42,9 cm² = 4290 mm²
+    Steg: 4290 - 3300 = 990 mm²
+    x = 990 mm² / 45 mm = 22 mm
+
+=== Aufgabe 4: Laufschiene
+bild: gr.laufschiene
+Profil 40 mm breit, rechts 26 mm hoch, Unterseite mit 14 % Neigung. Gesucht: Höhe x links und die Querschnittsfläche.
+loesung:
+    14 % Neigung auf 40 mm: 0,14 · 40 = 5,6 mm
+    x = 26 - 5,6 = 20,4 mm
+    Trapez: A = (26 + 20,4) / 2 · 40 = 928 mm² = 9,28 cm²

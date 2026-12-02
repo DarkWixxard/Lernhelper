@@ -1,0 +1,122 @@
+titel: SCHRAUBEN, MUTTERN
+art: lernkarten
+
+# Quelle: Stationenlernen Schrauben (Station 1 bis 6),
+# Übungsstation Schraubenbezeichnungen
+
+=== Teile der Schraube
+bild: mech.schraube
+Sechskantschraube: Schraubenkopf, Schraubenschaft, Schaftdurchmesser, Gewinde, Gewindelänge, Gewindekerndurchmesser, Gewindekuppe, Kopfhöhe, Schlüsselweite (SW), Eckenmaß, Nennlänge (bei Vollgewinde gleich der Gewindelänge).
+
+=== Gewinde: Begriffe
+bild: mech.gewinde
+Nenndurchmesser d: der Außendurchmesser des Gewindes
+Kerndurchmesser: der Durchmesser im Gewindegrund
+Flankendurchmesser: dazwischen, wo Zahn und Lücke gleich breit sind
+Steigung P: Weg in Achsrichtung bei einer Umdrehung
+Flankenwinkel und Gewindeprofil (Spitze)
+
+=== Gewindearten
+bild: mech.gewindearten
+Metrisches ISO-Gewinde (M): spitzes Profil, Flankenwinkel 60°, selbsthemmend. Befestigungsgewinde (Schrauben, Muttern).
+Trapezgewinde (Tr): trapezförmig, 30°. Bewegungsgewinde (Leitspindel der Drehmaschine).
+Whitworth-Rohrgewinde (G): gerundetes Profil, 55°, dichtend. Rohrleitungen und Armaturen.
+Sägengewinde (S): asymmetrisch, eine Flanke steil (3°), die andere flach (30°). Hohe einseitige axiale Kräfte (Pressen, Hebezeuge).
+
+=== Kopfformen
+Sechskantschraube, Zylinderschraube mit Schlitz, Zylinderschraube mit Innensechskant, Zylinderschraube mit Innensechsrund (Torx), Senkschraube mit Kreuzschlitz, Senkschraube mit Innensechsrund.
+Für Senkschrauben braucht man eine Senkung, damit der Kopf im Werkstück verschwindet.
+
+=== Sechskantschraube
+Warum werden im Maschinenbau häufig Sechskantschrauben eingesetzt?
+loesung:
+    • Mit dem Schlüssel gut anzuziehen, hohe Drehmomente übertragbar
+    • hohe Zugfestigkeit, sichere Verbindung bei hohen Belastungen
+    • robust, unempfindlich gegen Beschädigungen
+    • für viele Anwendungen und Materialien geeignet
+
+=== Innensechskant
+Wofür ist eine Zylinderschraube mit Innensechskant besser geeignet als eine Sechskantschraube?
+loesung:
+    • braucht weniger Platz (kein Schlüssel von außen nötig)
+    • der Kopf kann komplett im Material versenkt werden (Senkung)
+    • bessere Optik, geringere Verletzungsgefahr
+    • typisch im Maschinen- und Anlagenbau (Vorrichtungen, Werkzeuge)
+
+=== Steigung
+Eine Schraubenlinie entsteht, wenn sich auf einem drehenden Zylinder ein Punkt parallel zur Achse bewegt. Der Weg bei einer Umdrehung ist die Steigung P. Wickelt man die Schraubenlinie ab, entsteht eine schiefe Ebene mit dem Steigungswinkel.
+tan(Steigungswinkel) = P / (d · π)
+
+=== Fein- und Linksgewinde
+Feingewinde: kleinere Steigung als Regelgewinde, mehr Reibung, besser selbsthemmend, lockert sich nicht so leicht. Bezeichnung z. B. M20 x 1,5.
+Linksgewinde: wird gegen den Uhrzeigersinn eingeschraubt. Nur, wenn sich ein Rechtsgewinde durch die Drehbewegung lösen würde (z. B. Schleifscheibe, Fahrradpedal links, Gasflaschen). Kennzeichen LH, z. B. M16-LH.
+Mehrgängiges Gewinde: große axiale Bewegung je Umdrehung (z. B. Spindelpresse).
+
+=== Normbezeichnung
+Sechskantschraube ISO 4014 - M6 x 30 - 9.8
+ISO 4014: Sechskantschraube mit Schaft (Gewinde nicht bis zum Kopf)
+ISO 4017: Sechskantschraube mit Gewinde bis zum Kopf
+M6: metrisches ISO-Regelgewinde, Nenndurchmesser 6 mm
+30: Nennlänge 30 mm
+9.8: Festigkeitsklasse
+
+=== Festigkeitsklasse
+Was bedeutet die Festigkeitsklasse 9.8?
+loesung:
+    Erste Zahl · 100 = Zugfestigkeit: Rm = 9 · 100 = 900 N/mm²
+    Beide Zahlen multipliziert · 10 = Streckgrenze: Re = 9 · 8 · 10 = 720 N/mm²
+    (Die zweite Zahl ist das Verhältnis Re/Rm, hier 0,8.)
+    Beispiel 8.8: Rm = 800, Re = 640 N/mm²
+    12.9: Rm = 1200, Re = 1080 N/mm²
+
+=== Edelstahlschrauben
+A2-70: rostfreier austenitischer Stahl (A2), Zugfestigkeit 700 N/mm², Streckgrenze ca. 450 N/mm².
+A4-50: säurebeständiger Edelstahl (A4), Rm = 500 N/mm², Re ca. 210 N/mm².
+A4 ist beständiger als A2 (z. B. für Meerwasser, Chemie).
+
+=== Schraube 1: M3
+Sechskantschraube ISO 4014 - M3 x 30 - 9.8. Entschlüssele die Bezeichnung.
+loesung:
+    Sechskantschraube mit Schaft, d = 3 mm
+    Steigung P = 0,5 mm, Spannungsquerschnitt S = 5,03 mm²
+    Schaftlänge (Nennlänge) l = 30 mm
+    Gewindelänge b = 2 · d + 6 = 12 mm
+    Rm = 900 N/mm², Re = 720 N/mm²
+
+=== Schraube 2: M4
+Sechskantschraube ISO 4017 - M4 x 20 - A2-70. Entschlüssele die Bezeichnung.
+loesung:
+    Sechskantschraube mit Gewinde bis zum Kopf, rostfrei
+    d = 4 mm, P = 0,7 mm, S = 8,78 mm²
+    l = 20 mm, Gewindelänge ca. 20 mm
+    Rm = 700 N/mm², Re ca. 450 N/mm²
+
+=== Schraube 3: M12
+Zylinderschraube ISO 4762 - M12 x 40 - 12.9. Entschlüssele die Bezeichnung.
+loesung:
+    Zylinderschraube mit Innensechskant
+    d = 12 mm, P = 1,75 mm, S = 84,3 mm²
+    l = 40 mm
+    Rm = 1200 N/mm², Re = 1080 N/mm²
+
+=== Schraube 4: M20 x 1,5
+Sechskantschraube DIN 961 - M20 x 1,5 x 50 - A4-50. Entschlüssele die Bezeichnung.
+loesung:
+    Sechskantschraube mit Feingewinde und Gewinde bis zum Kopf
+    d = 20 mm, P = 1,5 mm (Feingewinde), S ≈ 272 mm²
+    l = 50 mm
+    Rm = 500 N/mm², Re ca. 210 N/mm²
+
+=== Muttern
+Sechskantmutter: mit Sechskant- und Stiftschrauben, häufigste Mutter
+Hutmutter: schützt das Gewindeende vor Beschädigung und Korrosion, keine Verletzung
+Flügelmutter: wenn die Verbindung oft von Hand gelöst werden soll
+Überwurfmutter: für Rohrverschraubungen
+Nutmutter: Ein- und Nachstellen des axialen Spiels, Befestigung von Wälzlagern auf Wellen
+Kronenmutter: wird mit einem Splint gesichert
+Ringmutter: als Öse zum Transport von Maschinen
+
+=== Schraubensicherungen
+Setzsicherung: gleicht das Setzen (Nachgeben) der Verbindung aus, z. B. Federscheibe
+Losdrehsicherung: verhindert das selbstständige Losdrehen, z. B. Klebstoff, Sicherungsmutter
+Verliersicherung: verhindert, dass die gelöste Schraube verloren geht, z. B. Kronenmutter mit Splint

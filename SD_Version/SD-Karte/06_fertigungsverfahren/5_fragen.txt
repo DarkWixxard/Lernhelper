@@ -89,3 +89,62 @@ Gesenkbiegen
 
 === Wangen klemmen, Biegewange schwenkt
 Schwenkbiegen
+
+# --- aus "Das Drehen", "Fräsen 1/2", "Gestreckte Länge 2" ---
+
+=== Spindel zum Gewindedrehen
+Leitspindel
+
+=== Spindel für Längs- und Planvorschub
+Zugspindel
+
+=== Stützt lange Werkstücke ab
+Reitstock
+
+=== Wird beim Innendrehen abgedrängt
+Bohrstange
+
+=== Einstich drehen
+Einstechdrehen
+
+=== Größerer Eckenradius
+stabilere Schneidkante
+
+=== Schneidkante F
+scharfkantig
+
+=== Schneidkante S
+Fase und Verrundung
+
+=== Großer Vorschub, große Schnitttiefe
+Schruppen
+
+=== Weg des Werkzeugs je Umdrehung
+Vorschub f
+
+=== Fräser dreht gegen die Vorschubrichtung
+Gegenlauffräsen
+
+=== Fräser dreht mit der Vorschubrichtung
+Gleichlauffräsen
+
+=== Nuten fräsen
+Schaftfräser, Scheibenfräser
+
+=== Große ebene Flächen fräsen
+Messerkopf
+
+=== Vorschub beim Fräsen
+f = fz · z
+
+=== Vorschubgeschwindigkeit beim Fräsen
+vf = n · fz · z
+
+=== Arbeitseingriff
+ae
+
+=== Schnitttiefe
+ap
+
+=== Gestreckte Länge mit Ausgleichswert
+L = a + b + c - n · v

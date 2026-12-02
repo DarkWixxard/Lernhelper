@@ -164,6 +164,20 @@ Automatisch erzeugt von `Werkzeuge/bilder_liste.py`.
 | `fv.rohrschelle` | 06_fertigungsverfahren/4_biegen.txt: Rohrschelle |
 | `fv.abflussrohr` | 06_fertigungsverfahren/4_biegen.txt: Ü1: Abflussrohr |
 | `fv.kastenprofil` | 06_fertigungsverfahren/4_biegen.txt: Ü2: Kastenprofil |
+| `fv.drehmaschine` | 06_fertigungsverfahren/2_drehen.txt: Drehmaschine |
+| `fv.schneide` | 06_fertigungsverfahren/2_drehen.txt: Schneidengeometrie |
+| `fv.fraeser_bewegungen` | 06_fertigungsverfahren/3_fraesen.txt: Fräsvorgang |
+| `fv.gegenlauf` | 06_fertigungsverfahren/3_fraesen.txt: Gegenlauf, Gleichlauf |
+| `fv.buegel` | 06_fertigungsverfahren/4_biegen.txt: Ü3: Bügel aus Rundstahl |
+| `fv.verbindungswinkel` | 06_fertigungsverfahren/4_biegen.txt: Verbindungswinkel |
+| `mech.fuegearten` | 01_maschinenelemente/5_fuegen.txt: Nach der Wirkungsweise |
+| `mech.schraube` | 01_maschinenelemente/6_schrauben.txt: Teile der Schraube |
+| `mech.gewinde` | 01_maschinenelemente/6_schrauben.txt: Gewinde: Begriffe |
+| `mech.gewindearten` | 01_maschinenelemente/6_schrauben.txt: Gewindearten |
+| `gr.werkstoffe` | 07_grundlagen/1_werkstoffe.txt: Einteilung |
+| `gr.flaechen` | 07_grundlagen/2_flaechen.txt: Formeln |
+| `gr.pleuel` | 07_grundlagen/2_flaechen.txt: Aufgabe 3: Pleuelstange |
+| `gr.laufschiene` | 07_grundlagen/2_flaechen.txt: Aufgabe 4: Laufschiene |
 
 ## Schnittstellen-Bilder (`verbindung:`)
 

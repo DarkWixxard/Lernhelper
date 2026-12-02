@@ -57,3 +57,120 @@ Zweite Aufspannung:
 008 Ausdrehen der Bohrung (rechte Bohrstange)
 009 Fasen an den Innenabsätzen drehen (rechter Kopierdrehmeißel)
 010 Entgraten und Maße prüfen (Feile und Messwerkzeug)
+
+# --- aus "Das Drehen": Drehmaschine, Einführung, Drehverfahren,
+# Schneidengeometrie, Spanungsgrößen, Drehwerkzeuge, Schnittdaten
+
+=== Drehmaschine
+bild: fv.drehmaschine
+Baugruppen einer Leit- und Zugspindeldrehmaschine:
+Hauptgetriebe, Arbeitsspindel, Spannfutter, Werkzeugschlitten mit Planschlitten und Oberschlitten, Reitstock mit Pinole, Maschinenbett mit Führungsbahnen, Vorschubgetriebe, Leitspindel, Zugspindel, Elektromotor.
+
+=== Baugruppen 1
+Hauptgetriebe: überträgt die Antriebsenergie des Motors auf die Arbeitsspindel (Drehzahl).
+Vorschubgetriebe: überträgt die Antriebsenergie über Leit- und Zugspindel zum Werkzeugschlitten.
+Elektromotor: liefert die Antriebsenergie.
+Arbeitsspindel: Aufnahme des Spannfutters, erzeugt die Schnittbewegung.
+
+=== Baugruppen 2
+Maschinenbett: verwindungssteif und schwingungsdämpfend (für die Oberflächenqualität).
+Leitspindel: zum Gewindedrehen.
+Zugspindel: für den Längs- und Planvorschub.
+Planschlitten: zum Querdrehen (Plandrehen).
+Oberschlitten: Aufnahme des Werkzeughalters, schwenkbar (z. B. für Kegel).
+Reitstock: abstützen langer Werkstücke, Aufnahme von Bohrwerkzeugen.
+
+=== Merkmale des Drehens
+Drehen gehört zum Trennen und ist ein spanabnehmendes Verfahren. Die Halbzeuge sind meist zylindrisch, das Werkzeug heißt Drehmeißel. Die Schneide ist geometrisch bestimmt und meist einschneidig. Während der Spanabnahme ist das Werkzeug ununterbrochen im Eingriff.
+Werkstück: führt die kreisförmige Bewegung um die Drehachse aus.
+Werkzeug: führt die geradlinige und stetige Vorschubbewegung aus.
+
+=== Gelenkgabel
+Eine Gelenkgabel wird aus blank gezogenem Rundstahl Ø45 × 135 gedreht. Nenne die drei Haupt-Arbeitsschritte.
+loesung:
+    1. Rohling auf Länge (130 mm) drehen (plandrehen)
+    2. Werkstückabsätze (Ø30 und Ø24) drehen
+    3. Gewinde (M24) drehen
+
+=== Drehverfahren (Fläche)
+Runddrehen: zylindrische Fläche, Vorschub längs
+Einstechdrehen: Einstich, Vorschub quer
+Plandrehen: ebene Fläche senkrecht zur Drehachse, quer
+Profildrehen: Profil des Drehmeißels, quer
+Gewindedrehen: schraubenförmige Fläche, längs
+Formdrehen: beliebige Form durch Steuerung der Vorschubbewegung (z. B. CNC)
+
+=== Außen- und Innendrehen
+Nach der Lage der Bearbeitungsstelle: Außendrehen und Innendrehen (Ausdrehen). Welches Problem gibt es beim Innendrehen?
+loesung:
+    Beim Außendrehen kann das Werkzeug groß genug gewählt werden, es wird nicht weggedrückt.
+    Beim Innendrehen ist der Platz in der Bohrung begrenzt: Die Bohrstange ist dünn und lang und wird durch die Schnittkräfte abgedrängt (weggedrückt), es entstehen Maß- und Formfehler und Rattern.
+
+=== Schneidengeometrie
+bild: fv.schneide
+Flächen und Schneiden am Drehmeißel:
+Spanfläche (oben, darüber läuft der Span), Hauptschneide, Nebenschneide, Hauptfreifläche, Nebenfreifläche, Klemmhalter.
+Schneidenecke: Einstellwinkel κ, Eckenwinkel ε, Eckenradius rε.
+
+=== Schneidenecke
+Wie beeinflussen Eckenwinkel und Eckenradius die Stabilität? Wie wählt man sie beim Schruppen?
+loesung:
+    Je größer der Eckenwinkel, desto größer die Stabilität der Schneidkante.
+    Je größer der Eckenradius, desto größer die Stabilität der Schneidkante.
+    Beim Schruppen beide größer wählen, weil die Schneidenbelastung größer ist.
+
+=== Schneidkantenausführung
+Die Standzeit hängt stark von der Ausführung der Schneidkante ab:
+F scharfkantig: bruchgefährdet, für Kunststoffe und Aluminium
+E verrundet: stabiler, für Stahl
+T Fase: größere Stabilität, für gehärteten Stahl, Stahlguss
+S Fase und Verrundung: höchste Belastbarkeit, für schwere Schnitte
+
+=== Spanungsgrößen
+Durch das drehende Werkstück entsteht die Schnittbewegung, durch die Vorschubbewegung des Werkzeugs wird der Span abgenommen.
+Vorschub f: der Weg, den das Werkzeug während einer Umdrehung des Werkstücks zurücklegt (mm).
+Durch die Zustellbewegung wird die Schnitttiefe ap eingestellt.
+vc hängt ab von: Festigkeit des Werkstückstoffs, Verschleißfestigkeit und Warmfestigkeit des Schneidstoffs.
+
+=== Schruppen und Schlichten
+Schruppen: möglichst großes Zerspanvolumen in einer bestimmten Zeit (Vorbearbeitung). Großer Vorschub und große Schnitttiefe ap.
+Schlichten: möglichst genaue Fertigung (Oberfläche, Maße) nach den Angaben der Zeichnung (Fertigbearbeitung). Kleiner Vorschub, kleine Schnitttiefe, die Schnittgeschwindigkeit ist größer als beim Schruppen.
+
+=== Drehwerkzeuge
+Die Schneidrichtung ergibt sich aus der Lage der Hauptschneide zum Schaft: R (rechtsschneidend), L (linksschneidend), N (neutral).
+Außendrehwerkzeuge: Kopierdrehmeißel, Stechdrehmeißel, Seitendrehmeißel, Gewindedrehmeißel.
+Innendrehwerkzeuge: Bohrstangen (rechts oder links).
+
+=== Schnittdaten festlegen
+Für die Bearbeitung festzulegen:
+• Schnittgeschwindigkeit vc bzw. Drehzahl n
+• Vorschub f bzw. Vorschubgeschwindigkeit vf
+• Schnitttiefe ap (Zustellung)
+Ziele: optimale Standzeit des Werkzeugs, günstige Spanbildung, geforderte Oberflächengüte, großes Spanungsvolumen, möglichst kleine Schnittkraft.
+
+=== Richtwerte Stahl
+Tabelle Vorbearbeitung (Längsdrehen), Hartmetall beschichtet, vc in m/min:
+code:
+    Stahl          HC-P15   HC-P35
+    Vorschub mm    0,4-0,6  0,6-0,8
+    C = 0,15 %     365-310  225-200
+    C = 0,35 %     315-265  195-170
+    C = 0,70 %     300-250  185-160
+    niedrigleg.    270-230  135-115
+Die Werte stammen aus dem Arbeitsblatt, sonst Tabellenbuch.
+
+=== Aufgabe: Flansch C70
+Die Planfläche eines Flansches aus C70 (d = 120 mm, di = 65 mm) wird vorgedreht. Schneidplatte HC-P15, f = 0,5 mm. vc soll 20 % über dem Tabellen-Kleinstwert liegen. Verfahren, vc, dm, n und vf?
+loesung:
+    a) Quer-Plandrehen
+    b) Kleinstwert 250 m/min, plus 20 %: vc = 300 m/min
+    c) dm = (120 + 65) / 2 = 92,5 mm
+    d) n = 300 · 1000 / (π · 92,5) ≈ 1032 1/min
+    e) vf = n · f ≈ 1032 · 0,5 ≈ 516 mm/min
+
+=== Aufgabe: Welle C15
+Eine Welle aus C15 (d = 40 mm) wird längs rundgedreht. HC-P15, f = 0,4 mm. Der obere Tabellenwert wird zu 60 % ausgenutzt. vc, n und vf?
+loesung:
+    a) Oberer Wert 365 m/min, davon 60 %: vc = 219 m/min
+    b) n = 219 · 1000 / (π · 40) ≈ 1743 1/min
+    c) vf = n · f ≈ 1743 · 0,4 ≈ 697 mm/min

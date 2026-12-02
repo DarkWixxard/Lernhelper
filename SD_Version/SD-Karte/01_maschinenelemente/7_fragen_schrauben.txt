@@ -1,0 +1,88 @@
+titel: FRAGEN FÜGEN
+art: karteikarten
+quiz: QUIZ FÜGEN
+umkehrbar: nein
+
+=== Verbindung durch ineinanderpassende Formen
+formschlüssig
+
+=== Verbindung durch Reibungskräfte
+kraftschlüssig
+
+=== Verbindung durch Schweißen, Löten, Kleben
+stoffschlüssig
+
+=== Zerlegen nur durch Zerstören
+unlösbare Verbindung
+
+=== Teile ändern ihre Lage zueinander
+bewegliche Verbindung
+
+=== Prüfgerät für Gewinde
+Gewindelehre (Lehrring)
+
+=== DIN EN ISO 4014
+Sechskantschraube mit Schaft
+
+=== ISO 4017
+Sechskantschraube, Gewinde bis Kopf
+
+=== SW
+Schlüsselweite
+
+=== Rm
+Zugfestigkeit
+
+=== Re
+Streckgrenze
+
+=== 8.8
+Festigkeitsklasse
+
+=== Versuch für die Zugfestigkeit
+Zugversuch
+
+=== Drehmoment beim Festziehen
+Anzugsmoment
+
+=== Damit der Schraubenkopf verschwindet
+Senkung
+
+=== Flankenwinkel metrisches Gewinde
+60°
+
+=== Bewegungsgewinde an der Leitspindel
+Trapezgewinde
+
+=== Gewinde für Rohre
+Whitworth-Rohrgewinde (G)
+
+=== Hohe einseitige axiale Kraft
+Sägengewinde
+
+=== Gewinde mit Kennzeichen LH
+Linksgewinde
+
+=== Kleinere Steigung als Regelgewinde
+Feingewinde
+
+=== Rm bei 10.9
+1000 N/mm²
+
+=== Re bei 8.8
+640 N/mm²
+
+=== Mutter mit Splint
+Kronenmutter
+
+=== Mutter zum Transport
+Ringmutter
+
+=== Mutter für Wälzlager auf Wellen
+Nutmutter
+
+=== Mutter von Hand lösen
+Flügelmutter
+
+=== Setz-, Losdreh- und ...
+Verliersicherung

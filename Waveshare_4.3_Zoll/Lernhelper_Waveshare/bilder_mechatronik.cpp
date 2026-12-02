@@ -13,7 +13,7 @@
 //
 // Die Namen beginnen mit dem Bereich: mech. (Maschinenelemente,
 // Passungen), et. (Wechselstrom), fert. (Fertigung), pol. (Politik),
-// fv. (Fertigungsverfahren).
+// fv. (Fertigungsverfahren), gr. (Grundlagen).
 //
 // Diese Datei ist im normalen Lernhelper und in der SD-Version
 // gleich. Neues Bild: Funktion schreiben, unten eintragen, dann
@@ -1629,6 +1629,329 @@ void fv_kastenprofil(lv_obj_t *f)
 }
 
 
+// ============================================================
+// DREHEN, FRÄSEN, BIEGEN (Teil 2)
+// ============================================================
+
+// Drehmaschine als Blockbild von vorne
+void fv_drehmaschine(lv_obj_t *f)
+{
+    // Maschinenbett
+    rechteck(f, 10, 64, 260, 14);
+    beschriftung(f, "Bett", 70, 63, GRAU);
+    linie(f, { P(30, 78), P(30, 108) }, 3);
+    linie(f, { P(250, 78), P(250, 108) }, 3);
+    // Spindelkasten links mit Hauptgetriebe
+    feld(f, 10, 10, 54, 54, BLAU);
+    beschriftung(f, "Haupt-", 14, 16);
+    beschriftung(f, "getriebe", 12, 32);
+    // Spannfutter und Werkstück
+    rechteck(f, 64, 22, 10, 30);
+    zylinder(f, 74, 30, 120, 14);
+    // Reitstock rechts
+    feld(f, 220, 24, 46, 40, ORANGE);
+    beschriftung(f, "Reit-", 226, 28);
+    beschriftung(f, "stock", 226, 44);
+    linie(f, { P(194, 37), P(220, 37) }, 3);
+    // Werkzeugschlitten
+    feld(f, 120, 46, 40, 18, GELB);
+    beschriftung(f, "Schlitten", 96, 78, GELB);
+    // Leit- und Zugspindel
+    farblinie(f, { P(10, 98), P(270, 98) }, GRAU, 1);
+    farblinie(f, { P(10, 104), P(270, 104) }, GRAU, 1);
+    beschriftung(f, "Spindeln", 180, 78, GRAU);
+}
+
+// Wendeschneidplatte von oben mit Schneidenecke
+void fv_schneide(lv_obj_t *f)
+{
+    // Schaft (Klemmhalter)
+    rechteck(f, 150, 50, 126, 26);
+    beschriftung(f, "Klemmhalter", 170, 80, GRAU);
+    // Schneidplatte (Raute)
+    linie(f, { P(150, 40), P(110, 64), P(150, 88), P(190, 64), P(150, 40) }, 2);
+    umfaerben(f, 1, BLAU);
+    // Hauptschneide vorne links, Nebenschneide unten
+    farblinie(f, { P(110, 64), P(150, 40) }, ROT, 3);
+    farblinie(f, { P(110, 64), P(150, 88) }, GELB, 3);
+    beschriftung(f, "Hauptschneide", 6, 22, ROT);
+    farbpfeil(f, P(60, 36), P(126, 52), ROT);
+    beschriftung(f, "Nebenschneide", 6, 88, GELB);
+    farbpfeil(f, P(80, 90), P(126, 78), GELB);
+    beschriftung(f, "Ecke rε", 60, 56);
+    farbpfeil(f, P(108, 4), P(108, 30), GRAU);
+    beschriftung(f, "Vorschub", 116, 4, GRAU);
+}
+
+// Fräser mit drei Bewegungen
+void fv_fraeser_bewegungen(lv_obj_t *f)
+{
+    schraffur(f, 20, 60, 200, 46);
+    // Schaftfräser von der Seite
+    rechteck(f, 104, 4, 32, 60);
+    for (int y = 10; y < 60; y += 12)
+    {
+        linie(f, { P(104, y + 10), P(136, y) }, 1);
+        umfaerben(f, 1, GRAU);
+    }
+    bogen(f, 120, 14, 24, 8, 200, 340, GELB);
+    beschriftung(f, "1 Schnitt", 150, 0, GELB);
+    farbpfeil(f, P(250, 82), P(226, 82), ROT);
+    beschriftung(f, "2 Vorschub", 196, 62, ROT);
+    farbpfeil(f, P(10, 96), P(10, 70), BLAU);
+    beschriftung(f, "3 Zu-", 14, 66, BLAU);
+    beschriftung(f, "stellung", 14, 82, BLAU);
+    masspfeil(f, P(144, 60), P(144, 70), ORANGE);
+    beschriftung(f, "ap", 150, 60, ORANGE);
+}
+
+// Gegenlauf (links) und Gleichlauf (rechts)
+static void fraeser_lauf(lv_obj_t *f, int cx, bool gleich, const char *name)
+{
+    schraffur(f, cx - 60, 70, 120, 30);
+    kreis(f, cx, 44, 24);
+    // Drehrichtung: im Uhrzeigersinn
+    bogen(f, cx, 44, 32, 32, -150, -30, GELB);
+    // Vorschub des Werkstücks
+    if (gleich) farbpfeil(f, P(cx - 50, 104), P(cx - 10, 104), ROT);
+    else        farbpfeil(f, P(cx + 50, 104), P(cx + 10, 104), ROT);
+    beschriftung(f, name, cx - 40, -2, GELB);
+}
+
+void fv_gegenlauf(lv_obj_t *f)
+{
+    fraeser_lauf(f, 66, false, "Gegenlauf");
+    fraeser_lauf(f, 210, true, "Gleichlauf");
+}
+
+// Bügel aus Rundstahl: U-Form, links länger
+void fv_buegel(lv_obj_t *f)
+{
+    // Maßstab 1 mm = 1 Punkt, Bogenmitte (140, 30), rm = 20
+    bogen(f, 140, 30, 20, 20, 180, 360, GELB, false);
+    bogen(f, 140, 30, 24, 24, 180, 360, 0xFFFFFF, false);
+    bogen(f, 140, 30, 16, 16, 180, 360, 0xFFFFFF, false);
+    // links 65 nach unten, rechts 40
+    linie(f, { P(116, 30), P(116, 95) }, 2);
+    linie(f, { P(124, 30), P(124, 95) }, 2);
+    linie(f, { P(156, 30), P(156, 70) }, 2);
+    linie(f, { P(164, 30), P(164, 70) }, 2);
+    gestrichelt(f, P(120, 30), P(120, 95), 1);
+    gestrichelt(f, P(160, 30), P(160, 70), 1);
+    umfaerben(f, 2, GELB);
+    masspfeil(f, P(100, 6), P(100, 95), GRAU);
+    beschriftung(f, "89", 78, 44, GRAU);
+    masspfeil(f, P(182, 6), P(182, 70), GRAU);
+    beschriftung(f, "64", 188, 34, GRAU);
+    beschriftung(f, "R24", 172, 0, GELB);
+    beschriftung(f, "Ø8", 200, 74, ORANGE);
+}
+
+// Verbindungswinkel (Z-Form) aus Blech s = 1
+void fv_verbindungswinkel(lv_obj_t *f)
+{
+    // oben waagrecht kurz, senkrecht 40 hoch, waagrecht 60, senkrecht nach unten
+    linie(f, { P(60, 10), P(80, 10), P(80, 60), P(200, 60), P(200, 100) }, 3);
+    umfaerben(f, 1, BLAU);
+    masspfeil(f, P(50, 10), P(50, 60), GRAU);
+    beschriftung(f, "40", 26, 26, GRAU);
+    masspfeil(f, P(80, 74), P(200, 74), GRAU);
+    beschriftung(f, "60", 132, 76, GRAU);
+    masspfeil(f, P(224, 10), P(224, 100), GRAU);
+    beschriftung(f, "68", 232, 46, GRAU);
+    beschriftung(f, "R1", 84, 40, GELB);
+    beschriftung(f, "R1", 204, 62, GELB);
+    beschriftung(f, "s = 1", 120, 26, ORANGE);
+}
+
+
+// ============================================================
+// FÜGEN, SCHRAUBEN
+// ============================================================
+
+// Drei Fügearten nebeneinander
+void mech_fuegearten(lv_obj_t *f)
+{
+    // formschlüssig: Niet
+    rechteck(f, 4, 40, 80, 12, 1);
+    rechteck(f, 4, 52, 80, 12, 1);
+    feld(f, 38, 34, 12, 36, GELB);
+    beschriftung(f, "Form", 26, 80, GELB);
+    // kraftschlüssig: Schraube presst
+    rechteck(f, 100, 40, 80, 12, 1);
+    rechteck(f, 100, 52, 80, 12, 1);
+    feld(f, 134, 28, 12, 48, BLAU);
+    farbpfeil(f, P(120, 20), P(120, 38), ROT);
+    farbpfeil(f, P(120, 86), P(120, 66), ROT);
+    beschriftung(f, "Kraft", 122, 80, BLAU);
+    // stoffschlüssig: Schweißnaht
+    rechteck(f, 196, 52, 40, 12, 1);
+    rechteck(f, 240, 52, 36, 12, 1);
+    feld(f, 232, 46, 12, 18, ORANGE);
+    beschriftung(f, "Stoff", 216, 80, ORANGE);
+}
+
+// Sechskantschraube von der Seite mit Maßen
+void mech_schraube(lv_obj_t *f)
+{
+    // Kopf
+    rechteck(f, 10, 26, 24, 60);
+    linie(f, { P(10, 46), P(34, 46) }, 1);
+    linie(f, { P(10, 66), P(34, 66) }, 1);
+    // Schaft
+    linie(f, { P(34, 42), P(130, 42) }, 2);
+    linie(f, { P(34, 70), P(130, 70) }, 2);
+    // Gewinde
+    linie(f, { P(130, 42), P(240, 42), P(246, 48), P(246, 64), P(240, 70), P(130, 70) }, 2);
+    for (int x = 136; x < 240; x += 8)
+    {
+        linie(f, { P(x, 42), P(x + 4, 46) }, 1);
+        linie(f, { P(x, 70), P(x + 4, 66) }, 1);
+        umfaerben(f, 2, GRAU);
+    }
+    masspfeil(f, P(10, 100), P(246, 100), GRAU);
+    beschriftung(f, "Nennlänge l", 90, 84, GRAU);
+    masspfeil(f, P(130, 14), P(246, 14), ORANGE);
+    beschriftung(f, "Gewindelänge b", 140, 0, ORANGE);
+    masspfeil(f, P(256, 42), P(256, 70), GELB);
+    beschriftung(f, "d", 262, 48, GELB);
+    beschriftung(f, "Kopf", 40, 4, BLAU);
+    masspfeil(f, P(10, 20), P(34, 20), BLAU);
+    beschriftung(f, "Schaft", 60, 46);
+}
+
+// Gewindeprofil mit Steigung und Durchmessern
+void mech_gewinde(lv_obj_t *f)
+{
+    // Zickzack oben
+    lv_point_precise_t p[15];
+    for (int i = 0; i < 15; i++)
+    {
+        p[i].x = 20 + i * 16;
+        p[i].y = (i % 2) ? 40 : 20;
+    }
+    linie(f, p, 15, 2);
+    // unten gespiegelt
+    for (int i = 0; i < 15; i++) p[i].y = (i % 2) ? 70 : 90;
+    linie(f, p, 15, 2);
+    mittellinie(f, 10, 270, 55);
+    masspfeil(f, P(52, 8), P(84, 8), ROT);
+    beschriftung(f, "P", 62, -4, ROT);
+    masspfeil(f, P(250, 20), P(250, 90), GELB);
+    beschriftung(f, "d", 256, 40, GELB);
+    masspfeil(f, P(236, 40), P(236, 70), BLAU);
+    beschriftung(f, "Kern", 186, 46, BLAU);
+    bogen(f, 116, 40, 14, 14, -120, -60, ORANGE, false);
+    beschriftung(f, "60°", 100, 0, ORANGE);
+}
+
+// Vier Gewindeprofile
+static void profil(lv_obj_t *f, int x, const lv_point_precise_t *z, int n, const char *name)
+{
+    lv_point_precise_t p[12];
+    for (int i = 0; i < n; i++)
+    {
+        p[i].x = z[i].x + x;
+        p[i].y = z[i].y;
+    }
+    linie(f, p, n, 2);
+    beschriftung(f, name, x + 2, 76, GELB);
+}
+
+void mech_gewindearten(lv_obj_t *f)
+{
+    static const lv_point_precise_t spitz[] = { {0, 60}, {14, 30}, {28, 60}, {42, 30}, {56, 60} };
+    static const lv_point_precise_t trapez[] = { {0, 60}, {6, 60}, {12, 34}, {22, 34}, {28, 60},
+                                                 {34, 60}, {40, 34}, {50, 34}, {56, 60} };
+    static const lv_point_precise_t rund[] = { {0, 56}, {6, 36}, {14, 32}, {22, 36}, {28, 56},
+                                               {34, 36}, {42, 32}, {50, 36}, {56, 56} };
+    static const lv_point_precise_t saege[] = { {0, 60}, {4, 30}, {28, 60}, {32, 30}, {56, 60} };
+    profil(f, 6, spitz, 5, "M 60°");
+    profil(f, 76, trapez, 9, "Tr 30°");
+    profil(f, 146, rund, 9, "G 55°");
+    profil(f, 216, saege, 5, "S");
+}
+
+
+// ============================================================
+// GRUNDLAGEN (Werkstoffe, Flächen)
+// ============================================================
+
+// Baum: Werkstoffe -> Metalle, Nichtmetalle, Verbund
+void gr_werkstoffe(lv_obj_t *f)
+{
+    feld(f, 100, 0, 80, 20, GELB);
+    beschriftung(f, "Werkstoffe", 104, 1, 0x101820);
+    linie(f, { P(140, 20), P(140, 30) }, 1);
+    linie(f, { P(40, 30), P(240, 30) }, 1);
+    linie(f, { P(40, 30), P(40, 36) }, 1);
+    linie(f, { P(140, 30), P(140, 36) }, 1);
+    linie(f, { P(240, 30), P(240, 36) }, 1);
+    feld(f, 4, 36, 72, 20, BLAU);
+    beschriftung(f, "Metalle", 12, 37);
+    feld(f, 96, 36, 88, 20, ORANGE);
+    beschriftung(f, "Nichtmetalle", 98, 37);
+    feld(f, 200, 36, 78, 20, 0x43A047);
+    beschriftung(f, "Verbund", 210, 37);
+    beschriftung(f, "Eisen:", 4, 62, BLAU);
+    beschriftung(f, "Stahl, Guss", 4, 76, GRAU);
+    beschriftung(f, "NE: Al, Cu", 4, 92, GRAU);
+    beschriftung(f, "Holz, Stein", 98, 62, GRAU);
+    beschriftung(f, "Kunststoff", 98, 76, GRAU);
+    beschriftung(f, "Keramik", 98, 92, GRAU);
+    beschriftung(f, "Stahlbeton", 200, 62, GRAU);
+    beschriftung(f, "GFK, CFK", 200, 76, GRAU);
+    beschriftung(f, "Hartmetall", 200, 92, GRAU);
+}
+
+// Die fünf Grundflächen
+void gr_flaechen(lv_obj_t *f)
+{
+    rechteck(f, 4, 30, 40, 40);
+    rechteck(f, 54, 34, 50, 36);
+    linie(f, { P(114, 70), P(128, 34), P(170, 34), P(156, 70), P(114, 70) }, 2);
+    linie(f, { P(176, 70), P(190, 34), P(212, 34), P(226, 70), P(176, 70) }, 2);
+    linie(f, { P(232, 70), P(254, 34), P(276, 70), P(232, 70) }, 2);
+    beschriftung(f, "Quadrat", 0, 84, GRAU);
+    beschriftung(f, "Rechteck", 50, 0, GRAU);
+    beschriftung(f, "Parallelo.", 108, 84, GRAU);
+    beschriftung(f, "Trapez", 178, 0, GRAU);
+    beschriftung(f, "Dreieck", 226, 84, GRAU);
+}
+
+// I-Querschnitt der Pleuelstange
+void gr_pleuel(lv_obj_t *f)
+{
+    // Maßstab 1 mm = 1 Punkt, Mitte x = 120
+    feld(f, 90, 4, 60, 28, BLAU);
+    feld(f, 109, 32, 22, 46, ORANGE);
+    feld(f, 90, 78, 60, 28, BLAU);
+    masspfeil(f, P(90, 108), P(150, 108), GRAU);
+    beschriftung(f, "60", 62, 92, GRAU);
+    masspfeil(f, P(166, 4), P(166, 106), GRAU);
+    beschriftung(f, "100", 172, 44, GRAU);
+    masspfeil(f, P(80, 32), P(80, 78), GRAU);
+    beschriftung(f, "45", 56, 46, GRAU);
+    beschriftung(f, "x", 136, 46, ROT);
+}
+
+// Laufschiene: Trapez mit schräger Unterseite
+void gr_laufschiene(lv_obj_t *f)
+{
+    // 40 mm = 160 Punkte (Faktor 4), Höhen 26 und 20,4 mm
+    // schräge Unterseite: links 20,4 · 3 ≈ 61, rechts 26 · 3 = 78 Punkte
+    linie(f, { P(60, 10), P(220, 10), P(220, 88), P(60, 71), P(60, 10) }, 2);
+    umfaerben(f, 1, BLAU);
+    masspfeil(f, P(60, 2), P(220, 2), GRAU);
+    beschriftung(f, "40", 132, 14, GRAU);
+    masspfeil(f, P(232, 10), P(232, 88), GRAU);
+    beschriftung(f, "26", 240, 40, GRAU);
+    masspfeil(f, P(48, 10), P(48, 71), ROT);
+    beschriftung(f, "x", 34, 34, ROT);
+    beschriftung(f, "14 %", 120, 86, GELB);
+}
+
+
 // ------------------------------------------------------------
 // Namen der Bilder
 // ------------------------------------------------------------
@@ -1710,6 +2033,20 @@ extern const BildEintrag BILDER_MECHATRONIK[] =
     { "fv.rohrschelle", fv_rohrschelle },
     { "fv.abflussrohr", fv_abflussrohr },
     { "fv.kastenprofil", fv_kastenprofil },
+    { "fv.drehmaschine", fv_drehmaschine },
+    { "fv.schneide", fv_schneide },
+    { "fv.fraeser_bewegungen", fv_fraeser_bewegungen },
+    { "fv.gegenlauf", fv_gegenlauf },
+    { "fv.buegel", fv_buegel },
+    { "fv.verbindungswinkel", fv_verbindungswinkel },
+    { "mech.fuegearten", mech_fuegearten },
+    { "mech.schraube", mech_schraube },
+    { "mech.gewinde", mech_gewinde },
+    { "mech.gewindearten", mech_gewindearten },
+    { "gr.werkstoffe", gr_werkstoffe },
+    { "gr.flaechen", gr_flaechen },
+    { "gr.pleuel", gr_pleuel },
+    { "gr.laufschiene", gr_laufschiene },
 };
 
 extern const int ANZAHL_BILDER_MECHATRONIK = ANZAHL_VON(BILDER_MECHATRONIK);

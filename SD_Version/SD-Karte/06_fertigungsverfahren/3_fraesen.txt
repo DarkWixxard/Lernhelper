@@ -29,3 +29,120 @@ Querschlitten: Aufnahme von Werkzeug und Arbeitsspindel, in Querrichtung verfahr
 Maschinentisch: Aufspannung des Werkstücks, in senkrechter und Längsrichtung verfahrbar (Vorschub über das Vorschubgetriebe).
 Hauptgetriebe: überträgt die Antriebsenergie des Motors auf die Arbeitsspindel.
 Vorschubgetriebe: überträgt die Antriebsenergie über Gewindespindeln zum Maschinentisch bzw. Querschlitten.
+
+# --- aus "Fräsen 1" und "Fräsen 2": Verfahren, Werkzeuge,
+# Zerspangrößen, Rechenübung
+
+=== Fräsvorgang
+bild: fv.fraeser_bewegungen
+Das Fräswerkzeug führt die kreisförmige Schnittbewegung aus, das Werkstück gleichzeitig eine geradlinige Vorschubbewegung. Durch den unterbrochenen Schnitt entstehen kurze Späne. Der Vorschub f gibt den Weg in mm an, mit dem der Fräser pro Umdrehung in das Material eindringt.
+Durch die Zustellbewegung werden die Eingriffsgrößen festgelegt: Schnitttiefe ap und Arbeitseingriff ae.
+
+=== Bewegungen
+code:
+    Bewegung   Art        durch
+    Schnitt    kreisförm. Werkzeug
+    Vorschub   geradlinig Werkstück
+    Zustellung geradlinig Werkstück
+Bei manchen Maschinen macht das Werkzeug den Vorschub bzw. die Zustellung.
+
+=== Gegenlauf, Gleichlauf
+bild: fv.gegenlauf
+Gegenlauffräsen: Die Drehrichtung des Fräsers ist der Vorschubrichtung des Werkstücks entgegengesetzt. Der Span beginnt dünn und wird dick.
+Gleichlauffräsen: Drehrichtung des Fräsers und Vorschubrichtung sind gleich gerichtet. Der Span beginnt dick. Braucht eine spielfreie Vorschubspindel.
+
+=== Werkzeugeingriff
+Umfangfräsen: nur die Hauptschneiden am Umfang des Fräsers sind im Eingriff, die Oberfläche ist wellig.
+Stirnfräsen: hauptsächlich die Nebenschneiden an der Stirnseite sind im Eingriff, es entstehen bogenförmige Riefen.
+Stirn-Umfangfräsen: Haupt- und Nebenschneiden gleichzeitig, es entsteht eine ebene Fläche am Boden und eine rechtwinklige Seitenwand.
+
+=== Nach der Flächenform
+Planfräsen: es werden ebene Flächen erzeugt.
+Profilfräsen: das Profil des Fräsers bildet sich im Werkstück ab.
+Weitere: Nutenfräsen, Formfräsen, Rundfräsen, Schraubfräsen (Gewinde).
+
+=== Fräswerkzeuge
+Walzenfräser: ebene Flächen
+Walzenstirnfräser: ebene Flächen und rechtwinklige Absätze
+Scheibenfräser: Nuten
+Schaftfräser: Langlöcher, kleinere Flächen und Nuten
+Messerkopf: ebene Flächen, große Spanabnahme
+Prüfungsfrage: Mit welchem Fräser fräst man eine Nut? Mit dem Schaftfräser (Nutenfräser) oder Scheibenfräser.
+
+=== Fräsertypen
+Wie beim Bohrer nach Drall- und Spanwinkel:
+Typ W: weiche, zähe oder langspanende Werkstoffe (wenige Zähne, großer Spanwinkel)
+Typ N: Stahl und Gusseisen mit normaler Festigkeit
+Typ H: harte, zähharte oder kurzspanende Werkstoffe (viele Zähne)
+Großer Drallwinkel: mehrere Schneiden gleichzeitig im Eingriff, gleichmäßigere Schnittkräfte und ruhiger Lauf der Maschine.
+
+=== Kenngrößen
+code:
+    Größe             Zeichen Einh.
+    Schnittgeschw.    vc      m/min
+    Drehzahl          n       1/min
+    Vorschubgeschw.   vf      mm/min
+    Vorschub          f       mm
+    Vorschub je Zahn  fz      mm
+    Zähnezahl         z       -
+    Arbeitseingriff   ae      mm
+    Schnitttiefe      ap      mm
+
+=== Formeln Fräsen
+n = vc · 1000 / (π · d) (vc in m/min, d in mm)
+f = fz · z
+vf = n · f = n · fz · z
+Achtung: Die Einheit von f ist mm (je Umdrehung), nicht 1/min.
+
+=== Je-desto beim Fräsen
+• Die Schnittgeschwindigkeit sollte möglichst hoch sein, um wirtschaftlich zu fertigen.
+• Je größer fz, desto größer die Schnittkraft und der Werkzeugverschleiß.
+• Schlichten: geringe Materialabnahme, ap ca. 0,2 bis 0,3 mm. Schruppen: ap möglichst groß, Grenze ist die Antriebsleistung der Maschine.
+• Je größer Schnitttiefe und Arbeitseingriff, desto größer das Spanvolumen.
+vc hängt ab von: Werkstoff des Werkstücks, Fräserart, Schneidstoff, Schruppen oder Schlichten.
+
+=== Richtwerte Stirnfräsen
+Hartmetall, Vorfräsen bzw. Fertigfräsen:
+code:
+    Werkstoff   vc vor  fz vor
+    S235, C15   100-200 0,1-0,4
+    C45,42CrMo4 80-180  0,1-0,4
+    GJL-150     70-140  0,1-0,5
+    Werkstoff   vc fert fz fert
+    S235, C15   100-280 0,1-0,3
+    C45,42CrMo4 100-220 0,06-0,3
+    GJL-150     80-250  0,1-0,25
+
+=== Aufgabe: Führungsbahn
+Führungsbahnen aus 16MnCr5 werden vorgefräst (Mittelwerte der Tabelle, Zeile C45). Planfräser d = 150 mm, z = 8. vc, n, fz, f, vf?
+loesung:
+    a) vc = (80 + 180) / 2 = 130 m/min
+    b) n = 130 · 1000 / (π · 150) ≈ 276 1/min
+    c) fz = (0,1 + 0,4) / 2 = 0,25 mm
+    d) f = fz · z = 0,25 · 8 = 2 mm
+    e) vf = n · f = 276 · 2 = 552 mm/min
+
+=== Aufgabe: Getriebegehäuse
+Die Flanschfläche eines Getriebegehäuses aus GJL-150 wird mit einem Fräskopf d = 315 mm, z = 12 fertiggefräst. vc und fz jeweils 1,3 · Mindestwert.
+loesung:
+    a) vc = 1,3 · 80 = 104 m/min
+    b) n = 104 · 1000 / (π · 315) ≈ 105 1/min
+    c) fz = 1,3 · 0,1 = 0,13 mm
+    d) f = 0,13 · 12 = 1,56 mm
+    e) vf = 105 · 1,56 ≈ 164 mm/min
+
+=== Aufgabe: Formplatte
+Eine Tasche in einer Formplatte aus 16MnCr5 wird mit einem Schaftfräser d = 45 mm, z = 4 vorgefräst, mit den Mindestwerten. Die Maschine hat ein Stufenrädergetriebe.
+loesung:
+    a) vc = 80 m/min
+    b) n = 80 · 1000 / (π · 45) ≈ 566 1/min, eingestellt die nächst kleinere Stufe: 500 1/min
+    c) fz = 0,1 mm
+    d) vf = n · fz · z = 500 · 0,1 · 4 = 200 mm/min
+
+=== Aufgabe: Flachführung
+Eine Flachführung aus 42CrMo4 wird in einem Schnitt vorgefräst. Messerkopf d = 125 mm mit 8 Hartmetallschneiden. Welche Drehzahl und welcher Vorschub (Mittelwerte)?
+loesung:
+    vc = 130 m/min, fz = 0,25 mm
+    n = 130 · 1000 / (π · 125) ≈ 331 1/min
+    f = 0,25 · 8 = 2 mm
+    vf = 331 · 2 ≈ 662 mm/min

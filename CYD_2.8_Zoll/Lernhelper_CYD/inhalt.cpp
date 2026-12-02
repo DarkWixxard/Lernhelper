@@ -31,16 +31,26 @@ void fert_werkstatt(lv_obj_t *f);
 void fv_abflussrohr(lv_obj_t *f);
 void fv_biegezonen(lv_obj_t *f);
 void fv_bohrbewegung(lv_obj_t *f);
+void fv_buegel(lv_obj_t *f);
 void fv_drehen(lv_obj_t *f);
+void fv_drehmaschine(lv_obj_t *f);
 void fv_fraesen(lv_obj_t *f);
+void fv_fraeser_bewegungen(lv_obj_t *f);
 void fv_fraesmaschine(lv_obj_t *f);
 void fv_freies_biegen(lv_obj_t *f);
+void fv_gegenlauf(lv_obj_t *f);
 void fv_gestreckte_laenge(lv_obj_t *f);
 void fv_kastenprofil(lv_obj_t *f);
 void fv_rohrschelle(lv_obj_t *f);
+void fv_schneide(lv_obj_t *f);
 void fv_spiralbohrer(lv_obj_t *f);
 void fv_spitzenwinkel(lv_obj_t *f);
+void fv_verbindungswinkel(lv_obj_t *f);
 void fv_vorbohren(lv_obj_t *f);
+void gr_flaechen(lv_obj_t *f);
+void gr_laufschiene(lv_obj_t *f);
+void gr_pleuel(lv_obj_t *f);
+void gr_werkstoffe(lv_obj_t *f);
 void mech_achse_fest(lv_obj_t *f);
 void mech_achse_umlaufend(lv_obj_t *f);
 void mech_balgkupplung(lv_obj_t *f);
@@ -51,12 +61,15 @@ void mech_fehler_winkel(lv_obj_t *f);
 void mech_fertigungsmass(lv_obj_t *f);
 void mech_foerderband(lv_obj_t *f);
 void mech_form_lage(lv_obj_t *f);
+void mech_fuegearten(lv_obj_t *f);
 void mech_fuehrung_flach(lv_obj_t *f);
 void mech_fuehrung_flach_v(lv_obj_t *f);
 void mech_fuehrung_rund(lv_obj_t *f);
 void mech_fuehrung_schwalbe(lv_obj_t *f);
 void mech_gelenkbolzen(lv_obj_t *f);
 void mech_gelenkwelle(lv_obj_t *f);
+void mech_gewinde(lv_obj_t *f);
+void mech_gewindearten(lv_obj_t *f);
 void mech_grenz_spiel(lv_obj_t *f);
 void mech_grenz_uebergang(lv_obj_t *f);
 void mech_grenz_uebermass(lv_obj_t *f);
@@ -71,6 +84,7 @@ void mech_passungsangabe(lv_obj_t *f);
 void mech_planlauf(lv_obj_t *f);
 void mech_profilschiene(lv_obj_t *f);
 void mech_rundlauf(lv_obj_t *f);
+void mech_schraube(lv_obj_t *f);
 void mech_spielpassung(lv_obj_t *f);
 void mech_spurzapfen(lv_obj_t *f);
 void mech_stirnzapfen(lv_obj_t *f);
@@ -579,6 +593,287 @@ static const Thema T_0_4_kupplungen[] =
     },
 };
 static Lernstapel L_0_4_kupplungen = { "KUPPLUNGEN", ANZAHL_VON(T_0_4_kupplungen), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_0_4_kupplungen };
+
+// 01_maschinenelemente/5_fuegen.txt
+static const Thema T_0_5_fuegen[] =
+{
+    {
+        "Was ist Fügen?",
+        nullptr,
+        nullptr,
+        "Maschinen und Vorrichtungen bestehen aus Einzelteilen. Das Verbinden von Einzelteilen zu Funktionseinheiten heißt Fügen. Gefügte Teile können Kräfte oder Drehmomente übertragen.\n"
+        "Durch Fügen wird der Zusammenhalt der Einzelteile an der Fügestelle hergestellt oder verstärkt.",
+        nullptr
+    },
+    {
+        "Nach der Wirkungsweise",
+        mech_fuegearten,
+        nullptr,
+        "Formschlüssig: Verbindung durch ineinanderpassende Formen, z. B. Nieten, Passfeder, Stifte, Bolzen.\n"
+        "Kraftschlüssig: Verbindung durch Reibungskräfte durch das Aufeinanderpressen der Bauteile, z. B. Schrauben, Pressverband, Klemmverbindung.\n"
+        "Stoffschlüssig: durch einen weiteren formlosen Stoff, Kohäsions- und Adhäsionskräfte, z. B. Schweißen, Löten, Kleben.\n"
+        "Dazu vorgespannt formschlüssig: Kraft- und Formschluss, z. B. Keilverbindung.",
+        nullptr
+    },
+    {
+        "Formschlüssig",
+        nullptr,
+        nullptr,
+        "Beispiele aus der Übersicht:\n"
+        "Passfederverbindung (Nabe, Passfeder, Welle)\n"
+        "Keilwellenverbindung (Keilnabe, Keilwelle)\n"
+        "Stiftverbindungen (Zylinderstift, Kegelstift)\n"
+        "Bolzenverbindung, Passschraubenverbindung",
+        nullptr
+    },
+    {
+        "Kraftschlüssig",
+        nullptr,
+        nullptr,
+        "Kräfte und Drehmomente werden durch Reibkräfte übertragen, die durch das Aufeinanderpressen der Bauteile entstehen.\n"
+        "Beispiele: Schraubenverbindung, Kegelverbindung, Klemmverbindung (geschlitzte Nabe), Einscheibenkupplung.",
+        nullptr
+    },
+    {
+        "Stoffschlüssig",
+        nullptr,
+        nullptr,
+        "Die Verbindungspartner werden durch atomare oder molekulare Kräfte zusammengehalten.\n"
+        "Schweißen: Stahl mit Stahl\n"
+        "Löten: z. B. Kupfer mit Zinn als Lot\n"
+        "Kleben: z. B. Metall mit Kunststoff\n"
+        "Meist unlösbar.",
+        nullptr
+    },
+    {
+        "Nach der Beweglichkeit",
+        nullptr,
+        nullptr,
+        "Feste Verbindungen: Die Werkstücke haben stets die gleiche Lage zueinander.\n"
+        "Bewegliche Verbindungen: Die Lage der gefügten Teile zueinander kann sich ändern, z. B. Schraubstock, Messschieber, Schaltgetriebe (Ritzel auf Keilwelle).",
+        nullptr
+    },
+    {
+        "Nach der Lösbarkeit",
+        nullptr,
+        nullptr,
+        "Lösbare Verbindungen: Teile können zerstörungsfrei zerlegt werden, z. B. Schrauben. Vorteile: kompakter Transport der Einzelteile, austauschbar.\n"
+        "Unlösbare Verbindungen: Teile müssen zum Zerlegen zerstört werden, z. B. Nieten, Schweißen. Vorteile: stabiler, die Teile haben stets die gleiche Lage zueinander.",
+        nullptr
+    },
+};
+static Lernstapel L_0_5_fuegen = { "FÜGEN", ANZAHL_VON(T_0_5_fuegen), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_0_5_fuegen };
+
+// 01_maschinenelemente/6_schrauben.txt
+static const Thema T_0_6_schrauben[] =
+{
+    {
+        "Teile der Schraube",
+        mech_schraube,
+        nullptr,
+        "Sechskantschraube: Schraubenkopf, Schraubenschaft, Schaftdurchmesser, Gewinde, Gewindelänge, Gewindekerndurchmesser, Gewindekuppe, Kopfhöhe, Schlüsselweite (SW), Eckenmaß, Nennlänge (bei Vollgewinde gleich der Gewindelänge).",
+        nullptr
+    },
+    {
+        "Gewinde: Begriffe",
+        mech_gewinde,
+        nullptr,
+        "Nenndurchmesser d: der Außendurchmesser des Gewindes\n"
+        "Kerndurchmesser: der Durchmesser im Gewindegrund\n"
+        "Flankendurchmesser: dazwischen, wo Zahn und Lücke gleich breit sind\n"
+        "Steigung P: Weg in Achsrichtung bei einer Umdrehung\n"
+        "Flankenwinkel und Gewindeprofil (Spitze)",
+        nullptr
+    },
+    {
+        "Gewindearten",
+        mech_gewindearten,
+        nullptr,
+        "Metrisches ISO-Gewinde (M): spitzes Profil, Flankenwinkel 60°, selbsthemmend. Befestigungsgewinde (Schrauben, Muttern).\n"
+        "Trapezgewinde (Tr): trapezförmig, 30°. Bewegungsgewinde (Leitspindel der Drehmaschine).\n"
+        "Whitworth-Rohrgewinde (G): gerundetes Profil, 55°, dichtend. Rohrleitungen und Armaturen.\n"
+        "Sägengewinde (S): asymmetrisch, eine Flanke steil (3°), die andere flach (30°). Hohe einseitige axiale Kräfte (Pressen, Hebezeuge).",
+        nullptr
+    },
+    {
+        "Kopfformen",
+        nullptr,
+        nullptr,
+        "Sechskantschraube, Zylinderschraube mit Schlitz, Zylinderschraube mit Innensechskant, Zylinderschraube mit Innensechsrund (Torx), Senkschraube mit Kreuzschlitz, Senkschraube mit Innensechsrund.\n"
+        "Für Senkschrauben braucht man eine Senkung, damit der Kopf im Werkstück verschwindet.",
+        nullptr
+    },
+    {
+        "Sechskantschraube",
+        nullptr,
+        nullptr,
+        "Warum werden im Maschinenbau häufig Sechskantschrauben eingesetzt?",
+        "• Mit dem Schlüssel gut anzuziehen, hohe Drehmomente übertragbar\n"
+        "• hohe Zugfestigkeit, sichere Verbindung bei hohen Belastungen\n"
+        "• robust, unempfindlich gegen Beschädigungen\n"
+        "• für viele Anwendungen und Materialien geeignet"
+    },
+    {
+        "Innensechskant",
+        nullptr,
+        nullptr,
+        "Wofür ist eine Zylinderschraube mit Innensechskant besser geeignet als eine Sechskantschraube?",
+        "• braucht weniger Platz (kein Schlüssel von außen nötig)\n"
+        "• der Kopf kann komplett im Material versenkt werden (Senkung)\n"
+        "• bessere Optik, geringere Verletzungsgefahr\n"
+        "• typisch im Maschinen- und Anlagenbau (Vorrichtungen, Werkzeuge)"
+    },
+    {
+        "Steigung",
+        nullptr,
+        nullptr,
+        "Eine Schraubenlinie entsteht, wenn sich auf einem drehenden Zylinder ein Punkt parallel zur Achse bewegt. Der Weg bei einer Umdrehung ist die Steigung P. Wickelt man die Schraubenlinie ab, entsteht eine schiefe Ebene mit dem Steigungswinkel.\n"
+        "tan(Steigungswinkel) = P / (d · π)",
+        nullptr
+    },
+    {
+        "Fein- und Linksgewinde",
+        nullptr,
+        nullptr,
+        "Feingewinde: kleinere Steigung als Regelgewinde, mehr Reibung, besser selbsthemmend, lockert sich nicht so leicht. Bezeichnung z. B. M20 x 1,5.\n"
+        "Linksgewinde: wird gegen den Uhrzeigersinn eingeschraubt. Nur, wenn sich ein Rechtsgewinde durch die Drehbewegung lösen würde (z. B. Schleifscheibe, Fahrradpedal links, Gasflaschen). Kennzeichen LH, z. B. M16-LH.\n"
+        "Mehrgängiges Gewinde: große axiale Bewegung je Umdrehung (z. B. Spindelpresse).",
+        nullptr
+    },
+    {
+        "Normbezeichnung",
+        nullptr,
+        nullptr,
+        "Sechskantschraube ISO 4014 - M6 x 30 - 9.8\n"
+        "ISO 4014: Sechskantschraube mit Schaft (Gewinde nicht bis zum Kopf)\n"
+        "ISO 4017: Sechskantschraube mit Gewinde bis zum Kopf\n"
+        "M6: metrisches ISO-Regelgewinde, Nenndurchmesser 6 mm\n"
+        "30: Nennlänge 30 mm\n"
+        "9.8: Festigkeitsklasse",
+        nullptr
+    },
+    {
+        "Festigkeitsklasse",
+        nullptr,
+        nullptr,
+        "Was bedeutet die Festigkeitsklasse 9.8?",
+        "Erste Zahl · 100 = Zugfestigkeit: Rm = 9 · 100 = 900 N/mm²\n"
+        "Beide Zahlen multipliziert · 10 = Streckgrenze: Re = 9 · 8 · 10 = 720 N/mm²\n"
+        "(Die zweite Zahl ist das Verhältnis Re/Rm, hier 0,8.)\n"
+        "Beispiel 8.8: Rm = 800, Re = 640 N/mm²\n"
+        "12.9: Rm = 1200, Re = 1080 N/mm²"
+    },
+    {
+        "Edelstahlschrauben",
+        nullptr,
+        nullptr,
+        "A2-70: rostfreier austenitischer Stahl (A2), Zugfestigkeit 700 N/mm², Streckgrenze ca. 450 N/mm².\n"
+        "A4-50: säurebeständiger Edelstahl (A4), Rm = 500 N/mm², Re ca. 210 N/mm².\n"
+        "A4 ist beständiger als A2 (z. B. für Meerwasser, Chemie).",
+        nullptr
+    },
+    {
+        "Schraube 1: M3",
+        nullptr,
+        nullptr,
+        "Sechskantschraube ISO 4014 - M3 x 30 - 9.8. Entschlüssele die Bezeichnung.",
+        "Sechskantschraube mit Schaft, d = 3 mm\n"
+        "Steigung P = 0,5 mm, Spannungsquerschnitt S = 5,03 mm²\n"
+        "Schaftlänge (Nennlänge) l = 30 mm\n"
+        "Gewindelänge b = 2 · d + 6 = 12 mm\n"
+        "Rm = 900 N/mm², Re = 720 N/mm²"
+    },
+    {
+        "Schraube 2: M4",
+        nullptr,
+        nullptr,
+        "Sechskantschraube ISO 4017 - M4 x 20 - A2-70. Entschlüssele die Bezeichnung.",
+        "Sechskantschraube mit Gewinde bis zum Kopf, rostfrei\n"
+        "d = 4 mm, P = 0,7 mm, S = 8,78 mm²\n"
+        "l = 20 mm, Gewindelänge ca. 20 mm\n"
+        "Rm = 700 N/mm², Re ca. 450 N/mm²"
+    },
+    {
+        "Schraube 3: M12",
+        nullptr,
+        nullptr,
+        "Zylinderschraube ISO 4762 - M12 x 40 - 12.9. Entschlüssele die Bezeichnung.",
+        "Zylinderschraube mit Innensechskant\n"
+        "d = 12 mm, P = 1,75 mm, S = 84,3 mm²\n"
+        "l = 40 mm\n"
+        "Rm = 1200 N/mm², Re = 1080 N/mm²"
+    },
+    {
+        "Schraube 4: M20 x 1,5",
+        nullptr,
+        nullptr,
+        "Sechskantschraube DIN 961 - M20 x 1,5 x 50 - A4-50. Entschlüssele die Bezeichnung.",
+        "Sechskantschraube mit Feingewinde und Gewinde bis zum Kopf\n"
+        "d = 20 mm, P = 1,5 mm (Feingewinde), S ≈ 272 mm²\n"
+        "l = 50 mm\n"
+        "Rm = 500 N/mm², Re ca. 210 N/mm²"
+    },
+    {
+        "Muttern",
+        nullptr,
+        nullptr,
+        "Sechskantmutter: mit Sechskant- und Stiftschrauben, häufigste Mutter\n"
+        "Hutmutter: schützt das Gewindeende vor Beschädigung und Korrosion, keine Verletzung\n"
+        "Flügelmutter: wenn die Verbindung oft von Hand gelöst werden soll\n"
+        "Überwurfmutter: für Rohrverschraubungen\n"
+        "Nutmutter: Ein- und Nachstellen des axialen Spiels, Befestigung von Wälzlagern auf Wellen\n"
+        "Kronenmutter: wird mit einem Splint gesichert\n"
+        "Ringmutter: als Öse zum Transport von Maschinen",
+        nullptr
+    },
+    {
+        "Schraubensicherungen",
+        nullptr,
+        nullptr,
+        "Setzsicherung: gleicht das Setzen (Nachgeben) der Verbindung aus, z. B. Federscheibe\n"
+        "Losdrehsicherung: verhindert das selbstständige Losdrehen, z. B. Klebstoff, Sicherungsmutter\n"
+        "Verliersicherung: verhindert, dass die gelöste Schraube verloren geht, z. B. Kronenmutter mit Splint",
+        nullptr
+    },
+};
+static Lernstapel L_0_6_schrauben = { "SCHRAUBEN, MUTTERN", ANZAHL_VON(T_0_6_schrauben), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_0_6_schrauben };
+
+// 01_maschinenelemente/7_fragen_schrauben.txt
+static const Karte K_0_7_fragen_schrauben[] =
+{
+    { "Verbindung durch ineinanderpassende Formen", "formschlüssig" },
+    { "Verbindung durch Reibungskräfte", "kraftschlüssig" },
+    { "Verbindung durch Schweißen, Löten, Kleben", "stoffschlüssig" },
+    { "Zerlegen nur durch Zerstören", "unlösbare Verbindung" },
+    { "Teile ändern ihre Lage zueinander", "bewegliche Verbindung" },
+    { "Prüfgerät für Gewinde", "Gewindelehre (Lehrring)" },
+    { "DIN EN ISO 4014", "Sechskantschraube mit Schaft" },
+    { "ISO 4017", "Sechskantschraube, Gewinde bis Kopf" },
+    { "SW", "Schlüsselweite" },
+    { "Rm", "Zugfestigkeit" },
+    { "Re", "Streckgrenze" },
+    { "8.8", "Festigkeitsklasse" },
+    { "Versuch für die Zugfestigkeit", "Zugversuch" },
+    { "Drehmoment beim Festziehen", "Anzugsmoment" },
+    { "Damit der Schraubenkopf verschwindet", "Senkung" },
+    { "Flankenwinkel metrisches Gewinde", "60°" },
+    { "Bewegungsgewinde an der Leitspindel", "Trapezgewinde" },
+    { "Gewinde für Rohre", "Whitworth-Rohrgewinde (G)" },
+    { "Hohe einseitige axiale Kraft", "Sägengewinde" },
+    { "Gewinde mit Kennzeichen LH", "Linksgewinde" },
+    { "Kleinere Steigung als Regelgewinde", "Feingewinde" },
+    { "Rm bei 10.9", "1000 N/mm²" },
+    { "Re bei 8.8", "640 N/mm²" },
+    { "Mutter mit Splint", "Kronenmutter" },
+    { "Mutter zum Transport", "Ringmutter" },
+    { "Mutter für Wälzlager auf Wellen", "Nutmutter" },
+    { "Mutter von Hand lösen", "Flügelmutter" },
+    { "Setz-, Losdreh- und ...", "Verliersicherung" },
+};
+static uint16_t R_0_7_fragen_schrauben[ANZAHL_VON(K_0_7_fragen_schrauben)];
+static uint8_t  G_0_7_fragen_schrauben[(ANZAHL_VON(K_0_7_fragen_schrauben) + 7) / 8];
+static Stapel S_0_7_fragen_schrauben = { "FRAGEN FÜGEN", K_0_7_fragen_schrauben, ANZAHL_VON(K_0_7_fragen_schrauben), R_0_7_fragen_schrauben, G_0_7_fragen_schrauben, "g0_7_fragen_sch", false, false, 0, false, false, false };
+static AuswahlQuiz Q_0_7_fragen_schrauben = { "QUIZ FÜGEN", 0, nullptr, nullptr, 0, 0 };
 
 // 02_toleranzen_passungen/1_grundbegriffe.txt
 static const Thema T_1_1_grundbegriffe[] =
@@ -2469,6 +2764,174 @@ static const Thema T_5_2_drehen[] =
         "010 Entgraten und Maße prüfen (Feile und Messwerkzeug)",
         nullptr
     },
+    {
+        "Drehmaschine",
+        fv_drehmaschine,
+        nullptr,
+        "Baugruppen einer Leit- und Zugspindeldrehmaschine:\n"
+        "Hauptgetriebe, Arbeitsspindel, Spannfutter, Werkzeugschlitten mit Planschlitten und Oberschlitten, Reitstock mit Pinole, Maschinenbett mit Führungsbahnen, Vorschubgetriebe, Leitspindel, Zugspindel, Elektromotor.",
+        nullptr
+    },
+    {
+        "Baugruppen 1",
+        nullptr,
+        nullptr,
+        "Hauptgetriebe: überträgt die Antriebsenergie des Motors auf die Arbeitsspindel (Drehzahl).\n"
+        "Vorschubgetriebe: überträgt die Antriebsenergie über Leit- und Zugspindel zum Werkzeugschlitten.\n"
+        "Elektromotor: liefert die Antriebsenergie.\n"
+        "Arbeitsspindel: Aufnahme des Spannfutters, erzeugt die Schnittbewegung.",
+        nullptr
+    },
+    {
+        "Baugruppen 2",
+        nullptr,
+        nullptr,
+        "Maschinenbett: verwindungssteif und schwingungsdämpfend (für die Oberflächenqualität).\n"
+        "Leitspindel: zum Gewindedrehen.\n"
+        "Zugspindel: für den Längs- und Planvorschub.\n"
+        "Planschlitten: zum Querdrehen (Plandrehen).\n"
+        "Oberschlitten: Aufnahme des Werkzeughalters, schwenkbar (z. B. für Kegel).\n"
+        "Reitstock: abstützen langer Werkstücke, Aufnahme von Bohrwerkzeugen.",
+        nullptr
+    },
+    {
+        "Merkmale des Drehens",
+        nullptr,
+        nullptr,
+        "Drehen gehört zum Trennen und ist ein spanabnehmendes Verfahren. Die Halbzeuge sind meist zylindrisch, das Werkzeug heißt Drehmeißel. Die Schneide ist geometrisch bestimmt und meist einschneidig. Während der Spanabnahme ist das Werkzeug ununterbrochen im Eingriff.\n"
+        "Werkstück: führt die kreisförmige Bewegung um die Drehachse aus.\n"
+        "Werkzeug: führt die geradlinige und stetige Vorschubbewegung aus.",
+        nullptr
+    },
+    {
+        "Gelenkgabel",
+        nullptr,
+        nullptr,
+        "Eine Gelenkgabel wird aus blank gezogenem Rundstahl Ø45 × 135 gedreht. Nenne die drei Haupt-Arbeitsschritte.",
+        "1. Rohling auf Länge (130 mm) drehen (plandrehen)\n"
+        "2. Werkstückabsätze (Ø30 und Ø24) drehen\n"
+        "3. Gewinde (M24) drehen"
+    },
+    {
+        "Drehverfahren (Fläche)",
+        nullptr,
+        nullptr,
+        "Runddrehen: zylindrische Fläche, Vorschub längs\n"
+        "Einstechdrehen: Einstich, Vorschub quer\n"
+        "Plandrehen: ebene Fläche senkrecht zur Drehachse, quer\n"
+        "Profildrehen: Profil des Drehmeißels, quer\n"
+        "Gewindedrehen: schraubenförmige Fläche, längs\n"
+        "Formdrehen: beliebige Form durch Steuerung der Vorschubbewegung (z. B. CNC)",
+        nullptr
+    },
+    {
+        "Außen- und Innendrehen",
+        nullptr,
+        nullptr,
+        "Nach der Lage der Bearbeitungsstelle: Außendrehen und Innendrehen (Ausdrehen). Welches Problem gibt es beim Innendrehen?",
+        "Beim Außendrehen kann das Werkzeug groß genug gewählt werden, es wird nicht weggedrückt.\n"
+        "Beim Innendrehen ist der Platz in der Bohrung begrenzt: Die Bohrstange ist dünn und lang und wird durch die Schnittkräfte abgedrängt (weggedrückt), es entstehen Maß- und Formfehler und Rattern."
+    },
+    {
+        "Schneidengeometrie",
+        fv_schneide,
+        nullptr,
+        "Flächen und Schneiden am Drehmeißel:\n"
+        "Spanfläche (oben, darüber läuft der Span), Hauptschneide, Nebenschneide, Hauptfreifläche, Nebenfreifläche, Klemmhalter.\n"
+        "Schneidenecke: Einstellwinkel κ, Eckenwinkel ε, Eckenradius rε.",
+        nullptr
+    },
+    {
+        "Schneidenecke",
+        nullptr,
+        nullptr,
+        "Wie beeinflussen Eckenwinkel und Eckenradius die Stabilität? Wie wählt man sie beim Schruppen?",
+        "Je größer der Eckenwinkel, desto größer die Stabilität der Schneidkante.\n"
+        "Je größer der Eckenradius, desto größer die Stabilität der Schneidkante.\n"
+        "Beim Schruppen beide größer wählen, weil die Schneidenbelastung größer ist."
+    },
+    {
+        "Schneidkantenausführung",
+        nullptr,
+        nullptr,
+        "Die Standzeit hängt stark von der Ausführung der Schneidkante ab:\n"
+        "F scharfkantig: bruchgefährdet, für Kunststoffe und Aluminium\n"
+        "E verrundet: stabiler, für Stahl\n"
+        "T Fase: größere Stabilität, für gehärteten Stahl, Stahlguss\n"
+        "S Fase und Verrundung: höchste Belastbarkeit, für schwere Schnitte",
+        nullptr
+    },
+    {
+        "Spanungsgrößen",
+        nullptr,
+        nullptr,
+        "Durch das drehende Werkstück entsteht die Schnittbewegung, durch die Vorschubbewegung des Werkzeugs wird der Span abgenommen.\n"
+        "Vorschub f: der Weg, den das Werkzeug während einer Umdrehung des Werkstücks zurücklegt (mm).\n"
+        "Durch die Zustellbewegung wird die Schnitttiefe ap eingestellt.\n"
+        "vc hängt ab von: Festigkeit des Werkstückstoffs, Verschleißfestigkeit und Warmfestigkeit des Schneidstoffs.",
+        nullptr
+    },
+    {
+        "Schruppen und Schlichten",
+        nullptr,
+        nullptr,
+        "Schruppen: möglichst großes Zerspanvolumen in einer bestimmten Zeit (Vorbearbeitung). Großer Vorschub und große Schnitttiefe ap.\n"
+        "Schlichten: möglichst genaue Fertigung (Oberfläche, Maße) nach den Angaben der Zeichnung (Fertigbearbeitung). Kleiner Vorschub, kleine Schnitttiefe, die Schnittgeschwindigkeit ist größer als beim Schruppen.",
+        nullptr
+    },
+    {
+        "Drehwerkzeuge",
+        nullptr,
+        nullptr,
+        "Die Schneidrichtung ergibt sich aus der Lage der Hauptschneide zum Schaft: R (rechtsschneidend), L (linksschneidend), N (neutral).\n"
+        "Außendrehwerkzeuge: Kopierdrehmeißel, Stechdrehmeißel, Seitendrehmeißel, Gewindedrehmeißel.\n"
+        "Innendrehwerkzeuge: Bohrstangen (rechts oder links).",
+        nullptr
+    },
+    {
+        "Schnittdaten festlegen",
+        nullptr,
+        nullptr,
+        "Für die Bearbeitung festzulegen:\n"
+        "• Schnittgeschwindigkeit vc bzw. Drehzahl n\n"
+        "• Vorschub f bzw. Vorschubgeschwindigkeit vf\n"
+        "• Schnitttiefe ap (Zustellung)\n"
+        "Ziele: optimale Standzeit des Werkzeugs, günstige Spanbildung, geforderte Oberflächengüte, großes Spanungsvolumen, möglichst kleine Schnittkraft.",
+        nullptr
+    },
+    {
+        "Richtwerte Stahl",
+        nullptr,
+        "Stahl          HC-P15   HC-P35\n"
+        "Vorschub mm    0,4-0,6  0,6-0,8\n"
+        "C = 0,15 %     365-310  225-200\n"
+        "C = 0,35 %     315-265  195-170\n"
+        "C = 0,70 %     300-250  185-160\n"
+        "niedrigleg.    270-230  135-115",
+        "Tabelle Vorbearbeitung (Längsdrehen), Hartmetall beschichtet, vc in m/min:\n"
+        "Die Werte stammen aus dem Arbeitsblatt, sonst Tabellenbuch.",
+        nullptr
+    },
+    {
+        "Aufgabe: Flansch C70",
+        nullptr,
+        nullptr,
+        "Die Planfläche eines Flansches aus C70 (d = 120 mm, di = 65 mm) wird vorgedreht. Schneidplatte HC-P15, f = 0,5 mm. vc soll 20 % über dem Tabellen-Kleinstwert liegen. Verfahren, vc, dm, n und vf?",
+        "a) Quer-Plandrehen\n"
+        "b) Kleinstwert 250 m/min, plus 20 %: vc = 300 m/min\n"
+        "c) dm = (120 + 65) / 2 = 92,5 mm\n"
+        "d) n = 300 · 1000 / (π · 92,5) ≈ 1032 1/min\n"
+        "e) vf = n · f ≈ 1032 · 0,5 ≈ 516 mm/min"
+    },
+    {
+        "Aufgabe: Welle C15",
+        nullptr,
+        nullptr,
+        "Eine Welle aus C15 (d = 40 mm) wird längs rundgedreht. HC-P15, f = 0,4 mm. Der obere Tabellenwert wird zu 60 % ausgenutzt. vc, n und vf?",
+        "a) Oberer Wert 365 m/min, davon 60 %: vc = 219 m/min\n"
+        "b) n = 219 · 1000 / (π · 40) ≈ 1743 1/min\n"
+        "c) vf = n · f ≈ 1743 · 0,4 ≈ 697 mm/min"
+    },
 };
 static Lernstapel L_5_2_drehen = { "DREHEN", ANZAHL_VON(T_5_2_drehen), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_5_2_drehen };
 
@@ -2518,6 +2981,165 @@ static const Thema T_5_3_fraesen[] =
         "Hauptgetriebe: überträgt die Antriebsenergie des Motors auf die Arbeitsspindel.\n"
         "Vorschubgetriebe: überträgt die Antriebsenergie über Gewindespindeln zum Maschinentisch bzw. Querschlitten.",
         nullptr
+    },
+    {
+        "Fräsvorgang",
+        fv_fraeser_bewegungen,
+        nullptr,
+        "Das Fräswerkzeug führt die kreisförmige Schnittbewegung aus, das Werkstück gleichzeitig eine geradlinige Vorschubbewegung. Durch den unterbrochenen Schnitt entstehen kurze Späne. Der Vorschub f gibt den Weg in mm an, mit dem der Fräser pro Umdrehung in das Material eindringt.\n"
+        "Durch die Zustellbewegung werden die Eingriffsgrößen festgelegt: Schnitttiefe ap und Arbeitseingriff ae.",
+        nullptr
+    },
+    {
+        "Bewegungen",
+        nullptr,
+        "Bewegung   Art        durch\n"
+        "Schnitt    kreisförm. Werkzeug\n"
+        "Vorschub   geradlinig Werkstück\n"
+        "Zustellung geradlinig Werkstück",
+        "Bei manchen Maschinen macht das Werkzeug den Vorschub bzw. die Zustellung.",
+        nullptr
+    },
+    {
+        "Gegenlauf, Gleichlauf",
+        fv_gegenlauf,
+        nullptr,
+        "Gegenlauffräsen: Die Drehrichtung des Fräsers ist der Vorschubrichtung des Werkstücks entgegengesetzt. Der Span beginnt dünn und wird dick.\n"
+        "Gleichlauffräsen: Drehrichtung des Fräsers und Vorschubrichtung sind gleich gerichtet. Der Span beginnt dick. Braucht eine spielfreie Vorschubspindel.",
+        nullptr
+    },
+    {
+        "Werkzeugeingriff",
+        nullptr,
+        nullptr,
+        "Umfangfräsen: nur die Hauptschneiden am Umfang des Fräsers sind im Eingriff, die Oberfläche ist wellig.\n"
+        "Stirnfräsen: hauptsächlich die Nebenschneiden an der Stirnseite sind im Eingriff, es entstehen bogenförmige Riefen.\n"
+        "Stirn-Umfangfräsen: Haupt- und Nebenschneiden gleichzeitig, es entsteht eine ebene Fläche am Boden und eine rechtwinklige Seitenwand.",
+        nullptr
+    },
+    {
+        "Nach der Flächenform",
+        nullptr,
+        nullptr,
+        "Planfräsen: es werden ebene Flächen erzeugt.\n"
+        "Profilfräsen: das Profil des Fräsers bildet sich im Werkstück ab.\n"
+        "Weitere: Nutenfräsen, Formfräsen, Rundfräsen, Schraubfräsen (Gewinde).",
+        nullptr
+    },
+    {
+        "Fräswerkzeuge",
+        nullptr,
+        nullptr,
+        "Walzenfräser: ebene Flächen\n"
+        "Walzenstirnfräser: ebene Flächen und rechtwinklige Absätze\n"
+        "Scheibenfräser: Nuten\n"
+        "Schaftfräser: Langlöcher, kleinere Flächen und Nuten\n"
+        "Messerkopf: ebene Flächen, große Spanabnahme\n"
+        "Prüfungsfrage: Mit welchem Fräser fräst man eine Nut? Mit dem Schaftfräser (Nutenfräser) oder Scheibenfräser.",
+        nullptr
+    },
+    {
+        "Fräsertypen",
+        nullptr,
+        nullptr,
+        "Wie beim Bohrer nach Drall- und Spanwinkel:\n"
+        "Typ W: weiche, zähe oder langspanende Werkstoffe (wenige Zähne, großer Spanwinkel)\n"
+        "Typ N: Stahl und Gusseisen mit normaler Festigkeit\n"
+        "Typ H: harte, zähharte oder kurzspanende Werkstoffe (viele Zähne)\n"
+        "Großer Drallwinkel: mehrere Schneiden gleichzeitig im Eingriff, gleichmäßigere Schnittkräfte und ruhiger Lauf der Maschine.",
+        nullptr
+    },
+    {
+        "Kenngrößen",
+        nullptr,
+        "Größe             Zeichen Einh.\n"
+        "Schnittgeschw.    vc      m/min\n"
+        "Drehzahl          n       1/min\n"
+        "Vorschubgeschw.   vf      mm/min\n"
+        "Vorschub          f       mm\n"
+        "Vorschub je Zahn  fz      mm\n"
+        "Zähnezahl         z       -\n"
+        "Arbeitseingriff   ae      mm\n"
+        "Schnitttiefe      ap      mm",
+        nullptr,
+        nullptr
+    },
+    {
+        "Formeln Fräsen",
+        nullptr,
+        nullptr,
+        "n = vc · 1000 / (π · d) (vc in m/min, d in mm)\n"
+        "f = fz · z\n"
+        "vf = n · f = n · fz · z\n"
+        "Achtung: Die Einheit von f ist mm (je Umdrehung), nicht 1/min.",
+        nullptr
+    },
+    {
+        "Je-desto beim Fräsen",
+        nullptr,
+        nullptr,
+        "• Die Schnittgeschwindigkeit sollte möglichst hoch sein, um wirtschaftlich zu fertigen.\n"
+        "• Je größer fz, desto größer die Schnittkraft und der Werkzeugverschleiß.\n"
+        "• Schlichten: geringe Materialabnahme, ap ca. 0,2 bis 0,3 mm. Schruppen: ap möglichst groß, Grenze ist die Antriebsleistung der Maschine.\n"
+        "• Je größer Schnitttiefe und Arbeitseingriff, desto größer das Spanvolumen.\n"
+        "vc hängt ab von: Werkstoff des Werkstücks, Fräserart, Schneidstoff, Schruppen oder Schlichten.",
+        nullptr
+    },
+    {
+        "Richtwerte Stirnfräsen",
+        nullptr,
+        "Werkstoff   vc vor  fz vor\n"
+        "S235, C15   100-200 0,1-0,4\n"
+        "C45,42CrMo4 80-180  0,1-0,4\n"
+        "GJL-150     70-140  0,1-0,5\n"
+        "Werkstoff   vc fert fz fert\n"
+        "S235, C15   100-280 0,1-0,3\n"
+        "C45,42CrMo4 100-220 0,06-0,3\n"
+        "GJL-150     80-250  0,1-0,25",
+        "Hartmetall, Vorfräsen bzw. Fertigfräsen:",
+        nullptr
+    },
+    {
+        "Aufgabe: Führungsbahn",
+        nullptr,
+        nullptr,
+        "Führungsbahnen aus 16MnCr5 werden vorgefräst (Mittelwerte der Tabelle, Zeile C45). Planfräser d = 150 mm, z = 8. vc, n, fz, f, vf?",
+        "a) vc = (80 + 180) / 2 = 130 m/min\n"
+        "b) n = 130 · 1000 / (π · 150) ≈ 276 1/min\n"
+        "c) fz = (0,1 + 0,4) / 2 = 0,25 mm\n"
+        "d) f = fz · z = 0,25 · 8 = 2 mm\n"
+        "e) vf = n · f = 276 · 2 = 552 mm/min"
+    },
+    {
+        "Aufgabe: Getriebegehäuse",
+        nullptr,
+        nullptr,
+        "Die Flanschfläche eines Getriebegehäuses aus GJL-150 wird mit einem Fräskopf d = 315 mm, z = 12 fertiggefräst. vc und fz jeweils 1,3 · Mindestwert.",
+        "a) vc = 1,3 · 80 = 104 m/min\n"
+        "b) n = 104 · 1000 / (π · 315) ≈ 105 1/min\n"
+        "c) fz = 1,3 · 0,1 = 0,13 mm\n"
+        "d) f = 0,13 · 12 = 1,56 mm\n"
+        "e) vf = 105 · 1,56 ≈ 164 mm/min"
+    },
+    {
+        "Aufgabe: Formplatte",
+        nullptr,
+        nullptr,
+        "Eine Tasche in einer Formplatte aus 16MnCr5 wird mit einem Schaftfräser d = 45 mm, z = 4 vorgefräst, mit den Mindestwerten. Die Maschine hat ein Stufenrädergetriebe.",
+        "a) vc = 80 m/min\n"
+        "b) n = 80 · 1000 / (π · 45) ≈ 566 1/min, eingestellt die nächst kleinere Stufe: 500 1/min\n"
+        "c) fz = 0,1 mm\n"
+        "d) vf = n · fz · z = 500 · 0,1 · 4 = 200 mm/min"
+    },
+    {
+        "Aufgabe: Flachführung",
+        nullptr,
+        nullptr,
+        "Eine Flachführung aus 42CrMo4 wird in einem Schnitt vorgefräst. Messerkopf d = 125 mm mit 8 Hartmetallschneiden. Welche Drehzahl und welcher Vorschub (Mittelwerte)?",
+        "vc = 130 m/min, fz = 0,25 mm\n"
+        "n = 130 · 1000 / (π · 125) ≈ 331 1/min\n"
+        "f = 0,25 · 8 = 2 mm\n"
+        "vf = 331 · 2 ≈ 662 mm/min"
     },
 };
 static Lernstapel L_5_3_fraesen = { "FRÄSEN", ANZAHL_VON(T_5_3_fraesen), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_5_3_fraesen };
@@ -2611,6 +3233,37 @@ static const Thema T_5_4_biegen[] =
         "Gerade: 4 · 30 - 2 (Spalt) = 118 mm\n"
         "L = 118 + 50,3 ≈ 168,3 mm"
     },
+    {
+        "Ü3: Bügel aus Rundstahl",
+        fv_buegel,
+        nullptr,
+        "Ein Bügel aus Rundstahl Ø8 wird gebogen: Außenradius R24, Gesamthöhe links 89 mm, rechts 64 mm. Bestimme rm, dm, l1, l2 und die gestreckte Länge.",
+        "rm = 24 - 8/2 = 20 mm, dm = 2 · rm = 40 mm\n"
+        "l2 = 89 - 24 = 65 mm (links bis Bogenmitte)\n"
+        "l1 = 64 - 24 = 40 mm (rechts)\n"
+        "Bogen 180°: π · 20 ≈ 62,8 mm\n"
+        "L = 65 + 40 + 62,8 ≈ 167,8 mm"
+    },
+    {
+        "Ausgleichswert",
+        nullptr,
+        nullptr,
+        "Bei Blechen mit 90°-Biegungen kann man auch mit den Außenmaßen rechnen und je Biegestelle einen Ausgleichswert v abziehen (Tabellenbuch):\n"
+        "L = a + b + c + … - n · v\n"
+        "n: Anzahl der Biegestellen, v: Ausgleichswert (hängt von Dicke s und Radius r ab).\n"
+        "Das ist schneller, gilt aber nur für die Winkel, für die es Tabellenwerte gibt (meist 90°).",
+        nullptr
+    },
+    {
+        "Verbindungswinkel",
+        fv_verbindungswinkel,
+        nullptr,
+        "Für Schaltschränke fehlt ein Verbindungswinkel für Hutschienen: Blech s = 1 mm, Radien R1, Außenmaße 40, 60 und Gesamthöhe 68 mm. Bestimme die Zuschnittlänge.",
+        "l1 = 40 mm, l2 = 60 mm\n"
+        "l3 = 68 - 40 + 1 = 29 mm\n"
+        "2 Biegestellen, v = 1,9 mm (Tabellenbuch, s = 1, r = 1)\n"
+        "L = 40 + 60 + 29 - 2 · 1,9 = 125,2 mm"
+    },
 };
 static Lernstapel L_5_4_biegen = { "BIEGEN", ANZAHL_VON(T_5_4_biegen), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_5_4_biegen };
 
@@ -2646,11 +3299,188 @@ static const Karte K_5_5_fragen[] =
     { "Dicker Werkstoff: Mindestbiegeradius?", "größer" },
     { "Stempel drückt, bis es am Gesenk anliegt", "Gesenkbiegen" },
     { "Wangen klemmen, Biegewange schwenkt", "Schwenkbiegen" },
+    { "Spindel zum Gewindedrehen", "Leitspindel" },
+    { "Spindel für Längs- und Planvorschub", "Zugspindel" },
+    { "Stützt lange Werkstücke ab", "Reitstock" },
+    { "Wird beim Innendrehen abgedrängt", "Bohrstange" },
+    { "Einstich drehen", "Einstechdrehen" },
+    { "Größerer Eckenradius", "stabilere Schneidkante" },
+    { "Schneidkante F", "scharfkantig" },
+    { "Schneidkante S", "Fase und Verrundung" },
+    { "Großer Vorschub, große Schnitttiefe", "Schruppen" },
+    { "Weg des Werkzeugs je Umdrehung", "Vorschub f" },
+    { "Fräser dreht gegen die Vorschubrichtung", "Gegenlauffräsen" },
+    { "Fräser dreht mit der Vorschubrichtung", "Gleichlauffräsen" },
+    { "Nuten fräsen", "Schaftfräser, Scheibenfräser" },
+    { "Große ebene Flächen fräsen", "Messerkopf" },
+    { "Vorschub beim Fräsen", "f = fz · z" },
+    { "Vorschubgeschwindigkeit beim Fräsen", "vf = n · fz · z" },
+    { "Arbeitseingriff", "ae" },
+    { "Schnitttiefe", "ap" },
+    { "Gestreckte Länge mit Ausgleichswert", "L = a + b + c - n · v" },
 };
 static uint16_t R_5_5_fragen[ANZAHL_VON(K_5_5_fragen)];
 static uint8_t  G_5_5_fragen[(ANZAHL_VON(K_5_5_fragen) + 7) / 8];
 static Stapel S_5_5_fragen = { "FRAGEN", K_5_5_fragen, ANZAHL_VON(K_5_5_fragen), R_5_5_fragen, G_5_5_fragen, "g5_5_fragen", false, false, 0, false, false, false };
 static AuswahlQuiz Q_5_5_fragen = { "QUIZ", 0, nullptr, nullptr, 0, 0 };
+
+// 07_grundlagen/1_werkstoffe.txt
+static const Thema T_6_1_werkstoffe[] =
+{
+    {
+        "Was sind Werkstoffe?",
+        nullptr,
+        nullptr,
+        "Werkstoffe sind Stoffe, die zur Herstellung von Werkstücken, Werkzeugen und Halbzeugen verwendet werden. Sie sind von anderen Stoffen wie Rohstoffen oder Hilfsstoffen zu unterscheiden.",
+        nullptr
+    },
+    {
+        "Stoffe in der Technik",
+        nullptr,
+        nullptr,
+        "Naturstoffe: kommen in der Natur vor (Holz, Erdöl, Kohle, Wolle, gediegene Metalle wie Gold)\n"
+        "Rohstoffe: Ausgangsstoffe für Werkstoffe (Erze, gefördertes Erdöl, Schrott)\n"
+        "Werkstoffe: Metalle, Nichtmetalle, Verbundwerkstoffe\n"
+        "Fertigprodukte: Werkstücke, Werkzeuge, Halbzeuge (Motorblock, Hammer, Rohr, Blech)\n"
+        "Hilfsstoffe: halten den Prozess aufrecht, gehen nicht ins Produkt ein (Schmierstoffe, Schleifmittel, Kühlmittel, Brennstoffe, Reinigungsmittel)",
+        nullptr
+    },
+    {
+        "Vom Naturstoff zum Teil",
+        nullptr,
+        nullptr,
+        "Naturstoff → (menschliche oder maschinelle Arbeit) → Rohstoff → (Produktionsprozess) → Werkstoff → (Fertigungsprozess) → Fertigprodukt.\n"
+        "Hilfsstoffe werden in allen Schritten gebraucht.",
+        nullptr
+    },
+    {
+        "Einteilung",
+        gr_werkstoffe,
+        nullptr,
+        "Nach dem stofflichen Aufbau gibt es drei Gruppen:\n"
+        "1. Metalle\n"
+        "2. Nichtmetalle\n"
+        "3. Verbundwerkstoffe",
+        nullptr
+    },
+    {
+        "Metalle",
+        nullptr,
+        nullptr,
+        "Metalle haben die größte technische Bedeutung, wegen ihrer hohen Festigkeit und Verformbarkeit.\n"
+        "Eisenwerkstoffe (Hauptbestandteil Eisen, Fe):\n"
+        "• Stähle: Kohlenstoffgehalt C ≤ 2,06 %, z. B. Baustahl, Federstahl\n"
+        "• Gusswerkstoffe: C > 2,06 %, z. B. Gusseisen",
+        nullptr
+    },
+    {
+        "Nichteisenmetalle",
+        nullptr,
+        nullptr,
+        "Enthalten kein Eisen als Hauptbestandteil. Unterschieden nach der Dichte, Grenze 5 kg/dm³:\n"
+        "Leichtmetalle (Dichte ≤ 5 kg/dm³): Aluminium (Al), Magnesium (Mg), Titan (Ti)\n"
+        "Schwermetalle (Dichte > 5 kg/dm³): Kupfer (Cu), Blei (Pb), Zink (Zn), Zinn (Sn)",
+        nullptr
+    },
+    {
+        "Nichtmetalle",
+        nullptr,
+        nullptr,
+        "Natürliche Werkstoffe: Holz, Leder, Stein, Graphit\n"
+        "Künstliche Werkstoffe: Kunststoffe, Keramik, Glas. Die wichtigste Gruppe sind synthetisch hergestellte Kunststoffe.",
+        nullptr
+    },
+    {
+        "Verbundwerkstoffe",
+        nullptr,
+        nullptr,
+        "Entstehen durch eine Kombination aus mindestens zwei Werkstoffen aus gleichen oder unterschiedlichen Gruppen. So erhält man Eigenschaften, die ein Werkstoff allein nicht hat.\n"
+        "Beispiele: Stahlbeton (Stahl für Zug, Beton für Druck), GFK und CFK (glas- bzw. kohlenstofffaserverstärkter Kunststoff), Hartmetall.",
+        nullptr
+    },
+};
+static Lernstapel L_6_1_werkstoffe = { "WERKSTOFFE", ANZAHL_VON(T_6_1_werkstoffe), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_6_1_werkstoffe };
+
+// 07_grundlagen/2_flaechen.txt
+static const Thema T_6_2_flaechen[] =
+{
+    {
+        "Formeln",
+        gr_flaechen,
+        nullptr,
+        "Quadrat: A = l²\n"
+        "Rechteck: A = l · b\n"
+        "Parallelogramm: A = l · b (b ist die senkrechte Höhe)\n"
+        "Trapez: A = (l1 + l2) / 2 · b\n"
+        "Dreieck: A = l · b / 2",
+        nullptr
+    },
+    {
+        "Zusammengesetzte Flächen",
+        nullptr,
+        nullptr,
+        "Zusammengesetzte Flächen teilt man in einfache Teilflächen (Rechteck, Dreieck, Trapez …), berechnet jede einzeln und addiert sie:\n"
+        "A = A1 + A2 + A3 + …\n"
+        "Ausschnitte (Löcher, Schlitze) werden abgezogen.\n"
+        "Einheiten: 1 m² = 100 dm² = 10 000 cm² = 1 000 000 mm²",
+        nullptr
+    },
+    {
+        "Aufgabe 1: Platte",
+        nullptr,
+        nullptr,
+        "Trapez mit l1 = 6000 mm unten, l2 = 4000 mm oben, Höhe 3000 mm. Von unten ist ein Schlitz 1000 mm breit und 2000 mm hoch ausgeschnitten. Fläche in m²?",
+        "Trapez: A = (6000 + 4000) / 2 · 3000 mm² = 15 000 000 mm² = 15 m²\n"
+        "Schlitz: 1000 · 2000 mm² = 2 m²\n"
+        "A = 15 m² - 2 m² = 13 m²\n"
+        "(Den Schlitz nicht vergessen!)"
+    },
+    {
+        "Aufgabe 3: Pleuelstange",
+        gr_pleuel,
+        nullptr,
+        "I-Querschnitt: Breite 60 mm, Gesamthöhe 100 mm, Steg 45 mm hoch. Wie groß muss die Stegbreite x sein, damit die Fläche 42,9 cm² ist?",
+        "Flansche: je 60 · (100 - 45)/2 = 60 · 27,5 = 1650 mm², zusammen 3300 mm²\n"
+        "Gesamt: 42,9 cm² = 4290 mm²\n"
+        "Steg: 4290 - 3300 = 990 mm²\n"
+        "x = 990 mm² / 45 mm = 22 mm"
+    },
+    {
+        "Aufgabe 4: Laufschiene",
+        gr_laufschiene,
+        nullptr,
+        "Profil 40 mm breit, rechts 26 mm hoch, Unterseite mit 14 % Neigung. Gesucht: Höhe x links und die Querschnittsfläche.",
+        "14 % Neigung auf 40 mm: 0,14 · 40 = 5,6 mm\n"
+        "x = 26 - 5,6 = 20,4 mm\n"
+        "Trapez: A = (26 + 20,4) / 2 · 40 = 928 mm² = 9,28 cm²"
+    },
+};
+static Lernstapel L_6_2_flaechen = { "FLÄCHEN", ANZAHL_VON(T_6_2_flaechen), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_6_2_flaechen };
+
+// 07_grundlagen/3_fragen.txt
+static const Karte K_6_3_fragen[] =
+{
+    { "Holz, Erdöl, Wolle, Gold", "Naturstoffe" },
+    { "Erze, Schrott", "Rohstoffe" },
+    { "Schmierstoffe, Kühlmittel", "Hilfsstoffe" },
+    { "Motorblock, Hammer, Blech", "Fertigprodukte" },
+    { "Stahl: Kohlenstoffgehalt", "C ≤ 2,06 %" },
+    { "Gusswerkstoffe: Kohlenstoffgehalt", "C > 2,06 %" },
+    { "Grenze Leicht-/Schwermetall", "5 kg/dm³" },
+    { "Aluminium, Magnesium, Titan", "Leichtmetalle" },
+    { "Kupfer, Blei, Zink", "Schwermetalle" },
+    { "Kunststoff, Keramik, Glas", "künstliche Nichtmetalle" },
+    { "Stahlbeton, GFK, CFK", "Verbundwerkstoffe" },
+    { "Fläche Trapez", "A = (l1 + l2) / 2 · b" },
+    { "Fläche Dreieck", "A = l · b / 2" },
+    { "Fläche Parallelogramm", "A = l · b" },
+    { "1 m² in mm²", "1 000 000 mm²" },
+    { "14 % Neigung auf 40 mm", "5,6 mm" },
+};
+static uint16_t R_6_3_fragen[ANZAHL_VON(K_6_3_fragen)];
+static uint8_t  G_6_3_fragen[(ANZAHL_VON(K_6_3_fragen) + 7) / 8];
+static Stapel S_6_3_fragen = { "FRAGEN", K_6_3_fragen, ANZAHL_VON(K_6_3_fragen), R_6_3_fragen, G_6_3_fragen, "g6_3_fragen", false, false, 0, false, false, false };
+static AuswahlQuiz Q_6_3_fragen = { "QUIZ", 0, nullptr, nullptr, 0, 0 };
 
 
 // ------------------------------------------------------------
@@ -2664,6 +3494,10 @@ static const BereichEintrag E_0[] =
     { E_QUIZ, "QUIZ", "QUIZ", nullptr, &S_0_2_fragen, &Q_0_2_fragen },
     { E_LERNKARTEN, "FÜHRUNGEN", "FÜHRUNGEN", &L_0_3_fuehrungen, nullptr, nullptr },
     { E_LERNKARTEN, "KUPPLUNGEN", "KUPPLUNGEN", &L_0_4_kupplungen, nullptr, nullptr },
+    { E_LERNKARTEN, "FÜGEN", "FÜGEN", &L_0_5_fuegen, nullptr, nullptr },
+    { E_LERNKARTEN, "SCHRAUBEN, MUTTERN", "SCHRAUBEN, MUTTERN", &L_0_6_schrauben, nullptr, nullptr },
+    { E_KARTEIKARTEN, "FRAGEN FÜGEN", "FRAGEN FÜGEN", nullptr, &S_0_7_fragen_schrauben, nullptr },
+    { E_QUIZ, "QUIZ FÜGEN", "QUIZ FÜGEN", nullptr, &S_0_7_fragen_schrauben, &Q_0_7_fragen_schrauben },
 };
 
 static const BereichEintrag E_1[] =
@@ -2713,6 +3547,14 @@ static const BereichEintrag E_5[] =
     { E_QUIZ, "QUIZ", "QUIZ", nullptr, &S_5_5_fragen, &Q_5_5_fragen },
 };
 
+static const BereichEintrag E_6[] =
+{
+    { E_LERNKARTEN, "WERKSTOFFE", "WERKSTOFFE", &L_6_1_werkstoffe, nullptr, nullptr },
+    { E_LERNKARTEN, "FLÄCHEN", "FLÄCHEN", &L_6_2_flaechen, nullptr, nullptr },
+    { E_KARTEIKARTEN, "FRAGEN", "FRAGEN", nullptr, &S_6_3_fragen, nullptr },
+    { E_QUIZ, "QUIZ", "QUIZ", nullptr, &S_6_3_fragen, &Q_6_3_fragen },
+};
+
 extern const Bereich BEREICHE[] =
 {
     { "MASCH.-ELEMENTE", "MASCHINEN-\n"
@@ -2727,6 +3569,8 @@ extern const Bereich BEREICHE[] =
       "GESELLSCHAFT", E_4, ANZAHL_VON(E_4) },
     { "SPANEN, BIEGEN", "FERTIGUNGS-\n"
       "VERFAHREN", E_5, ANZAHL_VON(E_5) },
+    { "GRUNDLAGEN", "WERKSTOFFE\n"
+      "UND MATHE", E_6, ANZAHL_VON(E_6) },
 };
 
 extern const int ANZAHL_BEREICHE = ANZAHL_VON(BEREICHE);

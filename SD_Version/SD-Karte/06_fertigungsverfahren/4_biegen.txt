@@ -73,3 +73,30 @@ loesung:
     Außenradius 10 mm, gerade je Seite: 50 - 2·10 = 30 mm
     Gerade: 4 · 30 - 2 (Spalt) = 118 mm
     L = 118 + 50,3 ≈ 168,3 mm
+
+# --- aus "Gestreckte Länge 2" und "Gestreckte Länge II"
+
+=== Ü3: Bügel aus Rundstahl
+bild: fv.buegel
+Ein Bügel aus Rundstahl Ø8 wird gebogen: Außenradius R24, Gesamthöhe links 89 mm, rechts 64 mm. Bestimme rm, dm, l1, l2 und die gestreckte Länge.
+loesung:
+    rm = 24 - 8/2 = 20 mm, dm = 2 · rm = 40 mm
+    l2 = 89 - 24 = 65 mm (links bis Bogenmitte)
+    l1 = 64 - 24 = 40 mm (rechts)
+    Bogen 180°: π · 20 ≈ 62,8 mm
+    L = 65 + 40 + 62,8 ≈ 167,8 mm
+
+=== Ausgleichswert
+Bei Blechen mit 90°-Biegungen kann man auch mit den Außenmaßen rechnen und je Biegestelle einen Ausgleichswert v abziehen (Tabellenbuch):
+L = a + b + c + … - n · v
+n: Anzahl der Biegestellen, v: Ausgleichswert (hängt von Dicke s und Radius r ab).
+Das ist schneller, gilt aber nur für die Winkel, für die es Tabellenwerte gibt (meist 90°).
+
+=== Verbindungswinkel
+bild: fv.verbindungswinkel
+Für Schaltschränke fehlt ein Verbindungswinkel für Hutschienen: Blech s = 1 mm, Radien R1, Außenmaße 40, 60 und Gesamthöhe 68 mm. Bestimme die Zuschnittlänge.
+loesung:
+    l1 = 40 mm, l2 = 60 mm
+    l3 = 68 - 40 + 1 = 29 mm
+    2 Biegestellen, v = 1,9 mm (Tabellenbuch, s = 1, r = 1)
+    L = 40 + 60 + 29 - 2 · 1,9 = 125,2 mm
