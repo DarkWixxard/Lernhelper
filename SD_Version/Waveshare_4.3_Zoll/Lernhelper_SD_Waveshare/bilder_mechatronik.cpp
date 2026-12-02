@@ -2,7 +2,8 @@
 // BILDER: MECHATRONIK
 //
 // Zeichnungen für alle Bereiche: Maschinenelemente, Toleranzen
-// und Passungen, Wechselstrom, Fertigung und Politik. Jede Zeichnung ist eine Funktion, die auf
+// und Passungen, Wechselstrom, Fertigung, Politik und
+// Fertigungsverfahren (Bohren, Drehen, Fräsen, Biegen). Jede Zeichnung ist eine Funktion, die auf
 // eine Fläche von 280 x 110 Punkten zeichnet.
 //
 // Die Textdateien rufen die Bilder über ihren Namen auf, z. B.
@@ -11,7 +12,8 @@
 // Name mit "_" statt ".", also mech_biegung.
 //
 // Die Namen beginnen mit dem Bereich: mech. (Maschinenelemente,
-// Passungen), et. (Wechselstrom), fert. (Fertigung), pol. (Politik).
+// Passungen), et. (Wechselstrom), fert. (Fertigung), pol. (Politik),
+// fv. (Fertigungsverfahren).
 //
 // Diese Datei ist im normalen Lernhelper und in der SD-Version
 // gleich. Neues Bild: Funktion schreiben, unten eintragen, dann
@@ -1350,6 +1352,283 @@ void pol_grundrechte(lv_obj_t *f)
 }
 
 
+// ============================================================
+// FERTIGUNGSVERFAHREN (Bohren, Drehen, Fräsen, Biegen)
+// ============================================================
+
+// Spiralbohrer von der Seite, Spitze bei (sx, sy) nach unten,
+// Breite b, Länge l (nach oben)
+static void bohrer(lv_obj_t *f, int sx, int sy, int b, int l, int spitze_h)
+{
+    int x1 = sx - b / 2, x2 = sx + b / 2;
+    linie(f, { P(x1, sy - l), P(x1, sy - spitze_h), P(sx, sy), P(x2, sy - spitze_h),
+               P(x2, sy - l) }, 2);
+    // Spannuten als schräge Linien
+    for (int y = sy - spitze_h - 4; y > sy - l + 10; y -= 14)
+    {
+        linie(f, { P(x1, y), P(x2, y - 10) }, 1);
+        umfaerben(f, 1, GRAU);
+    }
+}
+
+void fv_bohrbewegung(lv_obj_t *f)
+{
+    schraffur(f, 60, 80, 160, 28);
+    bohrer(f, 140, 86, 30, 80, 12);
+    bogen(f, 140, 20, 26, 8, 200, 340, GELB);
+    beschriftung(f, "vc", 172, 4, GELB);
+    farbpfeil(f, P(196, 30), P(196, 66), ROT);
+    beschriftung(f, "f", 202, 40, ROT);
+    beschriftung(f, "Schnitt-", 2, 20, GELB);
+    beschriftung(f, "bewegung", 2, 36, GELB);
+    beschriftung(f, "Vorschub", 214, 60, ROT);
+}
+
+void fv_spiralbohrer(lv_obj_t *f)
+{
+    // liegend: Spitze rechts, Schaft links
+    linie(f, { P(10, 42), P(120, 42) }, 2);
+    linie(f, { P(10, 68), P(120, 68) }, 2);
+    linie(f, { P(10, 42), P(10, 68) }, 2);
+    beschriftung(f, "Schaft", 40, 72, GRAU);
+    linie(f, { P(120, 40), P(240, 40), P(262, 55), P(240, 70), P(120, 70), P(120, 40) }, 2);
+    for (int x = 130; x < 236; x += 20)
+    {
+        linie(f, { P(x, 70), P(x + 14, 40) }, 1);
+        umfaerben(f, 1, GRAU);
+    }
+    beschriftung(f, "Schneidteil", 150, 74, GRAU);
+    farbpfeil(f, P(124, 16), P(168, 52), GELB);
+    beschriftung(f, "Spannut", 96, 0, GELB);
+    farbpfeil(f, P(254, 16), P(254, 48), ROT);
+    beschriftung(f, "Hauptschneide", 164, 0, ROT);
+    farbpfeil(f, P(214, 96), P(214, 72), BLAU);
+    beschriftung(f, "Führungsfase", 170, 94, BLAU);
+    masspfeil(f, P(232, 40), P(232, 70), ORANGE);
+    beschriftung(f, "d", 218, 48, ORANGE);
+}
+
+// Spitze mit Spitzenwinkel: schmale (80°) und breite (130°)
+static void bohrerspitze(lv_obj_t *f, int sx, int sy, int halb_breit, int spitze_h, const char *text)
+{
+    linie(f, { P(sx - halb_breit, 10), P(sx - halb_breit, sy - spitze_h), P(sx, sy),
+               P(sx + halb_breit, sy - spitze_h), P(sx + halb_breit, 10) }, 2);
+    farblinie(f, { P(sx - halb_breit, sy - spitze_h), P(sx, sy) }, ROT, 3);
+    beschriftung(f, text, sx - 14, sy + 4, GELB);
+}
+
+void fv_spitzenwinkel(lv_obj_t *f)
+{
+    // tan(40°) ≈ 0,84: Spitze 24/0,84 ≈ 29 hoch
+    bohrerspitze(f, 70, 80, 24, 29, "80°");
+    // tan(65°) ≈ 2,14: Spitze 24/2,14 ≈ 11 hoch
+    bohrerspitze(f, 210, 80, 24, 11, "130°");
+    beschriftung(f, "lange", 2, 30, ROT);
+    beschriftung(f, "Schneide", 2, 46, ROT);
+    beschriftung(f, "kurz", 240, 50, ROT);
+}
+
+void fv_vorbohren(lv_obj_t *f)
+{
+    schraffur(f, 30, 50, 90, 58);
+    schraffur(f, 160, 50, 90, 58);
+    // Vorbohrung
+    rechteck(f, 69, 50, 12, 58, 1, true);
+    lv_obj_set_style_bg_color(lv_obj_get_child(f, -1), lv_color_hex(0x101820), 0);
+    rechteck(f, 199, 50, 12, 58, 1, true);
+    lv_obj_set_style_bg_color(lv_obj_get_child(f, -1), lv_color_hex(0x101820), 0);
+    bohrer(f, 75, 48, 12, 44, 6);
+    bohrer(f, 205, 60, 36, 56, 14);
+    beschriftung(f, "1. vorbohren", 18, 0, GELB);
+    beschriftung(f, "2. aufbohren", 150, 0, GELB);
+}
+
+void fv_drehen(lv_obj_t *f)
+{
+    // Längs-Runddrehen links
+    schraffur(f, 4, 26, 10, 60);
+    zylinder(f, 14, 36, 110, 40);
+    mittellinie(f, 4, 130, 56);
+    linie(f, { P(96, 92), P(102, 78), P(114, 92) }, 2);
+    umfaerben(f, 1, GELB);
+    farbpfeil(f, P(96, 100), P(60, 100), ROT);
+    bogen(f, 30, 56, 6, 26, -90, 120, BLAU);
+    beschriftung(f, "längs", 40, 0, GELB);
+    // Quer-Plandrehen rechts
+    schraffur(f, 150, 26, 10, 60);
+    zylinder(f, 160, 36, 70, 40);
+    mittellinie(f, 150, 270, 56);
+    linie(f, { P(244, 30), P(232, 36), P(244, 44) }, 2);
+    umfaerben(f, 1, GELB);
+    farbpfeil(f, P(254, 30), P(254, 54), ROT);
+    beschriftung(f, "plan", 196, 0, GELB);
+    beschriftung(f, "f", 260, 34, ROT);
+}
+
+void fv_fraesen(lv_obj_t *f)
+{
+    // Werkstück
+    schraffur(f, 20, 70, 240, 34);
+    // Fräser mit Schneiden
+    kreis(f, 120, 40, 28);
+    for (int i = 0; i < 8; i++)
+    {
+        float w = i * 3.14159265f / 4;
+        int x1 = 120 + (int)(28 * cosf(w)), y1 = 40 + (int)(28 * sinf(w));
+        int x2 = 120 + (int)(36 * cosf(w + 0.25f)), y2 = 40 + (int)(36 * sinf(w + 0.25f));
+        linie(f, { P(x1, y1), P(x2, y2) }, 2);
+    }
+    kreis(f, 120, 40, 5);
+    bogen(f, 120, 40, 46, 46, -150, -40, GELB);
+    beschriftung(f, "Schnittbewegung", 150, 0, GELB);
+    farbpfeil(f, P(220, 60), P(260, 60), ROT);
+    beschriftung(f, "Vorschub", 196, 42, ROT);
+    beschriftung(f, "Werkstück", 24, 50, GRAU);
+}
+
+void fv_fraesmaschine(lv_obj_t *f)
+{
+    // Gestell
+    rechteck(f, 10, 10, 50, 96);
+    beschriftung(f, "Gestell", 12, 50, GRAU);
+    // Querschlitten oben mit Spindel
+    feld(f, 60, 10, 150, 22, BLAU);
+    beschriftung(f, "Querschlitten", 80, 12);
+    linie(f, { P(150, 32), P(150, 46) }, 3);
+    kreis(f, 150, 52, 8);
+    beschriftung(f, "Spindel", 166, 40, GELB);
+    // Tisch
+    feld(f, 70, 62, 190, 14, ORANGE);
+    beschriftung(f, "Tisch", 214, 78, ORANGE);
+    // Konsole
+    rechteck(f, 100, 76, 70, 30);
+    beschriftung(f, "Vorschub", 104, 82, GRAU);
+    masspfeil(f, P(80, 90), P(80, 66), ROT);
+}
+
+// Gebogener Streifen: außen Zug, innen Druck, Mitte neutral
+void fv_biegezonen(lv_obj_t *f)
+{
+    // drei Bögen um (140, 112): außen, neutrale Faser, innen
+    bogen(f, 140, 112, 100, 100, -160, -20, ROT, false);
+    bogen(f, 140, 112, 85, 85, -160, -20, GELB, false);
+    bogen(f, 140, 112, 70, 70, -160, -20, BLAU, false);
+    beschriftung(f, "1 Zug (gestreckt)", 150, -2, ROT);
+    beschriftung(f, "3 neutrale Faser", 2, -2, GELB);
+    farbpfeil(f, P(40, 18), P(72, 54), GELB);
+    beschriftung(f, "2 Druck", 112, 80, BLAU);
+}
+
+void fv_freies_biegen(lv_obj_t *f)
+{
+    // Matrize
+    linie(f, { P(40, 100), P(40, 60), P(110, 60), P(140, 90), P(170, 60), P(240, 60),
+               P(240, 100) }, 2);
+    umfaerben(f, 1, GRAU);
+    // gebogenes Blech
+    linie(f, { P(40, 48), P(110, 56), P(140, 80), P(170, 56), P(240, 48) }, 3);
+    umfaerben(f, 1, ORANGE);
+    // Stempel
+    linie(f, { P(124, 0), P(124, 56), P(140, 74), P(156, 56), P(156, 0) }, 2);
+    umfaerben(f, 1, BLAU);
+    farbpfeil(f, P(172, 4), P(172, 36), ROT);
+    beschriftung(f, "F", 178, 4, ROT);
+    beschriftung(f, "Stempel", 58, 8, BLAU);
+    beschriftung(f, "Matrize", 180, 80, GRAU);
+}
+
+// Bogen mit Innenradius, Dicke und neutraler Faser
+void fv_gestreckte_laenge(lv_obj_t *f)
+{
+    // Winkel: senkrechter Schenkel links, Bogen um (90, 40),
+    // waagrechter Schenkel unten. ri = 20, s = 20, rm = 30
+    constexpr int CX = 90, CY = 40;
+    linie(f, { P(50, 0), P(50, CY) }, 2);
+    linie(f, { P(70, 0), P(70, CY) }, 2);
+    bogen(f, CX, CY, 20, 20, 90, 180, 0xFFFFFF, false);
+    bogen(f, CX, CY, 40, 40, 90, 180, 0xFFFFFF, false);
+    linie(f, { P(CX, 60), P(250, 60) }, 2);
+    linie(f, { P(CX, 80), P(250, 80) }, 2);
+    // neutrale Faser
+    gestrichelt(f, P(60, 0), P(60, CY), 1);
+    umfaerben(f, 1, GELB);
+    bogen(f, CX, CY, 30, 30, 90, 180, GELB, false);
+    gestrichelt(f, P(CX, 70), P(250, 70), 1);
+    umfaerben(f, 1, GELB);
+    punkt(f, CX, CY);
+    farbpfeil(f, P(CX, CY), P(CX - 14, CY + 14), BLAU);
+    beschriftung(f, "ri", 96, 34, BLAU);
+    beschriftung(f, "rm", 4, 70, GELB);
+    farbpfeil(f, P(26, 74), P(66, 60), GELB);
+    masspfeil(f, P(240, 60), P(240, 80), ORANGE);
+    beschriftung(f, "s", 252, 62, ORANGE);
+    beschriftung(f, "neutrale Faser", 120, 84, GELB);
+}
+
+void fv_rohrschelle(lv_obj_t *f)
+{
+    // Maßstab 1 mm = 2,5 Punkte, Mitte x = 140, Unterkante y = 100.
+    // Füße 4 mm dick, Fußbögen innen R6, Bogen oben innen R10.
+    constexpr uint32_t W = 0xFFFFFF;
+    // Füße (x = ±20 bis ±32 mm)
+    linie(f, { P(90, 90), P(60, 90), P(60, 100), P(90, 100) }, 2);
+    linie(f, { P(190, 90), P(220, 90), P(220, 100), P(190, 100) }, 2);
+    // Fußbögen um (±20, 10) mm, innen 15, außen 25 Punkte
+    bogen(f, 90, 75, 15, 15, 0, 90, W, false);
+    bogen(f, 90, 75, 25, 25, 0, 90, W, false);
+    bogen(f, 190, 75, 15, 15, 90, 180, W, false);
+    bogen(f, 190, 75, 25, 25, 90, 180, W, false);
+    // Stege (x = ±10 und ±14 mm, y = 10 bis 18 mm)
+    linie(f, { P(105, 75), P(105, 55) }, 2);
+    linie(f, { P(115, 75), P(115, 55) }, 2);
+    linie(f, { P(165, 75), P(165, 55) }, 2);
+    linie(f, { P(175, 75), P(175, 55) }, 2);
+    // Bogen oben um (0, 18) mm, innen 25, außen 35 Punkte
+    bogen(f, 140, 55, 25, 25, 180, 360, W, false);
+    bogen(f, 140, 55, 35, 35, 180, 360, W, false);
+    beschriftung(f, "R10", 128, 40, GELB);
+    beschriftung(f, "R6", 196, 56, GELB);
+    beschriftung(f, "s = 4", 228, 86, ORANGE);
+    beschriftung(f, "64 breit", 4, 4, GRAU);
+    beschriftung(f, "32 hoch", 4, 22, GRAU);
+}
+
+void fv_abflussrohr(lv_obj_t *f)
+{
+    constexpr uint32_t R = 0xFFFFFF;
+    // Mittellinie: waagrecht, Bogen 90°, senkrecht, U-Bogen, senkrecht
+    linie(f, { P(10, 20), P(70, 20) }, 4);
+    bogen(f, 70, 40, 20, 20, -90, 0, R, false);
+    linie(f, { P(90, 40), P(90, 80) }, 4);
+    bogen(f, 110, 80, 20, 20, 180, 0, R, false);
+    linie(f, { P(130, 80), P(130, 10) }, 4);
+    rechteck(f, 120, 4, 20, 6, 1, true);
+    beschriftung(f, "120", 30, 0, GELB);
+    beschriftung(f, "R40", 82, 10, GELB);
+    beschriftung(f, "110", 64, 54, GELB);
+    beschriftung(f, "R40", 140, 92, GELB);
+    beschriftung(f, "240", 138, 40, GELB);
+    beschriftung(f, "90°", 160, 20, ROT);
+    beschriftung(f, "+ 180°", 190, 20, ROT);
+    beschriftung(f, "(nicht maßstäblich)", 160, 60, GRAU);
+}
+
+void fv_kastenprofil(lv_obj_t *f)
+{
+    // außen 80 x 80 Punkte, Ecken R16 außen, R10 innen
+    rechteck(f, 60, 14, 90, 90, 6);
+    lv_obj_set_style_radius(lv_obj_get_child(f, -1), px(16), 0);
+    // Spalt rechts in der Mitte
+    rechteck(f, 142, 56, 12, 6, 0, true);
+    lv_obj_set_style_bg_color(lv_obj_get_child(f, -1), lv_color_hex(0x101820), 0);
+    beschriftung(f, "50 x 50", 168, 10, GELB);
+    beschriftung(f, "s = 4", 168, 30, ORANGE);
+    beschriftung(f, "R6 innen", 168, 50, GELB);
+    beschriftung(f, "Spalt 2", 168, 70, ROT);
+    farbpfeil(f, P(166, 78), P(152, 60), ROT);
+}
+
+
 // ------------------------------------------------------------
 // Namen der Bilder
 // ------------------------------------------------------------
@@ -1418,6 +1697,19 @@ extern const BildEintrag BILDER_MECHATRONIK[] =
     { "fert.gruppe", fert_gruppe },
     { "pol.grundgesetz", pol_grundgesetz },
     { "pol.grundrechte", pol_grundrechte },
+    { "fv.bohrbewegung", fv_bohrbewegung },
+    { "fv.spiralbohrer", fv_spiralbohrer },
+    { "fv.spitzenwinkel", fv_spitzenwinkel },
+    { "fv.vorbohren", fv_vorbohren },
+    { "fv.drehen", fv_drehen },
+    { "fv.fraesen", fv_fraesen },
+    { "fv.fraesmaschine", fv_fraesmaschine },
+    { "fv.biegezonen", fv_biegezonen },
+    { "fv.freies_biegen", fv_freies_biegen },
+    { "fv.gestreckte_laenge", fv_gestreckte_laenge },
+    { "fv.rohrschelle", fv_rohrschelle },
+    { "fv.abflussrohr", fv_abflussrohr },
+    { "fv.kastenprofil", fv_kastenprofil },
 };
 
 extern const int ANZAHL_BILDER_MECHATRONIK = ANZAHL_VON(BILDER_MECHATRONIK);

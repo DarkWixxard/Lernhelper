@@ -1,0 +1,59 @@
+titel: DREHEN
+art: lernkarten
+
+# Quelle: Arbeitsblätter "Drehen - Schnittdaten" und
+# "Drehen - Drehwerkzeuge" (Kreuzscheibenkupplung)
+
+=== Drehverfahren
+bild: fv.drehen
+Längs-Runddrehen: der Drehmeißel bewegt sich parallel zur Drehachse, der Durchmesser wird kleiner.
+Quer-Plandrehen: der Drehmeißel bewegt sich quer zur Drehachse, es entsteht eine ebene Stirnfläche.
+Beim Drehen dreht sich das Werkstück (Schnittbewegung), das Werkzeug macht den Vorschub.
+
+=== Drehzahl
+Formel zur Berechnung der Drehzahl:
+n = vc · 1000 / (π · d)
+vc in m/min, d in mm, n in 1/min
+Die 1000 nur, wenn vc in m/min und d in mm eingesetzt werden (Umrechnung m in mm).
+
+=== Problem beim Plandrehen
+Welches Problem gibt es beim Quer-Plandrehen mit dem Werkstückdurchmesser?
+loesung:
+    Der Durchmesser ist nicht konstant: Er wird von außen nach innen immer kleiner, die Schnittgeschwindigkeit ändert sich.
+    Für die Rechnung nimmt man einen Ersatzdurchmesser, den mittleren Durchmesser:
+    dm = (d1 + d2) / 2
+    Beim Längs-Runddrehen nimmt man einfach d.
+
+=== Vorschubgeschwindigkeit
+Die Vorschubgeschwindigkeit vf gibt die momentane Geschwindigkeit des Werkzeugs in Vorschubrichtung an.
+vf = n · f
+n in 1/min, f in mm (pro Umdrehung), vf in mm/min
+
+=== Aufgabe: Gewindedrehen
+Berechne die Drehzahl n beim Gewindedrehen für vc = 35 m/min und d = 100 mm.
+loesung:
+    n = vc · 1000 / (π · d)
+    n = 35 · 1000 / (π · 100) 1/min
+    n ≈ 111,4 1/min
+
+=== Aufgabe: Vorschub
+Eine Welle Ø 40 mm wird mit vc = 120 m/min und f = 0,2 mm längs gedreht. Berechne n und vf.
+loesung:
+    n = 120 · 1000 / (π · 40) 1/min ≈ 955 1/min
+    vf = n · f = 955 1/min · 0,2 mm ≈ 191 mm/min
+
+=== Arbeitsplan
+Kreuzscheibenkupplung aus E295. Erste Aufspannung:
+001 Plandrehen der Stirnfläche (rechter Seitendrehmeißel)
+002 Längsdrehen des Nebenansatzes (rechter Kopierdrehmeißel)
+003 Formdrehen der Außenradien (rechter Kopierdrehmeißel)
+004 Umspannen
+
+=== Arbeitsplan 2
+Zweite Aufspannung:
+005 Plandrehen der Gleitflächen (rechter Seitendrehmeißel)
+006 Längsdrehen des Nebenkopfes (rechter Seitendrehmeißel)
+007 Bohren (Spiralbohrer)
+008 Ausdrehen der Bohrung (rechte Bohrstange)
+009 Fasen an den Innenabsätzen drehen (rechter Kopierdrehmeißel)
+010 Entgraten und Maße prüfen (Feile und Messwerkzeug)

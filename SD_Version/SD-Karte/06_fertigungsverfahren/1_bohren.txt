@@ -1,0 +1,128 @@
+titel: BOHREN
+art: lernkarten
+
+# Quelle: Arbeitsblätter "Bohrwerkzeuge" und "Bohren" (Seite 1 bis 6)
+
+=== Bohren, Senken, Reiben
+Die Fertigungsverfahren mit drehendem Werkzeug und Vorschub in Achsrichtung:
+Bohren: Bohren ins Volle, Aufbohren, Profilbohren, Gewindebohren
+Senken: Planansenken, Planeinsenken, Profilsenken (z. B. für Senkschrauben)
+Reiben: Rundreiben, Profilreiben (für genaue, glatte Bohrungen, z. B. H7)
+
+=== Bewegungen
+bild: fv.bohrbewegung
+Beim Bohren überlagern sich zwei Bewegungen:
+1. kreisförmige Schnittbewegung (Schnittgeschwindigkeit vc)
+2. geradlinige Vorschubbewegung (Vorschub f)
+Zusammen ergeben sie die wendelförmige Wirkbewegung.
+Die Schnittkraft wirkt gegen die Drehung, die Vorschubkraft gegen den Vorschub.
+
+=== Aufbau Spiralbohrer
+bild: fv.spiralbohrer
+Der Spiralbohrer besteht aus Schaft und Schneidteil.
+Bis Ø 13 mm meist Zylinderschaft, bei größerem Durchmesser Kegelschaft mit Austreiberlappen.
+Der Durchmesser des Bohrers wird zwischen den beiden Führungsfasen gemessen.
+
+=== Teile des Bohrers
+bild: fv.spiralbohrer
+Spannut: führt die Späne ab, bildet die Spanfläche
+Führungsfase (Nebenschneide): führt den Bohrer in der Bohrung
+Hauptschneiden: die beiden Schneiden an der Spitze, sie spanen
+Querschneide: verbindet die Hauptschneiden in der Mitte
+Bohrerkern: der Steg in der Mitte, gibt Stabilität
+Freifläche: hinter der Hauptschneide, damit sie frei schneidet
+
+=== Winkel am Bohrer
+Winkel des Werkzeugkeils (an der Nebenschneide):
+α Seitenfreiwinkel
+β Seitenkeilwinkel
+γ Seitenspanwinkel
+Es gilt α + β + γ = 90°.
+Zusätzlich am Spiralbohrer:
+σ Spitzenwinkel (80° bis 140°, für Stahl meist 118°)
+ψ Querschneidenwinkel (ca. 55°)
+
+=== Bohrertypen
+Je nach Spanwinkel γ gibt es drei Typen:
+code:
+    Typ  Spanwinkel  Keil    für
+    H    klein       groß    hart
+    N    mittel      mittel  normal
+    W    groß        klein   weich
+H: harte, spröde, kurzspanende Werkstoffe, z. B. Messing, Bronze, Hartguss
+N: normale Werkstoffe, z. B. Stahl, Gusseisen
+W: weiche, zähe Werkstoffe, z. B. Aluminium, Kupfer
+
+=== Spitzenwinkel
+bild: fv.spitzenwinkel
+Für Kunststoff und Aluminium. Welcher Bohrer für welchen Werkstoff?
+loesung:
+    Kunststoff: kleiner Spitzenwinkel (80°). Die Hauptschneiden werden lang, die Wärme verteilt sich auf eine lange Schneide. Gut für Werkstoffe, die Wärme schlecht leiten.
+    Aluminium: großer Spitzenwinkel (130°). Kurze Hauptschneiden, der Bohrer schneidet weich und frei, Aluminium leitet die Wärme selbst gut ab.
+    Merke: kleiner Spitzenwinkel = lange Hauptschneiden.
+
+=== Querschneide
+Die Querschneide hat nur eine schabende Wirkung. Der Bohrer dringt schlecht ein, die Vorschubkraft ist hoch, die Bohrleistung sinkt. Zwei Maßnahmen?
+loesung:
+    Vorbohren: die Querschneide ist nicht im Eingriff, die Vorschubkraft sinkt stark, der Bohrer verläuft nicht.
+    Ausspitzen: die Querschneide wird kürzer geschliffen, die Vorschubkraft sinkt.
+
+=== Vorbohren
+bild: fv.vorbohren
+Merke: Den Durchmesser des Vorbohrers so groß wählen, dass die Querschneide nicht mehr im Eingriff ist.
+Faustregel: Vorbohrer ≈ 0,3 · Bohrlochdurchmesser.
+Große Bohrungen in Stufen, z. B. für Ø 15: erst Ø 5, dann Ø 10, dann Ø 15.
+
+=== Aufgabe: Vorbohrer
+In der Mitte der Grundplatte eines Drehschlosses soll eine Bohrung mit 12 mm gebohrt werden. Welchen Durchmesser muss der Vorbohrer haben?
+loesung:
+    12 mm · 0,3 = 3,6 mm
+    Gewählt: Vorbohrer Ø 4 mm
+
+=== Fehler beim Bohren
+Mögliche Ursachen für
+a) Bohrerbruch
+b) schräge Bohrung
+c) raue Lochwand
+loesung:
+    a) Vorschub zu groß, schräges Anbohren, Späne verstopfen die Nut
+    b) Werkstück verkantet eingespannt, schräge Unterlage
+    c) Schnittgeschwindigkeit zu groß, keine Kühlung, stumpfer Bohrer
+
+=== Schleiffehler
+Was passiert, wenn
+a) die Schneiden verschieden lang sind?
+b) der Spitzenwinkel unsymmetrisch ist?
+loesung:
+    a) Die Bohrung wird zu groß.
+    b) Rasches Stumpfwerden der allein arbeitenden Hauptschneide, die Bohrung wird ebenfalls zu groß.
+
+=== Kühl- und Schmiermittel
+Warum werden beim Bohren Kühl- und Schmiermittel eingesetzt?
+loesung:
+    • Verminderung der Reibung zwischen Werkstück und Werkzeug
+    • Kühlung des Werkzeugs
+    • Abtransport der Späne
+    • weniger Verschleiß, längere Standzeit des Werkzeugs
+
+=== Drehzahl bestimmen
+So gehst du vor:
+1. Werkstoff des Bohrers: HSS (Hochleistungs-Schnellarbeitsstahl) oder Vollhartmetall
+2. Werkstoff des Werkstücks: Zugfestigkeit Rm (Tabellenbuch)
+3. Schnittgeschwindigkeit vc in m/min aus dem Tabellenbuch (mit 1 und 2)
+4. Bohrerdurchmesser d
+5. In die Formel einsetzen:
+n = vc / (π · d), mit d in m
+oder n = vc · 1000 / (π · d), mit d in mm
+
+=== Aufgabe: Türriegel
+Mit einem HSS-Bohrer soll ein Loch Ø 8 mm in einen Türriegel aus S235JR gebohrt werden. Laut Tabellenbuch: vc = 30 m/min. Welche Drehzahl wird eingestellt?
+loesung:
+    n = vc · 1000 / (π · d)
+    n = 30 · 1000 / (π · 8) 1/min ≈ 1194 1/min
+    An der Maschine die nächst kleinere Stufe einstellen.
+    (vc aus deinem Tabellenbuch einsetzen, falls dort ein anderer Wert steht.)
+
+=== Drehzahldiagramm
+Statt zu rechnen kann man die Drehzahl auch aus einem Drehzahldiagramm ablesen: Durchmesser unten suchen, senkrecht nach oben bis zur Schnittgeschwindigkeit (links), dort die schräge Linie mit der Drehzahl ablesen. Man nimmt die nächst kleinere Drehzahl.
+Beispiel: Aluminium, Ø 12 mm, vc = 60 m/min: gerechnet n ≈ 1592 1/min, eingestellt 1400 1/min.

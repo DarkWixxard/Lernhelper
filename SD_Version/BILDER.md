@@ -151,6 +151,19 @@ Automatisch erzeugt von `Werkzeuge/bilder_liste.py`.
 | `fert.gruppe` | 04_fertigung/1_organisationsformen.txt: Gruppenfertigung |
 | `pol.grundgesetz` | 05_politik/1_grundgesetz.txt: Das Grundgesetz |
 | `pol.grundrechte` | 05_politik/1_grundgesetz.txt: Art. 1 Menschenwürde |
+| `fv.bohrbewegung` | 06_fertigungsverfahren/1_bohren.txt: Bewegungen |
+| `fv.spiralbohrer` | 06_fertigungsverfahren/1_bohren.txt: Aufbau Spiralbohrer; 06_fertigungsverfahren/1_bohren.txt: Teile des Bohrers |
+| `fv.spitzenwinkel` | 06_fertigungsverfahren/1_bohren.txt: Spitzenwinkel |
+| `fv.vorbohren` | 06_fertigungsverfahren/1_bohren.txt: Vorbohren |
+| `fv.drehen` | 06_fertigungsverfahren/2_drehen.txt: Drehverfahren |
+| `fv.fraesen` | 06_fertigungsverfahren/3_fraesen.txt: Fräsen; 06_fertigungsverfahren/3_fraesen.txt: Spanabnahme |
+| `fv.fraesmaschine` | 06_fertigungsverfahren/3_fraesen.txt: Aufbau Fräsmaschine |
+| `fv.biegezonen` | 06_fertigungsverfahren/4_biegen.txt: Vorgänge beim Biegen |
+| `fv.freies_biegen` | 06_fertigungsverfahren/4_biegen.txt: Biegeverfahren |
+| `fv.gestreckte_laenge` | 06_fertigungsverfahren/4_biegen.txt: Gestreckte Länge |
+| `fv.rohrschelle` | 06_fertigungsverfahren/4_biegen.txt: Rohrschelle |
+| `fv.abflussrohr` | 06_fertigungsverfahren/4_biegen.txt: Ü1: Abflussrohr |
+| `fv.kastenprofil` | 06_fertigungsverfahren/4_biegen.txt: Ü2: Kastenprofil |
 
 ## Schnittstellen-Bilder (`verbindung:`)
 

@@ -1,0 +1,75 @@
+titel: BIEGEN
+art: lernkarten
+
+# Quelle: Arbeitsblätter "Wir lernen das Biegen kennen",
+# "Wir berechnen die gestreckte Länge" und "Übungsaufgaben"
+
+=== Vorgänge beim Biegen
+bild: fv.biegezonen
+1. außen: Zugkräfte, das Gefüge wird gestreckt
+2. innen: Druckkräfte, das Gefüge wird gestaucht
+3. in der Mitte: keine Veränderung, die neutrale Faser (unverändertes Gefüge)
+Die neutrale Faser behält ihre Länge, deshalb rechnet man mit ihr die gestreckte Länge.
+
+=== Mindestbiegeradius
+Wird zu eng gebogen, reißt das Werkstück außen. Ursachen für die Rissbildung?
+loesung:
+    • häufiges Biegen an derselben Stelle
+    • großer Biegewinkel
+    • große Werkstückdicke (bei zu kleinem Radius)
+    Einflussfaktoren auf den Mindestbiegeradius: Werkstoff, Dicke, Walzrichtung.
+    Am günstigsten: Die Biegekante liegt quer zur Walzrichtung, die Fasern werden also der Länge nach gebogen. Liegt die Biegekante längs zur Walzrichtung, reißt das Blech leichter (größerer Mindestbiegeradius).
+
+=== Mindestbiegeradius 2
+Merke: Je größer die Dicke des Werkstücks, desto größer der Mindestbiegeradius.
+Beispiele aus dem Tabellenbuch (Unterricht):
+code:
+    Werkstoff         s    rmin
+    S235JR (längs)    3    3
+    AlMg3             4    6
+    S355J0 (quer)     5    8
+Die Werte immer im eigenen Tabellenbuch nachschlagen.
+
+=== Biegeverfahren
+bild: fv.freies_biegen
+Freies Biegen: der Stempel drückt das Werkstück in die Matrize, ohne dass es ganz anliegt. Anwendung: Richten, mehrere Winkel ohne Werkzeugwechsel möglich.
+Gesenkbiegen: der Stempel drückt das Werkstück nach unten, bis es am Gesenk anliegt (V- und U-Gesenkbiegen). Genauer als freies Biegen.
+Schwenkbiegen: das Werkstück wird zwischen den Wangen festgeklemmt, die schwenkbare Biegewange dreht es um die Kante. Kurze Schenkel möglich, schonend für empfindliche Oberflächen.
+
+=== Gestreckte Länge
+bild: fv.gestreckte_laenge
+Die gestreckte Länge ist die Länge des Rohteils vor dem Biegen (Zuschnittlänge). Man rechnet mit der neutralen Faser:
+gerade Stücke plus Bögen
+Bogen: l = π · rm · α / 180°
+rm = ri + s / 2 (Innenradius plus halbe Dicke)
+L = l1 + l2 + l3 + …
+
+=== Rohrschelle
+bild: fv.rohrschelle
+Die Rohrschelle an der CNC-Fräsmaschine ist gebrochen. Dicke s = 4 mm, Breite 64 mm, Höhe 32 mm, oben R10 (innen), an den Füßen R6 (innen). Bestimme die gestreckte Länge.
+loesung:
+    Füße (90°): rm = 6 + 2 = 8 mm, l = π · 8 · 90° / 180° ≈ 12,57 mm (2-mal)
+    Bogen oben (180°): rm = 10 + 2 = 12 mm, l = π · 12 ≈ 37,70 mm
+    Füße gerade: 32 - 20 = 12 mm (2-mal)
+    Stege gerade: 32 - 10 - 14 = 8 mm (2-mal)
+    L = 2·12 + 2·8 + 2·12,57 + 37,70 ≈ 102,8 mm
+
+=== Ü1: Abflussrohr
+bild: fv.abflussrohr
+Bestimme die gestreckte Länge (Maße bis zur Mittellinie): 120 waagrecht, Bogen 90° mit R40, 110 senkrecht, Bogen 180° mit R40, 240 senkrecht.
+loesung:
+    Die Radien gelten schon für die Mittellinie: rm = 40 mm
+    Bogen 90°: π · 40 / 2 ≈ 62,8 mm
+    Bogen 180°: π · 40 ≈ 125,7 mm
+    L = 120 + 62,8 + 110 + 125,7 + 240 ≈ 658,5 mm
+    (Achtung: der obere Bogen hat nur 90°, nicht 180°.)
+
+=== Ü2: Kastenprofil
+bild: fv.kastenprofil
+Kastenprofil 50 × 50 mm, Dicke 4 mm, Innenradius R6, Spalt 2 mm. Bestimme die gestreckte Länge.
+loesung:
+    rm = 6 + 4/2 = 8 mm
+    4 Bögen à 90° = ein ganzer Kreis: 2 · π · 8 ≈ 50,3 mm
+    Außenradius 10 mm, gerade je Seite: 50 - 2·10 = 30 mm
+    Gerade: 4 · 30 - 2 (Spalt) = 118 mm
+    L = 118 + 50,3 ≈ 168,3 mm

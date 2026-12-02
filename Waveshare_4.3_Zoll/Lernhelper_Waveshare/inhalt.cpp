@@ -28,6 +28,19 @@ void et_zeiger(lv_obj_t *f);
 void fert_fliess(lv_obj_t *f);
 void fert_gruppe(lv_obj_t *f);
 void fert_werkstatt(lv_obj_t *f);
+void fv_abflussrohr(lv_obj_t *f);
+void fv_biegezonen(lv_obj_t *f);
+void fv_bohrbewegung(lv_obj_t *f);
+void fv_drehen(lv_obj_t *f);
+void fv_fraesen(lv_obj_t *f);
+void fv_fraesmaschine(lv_obj_t *f);
+void fv_freies_biegen(lv_obj_t *f);
+void fv_gestreckte_laenge(lv_obj_t *f);
+void fv_kastenprofil(lv_obj_t *f);
+void fv_rohrschelle(lv_obj_t *f);
+void fv_spiralbohrer(lv_obj_t *f);
+void fv_spitzenwinkel(lv_obj_t *f);
+void fv_vorbohren(lv_obj_t *f);
 void mech_achse_fest(lv_obj_t *f);
 void mech_achse_umlaufend(lv_obj_t *f);
 void mech_balgkupplung(lv_obj_t *f);
@@ -2201,6 +2214,444 @@ static uint8_t  G_4_2_artikel[(ANZAHL_VON(K_4_2_artikel) + 7) / 8];
 static Stapel S_4_2_artikel = { "GRUNDRECHTE", K_4_2_artikel, ANZAHL_VON(K_4_2_artikel), R_4_2_artikel, G_4_2_artikel, "g4_2_artikel", true, false, 0, false, false, false };
 static AuswahlQuiz Q_4_2_artikel = { "QUIZ", 0, nullptr, nullptr, 0, 0 };
 
+// 06_fertigungsverfahren/1_bohren.txt
+static const Thema T_5_1_bohren[] =
+{
+    {
+        "Bohren, Senken, Reiben",
+        nullptr,
+        nullptr,
+        "Die Fertigungsverfahren mit drehendem Werkzeug und Vorschub in Achsrichtung:\n"
+        "Bohren: Bohren ins Volle, Aufbohren, Profilbohren, Gewindebohren\n"
+        "Senken: Planansenken, Planeinsenken, Profilsenken (z. B. für Senkschrauben)\n"
+        "Reiben: Rundreiben, Profilreiben (für genaue, glatte Bohrungen, z. B. H7)",
+        nullptr
+    },
+    {
+        "Bewegungen",
+        fv_bohrbewegung,
+        nullptr,
+        "Beim Bohren überlagern sich zwei Bewegungen:\n"
+        "1. kreisförmige Schnittbewegung (Schnittgeschwindigkeit vc)\n"
+        "2. geradlinige Vorschubbewegung (Vorschub f)\n"
+        "Zusammen ergeben sie die wendelförmige Wirkbewegung.\n"
+        "Die Schnittkraft wirkt gegen die Drehung, die Vorschubkraft gegen den Vorschub.",
+        nullptr
+    },
+    {
+        "Aufbau Spiralbohrer",
+        fv_spiralbohrer,
+        nullptr,
+        "Der Spiralbohrer besteht aus Schaft und Schneidteil.\n"
+        "Bis Ø 13 mm meist Zylinderschaft, bei größerem Durchmesser Kegelschaft mit Austreiberlappen.\n"
+        "Der Durchmesser des Bohrers wird zwischen den beiden Führungsfasen gemessen.",
+        nullptr
+    },
+    {
+        "Teile des Bohrers",
+        fv_spiralbohrer,
+        nullptr,
+        "Spannut: führt die Späne ab, bildet die Spanfläche\n"
+        "Führungsfase (Nebenschneide): führt den Bohrer in der Bohrung\n"
+        "Hauptschneiden: die beiden Schneiden an der Spitze, sie spanen\n"
+        "Querschneide: verbindet die Hauptschneiden in der Mitte\n"
+        "Bohrerkern: der Steg in der Mitte, gibt Stabilität\n"
+        "Freifläche: hinter der Hauptschneide, damit sie frei schneidet",
+        nullptr
+    },
+    {
+        "Winkel am Bohrer",
+        nullptr,
+        nullptr,
+        "Winkel des Werkzeugkeils (an der Nebenschneide):\n"
+        "α Seitenfreiwinkel\n"
+        "β Seitenkeilwinkel\n"
+        "γ Seitenspanwinkel\n"
+        "Es gilt α + β + γ = 90°.\n"
+        "Zusätzlich am Spiralbohrer:\n"
+        "σ Spitzenwinkel (80° bis 140°, für Stahl meist 118°)\n"
+        "ψ Querschneidenwinkel (ca. 55°)",
+        nullptr
+    },
+    {
+        "Bohrertypen",
+        nullptr,
+        "Typ  Spanwinkel  Keil    für\n"
+        "H    klein       groß    hart\n"
+        "N    mittel      mittel  normal\n"
+        "W    groß        klein   weich",
+        "Je nach Spanwinkel γ gibt es drei Typen:\n"
+        "H: harte, spröde, kurzspanende Werkstoffe, z. B. Messing, Bronze, Hartguss\n"
+        "N: normale Werkstoffe, z. B. Stahl, Gusseisen\n"
+        "W: weiche, zähe Werkstoffe, z. B. Aluminium, Kupfer",
+        nullptr
+    },
+    {
+        "Spitzenwinkel",
+        fv_spitzenwinkel,
+        nullptr,
+        "Für Kunststoff und Aluminium. Welcher Bohrer für welchen Werkstoff?",
+        "Kunststoff: kleiner Spitzenwinkel (80°). Die Hauptschneiden werden lang, die Wärme verteilt sich auf eine lange Schneide. Gut für Werkstoffe, die Wärme schlecht leiten.\n"
+        "Aluminium: großer Spitzenwinkel (130°). Kurze Hauptschneiden, der Bohrer schneidet weich und frei, Aluminium leitet die Wärme selbst gut ab.\n"
+        "Merke: kleiner Spitzenwinkel = lange Hauptschneiden."
+    },
+    {
+        "Querschneide",
+        nullptr,
+        nullptr,
+        "Die Querschneide hat nur eine schabende Wirkung. Der Bohrer dringt schlecht ein, die Vorschubkraft ist hoch, die Bohrleistung sinkt. Zwei Maßnahmen?",
+        "Vorbohren: die Querschneide ist nicht im Eingriff, die Vorschubkraft sinkt stark, der Bohrer verläuft nicht.\n"
+        "Ausspitzen: die Querschneide wird kürzer geschliffen, die Vorschubkraft sinkt."
+    },
+    {
+        "Vorbohren",
+        fv_vorbohren,
+        nullptr,
+        "Merke: Den Durchmesser des Vorbohrers so groß wählen, dass die Querschneide nicht mehr im Eingriff ist.\n"
+        "Faustregel: Vorbohrer ≈ 0,3 · Bohrlochdurchmesser.\n"
+        "Große Bohrungen in Stufen, z. B. für Ø 15: erst Ø 5, dann Ø 10, dann Ø 15.",
+        nullptr
+    },
+    {
+        "Aufgabe: Vorbohrer",
+        nullptr,
+        nullptr,
+        "In der Mitte der Grundplatte eines Drehschlosses soll eine Bohrung mit 12 mm gebohrt werden. Welchen Durchmesser muss der Vorbohrer haben?",
+        "12 mm · 0,3 = 3,6 mm\n"
+        "Gewählt: Vorbohrer Ø 4 mm"
+    },
+    {
+        "Fehler beim Bohren",
+        nullptr,
+        nullptr,
+        "Mögliche Ursachen für\n"
+        "a) Bohrerbruch\n"
+        "b) schräge Bohrung\n"
+        "c) raue Lochwand",
+        "a) Vorschub zu groß, schräges Anbohren, Späne verstopfen die Nut\n"
+        "b) Werkstück verkantet eingespannt, schräge Unterlage\n"
+        "c) Schnittgeschwindigkeit zu groß, keine Kühlung, stumpfer Bohrer"
+    },
+    {
+        "Schleiffehler",
+        nullptr,
+        nullptr,
+        "Was passiert, wenn\n"
+        "a) die Schneiden verschieden lang sind?\n"
+        "b) der Spitzenwinkel unsymmetrisch ist?",
+        "a) Die Bohrung wird zu groß.\n"
+        "b) Rasches Stumpfwerden der allein arbeitenden Hauptschneide, die Bohrung wird ebenfalls zu groß."
+    },
+    {
+        "Kühl- und Schmiermittel",
+        nullptr,
+        nullptr,
+        "Warum werden beim Bohren Kühl- und Schmiermittel eingesetzt?",
+        "• Verminderung der Reibung zwischen Werkstück und Werkzeug\n"
+        "• Kühlung des Werkzeugs\n"
+        "• Abtransport der Späne\n"
+        "• weniger Verschleiß, längere Standzeit des Werkzeugs"
+    },
+    {
+        "Drehzahl bestimmen",
+        nullptr,
+        nullptr,
+        "So gehst du vor:\n"
+        "1. Werkstoff des Bohrers: HSS (Hochleistungs-Schnellarbeitsstahl) oder Vollhartmetall\n"
+        "2. Werkstoff des Werkstücks: Zugfestigkeit Rm (Tabellenbuch)\n"
+        "3. Schnittgeschwindigkeit vc in m/min aus dem Tabellenbuch (mit 1 und 2)\n"
+        "4. Bohrerdurchmesser d\n"
+        "5. In die Formel einsetzen:\n"
+        "n = vc / (π · d), mit d in m\n"
+        "oder n = vc · 1000 / (π · d), mit d in mm",
+        nullptr
+    },
+    {
+        "Aufgabe: Türriegel",
+        nullptr,
+        nullptr,
+        "Mit einem HSS-Bohrer soll ein Loch Ø 8 mm in einen Türriegel aus S235JR gebohrt werden. Laut Tabellenbuch: vc = 30 m/min. Welche Drehzahl wird eingestellt?",
+        "n = vc · 1000 / (π · d)\n"
+        "n = 30 · 1000 / (π · 8) 1/min ≈ 1194 1/min\n"
+        "An der Maschine die nächst kleinere Stufe einstellen.\n"
+        "(vc aus deinem Tabellenbuch einsetzen, falls dort ein anderer Wert steht.)"
+    },
+    {
+        "Drehzahldiagramm",
+        nullptr,
+        nullptr,
+        "Statt zu rechnen kann man die Drehzahl auch aus einem Drehzahldiagramm ablesen: Durchmesser unten suchen, senkrecht nach oben bis zur Schnittgeschwindigkeit (links), dort die schräge Linie mit der Drehzahl ablesen. Man nimmt die nächst kleinere Drehzahl.\n"
+        "Beispiel: Aluminium, Ø 12 mm, vc = 60 m/min: gerechnet n ≈ 1592 1/min, eingestellt 1400 1/min.",
+        nullptr
+    },
+};
+static Lernstapel L_5_1_bohren = { "BOHREN", ANZAHL_VON(T_5_1_bohren), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_5_1_bohren };
+
+// 06_fertigungsverfahren/2_drehen.txt
+static const Thema T_5_2_drehen[] =
+{
+    {
+        "Drehverfahren",
+        fv_drehen,
+        nullptr,
+        "Längs-Runddrehen: der Drehmeißel bewegt sich parallel zur Drehachse, der Durchmesser wird kleiner.\n"
+        "Quer-Plandrehen: der Drehmeißel bewegt sich quer zur Drehachse, es entsteht eine ebene Stirnfläche.\n"
+        "Beim Drehen dreht sich das Werkstück (Schnittbewegung), das Werkzeug macht den Vorschub.",
+        nullptr
+    },
+    {
+        "Drehzahl",
+        nullptr,
+        nullptr,
+        "Formel zur Berechnung der Drehzahl:\n"
+        "n = vc · 1000 / (π · d)\n"
+        "vc in m/min, d in mm, n in 1/min\n"
+        "Die 1000 nur, wenn vc in m/min und d in mm eingesetzt werden (Umrechnung m in mm).",
+        nullptr
+    },
+    {
+        "Problem beim Plandrehen",
+        nullptr,
+        nullptr,
+        "Welches Problem gibt es beim Quer-Plandrehen mit dem Werkstückdurchmesser?",
+        "Der Durchmesser ist nicht konstant: Er wird von außen nach innen immer kleiner, die Schnittgeschwindigkeit ändert sich.\n"
+        "Für die Rechnung nimmt man einen Ersatzdurchmesser, den mittleren Durchmesser:\n"
+        "dm = (d1 + d2) / 2\n"
+        "Beim Längs-Runddrehen nimmt man einfach d."
+    },
+    {
+        "Vorschubgeschwindigkeit",
+        nullptr,
+        nullptr,
+        "Die Vorschubgeschwindigkeit vf gibt die momentane Geschwindigkeit des Werkzeugs in Vorschubrichtung an.\n"
+        "vf = n · f\n"
+        "n in 1/min, f in mm (pro Umdrehung), vf in mm/min",
+        nullptr
+    },
+    {
+        "Aufgabe: Gewindedrehen",
+        nullptr,
+        nullptr,
+        "Berechne die Drehzahl n beim Gewindedrehen für vc = 35 m/min und d = 100 mm.",
+        "n = vc · 1000 / (π · d)\n"
+        "n = 35 · 1000 / (π · 100) 1/min\n"
+        "n ≈ 111,4 1/min"
+    },
+    {
+        "Aufgabe: Vorschub",
+        nullptr,
+        nullptr,
+        "Eine Welle Ø 40 mm wird mit vc = 120 m/min und f = 0,2 mm längs gedreht. Berechne n und vf.",
+        "n = 120 · 1000 / (π · 40) 1/min ≈ 955 1/min\n"
+        "vf = n · f = 955 1/min · 0,2 mm ≈ 191 mm/min"
+    },
+    {
+        "Arbeitsplan",
+        nullptr,
+        nullptr,
+        "Kreuzscheibenkupplung aus E295. Erste Aufspannung:\n"
+        "001 Plandrehen der Stirnfläche (rechter Seitendrehmeißel)\n"
+        "002 Längsdrehen des Nebenansatzes (rechter Kopierdrehmeißel)\n"
+        "003 Formdrehen der Außenradien (rechter Kopierdrehmeißel)\n"
+        "004 Umspannen",
+        nullptr
+    },
+    {
+        "Arbeitsplan 2",
+        nullptr,
+        nullptr,
+        "Zweite Aufspannung:\n"
+        "005 Plandrehen der Gleitflächen (rechter Seitendrehmeißel)\n"
+        "006 Längsdrehen des Nebenkopfes (rechter Seitendrehmeißel)\n"
+        "007 Bohren (Spiralbohrer)\n"
+        "008 Ausdrehen der Bohrung (rechte Bohrstange)\n"
+        "009 Fasen an den Innenabsätzen drehen (rechter Kopierdrehmeißel)\n"
+        "010 Entgraten und Maße prüfen (Feile und Messwerkzeug)",
+        nullptr
+    },
+};
+static Lernstapel L_5_2_drehen = { "DREHEN", ANZAHL_VON(T_5_2_drehen), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_5_2_drehen };
+
+// 06_fertigungsverfahren/3_fraesen.txt
+static const Thema T_5_3_fraesen[] =
+{
+    {
+        "Fräsen",
+        fv_fraesen,
+        nullptr,
+        "Fräsen ist ein spanendes Fertigungsverfahren mit einem meist mehrschneidigen Fräser. Dabei sind an der Schnittstelle stets eine oder mehrere Schneiden im Eingriff. Die Schneiden des Fräsers sind geometrisch bestimmt.\n"
+        "Hergestellt werden ebene Flächen oder Konturen.",
+        nullptr
+    },
+    {
+        "Unterbrochener Schnitt",
+        nullptr,
+        nullptr,
+        "Bei jeder Umdrehung des Fräsers folgen auf den Eingriff der Schneide der Austritt aus dem Werkstück und die Abkühlung. Man spricht daher von einem unterbrochenen Schnitt.\n"
+        "Jede Schneide wird dabei stoßartig belastet.",
+        nullptr
+    },
+    {
+        "Spanabnahme",
+        fv_fraesen,
+        nullptr,
+        "Die Spanabnahme erfolgt durch die Kombination zweier Bewegungen:\n"
+        "• Schnittbewegung des Fräsers (Drehung)\n"
+        "• stetige Vorschubbewegung des Werkstücks\n"
+        "Unterschied zum Drehen: beim Drehen dreht sich das Werkstück, beim Fräsen das Werkzeug.",
+        nullptr
+    },
+    {
+        "Aufbau Fräsmaschine",
+        fv_fraesmaschine,
+        nullptr,
+        "Baugruppen einer Konsolfräsmaschine mit horizontaler Arbeitsspindel:\n"
+        "Maschinengestell mit Spänewanne, Querschlitten mit Hauptgetriebe, horizontale Arbeitsspindel, Maschinentisch, Vorschubantrieb.",
+        nullptr
+    },
+    {
+        "Funktion der Baugruppen",
+        nullptr,
+        nullptr,
+        "Querschlitten: Aufnahme von Werkzeug und Arbeitsspindel, in Querrichtung verfahrbar (Quervorschub über das Vorschubgetriebe).\n"
+        "Maschinentisch: Aufspannung des Werkstücks, in senkrechter und Längsrichtung verfahrbar (Vorschub über das Vorschubgetriebe).\n"
+        "Hauptgetriebe: überträgt die Antriebsenergie des Motors auf die Arbeitsspindel.\n"
+        "Vorschubgetriebe: überträgt die Antriebsenergie über Gewindespindeln zum Maschinentisch bzw. Querschlitten.",
+        nullptr
+    },
+};
+static Lernstapel L_5_3_fraesen = { "FRÄSEN", ANZAHL_VON(T_5_3_fraesen), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_5_3_fraesen };
+
+// 06_fertigungsverfahren/4_biegen.txt
+static const Thema T_5_4_biegen[] =
+{
+    {
+        "Vorgänge beim Biegen",
+        fv_biegezonen,
+        nullptr,
+        "1. außen: Zugkräfte, das Gefüge wird gestreckt\n"
+        "2. innen: Druckkräfte, das Gefüge wird gestaucht\n"
+        "3. in der Mitte: keine Veränderung, die neutrale Faser (unverändertes Gefüge)\n"
+        "Die neutrale Faser behält ihre Länge, deshalb rechnet man mit ihr die gestreckte Länge.",
+        nullptr
+    },
+    {
+        "Mindestbiegeradius",
+        nullptr,
+        nullptr,
+        "Wird zu eng gebogen, reißt das Werkstück außen. Ursachen für die Rissbildung?",
+        "• häufiges Biegen an derselben Stelle\n"
+        "• großer Biegewinkel\n"
+        "• große Werkstückdicke (bei zu kleinem Radius)\n"
+        "Einflussfaktoren auf den Mindestbiegeradius: Werkstoff, Dicke, Walzrichtung.\n"
+        "Am günstigsten: Die Biegekante liegt quer zur Walzrichtung, die Fasern werden also der Länge nach gebogen. Liegt die Biegekante längs zur Walzrichtung, reißt das Blech leichter (größerer Mindestbiegeradius)."
+    },
+    {
+        "Mindestbiegeradius 2",
+        nullptr,
+        "Werkstoff         s    rmin\n"
+        "S235JR (längs)    3    3\n"
+        "AlMg3             4    6\n"
+        "S355J0 (quer)     5    8",
+        "Merke: Je größer die Dicke des Werkstücks, desto größer der Mindestbiegeradius.\n"
+        "Beispiele aus dem Tabellenbuch (Unterricht):\n"
+        "Die Werte immer im eigenen Tabellenbuch nachschlagen.",
+        nullptr
+    },
+    {
+        "Biegeverfahren",
+        fv_freies_biegen,
+        nullptr,
+        "Freies Biegen: der Stempel drückt das Werkstück in die Matrize, ohne dass es ganz anliegt. Anwendung: Richten, mehrere Winkel ohne Werkzeugwechsel möglich.\n"
+        "Gesenkbiegen: der Stempel drückt das Werkstück nach unten, bis es am Gesenk anliegt (V- und U-Gesenkbiegen). Genauer als freies Biegen.\n"
+        "Schwenkbiegen: das Werkstück wird zwischen den Wangen festgeklemmt, die schwenkbare Biegewange dreht es um die Kante. Kurze Schenkel möglich, schonend für empfindliche Oberflächen.",
+        nullptr
+    },
+    {
+        "Gestreckte Länge",
+        fv_gestreckte_laenge,
+        nullptr,
+        "Die gestreckte Länge ist die Länge des Rohteils vor dem Biegen (Zuschnittlänge). Man rechnet mit der neutralen Faser:\n"
+        "gerade Stücke plus Bögen\n"
+        "Bogen: l = π · rm · α / 180°\n"
+        "rm = ri + s / 2 (Innenradius plus halbe Dicke)\n"
+        "L = l1 + l2 + l3 + …",
+        nullptr
+    },
+    {
+        "Rohrschelle",
+        fv_rohrschelle,
+        nullptr,
+        "Die Rohrschelle an der CNC-Fräsmaschine ist gebrochen. Dicke s = 4 mm, Breite 64 mm, Höhe 32 mm, oben R10 (innen), an den Füßen R6 (innen). Bestimme die gestreckte Länge.",
+        "Füße (90°): rm = 6 + 2 = 8 mm, l = π · 8 · 90° / 180° ≈ 12,57 mm (2-mal)\n"
+        "Bogen oben (180°): rm = 10 + 2 = 12 mm, l = π · 12 ≈ 37,70 mm\n"
+        "Füße gerade: 32 - 20 = 12 mm (2-mal)\n"
+        "Stege gerade: 32 - 10 - 14 = 8 mm (2-mal)\n"
+        "L = 2·12 + 2·8 + 2·12,57 + 37,70 ≈ 102,8 mm"
+    },
+    {
+        "Ü1: Abflussrohr",
+        fv_abflussrohr,
+        nullptr,
+        "Bestimme die gestreckte Länge (Maße bis zur Mittellinie): 120 waagrecht, Bogen 90° mit R40, 110 senkrecht, Bogen 180° mit R40, 240 senkrecht.",
+        "Die Radien gelten schon für die Mittellinie: rm = 40 mm\n"
+        "Bogen 90°: π · 40 / 2 ≈ 62,8 mm\n"
+        "Bogen 180°: π · 40 ≈ 125,7 mm\n"
+        "L = 120 + 62,8 + 110 + 125,7 + 240 ≈ 658,5 mm\n"
+        "(Achtung: der obere Bogen hat nur 90°, nicht 180°.)"
+    },
+    {
+        "Ü2: Kastenprofil",
+        fv_kastenprofil,
+        nullptr,
+        "Kastenprofil 50 × 50 mm, Dicke 4 mm, Innenradius R6, Spalt 2 mm. Bestimme die gestreckte Länge.",
+        "rm = 6 + 4/2 = 8 mm\n"
+        "4 Bögen à 90° = ein ganzer Kreis: 2 · π · 8 ≈ 50,3 mm\n"
+        "Außenradius 10 mm, gerade je Seite: 50 - 2·10 = 30 mm\n"
+        "Gerade: 4 · 30 - 2 (Spalt) = 118 mm\n"
+        "L = 118 + 50,3 ≈ 168,3 mm"
+    },
+};
+static Lernstapel L_5_4_biegen = { "BIEGEN", ANZAHL_VON(T_5_4_biegen), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_5_4_biegen };
+
+// 06_fertigungsverfahren/5_fragen.txt
+static const Karte K_5_5_fragen[] =
+{
+    { "Bewegung des Bohrers: Drehung", "Schnitt (vc)" },
+    { "Bewegung des Bohrers: Längs", "Vorschub (f)" },
+    { "Überlagerte Bewegung beim Bohren", "wendelförmige Wirkbewegung" },
+    { "Bohrer über Ø 13 mm", "Kegelschaft mit Austreiberlappen" },
+    { "Wo wird der Bohrerdurchmesser gemessen?", "zwischen den Führungsfasen" },
+    { "Schneide mit schabender Wirkung", "Querschneide" },
+    { "Querschneide kürzer schleifen", "Ausspitzen" },
+    { "Faustregel Vorbohrer", "0,3 · Bohrlochdurchmesser" },
+    { "Spitzenwinkel für Stahl", "118°" },
+    { "Bohrertyp für Aluminium, Kupfer", "Typ W" },
+    { "Bohrertyp für Stahl", "Typ N" },
+    { "Bohrertyp für Messing, Hartguss", "Typ H" },
+    { "Schneiden verschieden lang", "Bohrung wird zu groß" },
+    { "Drehzahl", "n = vc · 1000 / (π · d)" },
+    { "Vorschubgeschwindigkeit", "vf = n · f" },
+    { "Durchmesser beim Plandrehen", "dm = (d1 + d2) / 2" },
+    { "Drehmeißel parallel zur Achse", "Längs-Runddrehen" },
+    { "Ebene Stirnfläche drehen", "Quer-Plandrehen" },
+    { "Schnitt beim Fräsen", "unterbrochener Schnitt" },
+    { "Was dreht sich beim Fräsen?", "das Werkzeug (Fräser)" },
+    { "Überträgt Energie vom Motor zur Spindel", "Hauptgetriebe" },
+    { "Biegen außen", "gestreckt (Zug)" },
+    { "Biegen innen", "gestaucht (Druck)" },
+    { "Behält beim Biegen ihre Länge", "neutrale Faser" },
+    { "Radius der neutralen Faser", "rm = ri + s / 2" },
+    { "Länge eines Bogens", "l = π · rm · α / 180°" },
+    { "Dicker Werkstoff: Mindestbiegeradius?", "größer" },
+    { "Stempel drückt, bis es am Gesenk anliegt", "Gesenkbiegen" },
+    { "Wangen klemmen, Biegewange schwenkt", "Schwenkbiegen" },
+};
+static uint16_t R_5_5_fragen[ANZAHL_VON(K_5_5_fragen)];
+static uint8_t  G_5_5_fragen[(ANZAHL_VON(K_5_5_fragen) + 7) / 8];
+static Stapel S_5_5_fragen = { "FRAGEN", K_5_5_fragen, ANZAHL_VON(K_5_5_fragen), R_5_5_fragen, G_5_5_fragen, "g5_5_fragen", false, false, 0, false, false, false };
+static AuswahlQuiz Q_5_5_fragen = { "QUIZ", 0, nullptr, nullptr, 0, 0 };
+
 
 // ------------------------------------------------------------
 // Bereiche (Knöpfe im Hauptmenü)
@@ -2252,6 +2703,16 @@ static const BereichEintrag E_4[] =
     { E_QUIZ, "QUIZ", "QUIZ", nullptr, &S_4_2_artikel, &Q_4_2_artikel },
 };
 
+static const BereichEintrag E_5[] =
+{
+    { E_LERNKARTEN, "BOHREN", "BOHREN", &L_5_1_bohren, nullptr, nullptr },
+    { E_LERNKARTEN, "DREHEN", "DREHEN", &L_5_2_drehen, nullptr, nullptr },
+    { E_LERNKARTEN, "FRÄSEN", "FRÄSEN", &L_5_3_fraesen, nullptr, nullptr },
+    { E_LERNKARTEN, "BIEGEN", "BIEGEN", &L_5_4_biegen, nullptr, nullptr },
+    { E_KARTEIKARTEN, "FRAGEN", "FRAGEN", nullptr, &S_5_5_fragen, nullptr },
+    { E_QUIZ, "QUIZ", "QUIZ", nullptr, &S_5_5_fragen, &Q_5_5_fragen },
+};
+
 extern const Bereich BEREICHE[] =
 {
     { "MASCH.-ELEMENTE", "MASCHINEN-\n"
@@ -2264,6 +2725,8 @@ extern const Bereich BEREICHE[] =
       "ORGANISATION", E_3, ANZAHL_VON(E_3) },
     { "POLITIK", "POLITIK UND\n"
       "GESELLSCHAFT", E_4, ANZAHL_VON(E_4) },
+    { "SPANEN, BIEGEN", "FERTIGUNGS-\n"
+      "VERFAHREN", E_5, ANZAHL_VON(E_5) },
 };
 
 extern const int ANZAHL_BEREICHE = ANZAHL_VON(BEREICHE);

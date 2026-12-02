@@ -1,6 +1,6 @@
 # Lernhelper – Dokumentation: CYD 2,8"
 
-Ein selbstgebautes Lerngerät mit Touch-Display für die Ausbildung zum **Mechatroniker**: Maschinenelemente, Toleranzen und Passungen, Wechselstrom, Fertigungsorganisation sowie Politik und Gesellschaft.
+Ein selbstgebautes Lerngerät mit Touch-Display für die Ausbildung zum **Mechatroniker**: Maschinenelemente, Toleranzen und Passungen, Wechselstrom, Fertigungsorganisation, Fertigungsverfahren sowie Politik und Gesellschaft.
 
 > Diese Dokumentation gilt für das **ESP32-2432S028R („Cheap Yellow Display“, 2,8")**.
 > Für das Waveshare 4,3" gibt es eine eigene: [../Waveshare_4.3_Zoll/DOKUMENTATION.md](../Waveshare_4.3_Zoll/DOKUMENTATION.md)
@@ -30,7 +30,7 @@ Ein selbstgebautes Lerngerät mit Touch-Display für die Ausbildung zum **Mechat
 
 ## 1. Überblick
 
-Das Gerät startet mit einem Hauptmenü mit sechs Feldern:
+Das Gerät startet mit einem Hauptmenü mit sieben Feldern (für EINSTELLUNGEN das Menü nach oben schieben):
 
 | Bereich | Inhalt |
 |---|---|
@@ -38,6 +38,7 @@ Das Gerät startet mit einem Hauptmenü mit sechs Feldern:
 | **Toleranzen / Passungen** | Grundbegriffe (12), Toleranzangaben (13), Passungsarten (10), Grenzpassungen mit Rechenbeispielen (10), 27 Abkürzungen als Karteikarten, Quiz |
 | **Wechselstrom** | AC-Modul: 63 Lernkarten (Grundlagen, Oszilloskop, Effektivwert, Zeiger, R, L und C, Leistung, 16 Übungen mit Lösung), 24 Formeln als Karteikarten, Quiz |
 | **Fertigungsorganisation** | 19 Lernkarten (Fertigungsarten nach Stückzahl, Absatz, Werkstatt-, Fließ- und Gruppenfertigung, Einflussfaktoren, Layout), 30 Fragen, Quiz |
+| **Fertigungsverfahren** | Bohren (16 Lernkarten), Drehen (8), Fräsen (5), Biegen mit gestreckter Länge (8), 29 Fragen, Quiz |
 | **Politik und Gesellschaft** | Grundgesetz (16 Lernkarten), 17 Grundrechte als Karteikarten, Quiz |
 | **Einstellungen** | Abfragerichtung, Mischen, Gewusste überspringen, Zurücksetzen, Helligkeit, Bildschirm aus, Button-Farbe, Touch kalibrieren, Info |
 
@@ -405,5 +406,6 @@ Für das Waveshare ESP32-S3-Touch-LCD-4.3 gibt es ein eigenes Projekt im Ordner 
 | 20 | **Branch `Mechatronik`:** alle bisherigen Themen entfernt, Code für Mechatroniker umgebaut. Neue allgemeine Bereich-Seite (`bereich.cpp`), alle Inhalte in `inhalt.cpp`, erzeugt aus den Textdateien der SD-Version (`flash_inhalt.py`). Neu: **Maschinenelemente** (Achsen und Wellen, 29 Lernkarten, 25 Fragen, Quiz) und **Toleranzen / Passungen** (45 Lernkarten, 27 Abkürzungen, Quiz), 34 neue Zeichnungen. Simulation auf beiden Boards, normal und SD-Version: alle Karten durchgeblättert, Bilder pixelgleich. |
 | 21 | Neue Arbeitsblätter eingearbeitet: **Führungen** und **Kupplungen** (Metallbalgkupplung, Lamellenkupplung mit Berechnung) bei den Maschinenelementen, neue Bereiche **Wechselstrom** (AC-Modul, 87 Karten), **Fertigungsorganisation** (33) und **Politik und Gesellschaft** (33). 28 neue Zeichnungen. Schriften neu erzeugt, mit γ und δ. Simulation auf beiden Boards, normal und SD-Version: alle 309 Karten, Bilder pixelgleich. |
 | 22 | Fertigungsorganisation mit Tafelbild und Notiz ergänzt: Einteilung nach Stückzahl (Einmal 1, Einzel 1 bis 3, Kleinserie 3 bis 100, Serie ab ca. 100, Masse), mehr Beispiele, Einflussfaktoren, eigener Betrieb, Layout. 12 neue Fragen. 325 Karten, Simulation ohne Unterschiede. |
+| 23 | Neuer Bereich **Fertigungsverfahren** aus den Blättern Bohren, Drehen, Fräsen und Biegen (66 Karten, 13 Zeichnungen). Korrigiert gegenüber den ausgefüllten Blättern: gestreckte Länge Abflussrohr 658,5 mm (nicht 846,8), Spitzenwinkel-Fazit (kleiner Winkel = lange Schneiden), Drehzahl 111,4 1/min, Messing ist Bohrertyp H. Schriften mit σ und ψ. 391 Karten, Simulation pixelgleich. |
 
 **Stand der Tests:** Bis Schritt 12 auf dem echten CYD getestet. Der Stand ab Schritt 13 läuft fehlerfrei in der PC-Simulation, auf dem echten Board aber noch nicht ausprobiert.

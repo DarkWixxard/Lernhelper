@@ -1,0 +1,31 @@
+titel: FRÄSEN
+art: lernkarten
+
+# Quelle: Arbeitsblatt "Fräsen - Fräsmaschinen" (Lösung)
+
+=== Fräsen
+bild: fv.fraesen
+Fräsen ist ein spanendes Fertigungsverfahren mit einem meist mehrschneidigen Fräser. Dabei sind an der Schnittstelle stets eine oder mehrere Schneiden im Eingriff. Die Schneiden des Fräsers sind geometrisch bestimmt.
+Hergestellt werden ebene Flächen oder Konturen.
+
+=== Unterbrochener Schnitt
+Bei jeder Umdrehung des Fräsers folgen auf den Eingriff der Schneide der Austritt aus dem Werkstück und die Abkühlung. Man spricht daher von einem unterbrochenen Schnitt.
+Jede Schneide wird dabei stoßartig belastet.
+
+=== Spanabnahme
+bild: fv.fraesen
+Die Spanabnahme erfolgt durch die Kombination zweier Bewegungen:
+• Schnittbewegung des Fräsers (Drehung)
+• stetige Vorschubbewegung des Werkstücks
+Unterschied zum Drehen: beim Drehen dreht sich das Werkstück, beim Fräsen das Werkzeug.
+
+=== Aufbau Fräsmaschine
+bild: fv.fraesmaschine
+Baugruppen einer Konsolfräsmaschine mit horizontaler Arbeitsspindel:
+Maschinengestell mit Spänewanne, Querschlitten mit Hauptgetriebe, horizontale Arbeitsspindel, Maschinentisch, Vorschubantrieb.
+
+=== Funktion der Baugruppen
+Querschlitten: Aufnahme von Werkzeug und Arbeitsspindel, in Querrichtung verfahrbar (Quervorschub über das Vorschubgetriebe).
+Maschinentisch: Aufspannung des Werkstücks, in senkrechter und Längsrichtung verfahrbar (Vorschub über das Vorschubgetriebe).
+Hauptgetriebe: überträgt die Antriebsenergie des Motors auf die Arbeitsspindel.
+Vorschubgetriebe: überträgt die Antriebsenergie über Gewindespindeln zum Maschinentisch bzw. Querschlitten.

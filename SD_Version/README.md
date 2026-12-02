@@ -27,7 +27,8 @@ SD_Version/
 │   ├── 02_toleranzen_passungen/   ← Grundbegriffe, Toleranzangaben, Passungsarten, Grenzpassungen
 │   ├── 03_wechselstrom/           ← AC-Modul
 │   ├── 04_fertigung/              ← Organisationsformen in der Produktion
-│   └── 05_politik/                ← Grundgesetz und Grundrechte
+│   ├── 05_politik/                ← Grundgesetz und Grundrechte
+│   └── 06_fertigungsverfahren/    ← Bohren, Drehen, Fräsen, Biegen
 ├── CYD_2.8_Zoll/Lernhelper_SD_CYD/                ← Programm für das CYD
 ├── Waveshare_4.3_Zoll/Lernhelper_SD_Waveshare/    ← Programm für das Waveshare
 └── Werkzeuge/                     ← Python-Skripte zum Prüfen (für den PC)
@@ -228,7 +229,7 @@ TX (senden) kommt immer an RX (empfangen), also über Kreuz.
 ### Zeichen
 
 Die Schrift kennt alle normalen Buchstaben mit Umlauten und Akzenten (ä ö ü ß ñ é …) und
-diese Sonderzeichen: `Ω Δ α β γ δ λ π τ φ ω µ ° ± ² ³ ½ · × ÷ → ← ↔ ↑ ↓ ≈ √ ≠ ≤ ≥ ∑ ∞ ∧ ∨ ⊕ – … „ “ •`.
+diese Sonderzeichen: `Ω Δ α β γ δ λ π σ τ φ ψ ω µ ° ± ² ³ ½ · × ÷ → ← ↔ ↑ ↓ ≈ √ ≠ ≤ ≥ ∑ ∞ ∧ ∨ ⊕ – … „ “ •`.
 Andere Zeichen (z. B. Emojis) werden als leeres Kästchen angezeigt.
 In `code:` gibt es nur ASCII, Umlaute und `← ↑ → ↓`.
 
@@ -263,7 +264,7 @@ Am Ende steht `… Karten geprüft: 0 Fehler, 0 Warnungen`, dann ist alles gut.
 
 ## Was noch nicht auf echter Hardware getestet ist
 
-Das Programm wurde im PC-Simulator mit beiden Bildschirmgrößen geprüft: alle 325 Karten,
+Das Programm wurde im PC-Simulator mit beiden Bildschirmgrößen geprüft: alle 391 Karten,
 alle Menüs, Quiz, Suche und Einstellungen. Die Bilder sind pixelgleich mit dem normalen Lernhelper (der seine Inhalte aus denselben Textdateien erzeugt).
 Die **SD-Karte selbst** konnte dabei nicht getestet werden:
 

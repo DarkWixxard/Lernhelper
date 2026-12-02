@@ -31,10 +31,11 @@ Hardware, Einrichtung und Fehlersuche stehen in der Dokumentation des jeweiligen
 | **Toleranzen / Passungen** | Grundbegriffe, Toleranzangaben, Passungsarten, Grenzpassungen (mit Rechenbeispielen), Abkürzungen, Quiz | 45 Lernkarten, 27 Abkürzungen |
 | **Wechselstrom** | Grundlagen, Oszilloskop, Effektivwert, Zeiger und Winkel, R, L und C, Leistung, Übungen, Formeln, Quiz | 63 Lernkarten, 24 Formeln |
 | **Fertigungsorganisation** | Organisationsformen, Fragen, Quiz | 19 Lernkarten, 30 Fragen |
+| **Fertigungsverfahren** | Bohren, Drehen, Fräsen, Biegen, Fragen, Quiz | 37 Lernkarten, 29 Fragen |
 | **Politik und Gesellschaft** | Grundgesetz, Grundrechte, Quiz | 16 Lernkarten, 17 Grundrechte |
 | **Einstellungen** | Lernen, Gerät | Abfragerichtung, Mischen, Gewusste überspringen, Auf Karte 1, Gewusst löschen, Helligkeit, Bildschirm aus, Button-Farbe, Touch kalibrieren, Info |
 
-Die Inhalte kommen aus den Arbeitsblättern der Berufsschule: *Achsen und Wellen*, *Grundbegriffe an Passungen / Toleranzangaben*, *Passungsarten*, *Grenzpassungen*, *Führungen*, *Metallbalgkupplung / Kupplungsberechnung*, *AC-Modul Mechatroniker*, *Organisationsformen in der Produktion* (mit Tafelbild und Notiz) und *Grundgesetz / Grundrechte* (PuG). Die Lücken der Arbeitsblätter sind als Text oder als Lösung zum Aufdecken ausgefüllt, alle Rechenaufgaben sind nachgerechnet, die Bilder sind neu gezeichnet (62 Zeichnungen).
+Die Inhalte kommen aus den Arbeitsblättern der Berufsschule: *Achsen und Wellen*, *Grundbegriffe an Passungen / Toleranzangaben*, *Passungsarten*, *Grenzpassungen*, *Führungen*, *Metallbalgkupplung / Kupplungsberechnung*, *AC-Modul Mechatroniker*, *Organisationsformen in der Produktion* (mit Tafelbild und Notiz) und *Grundgesetz / Grundrechte* (PuG), *Bohrwerkzeuge / Bohren*, *Drehen*, *Fräsen - Fräsmaschinen* und *Biegen / gestreckte Länge*. Die Lücken der Arbeitsblätter sind als Text oder als Lösung zum Aufdecken ausgefüllt, alle Rechenaufgaben sind nachgerechnet, die Bilder sind neu gezeichnet (75 Zeichnungen).
 
 In jedem Bereich öffnet die **Lupe oben rechts** eine Suchliste mit allen Karten des Bereichs.
 
@@ -134,6 +135,8 @@ Ein Knopf pro Bereich, dahinter **Einstellungen**. Kommen weitere Themen dazu, k
 
 ![Gruppenfertigung](../CYD_2.8_Zoll/bilder/18_fertigung.png) ![Grundrechte](../CYD_2.8_Zoll/bilder/19_grundrechte.png)
 
+![Spiralbohrer](../CYD_2.8_Zoll/bilder/20_spiralbohrer.png) ![Gestreckte Länge](../CYD_2.8_Zoll/bilder/21_gestreckte_laenge.png)
+
 Farben in den Zeichnungen: **Blau** = Bohrung, Achse bzw. Strom, **Orange** = Welle, **Gelb** in Diagrammen = Spannung, **Rot** = Kräfte und Fehler, **Gelb** = das Wichtige. Formeln und Tabellen stehen im dunklen Kasten in einer Schrift mit gleich breiten Zeichen, damit die Spalten stimmen. Aufgaben haben unten „Tippen für die Lösung“.
 
 ### Karteikarten und Quiz
@@ -189,7 +192,7 @@ Das erste Skript prüft die Dateien (unbekannte Bilder, Zeichen, die die Schrift
 
 > **Wichtig bei Karteikarten:** Neue Karten immer **hinten** anfügen. Gespeichert wird pro Karte nur ein Bit „gewusst“, in der Reihenfolge der Datei.
 >
-> Die Schrift enthält nur bestimmte Zeichen: ASCII, Umlaute und Latin-1 (Ø ± ° ² µ × û î …) sowie Δ Ω α β γ δ λ τ φ π ω ∞ ∑ ← → ↑ ↓ ≈ ≤ ≥ ≠ √ – „ “ •. Ein Minuszeichen ist das normale `-`. Im Code-Kasten gibt es nur ASCII, Latin-1 und Pfeile (kein `–`).
+> Die Schrift enthält nur bestimmte Zeichen: ASCII, Umlaute und Latin-1 (Ø ± ° ² µ × û î …) sowie Δ Ω α β γ δ λ π σ τ φ ψ ω ∞ ∑ ← → ↑ ↓ ≈ ≤ ≥ ≠ √ – „ “ •. Ein Minuszeichen ist das normale `-`. Im Code-Kasten gibt es nur ASCII, Latin-1 und Pfeile (kein `–`).
 
 Was es (noch) nur in der SD-Version gibt: Unterordner im Bereich und `art: bauteile`. `flash_inhalt.py` überspringt sie mit einem Hinweis.
 
@@ -203,10 +206,10 @@ Die eingebauten LVGL-Schriften kennen nur A–Z. Deshalb gibt es eigene, erzeugt
 
 | Schrift | Inhalt | CYD | Waveshare |
 |---|---|---|---|
-| `lernfont` | Montserrat mit ä ö ü ß, á é í ó ú ñ ¿ ¡, Ω Δ, griechische Kleinbuchstaben α β γ δ λ π τ φ ω, µ °, → ≈ ≤ ≥ ≠ √ „ “ – … | 14 und 20 px | 28 und 40 px |
+| `lernfont` | Montserrat mit ä ö ü ß, á é í ó ú ñ ¿ ¡, Ω Δ, griechische Kleinbuchstaben α β γ δ λ π σ τ φ ψ ω, µ °, → ≈ ≤ ≥ ≠ √ „ “ – … | 14 und 20 px | 28 und 40 px |
 | `lerncode` | DejaVu Sans Mono, alle Zeichen gleich breit | 14 px | 28 px |
 
-Fehlt ein Zeichen in der Schrift, erscheint ein leeres Kästchen. Die genauen Einstellungen stehen oben in jeder Schrift-Datei (Zeile `Opts`). Mit diesen Einstellungen und `npx github:lvgl/lv_font_conv` lässt sich eine Schrift neu erzeugen; im Branch `Mechatronik` kamen so γ und δ dazu (für tan δ).
+Fehlt ein Zeichen in der Schrift, erscheint ein leeres Kästchen. Die genauen Einstellungen stehen oben in jeder Schrift-Datei (Zeile `Opts`). Mit diesen Einstellungen und `npx github:lvgl/lv_font_conv` lässt sich eine Schrift neu erzeugen; im Branch `Mechatronik` kamen so γ, δ, σ und ψ dazu (für tan δ und die Winkel am Bohrer).
 
 ### Linien werden umgerechnet gespeichert
 
@@ -235,7 +238,7 @@ Auf dem Waveshare ist die Fläche für Bilder breiter als die 280 Punkte eines B
 Alle vier Programme (CYD und Waveshare, normal und SD-Version) wurden auf dem PC mit **LVGL 9.2** und einem Ersatz für die Hardware übersetzt (ohne Warnungen) und ausgeführt. Die SD-Version liest dabei die Textdateien direkt aus `SD_Version/SD-Karte/`. Ein Testprogramm
 
 1. öffnet jeden Bereich und jeden Stapel über die echten Knöpfe,
-2. blättert durch **jede einzelne Karte** (325 Karten), deckt jede Lösung auf und schiebt den Inhalt bis ganz nach unten,
+2. blättert durch **jede einzelne Karte** (391 Karten), deckt jede Lösung auf und schiebt den Inhalt bis ganz nach unten,
 3. öffnet beide Quiz und beantwortet eine Frage,
 4. öffnet die Suchliste und die Einstellungen,
 5. macht von allem Bilder. Die Bilder wurden angeschaut (Zeichnungen, abgeschnittene Titel, Überlappungen).

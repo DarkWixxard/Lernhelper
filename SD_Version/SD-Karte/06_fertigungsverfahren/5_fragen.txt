@@ -1,0 +1,91 @@
+titel: FRAGEN
+art: karteikarten
+quiz: QUIZ
+umkehrbar: nein
+
+=== Bewegung des Bohrers: Drehung
+Schnitt (vc)
+
+=== Bewegung des Bohrers: Längs
+Vorschub (f)
+
+=== Überlagerte Bewegung beim Bohren
+wendelförmige Wirkbewegung
+
+=== Bohrer über Ø 13 mm
+Kegelschaft mit Austreiberlappen
+
+=== Wo wird der Bohrerdurchmesser gemessen?
+zwischen den Führungsfasen
+
+=== Schneide mit schabender Wirkung
+Querschneide
+
+=== Querschneide kürzer schleifen
+Ausspitzen
+
+=== Faustregel Vorbohrer
+0,3 · Bohrlochdurchmesser
+
+=== Spitzenwinkel für Stahl
+118°
+
+=== Bohrertyp für Aluminium, Kupfer
+Typ W
+
+=== Bohrertyp für Stahl
+Typ N
+
+=== Bohrertyp für Messing, Hartguss
+Typ H
+
+=== Schneiden verschieden lang
+Bohrung wird zu groß
+
+=== Drehzahl
+n = vc · 1000 / (π · d)
+
+=== Vorschubgeschwindigkeit
+vf = n · f
+
+=== Durchmesser beim Plandrehen
+dm = (d1 + d2) / 2
+
+=== Drehmeißel parallel zur Achse
+Längs-Runddrehen
+
+=== Ebene Stirnfläche drehen
+Quer-Plandrehen
+
+=== Schnitt beim Fräsen
+unterbrochener Schnitt
+
+=== Was dreht sich beim Fräsen?
+das Werkzeug (Fräser)
+
+=== Überträgt Energie vom Motor zur Spindel
+Hauptgetriebe
+
+=== Biegen außen
+gestreckt (Zug)
+
+=== Biegen innen
+gestaucht (Druck)
+
+=== Behält beim Biegen ihre Länge
+neutrale Faser
+
+=== Radius der neutralen Faser
+rm = ri + s / 2
+
+=== Länge eines Bogens
+l = π · rm · α / 180°
+
+=== Dicker Werkstoff: Mindestbiegeradius?
+größer
+
+=== Stempel drückt, bis es am Gesenk anliegt
+Gesenkbiegen
+
+=== Wangen klemmen, Biegewange schwenkt
+Schwenkbiegen
