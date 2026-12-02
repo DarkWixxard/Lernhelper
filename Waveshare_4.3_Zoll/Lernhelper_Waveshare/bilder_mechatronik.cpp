@@ -1,14 +1,17 @@
 // ============================================================
 // BILDER: MECHATRONIK
 //
-// Zeichnungen für Maschinenelemente (Achsen, Wellen) und
-// Toleranzen/Passungen. Jede Zeichnung ist eine Funktion, die auf
+// Zeichnungen für alle Bereiche: Maschinenelemente, Toleranzen
+// und Passungen, Wechselstrom, Fertigung und Politik. Jede Zeichnung ist eine Funktion, die auf
 // eine Fläche von 280 x 110 Punkten zeichnet.
 //
 // Die Textdateien rufen die Bilder über ihren Namen auf, z. B.
 //   bild: mech.biegung
 // Der Name steht unten in der Tabelle, die Funktion heißt wie der
 // Name mit "_" statt ".", also mech_biegung.
+//
+// Die Namen beginnen mit dem Bereich: mech. (Maschinenelemente,
+// Passungen), et. (Wechselstrom), fert. (Fertigung), pol. (Politik).
 //
 // Diese Datei ist im normalen Lernhelper und in der SD-Version
 // gleich. Neues Bild: Funktion schreiben, unten eintragen, dann
@@ -832,6 +835,521 @@ void mech_form_lage(lv_obj_t *f)
 }
 
 
+// ============================================================
+// FÜHRUNGEN UND KUPPLUNGEN
+// ============================================================
+
+// Flachführung: Schlitten (oben) umgreift eine rechteckige Bahn,
+// rechts Nachstellleiste mit Einstellschraube, unten Schließleisten
+void mech_fuehrung_flach(lv_obj_t *f)
+{
+    // Führungsbahn (Maschinenbett)
+    schraffur(f, 70, 52, 110, 40);
+    // Schlitten: umgreift die Bahn von oben und von der Seite
+    linie(f, { P(50, 50), P(50, 14), P(200, 14), P(200, 50) }, 2);
+    umfaerben(f, 1, BLAU);
+    linie(f, { P(50, 50), P(70, 50) }, 2);
+    linie(f, { P(180, 50), P(200, 50) }, 2);
+    umfaerben(f, 2, BLAU);
+    // Schließleisten unten
+    feld(f, 50, 88, 40, 8, ORANGE);
+    feld(f, 160, 88, 40, 8, ORANGE);
+    // Nachstellleiste und Einstellschraube
+    feld(f, 182, 54, 6, 36, GELB);
+    linie(f, { P(188, 72), P(226, 72) }, 3);
+    rechteck(f, 214, 66, 6, 12, 1, true);
+    beschriftung(f, "Schlitten", 92, 18, BLAU);
+    beschriftung(f, "Bahn", 104, 64, GRAU);
+    beschriftung(f, "Nachstellleiste", 150, 0, GELB);
+    farblinie(f, { P(190, 18), P(186, 54) }, GELB, 1);
+    beschriftung(f, "Schraube", 210, 82);
+    beschriftung(f, "Schließleisten", 72, 96, ORANGE);
+}
+
+// Schwalbenschwanzführung: schräge Flanken
+void mech_fuehrung_schwalbe(lv_obj_t *f)
+{
+    // Bahn: unten breit, oben schmal ... Schwalbenschwanz ist oben breit
+    linie(f, { P(40, 100), P(40, 70), P(90, 70), P(76, 40), P(204, 40),
+               P(190, 70), P(240, 70), P(240, 100), P(40, 100) }, 2);
+    umfaerben(f, 1, GRAU);
+    beschriftung(f, "Bahn", 122, 72, GRAU);
+    // Schlitten umgreift die schrägen Flanken
+    linie(f, { P(66, 66), P(52, 36), P(52, 8), P(228, 8), P(228, 36),
+               P(214, 66) }, 2);
+    umfaerben(f, 1, BLAU);
+    beschriftung(f, "Schlitten", 104, 14, BLAU);
+    // Nachstellleiste (Keilleiste) an der rechten Flanke
+    linie(f, { P(204, 40), P(212, 40), P(220, 62), P(212, 62), P(204, 40) }, 2);
+    umfaerben(f, 1, GELB);
+    beschriftung(f, "Keilleiste", 200, 82, GELB);
+    farbpfeil(f, P(236, 82), P(216, 64), GELB);
+}
+
+// Flach-V-Führung (Drehmaschinenbett): links V, rechts flach
+void mech_fuehrung_flach_v(lv_obj_t *f)
+{
+    // Bett
+    linie(f, { P(20, 104), P(20, 50), P(60, 30), P(100, 50), P(180, 50),
+               P(180, 40), P(250, 40), P(250, 104) }, 2);
+    umfaerben(f, 1, GRAU);
+    // Schlitten liegt oben auf
+    linie(f, { P(20, 46), P(60, 26), P(100, 46), P(180, 46), P(180, 36),
+               P(250, 36), P(250, 6), P(20, 6), P(20, 46) }, 2);
+    umfaerben(f, 1, BLAU);
+    beschriftung(f, "Schlitten", 176, 12, BLAU);
+    beschriftung(f, "V-Führung", 26, 66, GELB);
+    beschriftung(f, "Flachführung", 150, 66, GELB);
+    farbpfeil(f, P(140, 0), P(140, 22), ROT);
+    beschriftung(f, "G", 146, -2, ROT);
+}
+
+// Rundführung: Säule im Schnitt, Ausleger dreht und verschiebt sich
+void mech_fuehrung_rund(lv_obj_t *f)
+{
+    kreis(f, 60, 56, 34);
+    kreis(f, 60, 56, 22);
+    randfarbe(f, BLAU);
+    mittellinie(f, 20, 100, 56);
+    gestrichelt(f, P(60, 16), P(60, 96), 1);
+    umfaerben(f, 1, GRAU);
+    // Ausleger nach rechts
+    linie(f, { P(92, 44), P(270, 44) }, 2);
+    linie(f, { P(92, 68), P(270, 68) }, 2);
+    beschriftung(f, "Ausleger", 150, 22);
+    // Schwenken um die Säule
+    bogen(f, 60, 56, 44, 44, 30, -30, ROT);
+    beschriftung(f, "Säule", 36, 94, BLAU);
+    beschriftung(f, "schwenkt", 196, 76, ROT);
+}
+
+// Profilschienenführung: Wagen umgreift die Schiene, Kugeln
+void mech_profilschiene(lv_obj_t *f)
+{
+    // Schiene
+    linie(f, { P(104, 100), P(104, 50), P(98, 50), P(98, 38), P(182, 38),
+               P(182, 50), P(176, 50), P(176, 100) }, 2);
+    umfaerben(f, 1, GRAU);
+    // Wagen umgreift die Schiene von oben und seitlich
+    linie(f, { P(86, 76), P(86, 24), P(194, 24), P(194, 76), P(182, 76),
+               P(182, 58), P(176, 58) }, 2);
+    linie(f, { P(86, 76), P(98, 76), P(98, 58), P(104, 58) }, 2);
+    umfaerben(f, 2, BLAU);
+    // Kugeln
+    kreis(f, 101, 54, 3, nullptr, 2);
+    kreis(f, 179, 54, 3, nullptr, 2);
+    kreis(f, 110, 34, 3, nullptr, 2);
+    kreis(f, 170, 34, 3, nullptr, 2);
+    beschriftung(f, "Führungswagen", 82, 2, BLAU);
+    beschriftung(f, "Schiene", 196, 86, GRAU);
+    beschriftung(f, "Kugeln", 210, 44, GELB);
+    farbpfeil(f, P(208, 52), P(184, 54), GELB);
+    // Kräfte in alle Richtungen
+    farbpfeil(f, P(40, 50), P(40, 20), ROT);
+    farbpfeil(f, P(40, 50), P(40, 80), ROT);
+    farbpfeil(f, P(40, 50), P(16, 50), ROT);
+    farbpfeil(f, P(40, 50), P(64, 50), ROT);
+}
+
+// Metallbalgkupplung: zwei Naben, dazwischen der gewellte Balg
+void mech_balgkupplung(lv_obj_t *f)
+{
+    // Wellen
+    zylinder(f, 2, 48, 50, 14);
+    zylinder(f, 228, 48, 50, 14);
+    mittellinie(f, 2, 278, 55);
+    // Naben
+    rechteck(f, 52, 24, 40, 62);
+    rechteck(f, 188, 24, 40, 62);
+    beschriftung(f, "Nabe", 54, 92, GRAU);
+    beschriftung(f, "Nabe", 190, 92, GRAU);
+    // Balg: Zickzack oben und unten
+    lv_point_precise_t o[13], u[13];
+    for (int i = 0; i <= 12; i++)
+    {
+        o[i].x = 92 + i * 8;
+        o[i].y = (i % 2) ? 20 : 32;
+        u[i].x = o[i].x;
+        u[i].y = (i % 2) ? 90 : 78;
+    }
+    linie(f, o, 13, 2);
+    umfaerben(f, 1, GELB);
+    linie(f, u, 13, 2);
+    umfaerben(f, 1, GELB);
+    beschriftung(f, "Metallbalg", 106, 46, GELB);
+}
+
+// Lamellenkupplung: abwechselnd Außen- und Innenlamellen
+void mech_lamellenkupplung(lv_obj_t *f)
+{
+    zylinder(f, 2, 48, 100, 14);
+    zylinder(f, 178, 48, 100, 14);
+    mittellinie(f, 2, 278, 55);
+    for (int i = 0; i < 7; i++)
+    {
+        int x = 108 + i * 10;
+        if (i % 2 == 0) feld(f, x, 14, 5, 82, BLAU);     // Außenlamelle
+        else            feld(f, x, 26, 5, 58, ORANGE);   // Innenlamelle
+    }
+    farbpfeil(f, P(80, 30), P(104, 30), ROT);
+    farbpfeil(f, P(80, 80), P(104, 80), ROT);
+    beschriftung(f, "FN", 56, 22, ROT);
+    beschriftung(f, "Lamellen", 104, 96, GELB);
+    beschriftung(f, "Antrieb", 4, 72, GRAU);
+    beschriftung(f, "Abtrieb", 206, 72, GRAU);
+}
+
+
+// ============================================================
+// WECHSELSTROM
+// ============================================================
+
+static float sinus(float t)       { return sinf(6.2831853f * t); }
+static float oszi_sinus(float t)  { return 0.75f * sinf(6.2831853f * 2.5f * t); }
+static float sinus_halb(float t)  { return 0.6f * sinf(6.2831853f * t); }
+static float sinus_nach(float t)  { return 0.6f * sinf(6.2831853f * t - 1.5707963f); }
+static float sinus_vor(float t)   { return 0.6f * sinf(6.2831853f * t + 1.5707963f); }
+static float sinus_45(float t)    { return 0.6f * sinf(6.2831853f * t - 0.7853982f); }
+static float leistung_r(float t)  { float s = sinf(6.2831853f * t); return s * s; }   // 0 .. 1
+static float leistung_l(float t)  { return -0.8f * sinf(2 * 6.2831853f * t); }  // u · i bei 90° nach
+
+// Achsen für Liniendiagramme: x von x0 bis x0 + w, Nulllinie bei y0
+static void achsen(lv_obj_t *f, int x0, int y0, int w, int oben, int unten, const char *xname)
+{
+    pfeil(f, P(x0, y0), P(x0 + w, y0), 1);
+    pfeil(f, P(x0, unten), P(x0, oben), 1);
+    beschriftung(f, xname, x0 + w - 6, y0 + 2, GRAU);
+}
+
+// Generator: Spule dreht sich zwischen Nord- und Südpol
+void et_generator(lv_obj_t *f)
+{
+    feld(f, 20, 20, 40, 70, ROT);
+    beschriftung(f, "N", 34, 46);
+    feld(f, 160, 20, 40, 70, 0x43A047);
+    beschriftung(f, "S", 175, 46);
+    // Feldlinien
+    for (int y = 30; y <= 80; y += 16)
+    {
+        gestrichelt(f, P(62, y), P(158, y), 1);
+        umfaerben(f, 1, GRAU);
+    }
+    // Leiterschleife (schräg)
+    linie(f, { P(92, 26), P(128, 36), P(128, 84), P(92, 74), P(92, 26) }, 3);
+    umfaerben(f, 1, ORANGE);
+    bogen(f, 110, 55, 34, 40, -60, 40, GELB);
+    // Lampe außen
+    linie(f, { P(110, 84), P(110, 100), P(240, 100), P(240, 70) }, 1);
+    linie(f, { P(110, 26), P(110, 6), P(240, 6), P(240, 40) }, 1);
+    bt_lampe(f, 240, 55, true, nullptr);
+    beschriftung(f, "Spule", 212, 14, ORANGE);
+}
+
+// Sinus mit Scheitelwert, Spitze-Spitze-Wert und Periodendauer
+void et_kenngroessen(lv_obj_t *f)
+{
+    achsen(f, 30, 55, 240, 2, 108, "t");
+    beschriftung(f, "u", 14, -2, GRAU);
+    kurve(f, 30, 15, 200, 80, sinus, 64, GELB);
+    // û
+    farbpfeil(f, P(80, 55), P(80, 16), ROT);
+    beschriftung(f, "û", 84, 24, ROT);
+    // uss
+    gestrichelt(f, P(80, 15), P(250, 15), 1);
+    gestrichelt(f, P(180, 95), P(250, 95), 1);
+    umfaerben(f, 2, GRAU);
+    masspfeil(f, P(246, 16), P(246, 94), BLAU);
+    beschriftung(f, "uss", 252, 22, BLAU);
+    // T
+    masspfeil(f, P(31, 102), P(229, 102), ORANGE);
+    beschriftung(f, "T", 140, 82, ORANGE);
+}
+
+// Zeigerdiagramm mit Projektion ins Liniendiagramm
+void et_zeiger(lv_obj_t *f)
+{
+    constexpr int CX = 50, CY = 55, R = 40;
+    kreis(f, CX, CY, R, nullptr, 1);
+    randfarbe(f, GRAU);
+    // Zeiger bei 60°
+    int zx = CX + (int)(R * 0.5f), zy = CY - (int)(R * 0.866f);
+    farbpfeil(f, P(CX, CY), P(zx, zy), GELB);
+    bogen(f, CX, CY, 14, 14, 0, -60, BLAU, false);
+    beschriftung(f, "α", 66, 38, BLAU);
+    bogen(f, CX, CY, 48, 48, -100, -160, ROT);
+    // Liniendiagramm
+    achsen(f, 110, CY, 166, 4, 106, "α");
+    kurve(f, 110, CY - R, 150, 2 * R, sinus, 48, GELB);
+    // Hilfslinie: Zeigerspitze waagrecht zur Kurve bei 60° (x = 110 + 150/6)
+    gestrichelt(f, P(zx, zy), P(135, zy), 1);
+    gestrichelt(f, P(135, zy), P(135, CY), 1);
+    umfaerben(f, 2, GRAU);
+    punkt(f, 135, zy);
+    beschriftung(f, "360°", 236, 34, GRAU);
+}
+
+// Oszilloskop: Raster, Sinus mit 4 Kästchen pro Periode
+void et_oszi(lv_obj_t *f)
+{
+    oszi_raster(f, 76, 0, 200, 110, 10, 8);
+    // 4 Kästchen pro Periode, 10 Kästchen breit: 2,5 Perioden.
+    // Scheitel 3 von 4 Kästchen über der Mitte: 0,75
+    kurve(f, 76, 0, 200, 110, oszi_sinus, 100, GELB);
+    beschriftung(f, "5 ms/div", 2, 0, GRAU);
+    beschriftung(f, "2 V/div", 2, 92, GRAU);
+}
+
+// Leistung am Widerstand: p immer positiv, Mittelwert P
+void et_leistung_r(lv_obj_t *f)
+{
+    achsen(f, 20, 70, 250, 0, 108, "t");
+    kurve(f, 20, 40, 230, 60, sinus_halb, 64, GELB);
+    kurve(f, 20, 0, 230, 140, leistung_r, 64, ROT);
+    gestrichelt(f, P(20, 35), P(250, 35), 1);
+    umfaerben(f, 1, ROT);
+    beschriftung(f, "p", 252, 0, ROT);
+    beschriftung(f, "P (Mittel)", 190, 20, ROT);
+    beschriftung(f, "u, i", 252, 46, GELB);
+}
+
+// Blindleistung an der Spule: p pendelt um die Nulllinie
+void et_leistung_l(lv_obj_t *f)
+{
+    achsen(f, 20, 55, 250, 0, 108, "t");
+    kurve(f, 20, 15, 230, 80, sinus_halb, 64, GELB);
+    kurve(f, 20, 15, 230, 80, sinus_nach, 64, BLAU);
+    kurve(f, 20, 15, 230, 80, leistung_l, 64, ROT);
+    beschriftung(f, "u", 252, 20, GELB);
+    beschriftung(f, "i", 252, 60, BLAU);
+    beschriftung(f, "p", 24, 0, ROT);
+}
+
+// Rechtwinkliges Dreieck mit Bezeichnungen
+void et_dreieck(lv_obj_t *f)
+{
+    linie(f, { P(20, 84), P(200, 84), P(200, 12), P(20, 84) }, 2);
+    linie(f, { P(190, 84), P(190, 74), P(200, 74) }, 1);
+    bogen(f, 20, 84, 36, 36, -21, 0, GELB, false);
+    beschriftung(f, "α", 62, 68, GELB);
+    beschriftung(f, "Ankathete", 80, 86, BLAU);
+    beschriftung(f, "Gegen-", 206, 34, ORANGE);
+    beschriftung(f, "kathete", 206, 50, ORANGE);
+    beschriftung(f, "Hypotenuse", 40, 20, ROT);
+}
+
+// Zwei Kurven u (gelb) und i (blau) in einem Diagramm
+static void zwei_kurven(lv_obj_t *f, float (*strom)(float), const char *text)
+{
+    achsen(f, 20, 55, 250, 0, 108, "t");
+    kurve(f, 20, 10, 230, 90, sinus, 64, GELB);
+    kurve(f, 20, 10, 230, 90, strom, 64, BLAU);
+    beschriftung(f, "u", 6, 6, GELB);
+    beschriftung(f, "i", 6, 26, BLAU);
+    beschriftung(f, text, 140, 92, GELB);
+}
+
+void et_phase_r(lv_obj_t *f)  { zwei_kurven(f, sinus_halb, "in Phase"); }
+void et_phase_l(lv_obj_t *f)  { zwei_kurven(f, sinus_nach, "i eilt 90° nach"); }
+void et_phase_c(lv_obj_t *f)  { zwei_kurven(f, sinus_vor, "i eilt 90° vor"); }
+
+// XL steigt linear mit f
+void et_xl(lv_obj_t *f)
+{
+    achsen(f, 40, 100, 220, 2, 104, "f");
+    beschriftung(f, "XL", 6, 0, GRAU);
+    farblinie(f, { P(40, 100), P(240, 12) }, GELB, 2);
+    beschriftung(f, "XL = 2πfL", 150, 70, GELB);
+}
+
+// XC fällt mit f (Hyperbel)
+void et_xc(lv_obj_t *f)
+{
+    achsen(f, 40, 100, 220, 2, 104, "f");
+    beschriftung(f, "XC", 6, 0, GRAU);
+    lv_point_precise_t p[20];
+    for (int i = 0; i < 20; i++)
+    {
+        float x = 48 + i * 10;
+        p[i].x = x;
+        p[i].y = 100 - 900.0f / (x - 30);
+    }
+    linie(f, p, 20, 2);
+    umfaerben(f, 1, GELB);
+    beschriftung(f, "XC = 1 / (2πfC)", 130, 50, GELB);
+}
+
+// Ersatzschaltbild reale Spule: R in Reihe mit L
+void et_esb_spule(lv_obj_t *f)
+{
+    linie(f, { P(20, 55), P(70, 55) });
+    bt_widerstand(f, 90, 55, false, "R");
+    linie(f, { P(110, 55), P(150, 55) });
+    bt_spule(f, 170, 55, false, "L");
+    linie(f, { P(190, 55), P(260, 55) });
+    punkt(f, 20, 55);
+    punkt(f, 260, 55);
+    beschriftung(f, "Verluste", 64, 80, ROT);
+    beschriftung(f, "ideale Spule", 130, 80, GELB);
+}
+
+// Ersatzschaltbild realer Kondensator: R parallel zu C
+void et_esb_kondensator(lv_obj_t *f)
+{
+    linie(f, { P(20, 55), P(90, 55) });
+    linie(f, { P(190, 55), P(260, 55) });
+    linie(f, { P(90, 25), P(90, 85) });
+    linie(f, { P(190, 25), P(190, 85) });
+    linie(f, { P(90, 25), P(120, 25) });
+    bt_kondensator(f, 140, 25, false, nullptr);
+    linie(f, { P(160, 25), P(190, 25) });
+    linie(f, { P(90, 85), P(120, 85) });
+    bt_widerstand(f, 140, 85, false, nullptr);
+    linie(f, { P(160, 85), P(190, 85) });
+    punkt(f, 90, 55);
+    punkt(f, 190, 55);
+    beschriftung(f, "C", 204, 14, GELB);
+    beschriftung(f, "R (Verluste)", 196, 72, ROT);
+}
+
+// Phasenwinkel: Versatz Δt zwischen den Nulldurchgängen
+void et_phasenwinkel(lv_obj_t *f)
+{
+    achsen(f, 20, 50, 250, 0, 100, "t");
+    kurve(f, 20, 10, 230, 80, sinus, 64, GELB);
+    kurve(f, 20, 10, 230, 80, sinus_45, 64, BLAU);
+    // Nulldurchgang u bei x = 20 + 230/2 = 135, i 1/8 Periode später
+    gestrichelt(f, P(135, 50), P(135, 100), 1);
+    gestrichelt(f, P(164, 50), P(164, 100), 1);
+    umfaerben(f, 2, GRAU);
+    masspfeil(f, P(135, 96), P(164, 96), ROT);
+    beschriftung(f, "Δt", 170, 88, ROT);
+    masspfeil(f, P(21, 104), P(249, 104), ORANGE);
+    beschriftung(f, "T", 60, 84, ORANGE);
+}
+
+// Leistungsdreieck: P waagrecht, Q senkrecht, S schräg
+void et_leistungsdreieck(lv_obj_t *f)
+{
+    farbpfeil(f, P(30, 84), P(200, 84), ROT);
+    farbpfeil(f, P(200, 84), P(200, 12), 0x43A047);
+    farbpfeil(f, P(30, 84), P(200, 12), BLAU);
+    bogen(f, 30, 84, 40, 40, -23, 0, GELB, false);
+    beschriftung(f, "φ", 76, 66, GELB);
+    beschriftung(f, "P (W)", 96, 86, ROT);
+    beschriftung(f, "Q (var)", 206, 40, 0x43A047);
+    beschriftung(f, "S (VA)", 70, 22, BLAU);
+}
+
+
+// ============================================================
+// FERTIGUNG
+// ============================================================
+
+// Kästchen mit Text
+static void station(lv_obj_t *f, int x, int y, const char *text, uint32_t farbe)
+{
+    feld(f, x, y, 34, 22, farbe);
+    beschriftung(f, text, x + 9, y + 2);
+}
+
+// Werkstattfertigung: gleiche Maschinen zusammen, Weg kreuz und quer
+void fert_werkstatt(lv_obj_t *f)
+{
+    rechteck(f, 4, 4, 84, 58, 1);
+    rechteck(f, 98, 4, 84, 58, 1);
+    rechteck(f, 192, 4, 84, 58, 1);
+    station(f, 8, 26, "D", BLAU);
+    station(f, 48, 26, "D", BLAU);
+    station(f, 102, 26, "F", ORANGE);
+    station(f, 142, 26, "F", ORANGE);
+    station(f, 196, 26, "B", 0x43A047);
+    station(f, 236, 26, "B", 0x43A047);
+    beschriftung(f, "Drehen", 18, 6, GRAU);
+    beschriftung(f, "Fräsen", 114, 6, GRAU);
+    beschriftung(f, "Bohren", 210, 6, GRAU);
+    // Weg eines Teils: hin und her
+    linie(f, { P(25, 50), P(25, 68), P(160, 68), P(160, 50) }, 2);
+    linie(f, { P(160, 68), P(160, 76), P(250, 76), P(250, 50) }, 2);
+    linie(f, { P(250, 76), P(250, 84), P(65, 84), P(65, 50) }, 2);
+    umfaerben(f, 3, ROT);
+    beschriftung(f, "lange Wege", 100, 88, ROT);
+}
+
+// Fließfertigung: Maschinen in einer Linie
+void fert_fliess(lv_obj_t *f)
+{
+    station(f, 8, 40, "D", BLAU);
+    station(f, 62, 40, "F", ORANGE);
+    station(f, 116, 40, "B", 0x43A047);
+    station(f, 170, 40, "S", GRAU);
+    station(f, 224, 40, "M", GELB);
+    for (int i = 0; i < 4; i++)
+    {
+        farbpfeil(f, P(42 + 54 * i, 51), P(62 + 54 * i, 51), ROT);
+    }
+    beschriftung(f, "Reihenfolge der Arbeitsgänge", 24, 80, GELB);
+    beschriftung(f, "Rohteil", 4, 12, GRAU);
+    beschriftung(f, "fertig", 220, 12, GRAU);
+}
+
+// Gruppenfertigung: zwei Fertigungsinseln
+void fert_gruppe(lv_obj_t *f)
+{
+    rechteck(f, 4, 6, 126, 74, 1);
+    rechteck(f, 150, 6, 126, 74, 1);
+    station(f, 12, 30, "D", BLAU);
+    station(f, 50, 30, "F", ORANGE);
+    station(f, 88, 30, "B", 0x43A047);
+    station(f, 158, 30, "D", BLAU);
+    station(f, 196, 30, "S", GRAU);
+    station(f, 234, 30, "B", 0x43A047);
+    beschriftung(f, "Insel 1", 36, 8, GELB);
+    beschriftung(f, "Insel 2", 182, 8, GELB);
+    beschriftung(f, "Team", 48, 58, GRAU);
+    beschriftung(f, "Team", 194, 58, GRAU);
+    feld(f, 104, 88, 72, 20, ROT);
+    beschriftung(f, "Montage", 112, 89);
+    farbpfeil(f, P(67, 80), P(104, 96), ROT);
+    farbpfeil(f, P(213, 80), P(176, 96), ROT);
+}
+
+
+// ============================================================
+// POLITIK
+// ============================================================
+
+// Grundgesetz in der Mitte: Menschenbild und Staatsbild
+void pol_grundgesetz(lv_obj_t *f)
+{
+    kreis(f, 80, 55, 44);
+    randfarbe(f, GELB);
+    beschriftung(f, "Art. 1", 58, 18, GELB);
+    beschriftung(f, "Menschen-", 46, 38);
+    beschriftung(f, "würde", 60, 54);
+    beschriftung(f, "GG", 70, 72, GELB);
+    farbpfeil(f, P(124, 40), P(170, 20), BLAU);
+    farbpfeil(f, P(124, 70), P(170, 90), ORANGE);
+    beschriftung(f, "Menschenbild", 172, 8, BLAU);
+    beschriftung(f, "Staatsbild", 172, 82, ORANGE);
+}
+
+// Grundrechte als Haus: Art. 1 oben, drei Säulen, Art. 79 unten
+void pol_grundrechte(lv_obj_t *f)
+{
+    feld(f, 20, 2, 240, 22, GELB);
+    beschriftung(f, "Art. 1 Menschenwürde", 64, 4, 0x101820);
+    feld(f, 28, 30, 68, 50, BLAU);
+    feld(f, 106, 30, 68, 50, ORANGE);
+    feld(f, 184, 30, 68, 50, 0x43A047);
+    beschriftung(f, "Freiheit", 34, 46);
+    beschriftung(f, "Schutz", 118, 46);
+    beschriftung(f, "Gleich-", 192, 38);
+    beschriftung(f, "heit", 202, 54);
+    feld(f, 20, 86, 240, 22, GRAU);
+    beschriftung(f, "Art. 79 (3) Ewigkeit", 64, 88);
+}
+
+
 // ------------------------------------------------------------
 // Namen der Bilder
 // ------------------------------------------------------------
@@ -872,6 +1390,34 @@ extern const BildEintrag BILDER_MECHATRONIK[] =
     { "mech.grenz_uebermass", mech_grenz_uebermass },
     { "mech.fertigungsmass", mech_fertigungsmass },
     { "mech.form_lage", mech_form_lage },
+    { "mech.fuehrung_flach", mech_fuehrung_flach },
+    { "mech.fuehrung_schwalbe", mech_fuehrung_schwalbe },
+    { "mech.fuehrung_flach_v", mech_fuehrung_flach_v },
+    { "mech.fuehrung_rund", mech_fuehrung_rund },
+    { "mech.profilschiene", mech_profilschiene },
+    { "mech.balgkupplung", mech_balgkupplung },
+    { "mech.lamellenkupplung", mech_lamellenkupplung },
+    { "et.generator", et_generator },
+    { "et.kenngroessen", et_kenngroessen },
+    { "et.zeiger", et_zeiger },
+    { "et.oszi", et_oszi },
+    { "et.leistung_r", et_leistung_r },
+    { "et.leistung_l", et_leistung_l },
+    { "et.dreieck", et_dreieck },
+    { "et.phase_r", et_phase_r },
+    { "et.phase_l", et_phase_l },
+    { "et.phase_c", et_phase_c },
+    { "et.xl", et_xl },
+    { "et.xc", et_xc },
+    { "et.esb_spule", et_esb_spule },
+    { "et.esb_kondensator", et_esb_kondensator },
+    { "et.phasenwinkel", et_phasenwinkel },
+    { "et.leistungsdreieck", et_leistungsdreieck },
+    { "fert.werkstatt", fert_werkstatt },
+    { "fert.fliess", fert_fliess },
+    { "fert.gruppe", fert_gruppe },
+    { "pol.grundgesetz", pol_grundgesetz },
+    { "pol.grundrechte", pol_grundrechte },
 };
 
 extern const int ANZAHL_BILDER_MECHATRONIK = ANZAHL_VON(BILDER_MECHATRONIK);

@@ -1,0 +1,4 @@
+titel: POLITIK
+knopf:
+    POLITIK UND
+    GESELLSCHAFT

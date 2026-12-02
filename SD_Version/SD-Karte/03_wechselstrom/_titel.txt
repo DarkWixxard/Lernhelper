@@ -1,0 +1,4 @@
+titel: WECHSELSTROM
+knopf:
+    WECHSEL-
+    STROM

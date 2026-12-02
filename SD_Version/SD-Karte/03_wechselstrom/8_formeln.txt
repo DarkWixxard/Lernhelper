@@ -1,0 +1,76 @@
+titel: FORMELN
+art: karteikarten
+quiz: QUIZ
+umkehrbar: nein
+
+=== Frequenz aus Periodendauer
+f = 1 / T
+
+=== Spitze-Spitze-Wert
+uss = 2 · û
+
+=== Effektivwert der Spannung
+U = û / √2
+
+=== Kreisfrequenz
+ω = 2 · π · f
+
+=== Induktiver Blindwiderstand
+XL = 2 · π · f · L
+
+=== Kapazitiver Blindwiderstand
+XC = 1 / (2 · π · f · C)
+
+=== Phasenwinkel aus dem Oszi
+φ = Δt / T · 360°
+
+=== Scheinleistung
+S = U · I
+
+=== Wirkleistung
+P = U · I · cos φ
+
+=== Blindleistung
+Q = U · I · sin φ
+
+=== Leistungsfaktor
+cos φ = P / S
+
+=== Leistungsdreieck
+S² = P² + Q²
+
+=== Einheit der Blindleistung
+var
+
+=== Einheit der Scheinleistung
+VA
+
+=== Phase am Widerstand
+in Phase (φ = 0°)
+
+=== Phase an der Spule
+Strom eilt 90° nach
+
+=== Phase am Kondensator
+Strom eilt 90° vor
+
+=== Mittelwert einer Sinusspannung
+0 V
+
+=== Frequenz steigt: XL?
+XL wird größer
+
+=== Frequenz steigt: XC?
+XC wird kleiner
+
+=== Verluste der realen Spule
+Kupfer-, Hysterese-, Wirbelstrom
+
+=== Ersatzschaltbild realer Kondensator
+R parallel zu C
+
+=== Verlustfaktor Kondensator
+tan δ = XC / R
+
+=== Voraussetzung für Induktion
+Änderung des magnetischen Flusses

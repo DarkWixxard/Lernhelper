@@ -123,6 +123,34 @@ Automatisch erzeugt von `Werkzeuge/bilder_liste.py`.
 | `mech.grenz_uebermass` | 02_toleranzen_passungen/4_grenzpassungen.txt: Übermaßpassung |
 | `mech.fertigungsmass` | 02_toleranzen_passungen/2_toleranzangaben.txt: Fertigungsmaß Bohrung; 02_toleranzen_passungen/2_toleranzangaben.txt: Fertigungsmaß Welle |
 | `mech.form_lage` | 02_toleranzen_passungen/2_toleranzangaben.txt: Drei Arten; 02_toleranzen_passungen/2_toleranzangaben.txt: Form- und Lagetoleranz; 02_toleranzen_passungen/2_toleranzangaben.txt: Toleranzrahmen lesen |
+| `mech.fuehrung_flach` | 01_maschinenelemente/3_fuehrungen.txt: Flachführung |
+| `mech.fuehrung_schwalbe` | 01_maschinenelemente/3_fuehrungen.txt: Schwalbenschwanz |
+| `mech.fuehrung_flach_v` | 01_maschinenelemente/3_fuehrungen.txt: Aufgabe von Führungen; 01_maschinenelemente/3_fuehrungen.txt: Flach-V-Führung; 01_maschinenelemente/3_fuehrungen.txt: Offene Führung |
+| `mech.fuehrung_rund` | 01_maschinenelemente/3_fuehrungen.txt: Rundführung |
+| `mech.profilschiene` | 01_maschinenelemente/3_fuehrungen.txt: Geschlossene Führung |
+| `mech.balgkupplung` | 01_maschinenelemente/4_kupplungen.txt: Metallbalgkupplung; 01_maschinenelemente/4_kupplungen.txt: Balgkupplung: Funktion |
+| `mech.lamellenkupplung` | 01_maschinenelemente/4_kupplungen.txt: Lamellenkupplung |
+| `et.generator` | 03_wechselstrom/1_grundlagen.txt: Kraftwerk und Generator |
+| `et.kenngroessen` | 03_wechselstrom/1_grundlagen.txt: Kenngrößen Spannung; 03_wechselstrom/1_grundlagen.txt: Periode und Frequenz |
+| `et.zeiger` | 03_wechselstrom/1_grundlagen.txt: Sinus entsteht; 03_wechselstrom/4_zeiger.txt: Zeiger und Linienbild; 03_wechselstrom/4_zeiger.txt: Vereinbarungen |
+| `et.oszi` | 03_wechselstrom/2_oszilloskop.txt: Was zeigt ein Oszi?; 03_wechselstrom/2_oszilloskop.txt: Ablesen |
+| `et.leistung_r` | 03_wechselstrom/3_effektivwert.txt: Leistungskurve; 03_wechselstrom/6_leistung.txt: Wirkleistung |
+| `et.leistung_l` | 03_wechselstrom/6_leistung.txt: Blindleistung |
+| `et.dreieck` | 03_wechselstrom/4_zeiger.txt: Sinus und Cosinus |
+| `et.phase_r` | 03_wechselstrom/5_r_l_c.txt: Widerstand an AC |
+| `et.phase_l` | 03_wechselstrom/5_r_l_c.txt: Spule: Phase |
+| `et.phase_c` | 03_wechselstrom/5_r_l_c.txt: Kondensator: Phase |
+| `et.xl` | 03_wechselstrom/5_r_l_c.txt: Spule: XL |
+| `et.xc` | 03_wechselstrom/5_r_l_c.txt: Kondensator: XC |
+| `et.esb_spule` | 03_wechselstrom/5_r_l_c.txt: Reale Spule |
+| `et.esb_kondensator` | 03_wechselstrom/5_r_l_c.txt: Realer Kondensator |
+| `et.phasenwinkel` | 03_wechselstrom/5_r_l_c.txt: Phasenwinkel messen |
+| `et.leistungsdreieck` | 03_wechselstrom/6_leistung.txt: Leistungsdreieck |
+| `fert.werkstatt` | 04_fertigung/1_organisationsformen.txt: Werkstattfertigung |
+| `fert.fliess` | 04_fertigung/1_organisationsformen.txt: Fließfertigung |
+| `fert.gruppe` | 04_fertigung/1_organisationsformen.txt: Gruppenfertigung |
+| `pol.grundgesetz` | 05_politik/1_grundgesetz.txt: Das Grundgesetz |
+| `pol.grundrechte` | 05_politik/1_grundgesetz.txt: Art. 1 Menschenwürde |
 
 ## Schnittstellen-Bilder (`verbindung:`)
 

@@ -1,0 +1,58 @@
+titel: FRAGEN
+art: karteikarten
+quiz: QUIZ
+umkehrbar: nein
+
+=== Golden Gate Bridge
+Einmalfertigung
+
+=== Schiffbau
+wiederholte Einzelfertigung
+
+=== 3 bis 100 Stück
+Kleinserie
+
+=== Unbegrenzte Auflage, ununterbrochen
+Massenfertigung
+
+=== Formel-1-Rennwagen
+Einzelfertigung
+
+=== Mittelklasse-Pkw
+Großserie / Massenfertigung
+
+=== Produktion nach Prognose, auf Vorrat
+Lagerfertigung
+
+=== Produktion erst nach Kundenauftrag
+Auftragsfertigung
+
+=== Vorfertigung auf Lager, Endmontage nach Auftrag
+Mischfertigung
+
+=== Autoreifen
+Lagerfertigung
+
+=== Sondermaschinenbau
+Auftragsfertigung
+
+=== Gleiche Maschinen stehen zusammen
+Werkstattfertigung
+
+=== Maschinen in Reihenfolge der Arbeitsgänge
+Fließfertigung
+
+=== Team fertigt eine Teilefamilie selbstständig
+Gruppenfertigung (Fertigungsinsel)
+
+=== Nachteil der Werkstattfertigung
+lange Durchlaufzeiten
+
+=== Nachteil der Fließfertigung
+wenig flexibel
+
+=== Nachteil der Lagerfertigung
+hohe Lagerkosten
+
+=== Nachteil der Auftragsfertigung
+lange Lieferzeiten

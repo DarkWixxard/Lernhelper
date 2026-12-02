@@ -1,0 +1,64 @@
+titel: KUPPLUNGEN
+art: lernkarten
+
+# Quelle: Arbeitsblätter "Kupplungsarten: Metallbalgkupplung" (3d)
+# und "Kupplungen - Berechnung" (4), Mec LF8
+
+=== Aufgabe einer Kupplung
+Eine Kupplung verbindet zwei Wellen (z. B. Motor und Getriebe) und überträgt das Drehmoment.
+Je nach Bauart kann sie außerdem: Versätze der Wellen ausgleichen (Winkel-, Parallel-, Axialversatz), Stöße dämpfen, schalten (trennen) oder bei Überlast rutschen.
+
+=== Metallbalgkupplung
+bild: mech.balgkupplung
+Drehstarr, spielfrei und nicht schaltbar. Kernstück ist ein dünnwandiger, mehrfach gewellter Balg aus Edelstahl (wie eine Ziehharmonika). Er ist zwischen zwei Naben eingespannt, z. B. mit einer Klemmnabe oder einem Spreizkonus.
+
+=== Balgkupplung: Funktion
+bild: mech.balgkupplung
+Durch die Wellen kann sich der Balg axial, radial und winklig leicht verbiegen und so kleine Wellenversätze ausgleichen.
+In Drehrichtung ist er dagegen sehr torsionssteif: Er verdreht sich unter Last kaum um seine Längsachse. Das Drehmoment wird direkt und ohne Spiel übertragen.
+
+=== Balgkupplung: Bewertung
+Vor- und Nachteile der Metallbalgkupplung?
+loesung:
+    Vorteile: absolut spielfrei, hohe Positioniergenauigkeit, gleicht Versätze aus, wartungs- und verschleißfrei.
+    Nachteile: keine Dämpfung, empfindlich gegen Überlast und Stöße, nur kleine Versätze, teuer, nicht schaltbar.
+
+=== Balgkupplung: Einsatz
+Überall dort, wo eine exakte, spielfreie Übertragung wichtiger ist als hohe Belastbarkeit:
+• Vorschubachsen von CNC-Maschinen
+• Robotik und Servoantriebe
+• Mess- und Prüftechnik
+• Spindelantriebe von 3D-Druckern
+
+=== Lamellenkupplung
+bild: mech.lamellenkupplung
+Schaltbare Reibkupplung: Mehrere Lamellen (Kupplungsscheiben) werden mit der Anpresskraft FN zusammengedrückt. Die Reibung überträgt das Drehmoment. Nasslaufend heißt: die Lamellen laufen in Öl (kleiner Reibwert, aber wenig Verschleiß).
+Jede Kupplungsscheibe hat 2 Reibflächen (vorne und hinten), deshalb die 2 in der Formel.
+
+=== Formeln
+Drehmoment der Lamellenkupplung:
+M = 2 · µ · FN · rm · i
+µ: Reibwert, FN: Anpresskraft, rm: mittlerer Reibradius, i: Anzahl Kupplungsscheiben
+Mittlerer Reibradius: rm = (ra + ri) / 2
+Drehmoment am Motor: M = P / (2 · π · n)
+Mit Sicherheitsfaktor S: nötig ist MKupplung ≥ S · MMotor
+
+=== Aufgabe: Lagerkupplung
+Prüfe, ob die Lamellenkupplung aus dem Lager eingebaut werden kann.
+Kupplung: µ = 0,1; FN = 10 kN; rm = 125 mm; i = 3
+Motor: P = 11 kW; n = 155 1/min; S = 1,2
+loesung:
+    Motor: n = 155/60 1/s = 2,583 1/s
+    M = P / (2·π·n) = 11000 W / (2·π·2,583 1/s) ≈ 678 Nm
+    Nötig: S · M = 1,2 · 678 Nm ≈ 813 Nm
+    Kupplung: M = 2 · 0,1 · 10000 N · 0,125 m · 3 = 750 Nm
+    750 Nm / 678 Nm ≈ 1,11 < 1,2
+    Die Kupplung reicht NICHT aus.
+
+=== Lösungsvorschläge
+Wie könnte man die Kupplung trotzdem passend machen? Welche Größen der Formel kann man verändern?
+loesung:
+    Mehr Kupplungsscheiben: i = 4 → M = 1000 Nm, S = 1,48 (reicht).
+    Größere Anpresskraft: FN = 813 Nm / (2·0,1·0,125 m·3) ≈ 10,9 kN, also mindestens 11 kN.
+    Größerer Reibradius: rm = 813 Nm / (2·0,1·10000 N·3) ≈ 0,136 m, also mindestens 136 mm.
+    (Einen größeren Reibwert gibt es bei nasslaufenden Kupplungen kaum.)

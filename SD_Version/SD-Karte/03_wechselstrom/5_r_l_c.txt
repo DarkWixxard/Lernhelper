@@ -1,0 +1,71 @@
+titel: R, L UND C
+art: lernkarten
+
+# Quelle: AC-Modul Mechatroniker, Kapitel 8 bis 10, 12, 14 und 15
+
+=== Widerstand an AC
+bild: et.phase_r
+Der Wirkwiderstand R ist eine Bauteilgröße, er wird bei der Fertigung festgelegt. Er hängt nicht von der Frequenz ab: R bei Gleichstrom = R bei Wechselstrom.
+Spannung und Strom haben gleichzeitig ihre Scheitelwerte und Nulldurchgänge: Sie sind in Phase (phasengleich), φ = 0°.
+
+=== Spule: XL
+bild: et.xl
+Eine ideale Spule hat an Wechselspannung einen induktiven Blindwiderstand XL.
+Je größer die Frequenz, desto größer XL.
+Je größer die Induktivität, desto größer XL.
+XL = 2 · π · f · L = ω · L
+
+=== Spule: Phase
+bild: et.phase_l
+An der idealen Spule eilt der Strom der Spannung um 90° nach (die Spannung eilt vor).
+Merksatz: „Bei Induktivitäten werden Ströme sich verspäten.“
+
+=== Kondensator: XC
+bild: et.xc
+Ein idealer Kondensator hat an Wechselspannung einen kapazitiven Blindwiderstand XC.
+Je größer die Frequenz, desto kleiner XC.
+Je größer die Kapazität, desto kleiner XC.
+XC = 1 / (2 · π · f · C) = 1 / (ω · C)
+
+=== Kondensator: Phase
+bild: et.phase_c
+Am idealen Kondensator eilt der Strom der Spannung um 90° vor.
+Merksatz: „Beim Kondensator eilt der Strom vor.“
+
+=== Aufgabe: XL und XC
+a) Spule mit L = 0,5 H an 50 Hz: XL?
+b) Kondensator mit C = 10 µF an 50 Hz: XC?
+c) Was passiert bei 100 Hz?
+loesung:
+    a) XL = 2 · π · 50 Hz · 0,5 H ≈ 157 Ω
+    b) XC = 1 / (2 · π · 50 Hz · 10 µF) ≈ 318 Ω
+    c) XL verdoppelt sich auf 314 Ω, XC halbiert sich auf 159 Ω.
+
+=== Reale Spule
+bild: et.esb_spule
+Eine reale Spule hat Verluste, sie erwärmt sich:
+• Kupferverluste (Widerstand des Drahts): RCu
+• Eisenverluste im Kern: Hystereseverluste RH und Wirbelstromverluste RWi
+Ersatzschaltbild: ideale Spule L in Reihe mit einem Verlustwiderstand R (alle Verluste zusammengefasst).
+Der Strom eilt deshalb weniger als 90° nach.
+
+=== Realer Kondensator
+bild: et.esb_kondensator
+Die Isolationsschicht hat einen sehr großen, aber nicht unendlichen Widerstand. Es fließt ein kleiner Leckstrom, der Kondensator erwärmt sich minimal.
+Ersatzschaltbild: idealer Kondensator C parallel zu einem Verlustwiderstand R.
+Verlustfaktor: tan δ = XC / R (δ: Verlustwinkel)
+Kleiner Verlustfaktor = geringe Verluste.
+Ideal: keine Verluste. Real: geringe Verluste und Erwärmung.
+
+=== Phasenwinkel messen
+bild: et.phasenwinkel
+Strom und Spannung können zeitlich gegeneinander verschoben sein, um den Phasenwinkel φ.
+φ = Δt / T · 360°
+Δt: zeitlicher Versatz zwischen den Nulldurchgängen, T: Periodendauer.
+Gemessen wird mit dem Oszilloskop: Spannung auf Kanal 1, Strom (als Spannung an einem kleinen Widerstand) auf Kanal 2.
+
+=== Aufgabe: φ
+T = 20 ms. Der Strom erreicht seinen Nulldurchgang 2,5 ms nach der Spannung. Wie groß ist φ? Ist die Last induktiv oder kapazitiv?
+loesung:
+    φ = Δt / T · 360° = 2,5 ms / 20 ms · 360° = 45°
+    Der Strom eilt nach: induktiv (z. B. Reihenschaltung aus R und L).

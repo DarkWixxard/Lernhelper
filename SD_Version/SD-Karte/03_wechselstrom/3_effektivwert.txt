@@ -1,0 +1,40 @@
+titel: EFFEKTIVWERT
+art: lernkarten
+
+# Quelle: AC-Modul Mechatroniker, Kapitel 4
+
+=== Lampenversuch
+Eine 12-V-Lampe E1 hängt an Gleichspannung, eine gleiche Lampe E2 an Wechselspannung. Die Wechselspannung wird erhöht, bis beide gleich hell leuchten.
+Dann setzen beide Lampen die gleiche Leistung um: PDC = PAC.
+Das Oszilloskop zeigt aber: Der Scheitelwert û an E2 ist größer als die 12 V an E1, nämlich etwa 1,41-mal so groß.
+
+=== Leistungskurve
+bild: et.leistung_r
+Die Leistung p = u · i ändert sich ständig. Weil u und i am Widerstand gleichzeitig negativ werden, ist p immer positiv: Die Energie fließt immer in eine Richtung (zum Verbraucher).
+Die Leistung hat die doppelte Frequenz der Spannung.
+Der Mittelwert der Leistung ist halb so groß wie ihr Scheitelwert: P = pmax / 2 = û · î / 2
+
+=== Effektivwert
+Definition: Der Effektivwert einer Wechselspannung ist der Wert, den eine Gleichspannung haben muss, um in einem ohmschen Widerstand die gleiche Leistung (Wärme) umzusetzen.
+Für Sinus gilt:
+U = û / √2 ≈ 0,707 · û
+I = î / √2
+Effektivwerte sind von der Zeit unabhängig und werden deshalb groß geschrieben. Multimeter zeigen Effektivwerte.
+
+=== Aufgaben 1
+1. Eine Freileitung hat 115 kV. Scheitelwert?
+2. û = 537,32 V. Was zeigt ein Messgerät an?
+3. Ein Motor nimmt 15 A auf. Scheitelwert des Stroms?
+loesung:
+    1. û = U · √2 = 115 kV · 1,414 ≈ 162,6 kV
+    2. U = û / √2 = 537,32 V / 1,414 ≈ 380 V
+    3. î = I · √2 = 15 A · 1,414 ≈ 21,2 A
+
+=== Aufgaben 2
+4. Ein Kondensator verträgt 500 V Gleichspannung. Welchen Effektivwert darf eine Wechselspannung haben?
+5. î = 50 mA, û = 10 V an einem Widerstand. Leistung?
+6. P = 1 W, û = 10 V. Scheitelwert des Stroms?
+loesung:
+    4. Der Scheitelwert darf 500 V nicht überschreiten: U = 500 V / √2 ≈ 354 V
+    5. P = û · î / 2 = 10 V · 0,05 A / 2 = 0,25 W
+    6. î = 2 · P / û = 2 · 1 W / 10 V = 0,2 A

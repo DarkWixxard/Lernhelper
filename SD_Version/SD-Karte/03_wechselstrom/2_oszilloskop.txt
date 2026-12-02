@@ -1,0 +1,46 @@
+titel: OSZILLOSKOP
+art: lernkarten
+
+# Quelle: AC-Modul Mechatroniker, Kapitel 3 (Messen mit dem Oszilloskop)
+
+=== Was zeigt ein Oszi?
+bild: et.oszi
+Ein Oszilloskop zeigt den zeitlichen Verlauf einer Spannung. Waagrecht ist die Zeit, senkrecht die Spannung. Der Bildschirm ist in Kästchen geteilt (Divisions, div), meist 10 waagrecht und 8 senkrecht.
+
+=== Ablenkkoeffizienten
+Zeitablenkung ax (Timebase, Knopf SEC/DIV): wie viel Zeit ein Kästchen waagrecht ist, z. B. ax = 5 ms/div.
+Spannungsablenkung ay (Y-Amplifier, Knopf VOLTS/DIV): wie viel Spannung ein Kästchen senkrecht ist, z. B. ay = 2 V/div.
+Gemessen wird in Kästchen, dann mal ax bzw. ay.
+
+=== Bedienelemente
+Wichtige Tasten und Knöpfe (z. B. PeakTech 1265):
+• VERTICAL: CH1/CH2-Menü, Position, VOLTS/DIV
+• HORIZONTAL: Position, SEC/DIV, HORIZ-Menü
+• TRIGGER: Trigger-Level, damit das Bild steht
+• Run/Stop: Bild anhalten
+• Cursor: Zeiten und Spannungen genau ablesen
+• Tastkopfkompensation: Testsignal 5 V / 1 kHz
+
+=== Gut einstellen
+1. Die Kurve soll den Bildschirm senkrecht möglichst gut ausfüllen (ay passend wählen).
+2. Mindestens eine ganze Periode soll zu sehen sein (ax passend wählen).
+3. Mit HORIZONTAL POSITION den positiven Nulldurchgang an den Anfang schieben.
+4. Mit dem Trigger-Level das Bild stehen lassen.
+
+=== Ablesen
+bild: et.oszi
+Im Bild: ax = 5 ms/div, ay = 2 V/div. Eine Periode ist 4 Kästchen lang, der Scheitel liegt 3 Kästchen über der Mitte. Bestimme T, f, û und uss.
+loesung:
+    T = 4 div · 5 ms/div = 20 ms
+    f = 1 / T = 50 Hz
+    û = 3 div · 2 V/div = 6 V
+    uss = 2 · û = 12 V
+
+=== Aufgabe: Oszi
+Einstellung: 5 ms/cm und 100 V/cm. Gemessen: Spitze-Spitze 6,22 cm, Periode 4 cm.
+a) Scheitelwert und Effektivwert?
+b) Frequenz?
+loesung:
+    a) uss = 6,22 cm · 100 V/cm = 622 V, û = 311 V
+    U = û / √2 = 311 V / 1,414 ≈ 220 V
+    b) T = 4 cm · 5 ms/cm = 20 ms, f = 50 Hz

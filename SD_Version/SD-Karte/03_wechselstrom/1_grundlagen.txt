@@ -1,0 +1,65 @@
+titel: GRUNDLAGEN
+art: lernkarten
+
+# Quelle: AC-Modul Mechatroniker, Kapitel 1 und 2
+
+=== Kraftwerk und Generator
+bild: et.generator
+In Wind-, Wasser-, Kohle- oder Gaskraftwerken wird zuerst eine Turbine oder ein Rotor gedreht. Diese mechanische Bewegung treibt einen Generator an. Er wandelt mit der elektromagnetischen Induktion mechanische Energie in elektrische Energie um.
+Ein Fahrraddynamo ist nichts anderes als ein kleiner Generator.
+
+=== Induktion
+Grundprinzip: Ändert sich der magnetische Fluss durch eine Leiterschleife oder eine Spule, wird in ihr eine elektrische Spannung induziert.
+Egal ist, was sich bewegt: der Leiter im Magnetfeld oder das Magnetfeld selbst.
+Dreht sich eine Spule gleichmäßig im Magnetfeld, entsteht eine sinusförmige Wechselspannung.
+
+=== Voraussetzungen
+Nenne die Voraussetzungen für die Entstehung einer Induktionsspannung.
+loesung:
+    1. eine Spule (Leiterschleife)
+    2. ein Magnetfeld
+    3. eine Änderung des Magnetfelds bzw. des magnetischen Flusses durch die Spule (z. B. durch Drehen)
+
+=== Sinus entsteht
+bild: et.zeiger
+Die Spule dreht sich im Magnetfeld. Bei 0° und 180° ändert sich der Fluss am schnellsten, bei 90° und 270° gar nicht. Trägt man die Spannung über dem Drehwinkel auf, entsteht eine Sinuskurve. Eine Umdrehung (360°) ist eine Periode.
+
+=== Kenngrößen Spannung
+bild: et.kenngroessen
+Scheitelwert, Maximalwert, Spitzenwert oder Amplitude: û (gesprochen u-Dach), der größtmögliche Wert.
+Spitze-Spitze-Wert: uss, der Unterschied zwischen positivem und negativem Scheitelwert: uss = 2 · û
+Momentanwert oder Augenblickswert: u, der Wert zu einem bestimmten Zeitpunkt (Kleinbuchstabe, z. B. u30° ).
+Der arithmetische Mittelwert einer Wechselspannung ist immer 0 V.
+
+=== Periode und Frequenz
+bild: et.kenngroessen
+Eine vollständige Schwingung (positive und negative Halbwelle) heißt Periode, die Zeit dafür Periodendauer T.
+Die Frequenz f ist die Anzahl der Perioden in einer Sekunde.
+f = 1 / T und T = 1 / f
+Einheit: 1/s oder Hertz (Hz)
+
+=== Aufgabe: Maßstab
+Auf dem Bildschirm ist eine Periode 12,5 Teile lang. Maßstab: 1 Teil = 3 ms. Wie groß ist die Periodendauer?
+loesung:
+    T = 12,5 · 3 ms = 37,5 ms
+    f = 1 / T = 1 / 0,0375 s ≈ 26,7 Hz
+
+=== Aufgabe: Netz 50 Hz
+Unsere Netzspannung hat 50 Hz.
+a) Periodendauer?
+b) Wie viele Schwingungen in 5 Minuten?
+c) Wie oft ist die Spannung in 3 Minuten 0 V?
+loesung:
+    a) T = 1 / f = 1 / 50 Hz = 0,02 s = 20 ms
+    b) 300 s · 50 1/s = 15 000 Schwingungen
+    c) 180 s · 50 1/s = 9000 Perioden, je Periode 2 Nulldurchgänge: 18 000-mal
+
+=== Aufgabe: Funk
+Bestimme die Periodendauer:
+a) Bluetooth: 2,4 GHz
+b) NFC: 13,56 MHz
+c) Infrarot-Fernbedienung: 38 kHz
+loesung:
+    a) T = 1 / 2,4 GHz ≈ 0,417 ns = 417 ps
+    b) T = 1 / 13,56 MHz ≈ 73,7 ns
+    c) T = 1 / 38 kHz ≈ 26,3 µs

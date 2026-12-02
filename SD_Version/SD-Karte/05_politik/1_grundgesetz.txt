@@ -1,0 +1,102 @@
+titel: GRUNDGESETZ
+art: lernkarten
+
+# Quelle: Arbeitsblätter "Das Grundgesetz prägt unser Staats- und
+# Menschenbild" und "Die Grundrechte im Grundgesetz" (PuG)
+
+=== Das Grundgesetz
+bild: pol.grundgesetz
+Das Grundgesetz (GG) ist die Verfassung der Bundesrepublik Deutschland (seit 1949). Im Mittelpunkt steht Artikel 1: „Die Würde des Menschen ist unantastbar.“
+Es enthält Freiheitsrechte, Gleichheitsrechte und Schutzrechte.
+
+=== Historische Erfahrungen
+Das Grundgesetz ist eine Antwort auf schlechte Erfahrungen:
+• Weimarer Republik: Die Verfassung konnte von ihren Feinden ausgehebelt werden.
+• Nationalsozialismus: Diktatur, Verfolgung, Missachtung der Menschenwürde.
+• Kommunismus (z. B. DDR): keine freien Wahlen, keine Meinungsfreiheit.
+
+=== Menschenbild
+Welches Menschenbild prägt das Grundgesetz?
+loesung:
+    • Schutz des Einzelnen, Anerkennung der Menschenwürde und der Menschenrechte.
+    • Der Einzelne ist auch der Gesellschaft verpflichtet (Gleichheitsrechte).
+    • Schutz des Einzelnen vor dem Staat: Schutz der Privatsphäre, Schutz des Eigentums.
+
+=== Staatsbild
+Welches Staatsbild prägt das Grundgesetz?
+loesung:
+    • Bindung der Staatsgewalt an Recht und Gesetz → Rechtsstaat.
+    • Grundlage unserer Rechts- und Gesellschaftsordnung.
+    • Sicherung der freiheitlich-demokratischen Grundordnung.
+
+=== Menschen-/Bürgerrechte
+Menschenrechte gelten für alle Menschen in Deutschland (z. B. Art. 1, 2, 3, 4, 5).
+Bürgerrechte gelten nur für deutsche Staatsbürger (z. B. Versammlungsfreiheit Art. 8, Vereinigungsfreiheit Art. 9, Freizügigkeit Art. 11, Berufsfreiheit Art. 12).
+
+=== Art. 1 Menschenwürde
+bild: pol.grundrechte
+„Die Würde des Menschen ist unantastbar. Sie zu achten und zu schützen ist Verpflichtung aller staatlichen Gewalt.“
+Artikel 1 ist das oberste Ziel der Politik. Alle anderen Grundrechte (Art. 2 bis 19) bauen darauf auf.
+
+=== Freiheitsrechte
+• Freie Entfaltung der Persönlichkeit (Art. 2 Abs. 1)
+• Glaubens- und Gewissensfreiheit (Art. 4)
+• Meinungs- und Informationsfreiheit (Art. 5)
+• Versammlungsfreiheit (Art. 8)
+• Vereinigungsfreiheit (Art. 9)
+• Freizügigkeit (Art. 11)
+• Freiheit der Berufs- und Arbeitsplatzwahl (Art. 12)
+
+=== Schutzrechte
+• Recht auf Leben und körperliche Unversehrtheit (Art. 2 Abs. 2)
+• Schutz von Ehe und Familie (Art. 6)
+• Brief-, Post- und Fernmeldegeheimnis (Art. 10)
+• Unverletzlichkeit der Wohnung (Art. 13)
+• Recht auf Eigentum und Erbrecht (Art. 14)
+
+=== Gleichheitsrechte
+Gleichheit vor dem Gesetz (Art. 3): Alle Menschen sind vor dem Gesetz gleich. Männer und Frauen sind gleichberechtigt. Niemand darf wegen Geschlecht, Abstammung, Herkunft, Sprache, Glauben, politischer Anschauung oder Behinderung benachteiligt werden.
+
+=== Ewigkeitsklausel
+Art. 79 Abs. 3 GG (Änderungsschutz): Die Grundsätze aus Art. 1 (Menschenwürde) und Art. 20 (Demokratie, Rechtsstaat, Sozialstaat, Bundesstaat) dürfen niemals geändert werden, auch nicht mit Zweidrittelmehrheit.
+So kann das Grundgesetz nicht wie die Weimarer Verfassung „legal“ abgeschafft werden.
+
+=== Karikaturen
+Welcher Artikel passt?
+1. Ein Roboter pflegt einen Patienten, der Mensch schaut nur „ab und zu nach dem Rechten“.
+2. „Man darf in diesem Land nicht mehr frei seine Meinung sagen!“ ruft einer auf einer Kiste.
+3. Zwei Familien: Die einen verspotten die Tochter, weil sie Abitur machen will. Die anderen setzen den Sohn unter Druck, weil er keins machen will.
+4. „Freie Entfaltung der Persönlichkeit? Ja klar … aber doch nicht in unserer Familie!“
+loesung:
+    1. Art. 1 Menschenwürde: Pflege braucht menschliche Zuwendung.
+    2. Art. 5 Meinungsfreiheit: Er sagt seine Meinung ja gerade frei. Meinungsfreiheit heißt aber nicht, dass niemand widersprechen darf.
+    3. Art. 3 (Chancengleichheit) und Art. 12 (freie Berufswahl): Der Bildungsweg hängt stark vom Elternhaus ab.
+    4. Art. 2 Abs. 1: freie Entfaltung der Persönlichkeit.
+
+=== Weiterdenken: KI
+Wo liegen die Grenzen von KI? In welchen Bereichen sollte der Mensch unersetzbar bleiben?
+loesung:
+    Beispielantwort: KI kann Routinearbeit übernehmen, aber keine echte Zuwendung, Verantwortung und moralischen Entscheidungen. Der Mensch sollte unersetzbar bleiben in Pflege und Erziehung, bei Entscheidungen über Menschen (Gerichte, Medizin, Personal) und überall dort, wo die Menschenwürde (Art. 1) betroffen ist.
+
+=== Weiterdenken: Gleichheit
+Warum muss „Gleiches gleich, aber Ungleiches ungleich“ behandelt werden?
+loesung:
+    Gerechtigkeit heißt nicht, alle genau gleich zu behandeln. Wer andere Voraussetzungen hat, braucht oft eine andere Behandlung, um die gleichen Chancen zu haben, z. B. eine Rampe für Rollstuhlfahrer, Nachteilsausgleich bei Prüfungen oder Steuern nach Einkommen.
+
+=== Weiterdenken: Bildung
+„In Deutschland ist der Bildungserfolg stark vom Elternhaus abhängig.“ Was heißt das?
+loesung:
+    Kinder aus Akademikerfamilien machen viel häufiger Abitur und studieren als Kinder aus Arbeiter- oder Migrantenfamilien, auch bei gleicher Begabung.
+    Ursachen: Geld für Nachhilfe, Unterstützung und Vorbilder zu Hause, Sprache, frühe Aufteilung auf Schularten.
+    Folgen: ungleiche Chancen auf Beruf und Einkommen, Fachkräfte gehen verloren.
+    Vorschläge: Ganztagsschulen, kostenlose Förderung, längeres gemeinsames Lernen.
+
+=== Weiterdenken: Art. 2
+Seit 1. November 2024 gilt das Selbstbestimmungsgesetz: Eine Erklärung beim Standesamt reicht, um Geschlechtseintrag und Vornamen zu ändern. Warum trägt das Art. 2 Rechnung?
+loesung:
+    Art. 2 Abs. 1 schützt die freie Entfaltung der Persönlichkeit. Dazu gehört, selbst über die eigene geschlechtliche Identität zu bestimmen, ohne Gutachten oder Gerichtsverfahren.
+
+=== Weiterdenken: Fake News
+Warum sind „Fake News“ und „alternative Fakten“ eine Gefahr für die Demokratie?
+loesung:
+    Demokratie braucht Bürger, die sich auf Grundlage von Fakten eine Meinung bilden und wählen. Können viele Menschen Fakten und Falschmeldungen nicht mehr unterscheiden, entstehen Meinungen auf falscher Grundlage, das Vertrauen in Medien und Wahlen sinkt und Hass kann sich verbreiten. Beispiel: Falschmeldungen über angeblichen Wahlbetrug.

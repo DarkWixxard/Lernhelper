@@ -9,8 +9,28 @@
 #include "screens.h"
 
 // Bilder aus bilder_mechatronik.cpp
+void et_dreieck(lv_obj_t *f);
+void et_esb_kondensator(lv_obj_t *f);
+void et_esb_spule(lv_obj_t *f);
+void et_generator(lv_obj_t *f);
+void et_kenngroessen(lv_obj_t *f);
+void et_leistung_l(lv_obj_t *f);
+void et_leistung_r(lv_obj_t *f);
+void et_leistungsdreieck(lv_obj_t *f);
+void et_oszi(lv_obj_t *f);
+void et_phase_c(lv_obj_t *f);
+void et_phase_l(lv_obj_t *f);
+void et_phase_r(lv_obj_t *f);
+void et_phasenwinkel(lv_obj_t *f);
+void et_xc(lv_obj_t *f);
+void et_xl(lv_obj_t *f);
+void et_zeiger(lv_obj_t *f);
+void fert_fliess(lv_obj_t *f);
+void fert_gruppe(lv_obj_t *f);
+void fert_werkstatt(lv_obj_t *f);
 void mech_achse_fest(lv_obj_t *f);
 void mech_achse_umlaufend(lv_obj_t *f);
+void mech_balgkupplung(lv_obj_t *f);
 void mech_biegung(lv_obj_t *f);
 void mech_fehler_bauchig(lv_obj_t *f);
 void mech_fehler_parallel(lv_obj_t *f);
@@ -18,6 +38,10 @@ void mech_fehler_winkel(lv_obj_t *f);
 void mech_fertigungsmass(lv_obj_t *f);
 void mech_foerderband(lv_obj_t *f);
 void mech_form_lage(lv_obj_t *f);
+void mech_fuehrung_flach(lv_obj_t *f);
+void mech_fuehrung_flach_v(lv_obj_t *f);
+void mech_fuehrung_rund(lv_obj_t *f);
+void mech_fuehrung_schwalbe(lv_obj_t *f);
 void mech_gelenkbolzen(lv_obj_t *f);
 void mech_gelenkwelle(lv_obj_t *f);
 void mech_grenz_spiel(lv_obj_t *f);
@@ -28,9 +52,11 @@ void mech_kerbe(lv_obj_t *f);
 void mech_kugelzapfen(lv_obj_t *f);
 void mech_kurbelwelle(lv_obj_t *f);
 void mech_lage_felder(lv_obj_t *f);
+void mech_lamellenkupplung(lv_obj_t *f);
 void mech_masstoleranz(lv_obj_t *f);
 void mech_passungsangabe(lv_obj_t *f);
 void mech_planlauf(lv_obj_t *f);
+void mech_profilschiene(lv_obj_t *f);
 void mech_rundlauf(lv_obj_t *f);
 void mech_spielpassung(lv_obj_t *f);
 void mech_spurzapfen(lv_obj_t *f);
@@ -43,6 +69,8 @@ void mech_uebermasspassung(lv_obj_t *f);
 void mech_welle_abgesetzt(lv_obj_t *f);
 void mech_welle_biegsam(lv_obj_t *f);
 void mech_welle_glatt(lv_obj_t *f);
+void pol_grundgesetz(lv_obj_t *f);
+void pol_grundrechte(lv_obj_t *f);
 
 
 // 01_maschinenelemente/1_achsen_und_wellen.txt
@@ -333,11 +361,211 @@ static const Karte K_0_2_fragen[] =
     { "Achse dreht nicht, Rad im Lager auf der Achse", "Feststehende Achse" },
     { "Achse und Räder drehen zusammen", "Umlaufende Achse" },
     { "Verbindet Lagerbock und Gelenkstück", "Gelenkbolzen" },
+    { "Aufgabe einer Führung", "Teil in einer Richtung führen" },
+    { "Führung, die sich selbst zentriert", "Flach-V-Führung" },
+    { "Führung mit schrägen Flanken", "Schwalbenschwanzführung" },
+    { "Führung auf einer Säule", "Rundführung" },
+    { "Womit wird das Spiel der Flachführung eingestellt?", "Nachstellleiste" },
+    { "Teil kann nach oben abheben", "offene Führung" },
+    { "Kräfte in alle Richtungen", "geschlossene Führung" },
+    { "Spielfreie, drehstarre Kupplung mit Edelstahlbalg", "Metallbalgkupplung" },
+    { "Nachteil der Metallbalgkupplung", "keine Dämpfung" },
+    { "Drehmoment Lamellenkupplung", "M = 2 · µ · FN · rm · i" },
+    { "Drehmoment aus Leistung und Drehzahl", "M = P / (2 · π · n)" },
 };
 static uint16_t R_0_2_fragen[ANZAHL_VON(K_0_2_fragen)];
 static uint8_t  G_0_2_fragen[(ANZAHL_VON(K_0_2_fragen) + 7) / 8];
 static Stapel S_0_2_fragen = { "FRAGEN", K_0_2_fragen, ANZAHL_VON(K_0_2_fragen), R_0_2_fragen, G_0_2_fragen, "g0_2_fragen", false, false, 0, false, false, false };
 static AuswahlQuiz Q_0_2_fragen = { "QUIZ", 0, nullptr, nullptr, 0, 0 };
+
+// 01_maschinenelemente/3_fuehrungen.txt
+static const Thema T_0_3_fuehrungen[] =
+{
+    {
+        "Aufgabe von Führungen",
+        mech_fuehrung_flach_v,
+        nullptr,
+        "Eine Führung hat die Aufgabe, ein bewegliches Maschinenteil in einer bestimmten Richtung zu führen und unerwünschte Bewegungen zu verhindern.\n"
+        "Sie nimmt dabei die auftretenden Kräfte auf und überträgt sie auf das Gehäuse bzw. die Umgebung.\n"
+        "Beispiele: Schlitten einer Drehmaschine, Tisch einer Fräsmaschine, Achsen eines 3D-Druckers.",
+        nullptr
+    },
+    {
+        "Anforderungen",
+        nullptr,
+        nullptr,
+        "Was muss eine gute Führung können?",
+        "• geringe Reibung\n"
+        "• möglichst geringer Verschleiß\n"
+        "• genaue Führung (wenig Spiel)\n"
+        "• ausreichende Steifigkeit\n"
+        "• lange Lebensdauer"
+    },
+    {
+        "Einteilung",
+        nullptr,
+        nullptr,
+        "Führungen werden unterschieden\n"
+        "A. nach der Form der Führungsbahn (Querschnitt):\n"
+        "Flachführung, Schwalbenschwanzführung, Flach-V-Führung (Prismenführung), Rundführung\n"
+        "B. nach der Richtung der übertragbaren Kräfte:\n"
+        "offene und geschlossene Führungen\n"
+        "Außerdem nach der Reibungsart: Gleitführung oder Wälzführung (mit Kugeln oder Rollen).",
+        nullptr
+    },
+    {
+        "Flachführung",
+        mech_fuehrung_flach,
+        nullptr,
+        "Rechteckige Führungsbahn. Das Spiel wird seitlich mit einer Nachstellleiste und Einstellschrauben (mit Kontermutter) eingestellt. Schließleisten unten verhindern das Abheben.",
+        "Vorteile: einfach herzustellen, große Auflagefläche, nimmt große Kräfte auf, gute Dämpfung.\n"
+        "Nachteile: Spiel muss nachgestellt werden, nicht selbstzentrierend, höhere Reibung (Gleitführung)."
+    },
+    {
+        "Schwalbenschwanz",
+        mech_fuehrung_schwalbe,
+        nullptr,
+        "Die Führungsbahn hat schräge Flanken (wie ein Schwalbenschwanz). Das Spiel wird mit einer Nachstellleiste (Keilleiste) eingestellt.",
+        "Vorteile: geschlossene Führung, nimmt Kräfte von oben und unten auf, kleine Bauhöhe, nachstellbar.\n"
+        "Nachteile: aufwendig herzustellen und zu prüfen, höhere Reibung, Verschleiß an den Flanken."
+    },
+    {
+        "Flach-V-Führung",
+        mech_fuehrung_flach_v,
+        nullptr,
+        "Eine Seite ist eine V-Führung (Prisma), die andere eine Flachführung. Typisch beim Bett einer Drehmaschine.",
+        "Vorteile: die V-Führung zentriert sich selbst, Verschleiß wird durch das Eigengewicht ausgeglichen (kein Nachstellen), sehr genau.\n"
+        "Nachteile: offene Führung (abhebende Kräfte werden nicht aufgenommen), aufwendiger herzustellen."
+    },
+    {
+        "Rundführung",
+        mech_fuehrung_rund,
+        nullptr,
+        "Das Teil gleitet auf einer runden Führungssäule. Beispiel: Ausleger einer Radialbohrmaschine, Säulen eines Stanzwerkzeugs.",
+        "Vorteile: einfach und genau herzustellen (Drehen, Schleifen), leicht abzudichten, preiswert.\n"
+        "Nachteile: das Teil kann sich um die Säule drehen (braucht Verdrehsicherung oder eine zweite Säule), eine lange, dünne Säule biegt sich durch."
+    },
+    {
+        "Offene Führung",
+        mech_fuehrung_flach_v,
+        nullptr,
+        "Die Führung kann Kräfte hauptsächlich in bestimmten Richtungen aufnehmen (z. B. nach unten). Nach oben ist sie nicht vollständig geschlossen: Das geführte Teil könnte sich bei entsprechender Kraft von der Führung lösen.\n"
+        "Beispiel: Flach-V-Führung, das Teil wird von seinem Gewicht gehalten.",
+        nullptr
+    },
+    {
+        "Geschlossene Führung",
+        mech_profilschiene,
+        nullptr,
+        "Die Führung umschließt das geführte Teil so, dass Kräfte in mehrere bzw. auch entgegengesetzte Richtungen aufgenommen werden können. Das Teil kann sich dadurch nicht einfach aus der Führung lösen.\n"
+        "Beispiel: Profilschienenführung mit Führungswagen (Wälzführung), Schwalbenschwanzführung.",
+        nullptr
+    },
+    {
+        "Welche Führung?",
+        nullptr,
+        nullptr,
+        "a) Drehmaschinenbett, der Schlitten soll sich selbst zentrieren.\n"
+        "b) Der Ausleger soll sich um die Säule schwenken lassen.\n"
+        "c) Werkzeugschlitten, der auch nach oben gezogen wird.",
+        "a) Flach-V-Führung\n"
+        "b) Rundführung\n"
+        "c) geschlossene Führung, z. B. Schwalbenschwanz oder Profilschiene"
+    },
+};
+static Lernstapel L_0_3_fuehrungen = { "FÜHRUNGEN", ANZAHL_VON(T_0_3_fuehrungen), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_0_3_fuehrungen };
+
+// 01_maschinenelemente/4_kupplungen.txt
+static const Thema T_0_4_kupplungen[] =
+{
+    {
+        "Aufgabe einer Kupplung",
+        nullptr,
+        nullptr,
+        "Eine Kupplung verbindet zwei Wellen (z. B. Motor und Getriebe) und überträgt das Drehmoment.\n"
+        "Je nach Bauart kann sie außerdem: Versätze der Wellen ausgleichen (Winkel-, Parallel-, Axialversatz), Stöße dämpfen, schalten (trennen) oder bei Überlast rutschen.",
+        nullptr
+    },
+    {
+        "Metallbalgkupplung",
+        mech_balgkupplung,
+        nullptr,
+        "Drehstarr, spielfrei und nicht schaltbar. Kernstück ist ein dünnwandiger, mehrfach gewellter Balg aus Edelstahl (wie eine Ziehharmonika). Er ist zwischen zwei Naben eingespannt, z. B. mit einer Klemmnabe oder einem Spreizkonus.",
+        nullptr
+    },
+    {
+        "Balgkupplung: Funktion",
+        mech_balgkupplung,
+        nullptr,
+        "Durch die Wellen kann sich der Balg axial, radial und winklig leicht verbiegen und so kleine Wellenversätze ausgleichen.\n"
+        "In Drehrichtung ist er dagegen sehr torsionssteif: Er verdreht sich unter Last kaum um seine Längsachse. Das Drehmoment wird direkt und ohne Spiel übertragen.",
+        nullptr
+    },
+    {
+        "Balgkupplung: Bewertung",
+        nullptr,
+        nullptr,
+        "Vor- und Nachteile der Metallbalgkupplung?",
+        "Vorteile: absolut spielfrei, hohe Positioniergenauigkeit, gleicht Versätze aus, wartungs- und verschleißfrei.\n"
+        "Nachteile: keine Dämpfung, empfindlich gegen Überlast und Stöße, nur kleine Versätze, teuer, nicht schaltbar."
+    },
+    {
+        "Balgkupplung: Einsatz",
+        nullptr,
+        nullptr,
+        "Überall dort, wo eine exakte, spielfreie Übertragung wichtiger ist als hohe Belastbarkeit:\n"
+        "• Vorschubachsen von CNC-Maschinen\n"
+        "• Robotik und Servoantriebe\n"
+        "• Mess- und Prüftechnik\n"
+        "• Spindelantriebe von 3D-Druckern",
+        nullptr
+    },
+    {
+        "Lamellenkupplung",
+        mech_lamellenkupplung,
+        nullptr,
+        "Schaltbare Reibkupplung: Mehrere Lamellen (Kupplungsscheiben) werden mit der Anpresskraft FN zusammengedrückt. Die Reibung überträgt das Drehmoment. Nasslaufend heißt: die Lamellen laufen in Öl (kleiner Reibwert, aber wenig Verschleiß).\n"
+        "Jede Kupplungsscheibe hat 2 Reibflächen (vorne und hinten), deshalb die 2 in der Formel.",
+        nullptr
+    },
+    {
+        "Formeln",
+        nullptr,
+        nullptr,
+        "Drehmoment der Lamellenkupplung:\n"
+        "M = 2 · µ · FN · rm · i\n"
+        "µ: Reibwert, FN: Anpresskraft, rm: mittlerer Reibradius, i: Anzahl Kupplungsscheiben\n"
+        "Mittlerer Reibradius: rm = (ra + ri) / 2\n"
+        "Drehmoment am Motor: M = P / (2 · π · n)\n"
+        "Mit Sicherheitsfaktor S: nötig ist MKupplung ≥ S · MMotor",
+        nullptr
+    },
+    {
+        "Aufgabe: Lagerkupplung",
+        nullptr,
+        nullptr,
+        "Prüfe, ob die Lamellenkupplung aus dem Lager eingebaut werden kann.\n"
+        "Kupplung: µ = 0,1; FN = 10 kN; rm = 125 mm; i = 3\n"
+        "Motor: P = 11 kW; n = 155 1/min; S = 1,2",
+        "Motor: n = 155/60 1/s = 2,583 1/s\n"
+        "M = P / (2·π·n) = 11000 W / (2·π·2,583 1/s) ≈ 678 Nm\n"
+        "Nötig: S · M = 1,2 · 678 Nm ≈ 813 Nm\n"
+        "Kupplung: M = 2 · 0,1 · 10000 N · 0,125 m · 3 = 750 Nm\n"
+        "750 Nm / 678 Nm ≈ 1,11 < 1,2\n"
+        "Die Kupplung reicht NICHT aus."
+    },
+    {
+        "Lösungsvorschläge",
+        nullptr,
+        nullptr,
+        "Wie könnte man die Kupplung trotzdem passend machen? Welche Größen der Formel kann man verändern?",
+        "Mehr Kupplungsscheiben: i = 4 → M = 1000 Nm, S = 1,48 (reicht).\n"
+        "Größere Anpresskraft: FN = 813 Nm / (2·0,1·0,125 m·3) ≈ 10,9 kN, also mindestens 11 kN.\n"
+        "Größerer Reibradius: rm = 813 Nm / (2·0,1·10000 N·3) ≈ 0,136 m, also mindestens 136 mm.\n"
+        "(Einen größeren Reibwert gibt es bei nasslaufenden Kupplungen kaum.)"
+    },
+};
+static Lernstapel L_0_4_kupplungen = { "KUPPLUNGEN", ANZAHL_VON(T_0_4_kupplungen), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_0_4_kupplungen };
 
 // 02_toleranzen_passungen/1_grundbegriffe.txt
 static const Thema T_1_1_grundbegriffe[] =
@@ -866,6 +1094,1060 @@ static uint8_t  G_1_5_abkuerzungen[(ANZAHL_VON(K_1_5_abkuerzungen) + 7) / 8];
 static Stapel S_1_5_abkuerzungen = { "ABKÜRZUNGEN", K_1_5_abkuerzungen, ANZAHL_VON(K_1_5_abkuerzungen), R_1_5_abkuerzungen, G_1_5_abkuerzungen, "g1_5_abkuerzung", true, false, 0, false, false, false };
 static AuswahlQuiz Q_1_5_abkuerzungen = { "QUIZ", 0, nullptr, nullptr, 0, 0 };
 
+// 03_wechselstrom/1_grundlagen.txt
+static const Thema T_2_1_grundlagen[] =
+{
+    {
+        "Kraftwerk und Generator",
+        et_generator,
+        nullptr,
+        "In Wind-, Wasser-, Kohle- oder Gaskraftwerken wird zuerst eine Turbine oder ein Rotor gedreht. Diese mechanische Bewegung treibt einen Generator an. Er wandelt mit der elektromagnetischen Induktion mechanische Energie in elektrische Energie um.\n"
+        "Ein Fahrraddynamo ist nichts anderes als ein kleiner Generator.",
+        nullptr
+    },
+    {
+        "Induktion",
+        nullptr,
+        nullptr,
+        "Grundprinzip: Ändert sich der magnetische Fluss durch eine Leiterschleife oder eine Spule, wird in ihr eine elektrische Spannung induziert.\n"
+        "Egal ist, was sich bewegt: der Leiter im Magnetfeld oder das Magnetfeld selbst.\n"
+        "Dreht sich eine Spule gleichmäßig im Magnetfeld, entsteht eine sinusförmige Wechselspannung.",
+        nullptr
+    },
+    {
+        "Voraussetzungen",
+        nullptr,
+        nullptr,
+        "Nenne die Voraussetzungen für die Entstehung einer Induktionsspannung.",
+        "1. eine Spule (Leiterschleife)\n"
+        "2. ein Magnetfeld\n"
+        "3. eine Änderung des Magnetfelds bzw. des magnetischen Flusses durch die Spule (z. B. durch Drehen)"
+    },
+    {
+        "Sinus entsteht",
+        et_zeiger,
+        nullptr,
+        "Die Spule dreht sich im Magnetfeld. Bei 0° und 180° ändert sich der Fluss am schnellsten, bei 90° und 270° gar nicht. Trägt man die Spannung über dem Drehwinkel auf, entsteht eine Sinuskurve. Eine Umdrehung (360°) ist eine Periode.",
+        nullptr
+    },
+    {
+        "Kenngrößen Spannung",
+        et_kenngroessen,
+        nullptr,
+        "Scheitelwert, Maximalwert, Spitzenwert oder Amplitude: û (gesprochen u-Dach), der größtmögliche Wert.\n"
+        "Spitze-Spitze-Wert: uss, der Unterschied zwischen positivem und negativem Scheitelwert: uss = 2 · û\n"
+        "Momentanwert oder Augenblickswert: u, der Wert zu einem bestimmten Zeitpunkt (Kleinbuchstabe, z. B. u30° ).\n"
+        "Der arithmetische Mittelwert einer Wechselspannung ist immer 0 V.",
+        nullptr
+    },
+    {
+        "Periode und Frequenz",
+        et_kenngroessen,
+        nullptr,
+        "Eine vollständige Schwingung (positive und negative Halbwelle) heißt Periode, die Zeit dafür Periodendauer T.\n"
+        "Die Frequenz f ist die Anzahl der Perioden in einer Sekunde.\n"
+        "f = 1 / T und T = 1 / f\n"
+        "Einheit: 1/s oder Hertz (Hz)",
+        nullptr
+    },
+    {
+        "Aufgabe: Maßstab",
+        nullptr,
+        nullptr,
+        "Auf dem Bildschirm ist eine Periode 12,5 Teile lang. Maßstab: 1 Teil = 3 ms. Wie groß ist die Periodendauer?",
+        "T = 12,5 · 3 ms = 37,5 ms\n"
+        "f = 1 / T = 1 / 0,0375 s ≈ 26,7 Hz"
+    },
+    {
+        "Aufgabe: Netz 50 Hz",
+        nullptr,
+        nullptr,
+        "Unsere Netzspannung hat 50 Hz.\n"
+        "a) Periodendauer?\n"
+        "b) Wie viele Schwingungen in 5 Minuten?\n"
+        "c) Wie oft ist die Spannung in 3 Minuten 0 V?",
+        "a) T = 1 / f = 1 / 50 Hz = 0,02 s = 20 ms\n"
+        "b) 300 s · 50 1/s = 15 000 Schwingungen\n"
+        "c) 180 s · 50 1/s = 9000 Perioden, je Periode 2 Nulldurchgänge: 18 000-mal"
+    },
+    {
+        "Aufgabe: Funk",
+        nullptr,
+        nullptr,
+        "Bestimme die Periodendauer:\n"
+        "a) Bluetooth: 2,4 GHz\n"
+        "b) NFC: 13,56 MHz\n"
+        "c) Infrarot-Fernbedienung: 38 kHz",
+        "a) T = 1 / 2,4 GHz ≈ 0,417 ns = 417 ps\n"
+        "b) T = 1 / 13,56 MHz ≈ 73,7 ns\n"
+        "c) T = 1 / 38 kHz ≈ 26,3 µs"
+    },
+};
+static Lernstapel L_2_1_grundlagen = { "GRUNDLAGEN", ANZAHL_VON(T_2_1_grundlagen), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_2_1_grundlagen };
+
+// 03_wechselstrom/2_oszilloskop.txt
+static const Thema T_2_2_oszilloskop[] =
+{
+    {
+        "Was zeigt ein Oszi?",
+        et_oszi,
+        nullptr,
+        "Ein Oszilloskop zeigt den zeitlichen Verlauf einer Spannung. Waagrecht ist die Zeit, senkrecht die Spannung. Der Bildschirm ist in Kästchen geteilt (Divisions, div), meist 10 waagrecht und 8 senkrecht.",
+        nullptr
+    },
+    {
+        "Ablenkkoeffizienten",
+        nullptr,
+        nullptr,
+        "Zeitablenkung ax (Timebase, Knopf SEC/DIV): wie viel Zeit ein Kästchen waagrecht ist, z. B. ax = 5 ms/div.\n"
+        "Spannungsablenkung ay (Y-Amplifier, Knopf VOLTS/DIV): wie viel Spannung ein Kästchen senkrecht ist, z. B. ay = 2 V/div.\n"
+        "Gemessen wird in Kästchen, dann mal ax bzw. ay.",
+        nullptr
+    },
+    {
+        "Bedienelemente",
+        nullptr,
+        nullptr,
+        "Wichtige Tasten und Knöpfe (z. B. PeakTech 1265):\n"
+        "• VERTICAL: CH1/CH2-Menü, Position, VOLTS/DIV\n"
+        "• HORIZONTAL: Position, SEC/DIV, HORIZ-Menü\n"
+        "• TRIGGER: Trigger-Level, damit das Bild steht\n"
+        "• Run/Stop: Bild anhalten\n"
+        "• Cursor: Zeiten und Spannungen genau ablesen\n"
+        "• Tastkopfkompensation: Testsignal 5 V / 1 kHz",
+        nullptr
+    },
+    {
+        "Gut einstellen",
+        nullptr,
+        nullptr,
+        "1. Die Kurve soll den Bildschirm senkrecht möglichst gut ausfüllen (ay passend wählen).\n"
+        "2. Mindestens eine ganze Periode soll zu sehen sein (ax passend wählen).\n"
+        "3. Mit HORIZONTAL POSITION den positiven Nulldurchgang an den Anfang schieben.\n"
+        "4. Mit dem Trigger-Level das Bild stehen lassen.",
+        nullptr
+    },
+    {
+        "Ablesen",
+        et_oszi,
+        nullptr,
+        "Im Bild: ax = 5 ms/div, ay = 2 V/div. Eine Periode ist 4 Kästchen lang, der Scheitel liegt 3 Kästchen über der Mitte. Bestimme T, f, û und uss.",
+        "T = 4 div · 5 ms/div = 20 ms\n"
+        "f = 1 / T = 50 Hz\n"
+        "û = 3 div · 2 V/div = 6 V\n"
+        "uss = 2 · û = 12 V"
+    },
+    {
+        "Aufgabe: Oszi",
+        nullptr,
+        nullptr,
+        "Einstellung: 5 ms/cm und 100 V/cm. Gemessen: Spitze-Spitze 6,22 cm, Periode 4 cm.\n"
+        "a) Scheitelwert und Effektivwert?\n"
+        "b) Frequenz?",
+        "a) uss = 6,22 cm · 100 V/cm = 622 V, û = 311 V\n"
+        "U = û / √2 = 311 V / 1,414 ≈ 220 V\n"
+        "b) T = 4 cm · 5 ms/cm = 20 ms, f = 50 Hz"
+    },
+};
+static Lernstapel L_2_2_oszilloskop = { "OSZILLOSKOP", ANZAHL_VON(T_2_2_oszilloskop), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_2_2_oszilloskop };
+
+// 03_wechselstrom/3_effektivwert.txt
+static const Thema T_2_3_effektivwert[] =
+{
+    {
+        "Lampenversuch",
+        nullptr,
+        nullptr,
+        "Eine 12-V-Lampe E1 hängt an Gleichspannung, eine gleiche Lampe E2 an Wechselspannung. Die Wechselspannung wird erhöht, bis beide gleich hell leuchten.\n"
+        "Dann setzen beide Lampen die gleiche Leistung um: PDC = PAC.\n"
+        "Das Oszilloskop zeigt aber: Der Scheitelwert û an E2 ist größer als die 12 V an E1, nämlich etwa 1,41-mal so groß.",
+        nullptr
+    },
+    {
+        "Leistungskurve",
+        et_leistung_r,
+        nullptr,
+        "Die Leistung p = u · i ändert sich ständig. Weil u und i am Widerstand gleichzeitig negativ werden, ist p immer positiv: Die Energie fließt immer in eine Richtung (zum Verbraucher).\n"
+        "Die Leistung hat die doppelte Frequenz der Spannung.\n"
+        "Der Mittelwert der Leistung ist halb so groß wie ihr Scheitelwert: P = pmax / 2 = û · î / 2",
+        nullptr
+    },
+    {
+        "Effektivwert",
+        nullptr,
+        nullptr,
+        "Definition: Der Effektivwert einer Wechselspannung ist der Wert, den eine Gleichspannung haben muss, um in einem ohmschen Widerstand die gleiche Leistung (Wärme) umzusetzen.\n"
+        "Für Sinus gilt:\n"
+        "U = û / √2 ≈ 0,707 · û\n"
+        "I = î / √2\n"
+        "Effektivwerte sind von der Zeit unabhängig und werden deshalb groß geschrieben. Multimeter zeigen Effektivwerte.",
+        nullptr
+    },
+    {
+        "Aufgaben 1",
+        nullptr,
+        nullptr,
+        "1. Eine Freileitung hat 115 kV. Scheitelwert?\n"
+        "2. û = 537,32 V. Was zeigt ein Messgerät an?\n"
+        "3. Ein Motor nimmt 15 A auf. Scheitelwert des Stroms?",
+        "1. û = U · √2 = 115 kV · 1,414 ≈ 162,6 kV\n"
+        "2. U = û / √2 = 537,32 V / 1,414 ≈ 380 V\n"
+        "3. î = I · √2 = 15 A · 1,414 ≈ 21,2 A"
+    },
+    {
+        "Aufgaben 2",
+        nullptr,
+        nullptr,
+        "4. Ein Kondensator verträgt 500 V Gleichspannung. Welchen Effektivwert darf eine Wechselspannung haben?\n"
+        "5. î = 50 mA, û = 10 V an einem Widerstand. Leistung?\n"
+        "6. P = 1 W, û = 10 V. Scheitelwert des Stroms?",
+        "4. Der Scheitelwert darf 500 V nicht überschreiten: U = 500 V / √2 ≈ 354 V\n"
+        "5. P = û · î / 2 = 10 V · 0,05 A / 2 = 0,25 W\n"
+        "6. î = 2 · P / û = 2 · 1 W / 10 V = 0,2 A"
+    },
+};
+static Lernstapel L_2_3_effektivwert = { "EFFEKTIVWERT", ANZAHL_VON(T_2_3_effektivwert), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_2_3_effektivwert };
+
+// 03_wechselstrom/4_zeiger.txt
+static const Thema T_2_4_zeiger[] =
+{
+    {
+        "Zeiger und Linienbild",
+        et_zeiger,
+        nullptr,
+        "Eine Sinusgröße kann man als rotierenden Zeiger (Zeigerdiagramm) oder als Kurve über dem Winkel bzw. der Zeit (Liniendiagramm) darstellen.",
+        nullptr
+    },
+    {
+        "Vereinbarungen",
+        et_zeiger,
+        nullptr,
+        "• Der Zeiger dreht sich gegen den Uhrzeigersinn (mathematisch positiv).\n"
+        "• Die Länge des Zeigers ist der Scheitelwert.\n"
+        "• Der Zeiger startet in der 3-Uhr-Position (0°).\n"
+        "• Der senkrechte Anteil (Projektion auf die senkrechte Achse) ist der Momentanwert.\n"
+        "Eine Umdrehung = eine Periode.",
+        nullptr
+    },
+    {
+        "Konstruktion",
+        nullptr,
+        nullptr,
+        "1. Im Liniendiagramm die Winkel 0° bis 360° auf der x-Achse auftragen.\n"
+        "2. Im Zeigerdiagramm von jeder Zeigerspitze eine waagrechte Hilfslinie ins Liniendiagramm ziehen.\n"
+        "3. Die Schnittpunkte mit den senkrechten Linien der zugehörigen Winkel sind die Momentanwerte.\n"
+        "4. Die Punkte verbinden. Je mehr Punkte (z. B. alle 30°), desto genauer.",
+        nullptr
+    },
+    {
+        "Zeigeraufgabe",
+        nullptr,
+        nullptr,
+        "û = 4 V, f = 50 Hz, R = 2 Ω.\n"
+        "a) Wie lang ist der Stromzeiger?\n"
+        "b) Wie viele Umdrehungen pro Sekunde?\n"
+        "c) Was gilt für die Phasenlage?",
+        "a) î = û / R = 4 V / 2 Ω = 2 A\n"
+        "b) 50 Umdrehungen, eine Umdrehung ist eine Periode.\n"
+        "c) Beide Zeiger drehen gleich schnell und starten gemeinsam bei 3 Uhr: Spannung und Strom sind am Widerstand in Phase, sie haben gleichzeitig ihre Nulldurchgänge."
+    },
+    {
+        "Kreisfrequenz",
+        nullptr,
+        nullptr,
+        "Die Kreisfrequenz ω (Omega) ist der überstrichene Winkel pro Zeit, also die Winkelgeschwindigkeit des Zeigers. Je höher die Frequenz, desto schneller dreht sich der Zeiger.\n"
+        "ω = 2 · π / T = 2 · π · f\n"
+        "Einheit: 1/s\n"
+        "Bogenmaß: 360° = 2π, 180° = π, 90° = π/2",
+        nullptr
+    },
+    {
+        "Aufgaben ω",
+        nullptr,
+        nullptr,
+        "a) Winkelgeschwindigkeit unserer Netzspannung (50 Hz)?\n"
+        "b) ω = 1571 1/s. Frequenz?",
+        "a) ω = 2 · π · 50 Hz ≈ 314 1/s\n"
+        "b) f = ω / (2 · π) = 1571 1/s / 6,283 ≈ 250 Hz"
+    },
+    {
+        "Sinus und Cosinus",
+        et_dreieck,
+        nullptr,
+        "Im rechtwinkligen Dreieck:\n"
+        "sin α = Gegenkathete / Hypotenuse\n"
+        "cos α = Ankathete / Hypotenuse\n"
+        "tan α = Gegenkathete / Ankathete\n"
+        "Im Einheitskreis (Radius 1) liest man sin α senkrecht und cos α waagrecht ab.",
+        nullptr
+    },
+    {
+        "Aufgabe: Tabelle",
+        nullptr,
+        nullptr,
+        "Ergänze:\n"
+        "a) 30°: sin = ?, cos = ?\n"
+        "b) 87,5°: sin = ?, cos = ?\n"
+        "c) sin α = 0,3420: α = ?, cos = ?\n"
+        "d) cos α = 0,8090: α = ?, sin = ?",
+        "a) sin 30° = 0,5; cos 30° = 0,8660\n"
+        "b) sin 87,5° = 0,9990; cos 87,5° = 0,0436\n"
+        "c) α = 20°; cos 20° = 0,9397\n"
+        "d) α = 36°; sin 36° = 0,5878"
+    },
+    {
+        "Aufgabe: Phasenwinkel",
+        nullptr,
+        nullptr,
+        "û = 10 V. Zu einem Zeitpunkt werden 8 V gemessen. Es gilt u = û · cos φ. Bestimme φ.",
+        "cos φ = u / û = 8 V / 10 V = 0,8\n"
+        "φ = arccos 0,8 ≈ 36,9°"
+    },
+};
+static Lernstapel L_2_4_zeiger = { "ZEIGER UND WINKEL", ANZAHL_VON(T_2_4_zeiger), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_2_4_zeiger };
+
+// 03_wechselstrom/5_r_l_c.txt
+static const Thema T_2_5_r_l_c[] =
+{
+    {
+        "Widerstand an AC",
+        et_phase_r,
+        nullptr,
+        "Der Wirkwiderstand R ist eine Bauteilgröße, er wird bei der Fertigung festgelegt. Er hängt nicht von der Frequenz ab: R bei Gleichstrom = R bei Wechselstrom.\n"
+        "Spannung und Strom haben gleichzeitig ihre Scheitelwerte und Nulldurchgänge: Sie sind in Phase (phasengleich), φ = 0°.",
+        nullptr
+    },
+    {
+        "Spule: XL",
+        et_xl,
+        nullptr,
+        "Eine ideale Spule hat an Wechselspannung einen induktiven Blindwiderstand XL.\n"
+        "Je größer die Frequenz, desto größer XL.\n"
+        "Je größer die Induktivität, desto größer XL.\n"
+        "XL = 2 · π · f · L = ω · L",
+        nullptr
+    },
+    {
+        "Spule: Phase",
+        et_phase_l,
+        nullptr,
+        "An der idealen Spule eilt der Strom der Spannung um 90° nach (die Spannung eilt vor).\n"
+        "Merksatz: „Bei Induktivitäten werden Ströme sich verspäten.“",
+        nullptr
+    },
+    {
+        "Kondensator: XC",
+        et_xc,
+        nullptr,
+        "Ein idealer Kondensator hat an Wechselspannung einen kapazitiven Blindwiderstand XC.\n"
+        "Je größer die Frequenz, desto kleiner XC.\n"
+        "Je größer die Kapazität, desto kleiner XC.\n"
+        "XC = 1 / (2 · π · f · C) = 1 / (ω · C)",
+        nullptr
+    },
+    {
+        "Kondensator: Phase",
+        et_phase_c,
+        nullptr,
+        "Am idealen Kondensator eilt der Strom der Spannung um 90° vor.\n"
+        "Merksatz: „Beim Kondensator eilt der Strom vor.“",
+        nullptr
+    },
+    {
+        "Aufgabe: XL und XC",
+        nullptr,
+        nullptr,
+        "a) Spule mit L = 0,5 H an 50 Hz: XL?\n"
+        "b) Kondensator mit C = 10 µF an 50 Hz: XC?\n"
+        "c) Was passiert bei 100 Hz?",
+        "a) XL = 2 · π · 50 Hz · 0,5 H ≈ 157 Ω\n"
+        "b) XC = 1 / (2 · π · 50 Hz · 10 µF) ≈ 318 Ω\n"
+        "c) XL verdoppelt sich auf 314 Ω, XC halbiert sich auf 159 Ω."
+    },
+    {
+        "Reale Spule",
+        et_esb_spule,
+        nullptr,
+        "Eine reale Spule hat Verluste, sie erwärmt sich:\n"
+        "• Kupferverluste (Widerstand des Drahts): RCu\n"
+        "• Eisenverluste im Kern: Hystereseverluste RH und Wirbelstromverluste RWi\n"
+        "Ersatzschaltbild: ideale Spule L in Reihe mit einem Verlustwiderstand R (alle Verluste zusammengefasst).\n"
+        "Der Strom eilt deshalb weniger als 90° nach.",
+        nullptr
+    },
+    {
+        "Realer Kondensator",
+        et_esb_kondensator,
+        nullptr,
+        "Die Isolationsschicht hat einen sehr großen, aber nicht unendlichen Widerstand. Es fließt ein kleiner Leckstrom, der Kondensator erwärmt sich minimal.\n"
+        "Ersatzschaltbild: idealer Kondensator C parallel zu einem Verlustwiderstand R.\n"
+        "Verlustfaktor: tan δ = XC / R (δ: Verlustwinkel)\n"
+        "Kleiner Verlustfaktor = geringe Verluste.\n"
+        "Ideal: keine Verluste. Real: geringe Verluste und Erwärmung.",
+        nullptr
+    },
+    {
+        "Phasenwinkel messen",
+        et_phasenwinkel,
+        nullptr,
+        "Strom und Spannung können zeitlich gegeneinander verschoben sein, um den Phasenwinkel φ.\n"
+        "φ = Δt / T · 360°\n"
+        "Δt: zeitlicher Versatz zwischen den Nulldurchgängen, T: Periodendauer.\n"
+        "Gemessen wird mit dem Oszilloskop: Spannung auf Kanal 1, Strom (als Spannung an einem kleinen Widerstand) auf Kanal 2.",
+        nullptr
+    },
+    {
+        "Aufgabe: φ",
+        nullptr,
+        nullptr,
+        "T = 20 ms. Der Strom erreicht seinen Nulldurchgang 2,5 ms nach der Spannung. Wie groß ist φ? Ist die Last induktiv oder kapazitiv?",
+        "φ = Δt / T · 360° = 2,5 ms / 20 ms · 360° = 45°\n"
+        "Der Strom eilt nach: induktiv (z. B. Reihenschaltung aus R und L)."
+    },
+};
+static Lernstapel L_2_5_r_l_c = { "R, L UND C", ANZAHL_VON(T_2_5_r_l_c), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_2_5_r_l_c };
+
+// 03_wechselstrom/6_leistung.txt
+static const Thema T_2_6_leistung[] =
+{
+    {
+        "Drei Leistungen",
+        nullptr,
+        nullptr,
+        "An einer Spule (Reihenschaltung aus Wirkwiderstand und Induktivität) unterscheidet man:\n"
+        "• Wirkleistung P in W (Watt)\n"
+        "• Blindleistung Q in var (Volt-Ampere-reaktiv)\n"
+        "• Scheinleistung S in VA (Volt-Ampere)",
+        nullptr
+    },
+    {
+        "Wirkleistung",
+        et_leistung_r,
+        nullptr,
+        "Entsteht am Wirkwiderstand. Die Leistungskurve liegt ganz über der Nulllinie: Die Energie wird in Wärme, Licht oder Bewegung umgesetzt.\n"
+        "P = U · I · cos φ (Einheit W)",
+        nullptr
+    },
+    {
+        "Blindleistung",
+        et_leistung_l,
+        nullptr,
+        "Entsteht an Spule und Kondensator (φ = 90°). Die Leistungskurve ist zur Hälfte positiv, zur Hälfte negativ: Die Energie pendelt zwischen Quelle und Magnetfeld bzw. elektrischem Feld hin und her. Im Mittel wird nichts umgesetzt, aber die Leitungen werden belastet.\n"
+        "Q = U · I · sin φ (Einheit var)",
+        nullptr
+    },
+    {
+        "Scheinleistung",
+        nullptr,
+        nullptr,
+        "Die Scheinleistung ist das Produkt der gemessenen Werte von Spannung und Strom. Sie enthält Wirk- und Blindanteil, nach ihr werden Leitungen, Trafos und Generatoren ausgelegt.\n"
+        "S = U · I (Einheit VA)",
+        nullptr
+    },
+    {
+        "Leistungsdreieck",
+        et_leistungsdreieck,
+        nullptr,
+        "S² = P² + Q²\n"
+        "cos φ = P / S (Wirkleistungsfaktor, kurz Leistungsfaktor): welcher Teil der Scheinleistung in Wirkleistung umgesetzt wird.\n"
+        "sin φ = Q / S (Blindleistungsfaktor)\n"
+        "tan φ = Q / P",
+        nullptr
+    },
+    {
+        "Aufgabe: Motor",
+        nullptr,
+        nullptr,
+        "Typenschild: U = 230 V, f = 50 Hz, I = 5 A, cos φ = 0,8. Berechne S, P und Q.",
+        "S = U · I = 230 V · 5 A = 1150 VA\n"
+        "P = S · cos φ = 1150 VA · 0,8 = 920 W\n"
+        "sin φ = 0,6 (weil 0,8² + 0,6² = 1)\n"
+        "Q = S · sin φ = 1150 VA · 0,6 = 690 var"
+    },
+    {
+        "Aufgabe: Leuchtstoff",
+        nullptr,
+        nullptr,
+        "Eine Leuchtstofflampe mit Drosselspule nimmt an 230 V 0,67 A auf. Die Leistungsaufnahme beträgt 69 W. Berechne S, Q und cos φ.",
+        "S = 230 V · 0,67 A ≈ 154 VA\n"
+        "cos φ = P / S = 69 W / 154 VA ≈ 0,45\n"
+        "Q = √(S² - P²) = √(154² - 69²) var ≈ 138 var"
+    },
+    {
+        "Aufgabe: Schützspule",
+        nullptr,
+        nullptr,
+        "Eine Schützspule nimmt an 230 V/50 Hz 0,55 A auf. cos φ = 0,7. Berechne P, Q und S.",
+        "S = 230 V · 0,55 A ≈ 126,5 VA\n"
+        "P = S · cos φ ≈ 88,6 W\n"
+        "φ = arccos 0,7 ≈ 45,6°, sin φ ≈ 0,714\n"
+        "Q = S · sin φ ≈ 90,3 var"
+    },
+};
+static Lernstapel L_2_6_leistung = { "LEISTUNG", ANZAHL_VON(T_2_6_leistung), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_2_6_leistung };
+
+// 03_wechselstrom/7_uebungen.txt
+static const Thema T_2_7_uebungen[] =
+{
+    {
+        "Ü1: Netz und Bahn",
+        nullptr,
+        nullptr,
+        "In Europa hat das Netz 50 Hz, die Bahn fährt mit 16 2/3 Hz.\n"
+        "a) Periodendauern?\n"
+        "b) Kreisfrequenzen?",
+        "a) 50 Hz: T = 20 ms; 16 2/3 Hz: T = 60 ms\n"
+        "b) 50 Hz: ω = 2·π·50 Hz ≈ 314 1/s\n"
+        "16 2/3 Hz: ω ≈ 104,7 1/s"
+    },
+    {
+        "Ü2: Momentanwerte",
+        nullptr,
+        nullptr,
+        "Der Spitzenwert einer Sinusspannung ist 120 V.\n"
+        "a) Effektivwert?\n"
+        "b) Momentanwerte bei 30°, 45°, 90° und 180°?\n"
+        "c) Momentanwerte bei π/3 und 4π/3?",
+        "a) U = 120 V / √2 ≈ 84,9 V\n"
+        "b) u = û · sin α: 60 V; 84,9 V; 120 V; 0 V\n"
+        "c) π/3 = 60°: u ≈ 103,9 V\n"
+        "4π/3 = 240°: u ≈ -103,9 V"
+    },
+    {
+        "Ü3: Steckdose",
+        nullptr,
+        nullptr,
+        "An einer Steckdose werden 235 V gemessen (50 Hz).\n"
+        "a) Auf welchen Maximalwert muss eine Isolierung mindestens ausgelegt sein?\n"
+        "b) Periodendauer und Kreisfrequenz?",
+        "a) û = 235 V · √2 ≈ 332 V\n"
+        "b) T = 20 ms, ω ≈ 314 1/s"
+    },
+    {
+        "Ü4: Momentanstrom",
+        nullptr,
+        nullptr,
+        "R = 10 kΩ an 120 V / 400 Hz.\n"
+        "a) Periodendauer und Kreisfrequenz?\n"
+        "b) Momentanstrom nach 0,5 ms, 1 ms, 2 ms und 2,5 ms (Start im Nulldurchgang)?",
+        "a) T = 1/400 Hz = 2,5 ms; ω = 2·π·400 Hz ≈ 2513 1/s\n"
+        "b) î = 120 V · √2 / 10 kΩ ≈ 16,97 mA; i = î · sin(ω·t)\n"
+        "0,5 ms (72°): 16,1 mA\n"
+        "1 ms (144°): 10,0 mA\n"
+        "2 ms (288°): -16,1 mA\n"
+        "2,5 ms (360°): 0 mA"
+    },
+    {
+        "Ü5: Kondensator 450 V",
+        nullptr,
+        nullptr,
+        "Auf einem Kondensator steht 450 V. Wie groß darf der Effektivwert der angelegten Wechselspannung höchstens sein?",
+        "Der Scheitelwert darf 450 V nicht überschreiten:\n"
+        "U = 450 V / √2 ≈ 318 V"
+    },
+    {
+        "Ü6: Herdplatte",
+        nullptr,
+        nullptr,
+        "Zuleitung eines Elektroherds: U = 219 V, I = 4,6 A.\n"
+        "a) Wie groß ist der Zeitwert der Leistung, wenn die Spannung ihren Maximalwert erreicht?\n"
+        "b) Welche Energie wird in 1/2 Stunde verbraucht?",
+        "P = U · I = 219 V · 4,6 A ≈ 1007 W\n"
+        "a) Im Maximum ist p = û · î = 2 · P ≈ 2015 W\n"
+        "b) W = P · t = 1007 W · 0,5 h ≈ 504 Wh ≈ 0,5 kWh"
+    },
+    {
+        "Ü7: Glühlampe (Kür)",
+        nullptr,
+        nullptr,
+        "Eine Glühlampe 235 V / 100 W hängt an einem schwankenden Netz. Wie groß ist der Scheitelwert ihrer Leistungsaufnahme, wenn die Netzspannung den Nennwert um 3 % unterschreitet?",
+        "R = U² / P = (235 V)² / 100 W = 552,25 Ω\n"
+        "U = 0,97 · 235 V ≈ 228 V\n"
+        "P = U² / R ≈ 94,1 W\n"
+        "Scheitelwert: pmax = 2 · P ≈ 188 W"
+    },
+    {
+        "Ü8: R und C in Reihe",
+        nullptr,
+        nullptr,
+        "R = 550 Ω und C = 15 µF in Reihe an 100 V / 75 Hz.\n"
+        "a) Scheinwiderstand?\n"
+        "b) Strom?\n"
+        "c) Scheinleistung?",
+        "XC = 1 / (2·π·75 Hz·15 µF) ≈ 141,5 Ω\n"
+        "a) Z = √(R² + XC²) = √(550² + 141,5²) Ω ≈ 568 Ω\n"
+        "b) I = U / Z = 100 V / 568 Ω ≈ 0,176 A\n"
+        "c) S = U · I ≈ 17,6 VA"
+    },
+    {
+        "Ü9: Spule messen",
+        nullptr,
+        nullptr,
+        "An eine Spule werden 32 V Gleichspannung gelegt: 2 A. An 24 V / 50 Hz fließen 1,2 A.\n"
+        "a) Induktivität?\n"
+        "b) Leistungsfaktor bei 24 V / 50 Hz?",
+        "R = 32 V / 2 A = 16 Ω (bei DC wirkt nur R)\n"
+        "Z = 24 V / 1,2 A = 20 Ω\n"
+        "XL = √(Z² - R²) = √(400 - 256) Ω = 12 Ω\n"
+        "a) L = XL / (2·π·f) = 12 Ω / 314 1/s ≈ 38 mH\n"
+        "b) cos φ = R / Z = 16 / 20 = 0,8"
+    },
+    {
+        "Ü10: R und L, 45°",
+        nullptr,
+        nullptr,
+        "Reihenschaltung von R und L an 50 V / 50 Hz, φ = 45°, I = 1 A.\n"
+        "a) Wirkwiderstand?\n"
+        "b) Induktivität?",
+        "Z = U / I = 50 Ω\n"
+        "a) R = Z · cos 45° ≈ 35,4 Ω\n"
+        "b) XL = Z · sin 45° ≈ 35,4 Ω\n"
+        "L = XL / (2·π·50 Hz) ≈ 0,113 H = 113 mH"
+    },
+    {
+        "Ü11: R parallel C",
+        nullptr,
+        nullptr,
+        "Elko 25 µF parallel zu 100 Ω, f = 100 Hz. Berechne den Scheinwiderstand.",
+        "XC = 1 / (2·π·100 Hz·25 µF) ≈ 63,7 Ω\n"
+        "Parallel: 1/Z = √((1/R)² + (1/XC)²)\n"
+        "1/Z = √(0,01² + 0,0157²) S ≈ 0,0186 S\n"
+        "Z ≈ 53,7 Ω"
+    },
+    {
+        "Ü12: Stromdreieck",
+        nullptr,
+        nullptr,
+        "Widerstand parallel zu Kondensator: Iw = 1,4 A, IbC = 0,65 A.\n"
+        "a) Gesamtstrom?\n"
+        "b) Phasenverschiebung?",
+        "Iw waagrecht, IbC senkrecht nach oben (eilt 90° vor).\n"
+        "a) I = √(1,4² + 0,65²) A ≈ 1,54 A\n"
+        "b) tan φ = 0,65 / 1,4: φ ≈ 24,9° (kapazitiv)"
+    },
+    {
+        "Ü13: Vorwiderstand",
+        nullptr,
+        nullptr,
+        "Eine Spule hat R = 20 Ω und nimmt an 230 V / 50 Hz 2 A auf. Welcher Vorwiderstand begrenzt den Strom auf 1 A?",
+        "Z = 230 V / 2 A = 115 Ω\n"
+        "XL = √(115² - 20²) Ω ≈ 113,2 Ω\n"
+        "Für 1 A: Zges = 230 Ω\n"
+        "R + Rv = √(230² - 113,2²) Ω ≈ 200,2 Ω\n"
+        "Rv ≈ 180 Ω"
+    },
+    {
+        "Ü14: Lötkolben",
+        nullptr,
+        nullptr,
+        "Ein 30-W-Lötkolben (230 V / 50 Hz) soll in den Pausen nur 170 V bekommen. Welcher Kondensator, wie verschaltet?",
+        "Kondensator in Reihe zum Lötkolben.\n"
+        "R = U² / P = 230² / 30 W ≈ 1763 Ω\n"
+        "I = 170 V / 1763 Ω ≈ 96,4 mA\n"
+        "UC = √(230² - 170²) V ≈ 154,9 V\n"
+        "XC = UC / I ≈ 1607 Ω\n"
+        "C = 1 / (2·π·50 Hz·1607 Ω) ≈ 2 µF\n"
+        "(Leistung dann nur noch ca. 16,4 W)"
+    },
+    {
+        "Ü15: Kurzschluss C",
+        nullptr,
+        nullptr,
+        "Ein Kondensator liegt mit R = 270 Ω in Reihe an 50 Hz. Wird C kurzgeschlossen, steigt der Strom auf das 5-Fache. Welche Kapazität hatte C?",
+        "Vorher war Z 5-mal so groß wie R: Z = 1350 Ω\n"
+        "XC = √(1350² - 270²) Ω ≈ 1323 Ω\n"
+        "C = 1 / (2·π·50 Hz·1323 Ω) ≈ 2,4 µF"
+    },
+    {
+        "Ü16: Duoschaltung",
+        nullptr,
+        nullptr,
+        "Leuchtstofflampe mit Drossel und Kondensator in Reihe: C = 3,4 µF, 230 V / 50 Hz, I = 0,42 A, Spannung am Leuchtmittel 125 V.\n"
+        "UC, UL, L und cos φ?",
+        "XC = 1 / (2·π·50 Hz·3,4 µF) ≈ 936 Ω\n"
+        "UC = I · XC ≈ 393 V\n"
+        "UC - UL = √(230² - 125²) V ≈ 193 V (kapazitiv)\n"
+        "UL ≈ 393 V - 193 V ≈ 200 V\n"
+        "L = UL / (I·ω) = 200 V / (0,42 A · 314 1/s) ≈ 1,52 H\n"
+        "cos φ = 125 V / 230 V ≈ 0,54"
+    },
+};
+static Lernstapel L_2_7_uebungen = { "ÜBUNGEN", ANZAHL_VON(T_2_7_uebungen), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_2_7_uebungen };
+
+// 03_wechselstrom/8_formeln.txt
+static const Karte K_2_8_formeln[] =
+{
+    { "Frequenz aus Periodendauer", "f = 1 / T" },
+    { "Spitze-Spitze-Wert", "uss = 2 · û" },
+    { "Effektivwert der Spannung", "U = û / √2" },
+    { "Kreisfrequenz", "ω = 2 · π · f" },
+    { "Induktiver Blindwiderstand", "XL = 2 · π · f · L" },
+    { "Kapazitiver Blindwiderstand", "XC = 1 / (2 · π · f · C)" },
+    { "Phasenwinkel aus dem Oszi", "φ = Δt / T · 360°" },
+    { "Scheinleistung", "S = U · I" },
+    { "Wirkleistung", "P = U · I · cos φ" },
+    { "Blindleistung", "Q = U · I · sin φ" },
+    { "Leistungsfaktor", "cos φ = P / S" },
+    { "Leistungsdreieck", "S² = P² + Q²" },
+    { "Einheit der Blindleistung", "var" },
+    { "Einheit der Scheinleistung", "VA" },
+    { "Phase am Widerstand", "in Phase (φ = 0°)" },
+    { "Phase an der Spule", "Strom eilt 90° nach" },
+    { "Phase am Kondensator", "Strom eilt 90° vor" },
+    { "Mittelwert einer Sinusspannung", "0 V" },
+    { "Frequenz steigt: XL?", "XL wird größer" },
+    { "Frequenz steigt: XC?", "XC wird kleiner" },
+    { "Verluste der realen Spule", "Kupfer-, Hysterese-, Wirbelstrom" },
+    { "Ersatzschaltbild realer Kondensator", "R parallel zu C" },
+    { "Verlustfaktor Kondensator", "tan δ = XC / R" },
+    { "Voraussetzung für Induktion", "Änderung des magnetischen Flusses" },
+};
+static uint16_t R_2_8_formeln[ANZAHL_VON(K_2_8_formeln)];
+static uint8_t  G_2_8_formeln[(ANZAHL_VON(K_2_8_formeln) + 7) / 8];
+static Stapel S_2_8_formeln = { "FORMELN", K_2_8_formeln, ANZAHL_VON(K_2_8_formeln), R_2_8_formeln, G_2_8_formeln, "g2_8_formeln", false, false, 0, false, false, false };
+static AuswahlQuiz Q_2_8_formeln = { "QUIZ", 0, nullptr, nullptr, 0, 0 };
+
+// 04_fertigung/1_organisationsformen.txt
+static const Thema T_3_1_organisationsformen[] =
+{
+    {
+        "Drei Fragen",
+        nullptr,
+        nullptr,
+        "Wie eine Produktion organisiert ist, beschreibt man mit drei Fragen:\n"
+        "1. Wie oft wird ein Produkt gefertigt? → Fertigungsart (Einzel-, Serien-, Massenfertigung)\n"
+        "2. Wird für das Lager oder für einen Auftrag gefertigt? → Absatz (Lager-, Auftrags-, Mischfertigung)\n"
+        "3. Wie sind die Maschinen angeordnet? → Werkstatt-, Fließ- oder Gruppenfertigung",
+        nullptr
+    },
+    {
+        "Fertigungsart",
+        nullptr,
+        nullptr,
+        "Die Fertigungsart ist das Maß für die Häufigkeit der Leistungswiederholung in einem Produktionsprozess.\n"
+        "Kriterien: die durchschnittliche Auflagenhöhe (Stückzahl) und die durchschnittliche Wiederholhäufigkeit pro Jahr.\n"
+        "Man unterscheidet Einzel- und Kleinserienfertigung sowie Serien- und Massenfertigung.",
+        nullptr
+    },
+    {
+        "Einzelfertigung",
+        nullptr,
+        nullptr,
+        "In der Regel wird nur eine Einheit eines Produkts gleichzeitig hergestellt.\n"
+        "Einmalfertigung: sehr geringe Auflage, keine Wiederholung (z. B. Golden Gate Bridge).\n"
+        "Wiederholte Einzelfertigung: das Produkt wird wieder gefertigt, aber mit so großen Pausen, dass die Einrichtungen dazwischen abgebaut werden (z. B. Schiffbau).",
+        nullptr
+    },
+    {
+        "Einzelfertigung: Folgen",
+        nullptr,
+        nullptr,
+        "Vor- und Nachteile der Einzelfertigung?",
+        "Vorteile: schnelle Anpassung an veränderte Marktsituationen, individuelle Kundenwünsche werden berücksichtigt.\n"
+        "Nachteile: hohe Stückkosten, lange Lieferzeiten für den Kunden."
+    },
+    {
+        "Kleinserie",
+        nullptr,
+        nullptr,
+        "Produktion einer besonderen Produktgruppe in begrenzter Anzahl. Nach kaufmännischem Ansatz zwischen 3 und 100 Stück.\n"
+        "Sie unterscheidet sich vom gleichbleibenden Massenprodukt, z. B. Sonderfahrzeuge, Prototypen, Luxusartikel.",
+        nullptr
+    },
+    {
+        "Serie und Masse",
+        nullptr,
+        nullptr,
+        "Serienfertigung: eine begrenzte Stückzahl gleicher Produkte, höherer Automatisierungsgrad und größere Arbeitsteilung.\n"
+        "Massenfertigung: sehr hohe Stückzahlen ununterbrochen nacheinander, die Auflagenhöhe ist unbegrenzt (z. B. Schrauben, Getränkedosen, Glühlampen).\n"
+        "Je größer die Stückzahl, desto kleiner die Stückkosten und die Lieferzeit, aber desto weniger Varianten.",
+        nullptr
+    },
+    {
+        "Aufgabe: Autos",
+        nullptr,
+        nullptr,
+        "Welche Fertigungsart liegt vor?\n"
+        "a) Mittelklasse-Pkw\n"
+        "b) Luxuslimousine\n"
+        "c) Formel-1-Rennwagen",
+        "a) Großserien- bis Massenfertigung: sehr viele gleiche Fahrzeuge, stark automatisiert.\n"
+        "b) Kleinserie (oder kleine Serie): wenige Fahrzeuge, viele Sonderwünsche.\n"
+        "c) Einzelfertigung: jedes Auto ist eine Einzelanfertigung, ständig weiterentwickelt."
+    },
+    {
+        "Lagerfertigung",
+        nullptr,
+        nullptr,
+        "Die Produktion folgt einem Produktionsprogramm aus Prognosen und Erfahrungswerten, nicht einem Kundenauftrag. Die Güter werden eingelagert und bei Bedarf aus dem Lager geliefert. Typisch für Konsumgüter.",
+        "Vorteile: gleichmäßig ausgelastete Fertigung, hohe Lieferbereitschaft, kurze Lieferzeit.\n"
+        "Nachteile: hohe Lagerkosten, Risiko, auf der Ware sitzen zu bleiben."
+    },
+    {
+        "Auftragsfertigung",
+        nullptr,
+        nullptr,
+        "Die Produktion beginnt erst, wenn ein konkreter Kundenauftrag eintrifft. Meist Werkstatt- oder Einzelfertigung.",
+        "Vorteile: niedrige Lagerkosten (Material erst bei Bedarf), schnelle Reaktion auf den Markt.\n"
+        "Nachteile: ungleich ausgelastete Fertigung, längere Lieferzeiten."
+    },
+    {
+        "Mischfertigung",
+        nullptr,
+        nullptr,
+        "Auch Programmfertigung: eine Kombination aus Auftrags- und Lagerfertigung.\n"
+        "Standardteile werden kundenneutral auf Lager vorgefertigt. Endmontage und Anpassen an Kundenwünsche erfolgen erst nach dem Auftragseingang.\n"
+        "Ziel: ein gesundes Mittelmaß der Vor- und Nachteile.",
+        nullptr
+    },
+    {
+        "Aufgabe: Absatz",
+        nullptr,
+        nullptr,
+        "Welches Absatzprinzip?\n"
+        "a) Werkzeugmaschinen für den Sondermaschinenbau\n"
+        "b) Autoreifen",
+        "a) Auftragsfertigung: jede Maschine wird nach Kundenwunsch gebaut.\n"
+        "b) Lagerfertigung: Standardgrößen, große Stückzahlen, die Nachfrage ist gut vorhersehbar."
+    },
+    {
+        "Werkstattfertigung",
+        fert_werkstatt,
+        nullptr,
+        "Maschinen mit gleichen Bearbeitungsverfahren stehen zusammen (z. B. alle Drehmaschinen). Ein Teil muss alle nötigen Bereiche nacheinander durchlaufen: große Transportwege.\n"
+        "Für kleine Stückzahlen und häufig wechselnde Aufträge (Einzel- und Kleinserienfertigung).",
+        "Vorteile: sehr flexibel, Störungen und Änderungen lassen sich gut ausgleichen.\n"
+        "Nachteile: lange Transportwege, hohe Liege- und Transportzeiten, lange Durchlaufzeiten."
+    },
+    {
+        "Fließfertigung",
+        fert_fliess,
+        nullptr,
+        "Die Maschinen stehen in der Reihenfolge der Arbeitsgänge (produktbezogen). Bei Großserien werden sie zu starren Transferstraßen verkettet. Typisch: Automobilbau.",
+        "Vorteile: kurze Wege und Durchlaufzeiten, hohe Stückzahlen, niedrige Stückkosten.\n"
+        "Nachteile: wenig flexibel, braucht hohe Stückzahlen zur Auslastung, mehr Kapazität nur durch eine zusätzliche Linie, fällt eine Station aus, steht alles."
+    },
+    {
+        "Gruppenfertigung",
+        fert_gruppe,
+        nullptr,
+        "Die Maschinen werden nach den Verfahrenskombinationen bestimmter Werkstückgruppen angeordnet. Eine Gruppe von Mitarbeitern ist für eine Teilefamilie verantwortlich und organisiert die Produktion selbst: eine Fertigungsinsel.\n"
+        "Die Teile der Inseln werden später zum fertigen Produkt zusammengeführt.",
+        nullptr
+    },
+    {
+        "Gruppenfertigung: Folgen",
+        nullptr,
+        nullptr,
+        "Vor- und Nachteile der Gruppenfertigung (Fertigungsinsel)?",
+        "Vorteile: Fertigbearbeitung in der Insel, weniger Transporte, kürzere Durchlaufzeiten, viele Varianten möglich, Mitarbeiter behalten den Überblick, höhere Motivation, Selbstverantwortung, bessere Qualität.\n"
+        "Nachteile: braucht eine Grundauslastung mit der Werkstückgruppe, hohe fachliche Qualifikation, Kommunikations- und Teamfähigkeit nötig."
+    },
+};
+static Lernstapel L_3_1_organisationsformen = { "ORGANISATIONSFORMEN", ANZAHL_VON(T_3_1_organisationsformen), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_3_1_organisationsformen };
+
+// 04_fertigung/2_fragen.txt
+static const Karte K_3_2_fragen[] =
+{
+    { "Golden Gate Bridge", "Einmalfertigung" },
+    { "Schiffbau", "wiederholte Einzelfertigung" },
+    { "3 bis 100 Stück", "Kleinserie" },
+    { "Unbegrenzte Auflage, ununterbrochen", "Massenfertigung" },
+    { "Formel-1-Rennwagen", "Einzelfertigung" },
+    { "Mittelklasse-Pkw", "Großserie / Massenfertigung" },
+    { "Produktion nach Prognose, auf Vorrat", "Lagerfertigung" },
+    { "Produktion erst nach Kundenauftrag", "Auftragsfertigung" },
+    { "Vorfertigung auf Lager, Endmontage nach Auftrag", "Mischfertigung" },
+    { "Autoreifen", "Lagerfertigung" },
+    { "Sondermaschinenbau", "Auftragsfertigung" },
+    { "Gleiche Maschinen stehen zusammen", "Werkstattfertigung" },
+    { "Maschinen in Reihenfolge der Arbeitsgänge", "Fließfertigung" },
+    { "Team fertigt eine Teilefamilie selbstständig", "Gruppenfertigung (Fertigungsinsel)" },
+    { "Nachteil der Werkstattfertigung", "lange Durchlaufzeiten" },
+    { "Nachteil der Fließfertigung", "wenig flexibel" },
+    { "Nachteil der Lagerfertigung", "hohe Lagerkosten" },
+    { "Nachteil der Auftragsfertigung", "lange Lieferzeiten" },
+};
+static uint16_t R_3_2_fragen[ANZAHL_VON(K_3_2_fragen)];
+static uint8_t  G_3_2_fragen[(ANZAHL_VON(K_3_2_fragen) + 7) / 8];
+static Stapel S_3_2_fragen = { "FRAGEN", K_3_2_fragen, ANZAHL_VON(K_3_2_fragen), R_3_2_fragen, G_3_2_fragen, "g3_2_fragen", false, false, 0, false, false, false };
+static AuswahlQuiz Q_3_2_fragen = { "QUIZ", 0, nullptr, nullptr, 0, 0 };
+
+// 05_politik/1_grundgesetz.txt
+static const Thema T_4_1_grundgesetz[] =
+{
+    {
+        "Das Grundgesetz",
+        pol_grundgesetz,
+        nullptr,
+        "Das Grundgesetz (GG) ist die Verfassung der Bundesrepublik Deutschland (seit 1949). Im Mittelpunkt steht Artikel 1: „Die Würde des Menschen ist unantastbar.“\n"
+        "Es enthält Freiheitsrechte, Gleichheitsrechte und Schutzrechte.",
+        nullptr
+    },
+    {
+        "Historische Erfahrungen",
+        nullptr,
+        nullptr,
+        "Das Grundgesetz ist eine Antwort auf schlechte Erfahrungen:\n"
+        "• Weimarer Republik: Die Verfassung konnte von ihren Feinden ausgehebelt werden.\n"
+        "• Nationalsozialismus: Diktatur, Verfolgung, Missachtung der Menschenwürde.\n"
+        "• Kommunismus (z. B. DDR): keine freien Wahlen, keine Meinungsfreiheit.",
+        nullptr
+    },
+    {
+        "Menschenbild",
+        nullptr,
+        nullptr,
+        "Welches Menschenbild prägt das Grundgesetz?",
+        "• Schutz des Einzelnen, Anerkennung der Menschenwürde und der Menschenrechte.\n"
+        "• Der Einzelne ist auch der Gesellschaft verpflichtet (Gleichheitsrechte).\n"
+        "• Schutz des Einzelnen vor dem Staat: Schutz der Privatsphäre, Schutz des Eigentums."
+    },
+    {
+        "Staatsbild",
+        nullptr,
+        nullptr,
+        "Welches Staatsbild prägt das Grundgesetz?",
+        "• Bindung der Staatsgewalt an Recht und Gesetz → Rechtsstaat.\n"
+        "• Grundlage unserer Rechts- und Gesellschaftsordnung.\n"
+        "• Sicherung der freiheitlich-demokratischen Grundordnung."
+    },
+    {
+        "Menschen-/Bürgerrechte",
+        nullptr,
+        nullptr,
+        "Menschenrechte gelten für alle Menschen in Deutschland (z. B. Art. 1, 2, 3, 4, 5).\n"
+        "Bürgerrechte gelten nur für deutsche Staatsbürger (z. B. Versammlungsfreiheit Art. 8, Vereinigungsfreiheit Art. 9, Freizügigkeit Art. 11, Berufsfreiheit Art. 12).",
+        nullptr
+    },
+    {
+        "Art. 1 Menschenwürde",
+        pol_grundrechte,
+        nullptr,
+        "„Die Würde des Menschen ist unantastbar. Sie zu achten und zu schützen ist Verpflichtung aller staatlichen Gewalt.“\n"
+        "Artikel 1 ist das oberste Ziel der Politik. Alle anderen Grundrechte (Art. 2 bis 19) bauen darauf auf.",
+        nullptr
+    },
+    {
+        "Freiheitsrechte",
+        nullptr,
+        nullptr,
+        "• Freie Entfaltung der Persönlichkeit (Art. 2 Abs. 1)\n"
+        "• Glaubens- und Gewissensfreiheit (Art. 4)\n"
+        "• Meinungs- und Informationsfreiheit (Art. 5)\n"
+        "• Versammlungsfreiheit (Art. 8)\n"
+        "• Vereinigungsfreiheit (Art. 9)\n"
+        "• Freizügigkeit (Art. 11)\n"
+        "• Freiheit der Berufs- und Arbeitsplatzwahl (Art. 12)",
+        nullptr
+    },
+    {
+        "Schutzrechte",
+        nullptr,
+        nullptr,
+        "• Recht auf Leben und körperliche Unversehrtheit (Art. 2 Abs. 2)\n"
+        "• Schutz von Ehe und Familie (Art. 6)\n"
+        "• Brief-, Post- und Fernmeldegeheimnis (Art. 10)\n"
+        "• Unverletzlichkeit der Wohnung (Art. 13)\n"
+        "• Recht auf Eigentum und Erbrecht (Art. 14)",
+        nullptr
+    },
+    {
+        "Gleichheitsrechte",
+        nullptr,
+        nullptr,
+        "Gleichheit vor dem Gesetz (Art. 3): Alle Menschen sind vor dem Gesetz gleich. Männer und Frauen sind gleichberechtigt. Niemand darf wegen Geschlecht, Abstammung, Herkunft, Sprache, Glauben, politischer Anschauung oder Behinderung benachteiligt werden.",
+        nullptr
+    },
+    {
+        "Ewigkeitsklausel",
+        nullptr,
+        nullptr,
+        "Art. 79 Abs. 3 GG (Änderungsschutz): Die Grundsätze aus Art. 1 (Menschenwürde) und Art. 20 (Demokratie, Rechtsstaat, Sozialstaat, Bundesstaat) dürfen niemals geändert werden, auch nicht mit Zweidrittelmehrheit.\n"
+        "So kann das Grundgesetz nicht wie die Weimarer Verfassung „legal“ abgeschafft werden.",
+        nullptr
+    },
+    {
+        "Karikaturen",
+        nullptr,
+        nullptr,
+        "Welcher Artikel passt?\n"
+        "1. Ein Roboter pflegt einen Patienten, der Mensch schaut nur „ab und zu nach dem Rechten“.\n"
+        "2. „Man darf in diesem Land nicht mehr frei seine Meinung sagen!“ ruft einer auf einer Kiste.\n"
+        "3. Zwei Familien: Die einen verspotten die Tochter, weil sie Abitur machen will. Die anderen setzen den Sohn unter Druck, weil er keins machen will.\n"
+        "4. „Freie Entfaltung der Persönlichkeit? Ja klar … aber doch nicht in unserer Familie!“",
+        "1. Art. 1 Menschenwürde: Pflege braucht menschliche Zuwendung.\n"
+        "2. Art. 5 Meinungsfreiheit: Er sagt seine Meinung ja gerade frei. Meinungsfreiheit heißt aber nicht, dass niemand widersprechen darf.\n"
+        "3. Art. 3 (Chancengleichheit) und Art. 12 (freie Berufswahl): Der Bildungsweg hängt stark vom Elternhaus ab.\n"
+        "4. Art. 2 Abs. 1: freie Entfaltung der Persönlichkeit."
+    },
+    {
+        "Weiterdenken: KI",
+        nullptr,
+        nullptr,
+        "Wo liegen die Grenzen von KI? In welchen Bereichen sollte der Mensch unersetzbar bleiben?",
+        "Beispielantwort: KI kann Routinearbeit übernehmen, aber keine echte Zuwendung, Verantwortung und moralischen Entscheidungen. Der Mensch sollte unersetzbar bleiben in Pflege und Erziehung, bei Entscheidungen über Menschen (Gerichte, Medizin, Personal) und überall dort, wo die Menschenwürde (Art. 1) betroffen ist."
+    },
+    {
+        "Weiterdenken: Gleichheit",
+        nullptr,
+        nullptr,
+        "Warum muss „Gleiches gleich, aber Ungleiches ungleich“ behandelt werden?",
+        "Gerechtigkeit heißt nicht, alle genau gleich zu behandeln. Wer andere Voraussetzungen hat, braucht oft eine andere Behandlung, um die gleichen Chancen zu haben, z. B. eine Rampe für Rollstuhlfahrer, Nachteilsausgleich bei Prüfungen oder Steuern nach Einkommen."
+    },
+    {
+        "Weiterdenken: Bildung",
+        nullptr,
+        nullptr,
+        "„In Deutschland ist der Bildungserfolg stark vom Elternhaus abhängig.“ Was heißt das?",
+        "Kinder aus Akademikerfamilien machen viel häufiger Abitur und studieren als Kinder aus Arbeiter- oder Migrantenfamilien, auch bei gleicher Begabung.\n"
+        "Ursachen: Geld für Nachhilfe, Unterstützung und Vorbilder zu Hause, Sprache, frühe Aufteilung auf Schularten.\n"
+        "Folgen: ungleiche Chancen auf Beruf und Einkommen, Fachkräfte gehen verloren.\n"
+        "Vorschläge: Ganztagsschulen, kostenlose Förderung, längeres gemeinsames Lernen."
+    },
+    {
+        "Weiterdenken: Art. 2",
+        nullptr,
+        nullptr,
+        "Seit 1. November 2024 gilt das Selbstbestimmungsgesetz: Eine Erklärung beim Standesamt reicht, um Geschlechtseintrag und Vornamen zu ändern. Warum trägt das Art. 2 Rechnung?",
+        "Art. 2 Abs. 1 schützt die freie Entfaltung der Persönlichkeit. Dazu gehört, selbst über die eigene geschlechtliche Identität zu bestimmen, ohne Gutachten oder Gerichtsverfahren."
+    },
+    {
+        "Weiterdenken: Fake News",
+        nullptr,
+        nullptr,
+        "Warum sind „Fake News“ und „alternative Fakten“ eine Gefahr für die Demokratie?",
+        "Demokratie braucht Bürger, die sich auf Grundlage von Fakten eine Meinung bilden und wählen. Können viele Menschen Fakten und Falschmeldungen nicht mehr unterscheiden, entstehen Meinungen auf falscher Grundlage, das Vertrauen in Medien und Wahlen sinkt und Hass kann sich verbreiten. Beispiel: Falschmeldungen über angeblichen Wahlbetrug."
+    },
+};
+static Lernstapel L_4_1_grundgesetz = { "GRUNDGESETZ", ANZAHL_VON(T_4_1_grundgesetz), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_4_1_grundgesetz };
+
+// 05_politik/2_artikel.txt
+static const Karte K_4_2_artikel[] =
+{
+    { "Art. 1 GG", "Menschenwürde" },
+    { "Art. 2 Abs. 1 GG", "Freie Entfaltung der Persönlichkeit" },
+    { "Art. 2 Abs. 2 GG", "Leben und körperliche Unversehrtheit" },
+    { "Art. 3 GG", "Gleichheit vor dem Gesetz" },
+    { "Art. 4 GG", "Glaubens- und Gewissensfreiheit" },
+    { "Art. 5 GG", "Meinungs- und Informationsfreiheit" },
+    { "Art. 6 GG", "Schutz von Ehe und Familie" },
+    { "Art. 8 GG", "Versammlungsfreiheit" },
+    { "Art. 9 GG", "Vereinigungsfreiheit" },
+    { "Art. 10 GG", "Brief-, Post- und Fernmeldegeheimnis" },
+    { "Art. 11 GG", "Freizügigkeit" },
+    { "Art. 12 GG", "Berufsfreiheit" },
+    { "Art. 13 GG", "Unverletzlichkeit der Wohnung" },
+    { "Art. 14 GG", "Eigentum und Erbrecht" },
+    { "Art. 79 Abs. 3 GG", "Ewigkeitsklausel" },
+    { "Gilt nur für Deutsche", "Bürgerrechte" },
+    { "Gilt für alle Menschen", "Menschenrechte" },
+};
+static uint16_t R_4_2_artikel[ANZAHL_VON(K_4_2_artikel)];
+static uint8_t  G_4_2_artikel[(ANZAHL_VON(K_4_2_artikel) + 7) / 8];
+static Stapel S_4_2_artikel = { "GRUNDRECHTE", K_4_2_artikel, ANZAHL_VON(K_4_2_artikel), R_4_2_artikel, G_4_2_artikel, "g4_2_artikel", true, false, 0, false, false, false };
+static AuswahlQuiz Q_4_2_artikel = { "QUIZ", 0, nullptr, nullptr, 0, 0 };
+
 
 // ------------------------------------------------------------
 // Bereiche (Knöpfe im Hauptmenü)
@@ -876,6 +2158,8 @@ static const BereichEintrag E_0[] =
     { E_LERNKARTEN, "ACHSEN UND WELLEN", "ACHSEN UND WELLEN", &L_0_1_achsen_und_wellen, nullptr, nullptr },
     { E_KARTEIKARTEN, "FRAGEN", "FRAGEN", nullptr, &S_0_2_fragen, nullptr },
     { E_QUIZ, "QUIZ", "QUIZ", nullptr, &S_0_2_fragen, &Q_0_2_fragen },
+    { E_LERNKARTEN, "FÜHRUNGEN", "FÜHRUNGEN", &L_0_3_fuehrungen, nullptr, nullptr },
+    { E_LERNKARTEN, "KUPPLUNGEN", "KUPPLUNGEN", &L_0_4_kupplungen, nullptr, nullptr },
 };
 
 static const BereichEintrag E_1[] =
@@ -888,12 +2172,45 @@ static const BereichEintrag E_1[] =
     { E_QUIZ, "QUIZ", "QUIZ", nullptr, &S_1_5_abkuerzungen, &Q_1_5_abkuerzungen },
 };
 
+static const BereichEintrag E_2[] =
+{
+    { E_LERNKARTEN, "GRUNDLAGEN", "GRUNDLAGEN", &L_2_1_grundlagen, nullptr, nullptr },
+    { E_LERNKARTEN, "OSZILLOSKOP", "OSZILLOSKOP", &L_2_2_oszilloskop, nullptr, nullptr },
+    { E_LERNKARTEN, "EFFEKTIVWERT", "EFFEKTIVWERT", &L_2_3_effektivwert, nullptr, nullptr },
+    { E_LERNKARTEN, "ZEIGER UND WINKEL", "ZEIGER UND WINKEL", &L_2_4_zeiger, nullptr, nullptr },
+    { E_LERNKARTEN, "R, L UND C", "R, L UND C", &L_2_5_r_l_c, nullptr, nullptr },
+    { E_LERNKARTEN, "LEISTUNG", "LEISTUNG", &L_2_6_leistung, nullptr, nullptr },
+    { E_LERNKARTEN, "ÜBUNGEN", "ÜBUNGEN", &L_2_7_uebungen, nullptr, nullptr },
+    { E_KARTEIKARTEN, "FORMELN", "FORMELN", nullptr, &S_2_8_formeln, nullptr },
+    { E_QUIZ, "QUIZ", "QUIZ", nullptr, &S_2_8_formeln, &Q_2_8_formeln },
+};
+
+static const BereichEintrag E_3[] =
+{
+    { E_LERNKARTEN, "ORGANISATIONSFORMEN", "ORGANISATIONSFORMEN", &L_3_1_organisationsformen, nullptr, nullptr },
+    { E_KARTEIKARTEN, "FRAGEN", "FRAGEN", nullptr, &S_3_2_fragen, nullptr },
+    { E_QUIZ, "QUIZ", "QUIZ", nullptr, &S_3_2_fragen, &Q_3_2_fragen },
+};
+
+static const BereichEintrag E_4[] =
+{
+    { E_LERNKARTEN, "GRUNDGESETZ", "GRUNDGESETZ", &L_4_1_grundgesetz, nullptr, nullptr },
+    { E_KARTEIKARTEN, "GRUNDRECHTE", "GRUNDRECHTE", nullptr, &S_4_2_artikel, nullptr },
+    { E_QUIZ, "QUIZ", "QUIZ", nullptr, &S_4_2_artikel, &Q_4_2_artikel },
+};
+
 extern const Bereich BEREICHE[] =
 {
     { "MASCH.-ELEMENTE", "MASCHINEN-\n"
       "ELEMENTE", E_0, ANZAHL_VON(E_0) },
     { "PASSUNGEN", "TOLERANZEN\n"
       "PASSUNGEN", E_1, ANZAHL_VON(E_1) },
+    { "WECHSELSTROM", "WECHSEL-\n"
+      "STROM", E_2, ANZAHL_VON(E_2) },
+    { "FERTIGUNG", "FERTIGUNGS-\n"
+      "ORGANISATION", E_3, ANZAHL_VON(E_3) },
+    { "POLITIK", "POLITIK UND\n"
+      "GESELLSCHAFT", E_4, ANZAHL_VON(E_4) },
 };
 
 extern const int ANZAHL_BEREICHE = ANZAHL_VON(BEREICHE);

@@ -1,6 +1,6 @@
 # Lernhelper – Dokumentation: Waveshare 4,3"
 
-Ein selbstgebautes Lerngerät mit Touch-Display für die Ausbildung zum **Mechatroniker**: Maschinenelemente (Achsen und Wellen) sowie Toleranzen und Passungen.
+Ein selbstgebautes Lerngerät mit Touch-Display für die Ausbildung zum **Mechatroniker**: Maschinenelemente, Toleranzen und Passungen, Wechselstrom, Fertigungsorganisation sowie Politik und Gesellschaft.
 
 > Diese Dokumentation gilt für das **Waveshare ESP32-S3-Touch-LCD-4.3**.
 > Für das CYD 2,8" gibt es eine eigene: [../CYD_2.8_Zoll/DOKUMENTATION.md](../CYD_2.8_Zoll/DOKUMENTATION.md)
@@ -30,12 +30,15 @@ Ein selbstgebautes Lerngerät mit Touch-Display für die Ausbildung zum **Mechat
 
 ## 1. Überblick
 
-Das Gerät startet mit einem Hauptmenü mit drei Feldern:
+Das Gerät startet mit einem Hauptmenü mit sechs Feldern:
 
 | Bereich | Inhalt |
 |---|---|
-| **Maschinenelemente** | Achsen und Wellen: 29 Lernkarten mit Zeichnungen (Aufgaben, Belastung, Wellenarten, Gestaltung, Zapfen, Fehlbewegungen, Prüfung, Achsenarten), 25 Fragen als Karteikarten, Quiz |
+| **Maschinenelemente** | Achsen und Wellen (29 Lernkarten), Führungen (10), Kupplungen (9), 36 Fragen als Karteikarten, Quiz |
 | **Toleranzen / Passungen** | Grundbegriffe (12), Toleranzangaben (13), Passungsarten (10), Grenzpassungen mit Rechenbeispielen (10), 27 Abkürzungen als Karteikarten, Quiz |
+| **Wechselstrom** | AC-Modul: 63 Lernkarten (Grundlagen, Oszilloskop, Effektivwert, Zeiger, R, L und C, Leistung, 16 Übungen mit Lösung), 24 Formeln als Karteikarten, Quiz |
+| **Fertigungsorganisation** | 15 Lernkarten (Fertigungsarten, Absatz, Werkstatt-, Fließ- und Gruppenfertigung), 18 Fragen, Quiz |
+| **Politik und Gesellschaft** | Grundgesetz (16 Lernkarten), 17 Grundrechte als Karteikarten, Quiz |
 | **Einstellungen** | Abfragerichtung, Mischen, Gewusste überspringen, Zurücksetzen, Helligkeit, Bildschirm aus, Button-Farbe, Touch kalibrieren, Info |
 
 Weitere Themen kommen als Textdateien dazu, siehe [SEITEN_UND_CODE.md](../Gemeinsam/SEITEN_UND_CODE.md#5-neue-inhalte-eintragen).
@@ -424,5 +427,6 @@ Gehäuse, Einkaufsliste und Schaltplan: **[../Gehaeuse/ANLEITUNG.md](../Gehaeuse
 | 13 | Hauptmenü mit 8 Feldern. Neu: **Bash** (150 Befehle, 43 Skripte, 33 Quizfragen, mit echter Bash geprüft) und **Mikrocontroller** (Grundlagen 29, Arduino 38, ESP32 40, Raspberry Pi 35). Simulation auf beiden Boards: 0 Fehler. |
 | 14 | Neu: **Java** (127 Befehle, 33 Themen, 32 Quizfragen) mit Unterpunkt **Minecraft Forge** (1.20.1 mit Forge 47: Einrichten, Grundlagen, Items, Blöcke, Ressourcen, Events und Befehle, Fortgeschrittenes, 44 Begriffe, dazu 20 Karten zu Minecraft 26.3 mit Forge 66). Das Hauptmenü hat jetzt 9 Felder und lässt sich nach oben schieben. Simulation auf beiden Boards: 0 Fehler. |
 | 15 | **Branch `Mechatronik`:** alle bisherigen Themen entfernt, Code für Mechatroniker umgebaut. Neue allgemeine Bereich-Seite (`bereich.cpp`), alle Inhalte in `inhalt.cpp`, erzeugt aus den Textdateien der SD-Version (`flash_inhalt.py`). Neu: **Maschinenelemente** (Achsen und Wellen, 29 Lernkarten, 25 Fragen, Quiz) und **Toleranzen / Passungen** (45 Lernkarten, 27 Abkürzungen, Quiz), 34 neue Zeichnungen. Simulation auf beiden Boards, normal und SD-Version: alle Karten durchgeblättert, Bilder pixelgleich. |
+| 16 | Neue Arbeitsblätter eingearbeitet: **Führungen** und **Kupplungen** (Metallbalgkupplung, Lamellenkupplung mit Berechnung) bei den Maschinenelementen, neue Bereiche **Wechselstrom** (AC-Modul, 87 Karten), **Fertigungsorganisation** (33) und **Politik und Gesellschaft** (33). 28 neue Zeichnungen. Schriften neu erzeugt, mit γ und δ. Simulation auf beiden Boards, normal und SD-Version: alle 309 Karten, Bilder pixelgleich. |
 
 **Stand der Tests:** Der Stand aus Schritt 5 lief auf dem echten Board. Der Stand ab Schritt 7 läuft fehlerfrei in der PC-Simulation, auf dem echten Board aber noch nicht ausprobiert. Neu für die Hardware sind nur das Hintergrundlicht (`getBacklight()`, `on()`, `off()`) und das Speichern mit `Preferences`. Beides wurde gegen den Quellcode der Bibliothek geprüft.

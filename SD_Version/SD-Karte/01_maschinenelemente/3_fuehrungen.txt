@@ -1,0 +1,74 @@
+titel: FÜHRUNGEN
+art: lernkarten
+
+# Quelle: Arbeitsblatt "Führungen (A)", Mec LF8
+
+=== Aufgabe von Führungen
+bild: mech.fuehrung_flach_v
+Eine Führung hat die Aufgabe, ein bewegliches Maschinenteil in einer bestimmten Richtung zu führen und unerwünschte Bewegungen zu verhindern.
+Sie nimmt dabei die auftretenden Kräfte auf und überträgt sie auf das Gehäuse bzw. die Umgebung.
+Beispiele: Schlitten einer Drehmaschine, Tisch einer Fräsmaschine, Achsen eines 3D-Druckers.
+
+=== Anforderungen
+Was muss eine gute Führung können?
+loesung:
+    • geringe Reibung
+    • möglichst geringer Verschleiß
+    • genaue Führung (wenig Spiel)
+    • ausreichende Steifigkeit
+    • lange Lebensdauer
+
+=== Einteilung
+Führungen werden unterschieden
+A. nach der Form der Führungsbahn (Querschnitt):
+Flachführung, Schwalbenschwanzführung, Flach-V-Führung (Prismenführung), Rundführung
+B. nach der Richtung der übertragbaren Kräfte:
+offene und geschlossene Führungen
+Außerdem nach der Reibungsart: Gleitführung oder Wälzführung (mit Kugeln oder Rollen).
+
+=== Flachführung
+bild: mech.fuehrung_flach
+Rechteckige Führungsbahn. Das Spiel wird seitlich mit einer Nachstellleiste und Einstellschrauben (mit Kontermutter) eingestellt. Schließleisten unten verhindern das Abheben.
+loesung:
+    Vorteile: einfach herzustellen, große Auflagefläche, nimmt große Kräfte auf, gute Dämpfung.
+    Nachteile: Spiel muss nachgestellt werden, nicht selbstzentrierend, höhere Reibung (Gleitführung).
+
+=== Schwalbenschwanz
+bild: mech.fuehrung_schwalbe
+Die Führungsbahn hat schräge Flanken (wie ein Schwalbenschwanz). Das Spiel wird mit einer Nachstellleiste (Keilleiste) eingestellt.
+loesung:
+    Vorteile: geschlossene Führung, nimmt Kräfte von oben und unten auf, kleine Bauhöhe, nachstellbar.
+    Nachteile: aufwendig herzustellen und zu prüfen, höhere Reibung, Verschleiß an den Flanken.
+
+=== Flach-V-Führung
+bild: mech.fuehrung_flach_v
+Eine Seite ist eine V-Führung (Prisma), die andere eine Flachführung. Typisch beim Bett einer Drehmaschine.
+loesung:
+    Vorteile: die V-Führung zentriert sich selbst, Verschleiß wird durch das Eigengewicht ausgeglichen (kein Nachstellen), sehr genau.
+    Nachteile: offene Führung (abhebende Kräfte werden nicht aufgenommen), aufwendiger herzustellen.
+
+=== Rundführung
+bild: mech.fuehrung_rund
+Das Teil gleitet auf einer runden Führungssäule. Beispiel: Ausleger einer Radialbohrmaschine, Säulen eines Stanzwerkzeugs.
+loesung:
+    Vorteile: einfach und genau herzustellen (Drehen, Schleifen), leicht abzudichten, preiswert.
+    Nachteile: das Teil kann sich um die Säule drehen (braucht Verdrehsicherung oder eine zweite Säule), eine lange, dünne Säule biegt sich durch.
+
+=== Offene Führung
+bild: mech.fuehrung_flach_v
+Die Führung kann Kräfte hauptsächlich in bestimmten Richtungen aufnehmen (z. B. nach unten). Nach oben ist sie nicht vollständig geschlossen: Das geführte Teil könnte sich bei entsprechender Kraft von der Führung lösen.
+Beispiel: Flach-V-Führung, das Teil wird von seinem Gewicht gehalten.
+
+=== Geschlossene Führung
+bild: mech.profilschiene
+Die Führung umschließt das geführte Teil so, dass Kräfte in mehrere bzw. auch entgegengesetzte Richtungen aufgenommen werden können. Das Teil kann sich dadurch nicht einfach aus der Führung lösen.
+Beispiel: Profilschienenführung mit Führungswagen (Wälzführung), Schwalbenschwanzführung.
+
+=== Welche Führung?
+a) Drehmaschinenbett, der Schlitten soll sich selbst zentrieren.
+b) Der Ausleger soll sich um die Säule schwenken lassen.
+c) Werkzeugschlitten, der auch nach oben gezogen wird.
+loesung:
+    a) Flach-V-Führung
+    b) Rundführung
+    c) geschlossene Führung, z. B. Schwalbenschwanz oder Profilschiene

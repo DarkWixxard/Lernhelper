@@ -46,8 +46,11 @@ Im Ordner [`SD_Version/`](SD_Version/) gibt es ein **eigenes zweites Projekt**: 
 
   | Bereich | Inhalt |
   |---|---|
-  | Maschinenelemente | **Achsen und Wellen:** 29 Lernkarten mit Zeichnungen (Achse oder Welle, Biegung und Torsion, glatte, abgesetzte, Kurbel-, Gelenk- und biegsame Welle, Durchmesser und Übergänge, Stirn-, Hals-, Kugel- und Spurzapfen, Fehlbewegungen, Sicht-, Maß-, Rundlauf-, Planlauf- und Symmetrieprüfung, feststehende und umlaufende Achse, Gelenkbolzen, Fallbeispiel Förderband), 25 Fragen als Karteikarten, Quiz |
-  | Toleranzen / Passungen | **Grundbegriffe** (Nennmaß, Grenzmaße, Abmaße, Toleranz, Passungsangabe, Rechenaufgaben), **Toleranzangaben** (ISO 2768, ISO 286, Form- und Lagetoleranzen, Fertigungsmaß), **Passungsarten** (Spiel, Übergang, Übermaß, Einheitsbohrung/-welle), **Grenzpassungen** (Höchst-/Mindestspiel, Höchst-/Mindestübermaß mit 4 Rechenbeispielen), 27 Abkürzungen als Karteikarten, Quiz |
+  | Maschinenelemente | **Achsen und Wellen:** 29 Lernkarten mit Zeichnungen (Achse oder Welle, Biegung und Torsion, Wellenarten, Durchmesser und Übergänge, Zapfen, Fehlbewegungen, Prüfungen, Achsenarten, Fallbeispiel Förderband). **Führungen** (10: Flach-, Schwalbenschwanz-, Flach-V- und Rundführung, offen und geschlossen). **Kupplungen** (9: Metallbalgkupplung, Lamellenkupplung mit Berechnung). 36 Fragen als Karteikarten, Quiz |
+  | Toleranzen / Passungen | **Grundbegriffe**, **Toleranzangaben** (ISO 2768, ISO 286, Form und Lage, Fertigungsmaß), **Passungsarten**, **Grenzpassungen** mit Rechenbeispielen, 27 Abkürzungen als Karteikarten, Quiz |
+  | Wechselstrom | AC-Modul: Erzeugung und Kenngrößen, Oszilloskop, Effektivwert, Zeiger, Kreisfrequenz, Sinus und Cosinus, R, L und C an Wechselspannung, reale Spule und realer Kondensator, Phasenwinkel, Wirk-, Blind- und Scheinleistung, 16 Übungen mit Lösung, 24 Formeln als Karteikarten, Quiz |
+  | Fertigungsorganisation | Einzel-, Serien-, Massenfertigung, Lager-, Auftrags-, Mischfertigung, Werkstatt-, Fließ- und Gruppenfertigung (15 Lernkarten), 18 Fragen, Quiz |
+  | Politik und Gesellschaft | Grundgesetz: Menschen- und Staatsbild, Freiheits-, Schutz- und Gleichheitsrechte, Ewigkeitsklausel, Karikaturen, Fragen zum Weiterdenken (16 Lernkarten), 17 Grundrechte als Karteikarten, Quiz |
   | Suchen | Lupe in jedem Bereich: Liste aller Karten mit Suchfeld, Antippen öffnet die Karte |
   | Akku | Akkustand im Hauptmenü (Spannungsteiler an einem Analog-Pin) |
   | Lernfortschritt | „Gewusst“ / „Nochmal“ auf jeder Karteikarte, im Flash gespeichert, gewusste Karten überspringen |
@@ -60,6 +63,7 @@ Im Ordner [`SD_Version/`](SD_Version/) gibt es ein **eigenes zweites Projekt**: 
 | ![CYD Menü](CYD_2.8_Zoll/bilder/01_menu.png) | ![Waveshare Menü](Waveshare_4.3_Zoll/bilder/01_menu.png) |
 | ![CYD Achse](CYD_2.8_Zoll/bilder/03_lernkarte.png) | ![Waveshare Achse](Waveshare_4.3_Zoll/bilder/03_lernkarte.png) |
 | ![CYD Toleranzfeld](CYD_2.8_Zoll/bilder/05_toleranzfeld.png) | ![Waveshare Toleranzfeld](Waveshare_4.3_Zoll/bilder/05_toleranzfeld.png) |
+| ![CYD Spule](CYD_2.8_Zoll/bilder/16_phase_spule.png) | ![Waveshare Spule](Waveshare_4.3_Zoll/bilder/16_phase_spule.png) |
 
 Die Bilder wurden auf dem PC mit dem echten Code und LVGL 9.2 gerendert. In Wirklichkeit ist das Waveshare-Bild gut doppelt so groß wie das CYD-Bild.
 

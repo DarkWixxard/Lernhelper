@@ -1,0 +1,71 @@
+titel: ZEIGER UND WINKEL
+art: lernkarten
+
+# Quelle: AC-Modul Mechatroniker, Kapitel 5, 6 und 11
+
+=== Zeiger und Linienbild
+bild: et.zeiger
+Eine Sinusgröße kann man als rotierenden Zeiger (Zeigerdiagramm) oder als Kurve über dem Winkel bzw. der Zeit (Liniendiagramm) darstellen.
+
+=== Vereinbarungen
+bild: et.zeiger
+• Der Zeiger dreht sich gegen den Uhrzeigersinn (mathematisch positiv).
+• Die Länge des Zeigers ist der Scheitelwert.
+• Der Zeiger startet in der 3-Uhr-Position (0°).
+• Der senkrechte Anteil (Projektion auf die senkrechte Achse) ist der Momentanwert.
+Eine Umdrehung = eine Periode.
+
+=== Konstruktion
+1. Im Liniendiagramm die Winkel 0° bis 360° auf der x-Achse auftragen.
+2. Im Zeigerdiagramm von jeder Zeigerspitze eine waagrechte Hilfslinie ins Liniendiagramm ziehen.
+3. Die Schnittpunkte mit den senkrechten Linien der zugehörigen Winkel sind die Momentanwerte.
+4. Die Punkte verbinden. Je mehr Punkte (z. B. alle 30°), desto genauer.
+
+=== Zeigeraufgabe
+û = 4 V, f = 50 Hz, R = 2 Ω.
+a) Wie lang ist der Stromzeiger?
+b) Wie viele Umdrehungen pro Sekunde?
+c) Was gilt für die Phasenlage?
+loesung:
+    a) î = û / R = 4 V / 2 Ω = 2 A
+    b) 50 Umdrehungen, eine Umdrehung ist eine Periode.
+    c) Beide Zeiger drehen gleich schnell und starten gemeinsam bei 3 Uhr: Spannung und Strom sind am Widerstand in Phase, sie haben gleichzeitig ihre Nulldurchgänge.
+
+=== Kreisfrequenz
+Die Kreisfrequenz ω (Omega) ist der überstrichene Winkel pro Zeit, also die Winkelgeschwindigkeit des Zeigers. Je höher die Frequenz, desto schneller dreht sich der Zeiger.
+ω = 2 · π / T = 2 · π · f
+Einheit: 1/s
+Bogenmaß: 360° = 2π, 180° = π, 90° = π/2
+
+=== Aufgaben ω
+a) Winkelgeschwindigkeit unserer Netzspannung (50 Hz)?
+b) ω = 1571 1/s. Frequenz?
+loesung:
+    a) ω = 2 · π · 50 Hz ≈ 314 1/s
+    b) f = ω / (2 · π) = 1571 1/s / 6,283 ≈ 250 Hz
+
+=== Sinus und Cosinus
+bild: et.dreieck
+Im rechtwinkligen Dreieck:
+sin α = Gegenkathete / Hypotenuse
+cos α = Ankathete / Hypotenuse
+tan α = Gegenkathete / Ankathete
+Im Einheitskreis (Radius 1) liest man sin α senkrecht und cos α waagrecht ab.
+
+=== Aufgabe: Tabelle
+Ergänze:
+a) 30°: sin = ?, cos = ?
+b) 87,5°: sin = ?, cos = ?
+c) sin α = 0,3420: α = ?, cos = ?
+d) cos α = 0,8090: α = ?, sin = ?
+loesung:
+    a) sin 30° = 0,5; cos 30° = 0,8660
+    b) sin 87,5° = 0,9990; cos 87,5° = 0,0436
+    c) α = 20°; cos 20° = 0,9397
+    d) α = 36°; sin 36° = 0,5878
+
+=== Aufgabe: Phasenwinkel
+û = 10 V. Zu einem Zeitpunkt werden 8 V gemessen. Es gilt u = û · cos φ. Bestimme φ.
+loesung:
+    cos φ = u / û = 8 V / 10 V = 0,8
+    φ = arccos 0,8 ≈ 36,9°

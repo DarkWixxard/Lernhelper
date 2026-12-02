@@ -80,3 +80,38 @@ Umlaufende Achse
 
 === Verbindet Lagerbock und Gelenkstück
 Gelenkbolzen
+
+# --- Führungen und Kupplungen (neu, hinten angefügt) ---
+
+=== Aufgabe einer Führung
+Teil in einer Richtung führen
+
+=== Führung, die sich selbst zentriert
+Flach-V-Führung
+
+=== Führung mit schrägen Flanken
+Schwalbenschwanzführung
+
+=== Führung auf einer Säule
+Rundführung
+
+=== Womit wird das Spiel der Flachführung eingestellt?
+Nachstellleiste
+
+=== Teil kann nach oben abheben
+offene Führung
+
+=== Kräfte in alle Richtungen
+geschlossene Führung
+
+=== Spielfreie, drehstarre Kupplung mit Edelstahlbalg
+Metallbalgkupplung
+
+=== Nachteil der Metallbalgkupplung
+keine Dämpfung
+
+=== Drehmoment Lamellenkupplung
+M = 2 · µ · FN · rm · i
+
+=== Drehmoment aus Leistung und Drehzahl
+M = P / (2 · π · n)

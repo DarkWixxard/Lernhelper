@@ -1,0 +1,54 @@
+titel: LEISTUNG
+art: lernkarten
+
+# Quelle: AC-Modul Mechatroniker, Kapitel 16
+
+=== Drei Leistungen
+An einer Spule (Reihenschaltung aus Wirkwiderstand und Induktivität) unterscheidet man:
+• Wirkleistung P in W (Watt)
+• Blindleistung Q in var (Volt-Ampere-reaktiv)
+• Scheinleistung S in VA (Volt-Ampere)
+
+=== Wirkleistung
+bild: et.leistung_r
+Entsteht am Wirkwiderstand. Die Leistungskurve liegt ganz über der Nulllinie: Die Energie wird in Wärme, Licht oder Bewegung umgesetzt.
+P = U · I · cos φ (Einheit W)
+
+=== Blindleistung
+bild: et.leistung_l
+Entsteht an Spule und Kondensator (φ = 90°). Die Leistungskurve ist zur Hälfte positiv, zur Hälfte negativ: Die Energie pendelt zwischen Quelle und Magnetfeld bzw. elektrischem Feld hin und her. Im Mittel wird nichts umgesetzt, aber die Leitungen werden belastet.
+Q = U · I · sin φ (Einheit var)
+
+=== Scheinleistung
+Die Scheinleistung ist das Produkt der gemessenen Werte von Spannung und Strom. Sie enthält Wirk- und Blindanteil, nach ihr werden Leitungen, Trafos und Generatoren ausgelegt.
+S = U · I (Einheit VA)
+
+=== Leistungsdreieck
+bild: et.leistungsdreieck
+S² = P² + Q²
+cos φ = P / S (Wirkleistungsfaktor, kurz Leistungsfaktor): welcher Teil der Scheinleistung in Wirkleistung umgesetzt wird.
+sin φ = Q / S (Blindleistungsfaktor)
+tan φ = Q / P
+
+=== Aufgabe: Motor
+Typenschild: U = 230 V, f = 50 Hz, I = 5 A, cos φ = 0,8. Berechne S, P und Q.
+loesung:
+    S = U · I = 230 V · 5 A = 1150 VA
+    P = S · cos φ = 1150 VA · 0,8 = 920 W
+    sin φ = 0,6 (weil 0,8² + 0,6² = 1)
+    Q = S · sin φ = 1150 VA · 0,6 = 690 var
+
+=== Aufgabe: Leuchtstoff
+Eine Leuchtstofflampe mit Drosselspule nimmt an 230 V 0,67 A auf. Die Leistungsaufnahme beträgt 69 W. Berechne S, Q und cos φ.
+loesung:
+    S = 230 V · 0,67 A ≈ 154 VA
+    cos φ = P / S = 69 W / 154 VA ≈ 0,45
+    Q = √(S² - P²) = √(154² - 69²) var ≈ 138 var
+
+=== Aufgabe: Schützspule
+Eine Schützspule nimmt an 230 V/50 Hz 0,55 A auf. cos φ = 0,7. Berechne P, Q und S.
+loesung:
+    S = 230 V · 0,55 A ≈ 126,5 VA
+    P = S · cos φ ≈ 88,6 W
+    φ = arccos 0,7 ≈ 45,6°, sin φ ≈ 0,714
+    Q = S · sin φ ≈ 90,3 var

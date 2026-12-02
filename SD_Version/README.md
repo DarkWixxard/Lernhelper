@@ -23,8 +23,11 @@ SD_Version/
 ├── README.md                      ← diese Anleitung
 ├── BILDER.md                      ← alle Bild- und Schaltzeichen-Namen
 ├── SD-Karte/                      ← DAS kommt auf die microSD-Karte
-│   ├── 01_maschinenelemente/      ← Achsen und Wellen
-│   └── 02_toleranzen_passungen/   ← Grundbegriffe, Toleranzangaben, Passungsarten, Grenzpassungen
+│   ├── 01_maschinenelemente/      ← Achsen und Wellen, Führungen, Kupplungen
+│   ├── 02_toleranzen_passungen/   ← Grundbegriffe, Toleranzangaben, Passungsarten, Grenzpassungen
+│   ├── 03_wechselstrom/           ← AC-Modul
+│   ├── 04_fertigung/              ← Organisationsformen in der Produktion
+│   └── 05_politik/                ← Grundgesetz und Grundrechte
 ├── CYD_2.8_Zoll/Lernhelper_SD_CYD/                ← Programm für das CYD
 ├── Waveshare_4.3_Zoll/Lernhelper_SD_Waveshare/    ← Programm für das Waveshare
 └── Werkzeuge/                     ← Python-Skripte zum Prüfen (für den PC)
@@ -225,7 +228,7 @@ TX (senden) kommt immer an RX (empfangen), also über Kreuz.
 ### Zeichen
 
 Die Schrift kennt alle normalen Buchstaben mit Umlauten und Akzenten (ä ö ü ß ñ é …) und
-diese Sonderzeichen: `Ω Δ α β λ π τ φ ω µ ° ± ² ³ ½ · × ÷ → ← ↔ ↑ ↓ ≈ √ ≠ ≤ ≥ ∑ ∞ ∧ ∨ ⊕ – … „ “ •`.
+diese Sonderzeichen: `Ω Δ α β γ δ λ π τ φ ω µ ° ± ² ³ ½ · × ÷ → ← ↔ ↑ ↓ ≈ √ ≠ ≤ ≥ ∑ ∞ ∧ ∨ ⊕ – … „ “ •`.
 Andere Zeichen (z. B. Emojis) werden als leeres Kästchen angezeigt.
 In `code:` gibt es nur ASCII, Umlaute und `← ↑ → ↓`.
 
@@ -253,14 +256,14 @@ Am Ende steht `… Karten geprüft: 0 Fehler, 0 Warnungen`, dann ist alles gut.
 
 ## Grenzen
 
-- Es ist immer nur **eine Datei** im Arbeitsspeicher. Beim CYD (wenig RAM) eine Datei lieber nicht größer als etwa **40 KB** bzw. **1500 Karten** machen. Die größte mitgelieferte Datei (Achsen und Wellen) hat 10 KB.
+- Es ist immer nur **eine Datei** im Arbeitsspeicher. Beim CYD (wenig RAM) eine Datei lieber nicht größer als etwa **40 KB** bzw. **1500 Karten** machen. Die größte mitgelieferte Datei (Achsen und Wellen) hat 9 KB.
 - Die Suche (Lupe) durchsucht den Ordner und bis zu 4 Unterordner-Ebenen darunter. Sie zeigt 15 Einträge pro Seite.
 - Neue **Bilder** und **Schaltzeichen** gehen nur im Programm (`bilder_mechatronik.cpp`, `bauteile.cpp`), nicht über die Karte.
   Danach `python3 SD_Version/Werkzeuge/bilder_liste.py` ausführen, damit BILDER.md stimmt.
 
 ## Was noch nicht auf echter Hardware getestet ist
 
-Das Programm wurde im PC-Simulator mit beiden Bildschirmgrößen geprüft: alle 126 Karten der Mechatronik-Inhalte,
+Das Programm wurde im PC-Simulator mit beiden Bildschirmgrößen geprüft: alle 309 Karten,
 alle Menüs, Quiz, Suche und Einstellungen. Die Bilder sind pixelgleich mit dem normalen Lernhelper (der seine Inhalte aus denselben Textdateien erzeugt).
 Die **SD-Karte selbst** konnte dabei nicht getestet werden:
 

@@ -1,0 +1,58 @@
+titel: GRUNDRECHTE
+art: karteikarten
+quiz: QUIZ
+umkehrbar: ja
+
+# Vorderseite: Artikel, Rückseite: Grundrecht.
+# Mit "Zuerst Deutsch" wird das Recht gezeigt und der Artikel gefragt.
+
+=== Art. 1 GG
+Menschenwürde
+
+=== Art. 2 Abs. 1 GG
+Freie Entfaltung der Persönlichkeit
+
+=== Art. 2 Abs. 2 GG
+Leben und körperliche Unversehrtheit
+
+=== Art. 3 GG
+Gleichheit vor dem Gesetz
+
+=== Art. 4 GG
+Glaubens- und Gewissensfreiheit
+
+=== Art. 5 GG
+Meinungs- und Informationsfreiheit
+
+=== Art. 6 GG
+Schutz von Ehe und Familie
+
+=== Art. 8 GG
+Versammlungsfreiheit
+
+=== Art. 9 GG
+Vereinigungsfreiheit
+
+=== Art. 10 GG
+Brief-, Post- und Fernmeldegeheimnis
+
+=== Art. 11 GG
+Freizügigkeit
+
+=== Art. 12 GG
+Berufsfreiheit
+
+=== Art. 13 GG
+Unverletzlichkeit der Wohnung
+
+=== Art. 14 GG
+Eigentum und Erbrecht
+
+=== Art. 79 Abs. 3 GG
+Ewigkeitsklausel
+
+=== Gilt nur für Deutsche
+Bürgerrechte
+
+=== Gilt für alle Menschen
+Menschenrechte
