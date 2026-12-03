@@ -61,3 +61,25 @@ loesung:
     g) 0,701 bar
     h) 1800 mbar
     Immer zuerst in dieselbe Einheit umrechnen!
+
+=== Druck messen
+Überdruck pe: mit dem Manometer (zeigt die Abweichung vom Umgebungsdruck, 0 bar = Atmosphäre).
+Umgebungsdruck pamb: mit dem Barometer. Er entsteht durch die Masse der Luftmoleküle (Schwerkraft), schwankt mit Wetterlage und Meereshöhe und beträgt ungefähr 1000 mbar = 1 bar.
+Absoluter Druck pabs: bezogen auf das (theoretische) Vakuum, 0 mbar.
+pe positiv: Überdruck, pe negativ: Unterdruck.
+
+=== Aufgabe: Durchmesser
+Ein Kolben braucht eine Fläche von 450,9 cm². Welcher Durchmesser?
+loesung:
+    A = π · d² / 4 → d = √(4 · A / π)
+    d = √(4 · 450,9 cm² / π) ≈ 23,96 cm = 239,6 mm
+
+=== Aufgabe: Flächenpressung
+Ein Untergrund hält höchstens p = 20 N/cm². Ein Fahrzeug (3500 kg) steht auf 3000 cm², eine Frau (65 kg) auf 30 cm².
+a) Wer sinkt ein?
+b) Welche Fläche braucht die Frau mindestens?
+loesung:
+    Fahrzeug: F = 3500 kg · 9,81 m/s² = 34 335 N; p = 34 335 N / 3000 cm² ≈ 11,4 N/cm² < 20: hält
+    Frau: F = 65 · 9,81 ≈ 637,7 N; p = 637,7 / 30 ≈ 21,3 N/cm² > 20: sie sinkt ein
+    b) A = F / p = 637,7 N / 20 N/cm² ≈ 31,9 cm²
+

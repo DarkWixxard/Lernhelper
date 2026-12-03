@@ -56,3 +56,25 @@ Schutz vor Verschmutzung
 
 === Kolbenfläche
 A = π · d² / 4
+
+=== Misst den Überdruck
+Manometer
+
+=== Misst den Umgebungsdruck
+Barometer
+
+=== Drosselt in einer Richtung
+Drosselrückschlagventil
+
+=== Verdichtet erwärmte Luft wird
+im Kühler gekühlt
+
+=== Leitung als Ring, mit Gefälle
+Druckluftnetz
+
+=== Max. Druckverlust im Netz
+0,2 bar
+
+=== Fläche beim Einfahren (doppelt wirkend)
+Ringfläche π · (D² - d²) / 4
+

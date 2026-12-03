@@ -122,8 +122,10 @@ void mech_welle_abgesetzt(lv_obj_t *f);
 void mech_welle_biegsam(lv_obj_t *f);
 void mech_welle_glatt(lv_obj_t *f);
 void mech_zerlegung(lv_obj_t *f);
+void pn_doppelt(lv_obj_t *f);
 void pn_druck(lv_obj_t *f);
 void pn_druckarten(lv_obj_t *f);
+void pn_erzeugung(lv_obj_t *f);
 void pn_zylinder(lv_obj_t *f);
 void pol_grundgesetz(lv_obj_t *f);
 void pol_grundrechte(lv_obj_t *f);
@@ -6738,12 +6740,80 @@ static const Thema T_11_1_druck[] =
         "h) 1800 mbar\n"
         "Immer zuerst in dieselbe Einheit umrechnen!"
     },
+    {
+        "Druck messen",
+        nullptr,
+        nullptr,
+        "Überdruck pe: mit dem Manometer (zeigt die Abweichung vom Umgebungsdruck, 0 bar = Atmosphäre).\n"
+        "Umgebungsdruck pamb: mit dem Barometer. Er entsteht durch die Masse der Luftmoleküle (Schwerkraft), schwankt mit Wetterlage und Meereshöhe und beträgt ungefähr 1000 mbar = 1 bar.\n"
+        "Absoluter Druck pabs: bezogen auf das (theoretische) Vakuum, 0 mbar.\n"
+        "pe positiv: Überdruck, pe negativ: Unterdruck.",
+        nullptr
+    },
+    {
+        "Aufgabe: Durchmesser",
+        nullptr,
+        nullptr,
+        "Ein Kolben braucht eine Fläche von 450,9 cm². Welcher Durchmesser?",
+        "A = π · d² / 4 → d = √(4 · A / π)\n"
+        "d = √(4 · 450,9 cm² / π) ≈ 23,96 cm = 239,6 mm"
+    },
+    {
+        "Aufgabe: Flächenpressung",
+        nullptr,
+        nullptr,
+        "Ein Untergrund hält höchstens p = 20 N/cm². Ein Fahrzeug (3500 kg) steht auf 3000 cm², eine Frau (65 kg) auf 30 cm².\n"
+        "a) Wer sinkt ein?\n"
+        "b) Welche Fläche braucht die Frau mindestens?",
+        "Fahrzeug: F = 3500 kg · 9,81 m/s² = 34 335 N; p = 34 335 N / 3000 cm² ≈ 11,4 N/cm² < 20: hält\n"
+        "Frau: F = 65 · 9,81 ≈ 637,7 N; p = 637,7 / 30 ≈ 21,3 N/cm² > 20: sie sinkt ein\n"
+        "b) A = F / p = 637,7 N / 20 N/cm² ≈ 31,9 cm²"
+    },
 };
 static Lernstapel L_11_1_druck = { "DRUCK", ANZAHL_VON(T_11_1_druck), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_11_1_druck };
 
 // 12_pneumatik/2_pneumatik.txt
 static const Thema T_11_2_pneumatik[] =
 {
+    {
+        "Pneumatik",
+        nullptr,
+        nullptr,
+        "Unter Pneumatik versteht man den Antrieb und die Steuerung von Maschinen und Anlagen mittels Druckluft.\n"
+        "Im Vergleich zur Hydraulik: geringere Kraftübertragung, aber schnell, sauber und einfach.\n"
+        "Beispiel: Werkstückaufspannung mit Fußpedal, Wegeventil, Drosselrückschlagventil und Arbeitszylinder.",
+        nullptr
+    },
+    {
+        "Drosselrückschlagventil",
+        nullptr,
+        nullptr,
+        "Drosselt die Luft nur in einer Richtung, in der anderen öffnet das Rückschlagventil.\n"
+        "Zurückfahren (Entlüften, gedrosselt): Luft kann nur langsam abströmen, geringe Kolbengeschwindigkeit, sanftes Aufsetzen, geringer Verschleiß.\n"
+        "Vorwärtsfahren (Belüften): ungehindertes Zuströmen der Druckluft (aber zunehmende Federkraft).\n"
+        "Damit steuert man die Geschwindigkeit (Bauteil verschiebt sich nicht, Spannvorgang nicht zu schnell).",
+        nullptr
+    },
+    {
+        "Drucklufterzeugung",
+        pn_erzeugung,
+        nullptr,
+        "Ablauf: Filter → Verdichter → Kühler → Druckluftbehälter → Aufbereitungseinheit.\n"
+        "Die Luft wird durch den Ansaugfilter angesaugt, im Verdichter komprimiert (dabei erwärmt), im Kühler gekühlt und im Druckluftbehälter gespeichert. Das entstehende Kondenswasser wird abgeschieden.\n"
+        "Ist der Maximaldruck im Behälter erreicht, wird der Verdichter ausgeschaltet.",
+        nullptr
+    },
+    {
+        "Druckluftbehälter, Netz",
+        nullptr,
+        nullptr,
+        "Aufgaben des Druckluftbehälters: Speichern und Kühlen der Druckluft, Abscheiden restlicher Luftfeuchtigkeit, Ausgleich von Druckschwankungen.\n"
+        "Forderungen an ein Druckluftnetz:\n"
+        "• als Ringleitung anlegen, damit auch bei Reparaturen die Versorgung gewährleistet ist\n"
+        "• Leitungsquerschnitt ausreichend groß, damit nicht mehr als 0,2 bar Druckverlust entsteht\n"
+        "• Leitungen mit Gefälle verlegen, damit Kondenswasser abgelassen werden kann",
+        nullptr
+    },
     {
         "Verdichter",
         nullptr,
@@ -6846,6 +6916,26 @@ static const Thema T_11_2_pneumatik[] =
         "3. p = 1200 N / (28,27 cm² · 0,83) ≈ 51,1 N/cm² ≈ 5,1 bar\n"
         "4. F1 = 70 · 9,62 · 0,88 ≈ 593 N"
     },
+    {
+        "Doppelt wirkend",
+        pn_doppelt,
+        nullptr,
+        "Beim doppelt wirkenden Zylinder fährt der Kolben mit Druckluft aus UND ein (keine Feder).\n"
+        "Ausfahren: wirksam ist die volle Kolbenfläche A = π · D² / 4.\n"
+        "Einfahren: die Kolbenstange nimmt Platz weg, die Luft wirkt nur auf die Ringfläche A = π · (D² - d²) / 4.\n"
+        "Deshalb ist die Kraft beim Einfahren kleiner.",
+        nullptr
+    },
+    {
+        "Aufgabe: Weiche",
+        nullptr,
+        nullptr,
+        "Ein doppelt wirkender Zylinder (D = 30 mm, Stange d = 15 mm, 6 bar, η = 80 %) soll einen Schieber mit 300 N bewegen. Er fährt aus, aber nicht mehr zurück. Warum? Welcher Druck ist nötig?",
+        "p = 6 bar = 0,6 N/mm²\n"
+        "Ausfahren: A1 = 706,9 mm², F1 = 0,6 · 706,9 · 0,8 ≈ 339 N > 300 N\n"
+        "Einfahren: A2 = π/4 · (30² - 15²) = 530,1 mm², F2 = 0,6 · 530,1 · 0,8 ≈ 254 N < 300 N\n"
+        "pmin = 300 N / (530,1 mm² · 0,8) ≈ 0,71 N/mm² ≈ 7,1 bar"
+    },
 };
 static Lernstapel L_11_2_pneumatik = { "PNEUMATIK", ANZAHL_VON(T_11_2_pneumatik), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_11_2_pneumatik };
 
@@ -6870,6 +6960,13 @@ static const Karte K_11_3_fragen[] =
     { "Holt den einfach wirkenden Kolben zurück", "Rückholfeder" },
     { "Warum Ansaugfilter?", "Schutz vor Verschmutzung" },
     { "Kolbenfläche", "A = π · d² / 4" },
+    { "Misst den Überdruck", "Manometer" },
+    { "Misst den Umgebungsdruck", "Barometer" },
+    { "Drosselt in einer Richtung", "Drosselrückschlagventil" },
+    { "Verdichtet erwärmte Luft wird", "im Kühler gekühlt" },
+    { "Leitung als Ring, mit Gefälle", "Druckluftnetz" },
+    { "Max. Druckverlust im Netz", "0,2 bar" },
+    { "Fläche beim Einfahren (doppelt wirkend)", "Ringfläche π · (D² - d²) / 4" },
 };
 static uint16_t R_11_3_fragen[ANZAHL_VON(K_11_3_fragen)];
 static uint8_t  G_11_3_fragen[(ANZAHL_VON(K_11_3_fragen) + 7) / 8];

@@ -211,6 +211,8 @@ Automatisch erzeugt von `Werkzeuge/bilder_liste.py`.
 | `pn.druck` | 12_pneumatik/1_druck.txt: Druck |
 | `pn.druckarten` | 12_pneumatik/1_druck.txt: Druckarten |
 | `pn.zylinder` | 12_pneumatik/2_pneumatik.txt: Einfachwirk. Zylinder |
+| `pn.erzeugung` | 12_pneumatik/2_pneumatik.txt: Drucklufterzeugung |
+| `pn.doppelt` | 12_pneumatik/2_pneumatik.txt: Doppelt wirkend |
 
 ## Schnittstellen-Bilder (`verbindung:`)
 

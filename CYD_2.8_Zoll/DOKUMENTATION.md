@@ -39,7 +39,7 @@ Das Gerät startet mit einem Hauptmenü mit dreizehn Feldern (für EINSTELLUNGEN
 | **Gleichstrom** | 90 Lernkarten (Grundlagen, Sicherheit, Schaltungen, Spannungsteiler, Brücke, Leitung, LS/FI/Sicherung, NTC/LDR/DMS, Leistung, Arbeit, Wirkungsgrad, Prüfungsaufgaben, Kondensator/AED), 41 Fragen, Quiz |
 | **IT-Systeme** | 13 Lernkarten (Hardware, EVA, Zahlensysteme, Netzwerk), 16 Fragen, Quiz |
 | **Steuerungstechnik** | 19 Lernkarten (Schütz, Selbsthaltung, Wendeschütz, Zeitrelais, Stern-Dreieck, Steuern und Regeln), 24 Fragen, Quiz |
-| **Pneumatik und Druck** | 15 Lernkarten (Druck, Druckarten, Verdichter, Zylinder, Luftverbrauch, Kolbenkraft), 18 Fragen, Quiz |
+| **Pneumatik und Druck** | 24 Lernkarten (Druck, Druckarten, Pneumatik-Einführung, Drucklufterzeugung, Zylinder einfach und doppelt wirkend, Luftverbrauch, Kolbenkraft), 25 Fragen, Quiz |
 | **Wechselstrom** | AC-Modul: 63 Lernkarten (Grundlagen, Oszilloskop, Effektivwert, Zeiger, R, L und C, Leistung, 16 Übungen mit Lösung), 24 Formeln als Karteikarten, Quiz |
 | **Fertigungsorganisation** | 19 Lernkarten (Fertigungsarten nach Stückzahl, Absatz, Werkstatt-, Fließ- und Gruppenfertigung, Einflussfaktoren, Layout), 30 Fragen, Quiz |
 | **Fertigungsverfahren** | Bohren (16 Lernkarten), Drehen (25), Fräsen (20), Biegen mit gestreckter Länge (12), Kunststoff formen (3), Keil und Spanen (12), Feilen und Sägen (10), Umformen und Schweißen (7), 66 Fragen, Quiz |
@@ -420,5 +420,6 @@ Für das Waveshare ESP32-S3-Touch-LCD-4.3 gibt es ein eigenes Projekt im Ordner 
 | 28 | Kondensator (AED), Energiekosten, Wirkungsgrad, Ohm-Messübung und Messfehler im Bereich Gleichstrom, neue Bereiche **IT-Systeme** und **Steuerungstechnik**. Korrigiert: Notlicht-Kondensator 5 mF (nicht 5 mAs), Wirkungsgrad Kochplatte ca. 38 %. 917 Karten, Simulation pixelgleich. |
 | 29 | Politik: Berufsausbildung (BBiG, duales System) und Arbeitsrecht (JArbSchG, ArbZG, BUrlG, Arbeitsgerichte). Korrigiert: Berufsschule nur einmal pro Woche ganz frei, ArbZG Verlängerung auf 10 h mit Ausgleich in 6 Monaten, Fall 7c 16:45 Uhr. 965 Karten, Simulation pixelgleich. |
 | 30 | Kündigungsschutz im Arbeitsrecht, Steuern und Regeln in der Steuerungstechnik, neuer Bereich **Pneumatik und Druck**. Korrigiert: Je-desto Kolbenkraft (größere Fläche = größere Kraft). 1022 Karten, Simulation pixelgleich. |
+| 31 | Pneumatik ergänzt: Einführung (Begriff, Drosselrückschlagventil, Drucklufterzeugung, Behälter, Netz), Messgeräte, Druckaufgaben, doppelt wirkender Zylinder mit Weichen-Aufgabe. 1038 Karten, Simulation pixelgleich. |
 
 **Stand der Tests:** Bis Schritt 12 auf dem echten CYD getestet. Der Stand ab Schritt 13 läuft fehlerfrei in der PC-Simulation, auf dem echten Board aber noch nicht ausprobiert.

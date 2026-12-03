@@ -4,6 +4,30 @@ art: lernkarten
 # Quelle: "Pneumatik - Einführung", "Einfach wirkender Zylinder",
 # "Zusatzübungen Luftverbrauch", "Kolbenkraft", "Rechenübung Kolbenkraft"
 
+=== Pneumatik
+Unter Pneumatik versteht man den Antrieb und die Steuerung von Maschinen und Anlagen mittels Druckluft.
+Im Vergleich zur Hydraulik: geringere Kraftübertragung, aber schnell, sauber und einfach.
+Beispiel: Werkstückaufspannung mit Fußpedal, Wegeventil, Drosselrückschlagventil und Arbeitszylinder.
+
+=== Drosselrückschlagventil
+Drosselt die Luft nur in einer Richtung, in der anderen öffnet das Rückschlagventil.
+Zurückfahren (Entlüften, gedrosselt): Luft kann nur langsam abströmen, geringe Kolbengeschwindigkeit, sanftes Aufsetzen, geringer Verschleiß.
+Vorwärtsfahren (Belüften): ungehindertes Zuströmen der Druckluft (aber zunehmende Federkraft).
+Damit steuert man die Geschwindigkeit (Bauteil verschiebt sich nicht, Spannvorgang nicht zu schnell).
+
+=== Drucklufterzeugung
+bild: pn.erzeugung
+Ablauf: Filter → Verdichter → Kühler → Druckluftbehälter → Aufbereitungseinheit.
+Die Luft wird durch den Ansaugfilter angesaugt, im Verdichter komprimiert (dabei erwärmt), im Kühler gekühlt und im Druckluftbehälter gespeichert. Das entstehende Kondenswasser wird abgeschieden.
+Ist der Maximaldruck im Behälter erreicht, wird der Verdichter ausgeschaltet.
+
+=== Druckluftbehälter, Netz
+Aufgaben des Druckluftbehälters: Speichern und Kühlen der Druckluft, Abscheiden restlicher Luftfeuchtigkeit, Ausgleich von Druckschwankungen.
+Forderungen an ein Druckluftnetz:
+• als Ringleitung anlegen, damit auch bei Reparaturen die Versorgung gewährleistet ist
+• Leitungsquerschnitt ausreichend groß, damit nicht mehr als 0,2 bar Druckverlust entsteht
+• Leitungen mit Gefälle verlegen, damit Kondenswasser abgelassen werden kann
+
 === Verdichter
 Aufgabe: den erforderlichen Anlagendruck erzeugen, um Maschinen und Steuerungen zu betreiben.
 Bauarten: Kolbenverdichter, Flügelzellenverdichter, Drehkolbenverdichter (Roots), Axialverdichter.
@@ -78,3 +102,19 @@ loesung:
     2. F1 = 55 · 12,57 · 0,8 ≈ 553 N; F2 (Ringfläche) = 55 · 10,80 · 0,8 ≈ 475 N
     3. p = 1200 N / (28,27 cm² · 0,83) ≈ 51,1 N/cm² ≈ 5,1 bar
     4. F1 = 70 · 9,62 · 0,88 ≈ 593 N
+
+=== Doppelt wirkend
+bild: pn.doppelt
+Beim doppelt wirkenden Zylinder fährt der Kolben mit Druckluft aus UND ein (keine Feder).
+Ausfahren: wirksam ist die volle Kolbenfläche A = π · D² / 4.
+Einfahren: die Kolbenstange nimmt Platz weg, die Luft wirkt nur auf die Ringfläche A = π · (D² - d²) / 4.
+Deshalb ist die Kraft beim Einfahren kleiner.
+
+=== Aufgabe: Weiche
+Ein doppelt wirkender Zylinder (D = 30 mm, Stange d = 15 mm, 6 bar, η = 80 %) soll einen Schieber mit 300 N bewegen. Er fährt aus, aber nicht mehr zurück. Warum? Welcher Druck ist nötig?
+loesung:
+    p = 6 bar = 0,6 N/mm²
+    Ausfahren: A1 = 706,9 mm², F1 = 0,6 · 706,9 · 0,8 ≈ 339 N > 300 N
+    Einfahren: A2 = π/4 · (30² - 15²) = 530,1 mm², F2 = 0,6 · 530,1 · 0,8 ≈ 254 N < 300 N
+    pmin = 300 N / (530,1 mm² · 0,8) ≈ 0,71 N/mm² ≈ 7,1 bar
+

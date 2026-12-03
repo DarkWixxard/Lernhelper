@@ -2661,6 +2661,49 @@ void pn_zylinder(lv_obj_t *f)
 }
 
 
+// Drucklufterzeugung als Blockschaltbild
+void pn_erzeugung(lv_obj_t *f)
+{
+    feld(f, 2, 10, 58, 26, GRAU);
+    beschriftung(f, "Filter", 8, 14);
+    feld(f, 80, 10, 80, 26, ROT);
+    beschriftung(f, "Verdichter", 84, 14);
+    feld(f, 184, 10, 76, 26, BLAU);
+    beschriftung(f, "Kühler", 198, 14);
+    farbpfeil(f, P(60, 23), P(78, 23), GELB);
+    farbpfeil(f, P(160, 23), P(182, 23), GELB);
+    farbpfeil(f, P(222, 36), P(222, 64), GELB);
+    feld(f, 168, 66, 108, 26, ORANGE);
+    beschriftung(f, "Behälter", 186, 70);
+    farbpfeil(f, P(166, 79), P(118, 79), GELB);
+    feld(f, 2, 66, 114, 26, 0x43A047);
+    beschriftung(f, "Aufbereitung", 8, 70);
+    beschriftung(f, "warm", 96, 40, ROT);
+    beschriftung(f, "kalt", 230, 40, BLAU);
+}
+
+// Doppelt wirkender Zylinder: Kolben- und Ringfläche
+void pn_doppelt(lv_obj_t *f)
+{
+    rechteck(f, 30, 26, 170, 50);
+    feld(f, 32, 28, 60, 46, ORANGE);
+    beschriftung(f, "A", 54, 40);
+    feld(f, 92, 28, 10, 46, GRAU);
+    feld(f, 102, 28, 96, 46, BLAU);
+    linie(f, { P(102, 51), P(262, 51) }, 6);
+    beschriftung(f, "Ringfläche", 116, 30);
+    linie(f, { P(40, 76), P(40, 98) }, 2);
+    linie(f, { P(188, 76), P(188, 98) }, 2);
+    farbpfeil(f, P(20, 98), P(38, 98), GELB);
+    beschriftung(f, "aus", 4, 80, GELB);
+    farbpfeil(f, P(208, 98), P(190, 98), GELB);
+    beschriftung(f, "ein", 210, 82, GELB);
+    masspfeil(f, P(16, 28), P(16, 74), ROT);
+    beschriftung(f, "D", 4, 44, ROT);
+    beschriftung(f, "d", 248, 30, ROT);
+}
+
+
 // ------------------------------------------------------------
 // Namen der Bilder
 // ------------------------------------------------------------
@@ -2789,6 +2832,8 @@ extern const BildEintrag BILDER_MECHATRONIK[] =
     { "pn.druck", pn_druck },
     { "pn.druckarten", pn_druckarten },
     { "pn.zylinder", pn_zylinder },
+    { "pn.erzeugung", pn_erzeugung },
+    { "pn.doppelt", pn_doppelt },
 };
 
 extern const int ANZAHL_BILDER_MECHATRONIK = ANZAHL_VON(BILDER_MECHATRONIK);
