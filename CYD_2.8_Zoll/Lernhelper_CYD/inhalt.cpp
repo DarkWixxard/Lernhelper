@@ -9,19 +9,27 @@
 #include "screens.h"
 
 // Bilder aus bilder_mechatronik.cpp
+void et_bruecke(lv_obj_t *f);
 void et_dreieck(lv_obj_t *f);
 void et_esb_kondensator(lv_obj_t *f);
 void et_esb_spule(lv_obj_t *f);
 void et_generator(lv_obj_t *f);
 void et_kenngroessen(lv_obj_t *f);
+void et_ldr(lv_obj_t *f);
 void et_leistung_l(lv_obj_t *f);
 void et_leistung_r(lv_obj_t *f);
 void et_leistungsdreieck(lv_obj_t *f);
+void et_ntc(lv_obj_t *f);
 void et_oszi(lv_obj_t *f);
+void et_parallel(lv_obj_t *f);
 void et_phase_c(lv_obj_t *f);
 void et_phase_l(lv_obj_t *f);
 void et_phase_r(lv_obj_t *f);
 void et_phasenwinkel(lv_obj_t *f);
+void et_potential(lv_obj_t *f);
+void et_reihe(lv_obj_t *f);
+void et_spannungsteiler(lv_obj_t *f);
+void et_strom_zeit(lv_obj_t *f);
 void et_xc(lv_obj_t *f);
 void et_xl(lv_obj_t *f);
 void et_zeiger(lv_obj_t *f);
@@ -4854,6 +4862,791 @@ static uint8_t  G_7_4_fragen[(ANZAHL_VON(K_7_4_fragen) + 7) / 8];
 static Stapel S_7_4_fragen = { "FRAGEN", K_7_4_fragen, ANZAHL_VON(K_7_4_fragen), R_7_4_fragen, G_7_4_fragen, "g7_4_fragen", false, false, 0, false, false, false };
 static AuswahlQuiz Q_7_4_fragen = { "QUIZ", 0, nullptr, nullptr, 0, 0 };
 
+// 09_gleichstrom/1_grundlagen.txt
+static const Thema T_8_1_grundlagen[] =
+{
+    {
+        "Energieformen",
+        nullptr,
+        nullptr,
+        "Elektrizität ist eine Energieform. Weitere: thermische, mechanische (potenzielle und kinetische), chemische Energie und Licht.\n"
+        "Vorteile elektrischer Energie: große Mengen lassen sich weit transportieren und leicht in andere Energieformen umwandeln.\n"
+        "Merke: Energie kann nicht verbraucht, nur umgewandelt werden.",
+        nullptr
+    },
+    {
+        "Atom und Ladung",
+        nullptr,
+        nullptr,
+        "Bohrsches Atommodell: Protonen (positiv) und Neutronen (keine Ladung) im Kern, Elektronen (negativ) in der Hülle.\n"
+        "Gleichartige Ladungen stoßen sich ab, ungleichartige ziehen sich an.\n"
+        "Ladung: Formelzeichen Q, Einheit Coulomb (C). 1 C ≈ 6,25 · 10^18 Elementarladungen.\n"
+        "Elementarladung (kleinste Ladung, die eines Elektrons): 1,602 · 10^-19 C.",
+        nullptr
+    },
+    {
+        "Spannung",
+        nullptr,
+        nullptr,
+        "Zwischen getrennten ungleichartigen Ladungen entsteht eine Spannung U, Einheit Volt (V).\n"
+        "Pluspol: Elektronenmangel. Minuspol: Elektronenüberschuss.\n"
+        "Spannung ist der Unterschied zwischen zwei Potentialen (Potentialdifferenz). Der Spannungspfeil an der Quelle zeigt vom Plus- zum Minuspol.",
+        nullptr
+    },
+    {
+        "Potential",
+        et_potential,
+        nullptr,
+        "Das Potential φ ist die „Höhe“ eines Punktes gegenüber einem Bezugspunkt (φ = 0 V), wie die Ebene in einem Turm.\n"
+        "Beispiel: 4 Batterien à 1,5 V übereinander, Bezugspunkt A: φB = 1,5 V, φC = 3 V, φD = 4,5 V, φE = 6 V.\n"
+        "UEA = φE - φA = 6 V\n"
+        "UBE = φB - φE = -4,5 V (Richtung beachten!)",
+        nullptr
+    },
+    {
+        "Strom",
+        nullptr,
+        nullptr,
+        "Die Stromstärke gibt an, wie viele Elektronen in einer bestimmten Zeit durch den Leiterquerschnitt fließen.\n"
+        "I = Q / t, Einheit Ampere (A), 1 A = 1 C/s\n"
+        "Grundlage für Strom: freie Elektronen, die sich gerichtet in einem metallischen Leiter bewegen. Dazu braucht man einen geschlossenen Stromkreis (Quelle, Leitung, Verbraucher).",
+        nullptr
+    },
+    {
+        "DC, AC, Drehstrom",
+        nullptr,
+        nullptr,
+        "Gleichstrom (DC): fließt immer in eine Richtung.\n"
+        "Wechselstrom (AC): wechselt ständig seine Richtung.\n"
+        "Drehstrom: drei um 120° versetzte Wechselströme in drei Leitungen (auch Kraftstrom, Starkstrom).\n"
+        "Ursache und Wirkung: Gleichspannung bewirkt Gleichstrom, Wechselspannung Wechselstrom.",
+        nullptr
+    },
+    {
+        "Spannungserzeugung",
+        nullptr,
+        nullptr,
+        "Induktion: Leiter und Magnetfeld bewegen sich zueinander (Generator).\n"
+        "Chemische Wirkung: zwei Metalle im Elektrolyt (galvanisches Element, Batterie, Akku).\n"
+        "Wärme: Thermoelement (Temperatur messen).\n"
+        "Licht: Fotoelement, Solarzelle.\n"
+        "Kristallverformung: Piezo-Kristall (Feuerzeug, Drucker).\n"
+        "Reibung: elektrostatische Aufladung (Gewitter, Lackieren).",
+        nullptr
+    },
+    {
+        "Wirkungen des Stroms",
+        nullptr,
+        nullptr,
+        "Wärmewirkung: Föhn, Herd, Wasserkocher, Tauchsieder\n"
+        "Lichtwirkung: Glühlampe, LED, Leuchtstoffröhre\n"
+        "Magnetische Wirkung: Elektromagnet, Relais, Motor, Lautsprecher, MRT\n"
+        "Chemische Wirkung: Galvanisieren, Elektrolyse, Akku laden\n"
+        "Physiologische Wirkung: Muskelkrampf, EKG, EMS-Gerät\n"
+        "Den Strom selbst sieht man nicht, nur seine Wirkungen.",
+        nullptr
+    },
+    {
+        "Einheitenvorsätze",
+        nullptr,
+        "G  Giga   10^9\n"
+        "M  Mega   10^6\n"
+        "k  Kilo   10^3\n"
+        "m  Milli  10^-3\n"
+        "µ  Mikro  10^-6\n"
+        "n  Nano   10^-9\n"
+        "p  Piko   10^-12",
+        "Beispiele: 18 mV = 0,018 V; 0,32 A = 320 mA; 0,47 MΩ = 470 kΩ; 100 nF = 0,1 µF; 1180 mC = 1,18 C.",
+        nullptr
+    },
+    {
+        "Analoges Messgerät",
+        nullptr,
+        nullptr,
+        "Vielfachinstrument (z. B. UNIGOR): erst den Messbereich wählen, dann auf der passenden Skala ablesen und mit dem Bereichsendwert umrechnen.\n"
+        "Unbekannte Spannung: immer im größten Messbereich beginnen.\n"
+        "Die Ohm-Skala wird von rechts nach links abgelesen.\n"
+        "Nach dem Messen: Schalter auf „Aus“ bzw. höchsten Spannungsbereich.",
+        nullptr
+    },
+};
+static Lernstapel L_8_1_grundlagen = { "GRUNDLAGEN", ANZAHL_VON(T_8_1_grundlagen), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_8_1_grundlagen };
+
+// 09_gleichstrom/2_sicherheit.txt
+static const Thema T_8_2_sicherheit[] =
+{
+    {
+        "Erste Hilfe",
+        nullptr,
+        nullptr,
+        "1. Trennung des Opfers vom Stromkreis: Stromkreis unterbrechen (NOT-AUS, Sicherung) oder den Verunglückten mit einem isolierenden Gegenstand wegziehen (z. B. Holzbesen).\n"
+        "Wichtigste Regel: Eigensicherung beachten!\n"
+        "2. Hilfskräfte alarmieren (112, Hinweis „Elektrounfall“, Notarzt) und Erste Hilfe leisten.",
+        nullptr
+    },
+    {
+        "Notruf: 5 W",
+        nullptr,
+        nullptr,
+        "Wo ist es passiert?\n"
+        "Was ist passiert?\n"
+        "Wie viele Personen sind betroffen?\n"
+        "Wer ruft an?\n"
+        "Welche Verletzungen liegen vor?\n"
+        "Danach: Warten auf Rückfragen!",
+        nullptr
+    },
+    {
+        "Gefahren",
+        nullptr,
+        nullptr,
+        "Vier Bereiche:\n"
+        "• Durchströmungsunfall (Strom fließt über den Körper)\n"
+        "• Verbrennungen durch Lichtbögen oder stark erwärmte Leiter\n"
+        "• Zündung explosionsfähiger Atmosphären\n"
+        "• Brand durch Kurzschluss, Überlastung oder Überhitzung\n"
+        "Durchströmungsunfall: Der Körper wird Teil des geschlossenen Stromkreises. Die Schwere hängt ab von der Stromstärke durch den Körper und der Einwirkzeit.",
+        nullptr
+    },
+    {
+        "Strom-Zeit-Bereiche",
+        et_strom_zeit,
+        nullptr,
+        "AC-1: leicht stechende Wahrnehmung\n"
+        "AC-2: unwillkürliche Muskelreaktionen, meist nicht schädlich (ab Loslassschwelle ca. 10 mA)\n"
+        "AC-3: starke Muskelkontraktion, Störungen im Herz, meist kein organischer Schaden\n"
+        "AC-4: Herzstillstand, Atemstillstand, Herzkammerflimmern (AC-4.1 bis 5 %, AC-4.2 bis 50 %, AC-4.3 über 50 %)\n"
+        "Je größer der Strom und je länger er fließt, desto gefährlicher.",
+        nullptr
+    },
+    {
+        "5 Sicherheitsregeln",
+        nullptr,
+        nullptr,
+        "1. Freischalten\n"
+        "2. Gegen Wiedereinschalten sichern\n"
+        "3. Spannungsfreiheit feststellen (zweipoliger Spannungsprüfer!)\n"
+        "4. Erden und kurzschließen (erst ab 1000 V Pflicht, zuerst erden)\n"
+        "5. Benachbarte, unter Spannung stehende Teile abdecken oder abschranken\n"
+        "Reihenfolge einhalten!",
+        nullptr
+    },
+};
+static Lernstapel L_8_2_sicherheit = { "GEFAHREN, SICHERHEIT", ANZAHL_VON(T_8_2_sicherheit), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_8_2_sicherheit };
+
+// 09_gleichstrom/3_schaltungen.txt
+static const Thema T_8_3_schaltungen[] =
+{
+    {
+        "Ohmsches Gesetz",
+        nullptr,
+        nullptr,
+        "U = R · I\n"
+        "I = U / R\n"
+        "R = U / I\n"
+        "Widerstand R in Ohm (Ω). Bei konstantem R ist der Strom proportional zur Spannung (Gerade im I-U-Diagramm).\n"
+        "Leitwert G = 1 / R in Siemens (S).",
+        nullptr
+    },
+    {
+        "Reihenschaltung",
+        et_reihe,
+        nullptr,
+        "Strom: überall gleich, I = I1 = I2\n"
+        "Spannung: U = U1 + U2 + … (Maschenregel)\n"
+        "Widerstand: Rges = R1 + R2 + …\n"
+        "Am größten Widerstand fällt die größte Spannung ab.",
+        nullptr
+    },
+    {
+        "Parallelschaltung",
+        et_parallel,
+        nullptr,
+        "Spannung: überall gleich, U = U1 = U2\n"
+        "Strom: I = I1 + I2 + … (Knotenregel: Summe der zufließenden = Summe der abfließenden Ströme)\n"
+        "Widerstand: 1/Rges = 1/R1 + 1/R2 + …\n"
+        "Zwei Widerstände: Rges = R1 · R2 / (R1 + R2). n gleiche: Rges = R / n.\n"
+        "Rges ist immer kleiner als der kleinste Teilwiderstand. Durch den kleinsten Widerstand fließt der größte Strom.",
+        nullptr
+    },
+    {
+        "Reihe: Aufgaben",
+        nullptr,
+        nullptr,
+        "1. Rges = 6 kΩ, R1 = 800 Ω, R3 = 400 Ω. R2?\n"
+        "2. Rges = 300 Ω, R1 = 80 Ω, R2 = 180 Ω, I = 200 mA. U, R3, U1 bis U3?",
+        "1. R2 = 6000 - 800 - 400 = 4800 Ω\n"
+        "2. R3 = 300 - 80 - 180 = 40 Ω; U = 0,2 A · 300 Ω = 60 V\n"
+        "U1 = 16 V, U2 = 36 V, U3 = 8 V"
+    },
+    {
+        "Vorwiderstand",
+        nullptr,
+        nullptr,
+        "Eine Glühlampe 110 V / 40 W nimmt 0,36 A auf. Sie soll am 230-V-Netz betrieben werden. Vorwiderstand (E12-Reihe)?",
+        "Am Vorwiderstand: 230 V - 110 V = 120 V\n"
+        "Rv = 120 V / 0,36 A ≈ 333 Ω\n"
+        "Gewählt aus E12: 330 Ω"
+    },
+    {
+        "Parallel: Aufgaben",
+        nullptr,
+        nullptr,
+        "1. R1 = 36 Ω, R2 = 48 Ω, R3 = 60 Ω parallel. Gges, Rges?\n"
+        "2. I1 = 0,5 A, I2 = 0,2 A, R1 = 24 Ω, R3 = 10 Ω. U, R2, I3, I, R?",
+        "1. Gges = 1/36 + 1/48 + 1/60 = 47/720 S ≈ 0,0653 S; Rges ≈ 15,3 Ω\n"
+        "2. U = 0,5 A · 24 Ω = 12 V; R2 = 12 V / 0,2 A = 60 Ω; I3 = 1,2 A\n"
+        "I = 1,9 A; R = 12 V / 1,9 A ≈ 6,32 Ω"
+    },
+    {
+        "Gemischt 1",
+        nullptr,
+        nullptr,
+        "R1 = 20 Ω in Reihe zu R2 = 60 Ω || R3 = 120 Ω, U = 120 V.",
+        "R23 = 60 · 120 / 180 = 40 Ω; Rges = 60 Ω\n"
+        "I = 120 V / 60 Ω = 2 A\n"
+        "U1 = 40 V, U23 = 80 V\n"
+        "I2 = 80 V / 60 Ω ≈ 1,33 A; I3 = 80 V / 120 Ω ≈ 0,67 A"
+    },
+    {
+        "Gemischt 2",
+        nullptr,
+        nullptr,
+        "R1 = 60 Ω und R2 = 240 Ω in Reihe, R3 = 600 Ω parallel dazu, U = 220 V.",
+        "R12 = 300 Ω; Rges = 300 · 600 / 900 = 200 Ω\n"
+        "I = 220 V / 200 Ω = 1,1 A\n"
+        "I3 = 220 V / 600 Ω ≈ 0,37 A; I12 ≈ 0,73 A\n"
+        "U1 = 0,733 A · 60 Ω = 44 V; U2 = 176 V; U3 = 220 V"
+    },
+    {
+        "Gemischt 3",
+        nullptr,
+        nullptr,
+        "U = 12 V, R1 = 24 Ω parallel zu (R2 = 16 Ω + R3 = 12 Ω + R4 = 8 Ω).",
+        "R234 = 36 Ω; Rges = 24 · 36 / 60 = 14,4 Ω\n"
+        "I = 12 V / 14,4 Ω ≈ 0,83 A\n"
+        "I1 = 0,5 A; I234 = 12 V / 36 Ω ≈ 0,33 A\n"
+        "U2 ≈ 5,33 V; U3 = 4 V; U4 ≈ 2,67 V"
+    },
+};
+static Lernstapel L_8_3_schaltungen = { "WIDERSTANDSSCHALTUNGEN", ANZAHL_VON(T_8_3_schaltungen), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_8_3_schaltungen };
+
+// 09_gleichstrom/4_teiler_bruecke.txt
+static const Thema T_8_4_teiler_bruecke[] =
+{
+    {
+        "Unbelasteter Teiler",
+        et_spannungsteiler,
+        nullptr,
+        "Zwei Widerstände in Reihe, die Teilspannung U20 wird an R2 abgegriffen. Unbelastet heißt: Leerlauf, es hängt kein Verbraucher am Ausgang, IL = 0 A.\n"
+        "Merksatz: Die Teilspannung verhält sich zur Gesamtspannung wie der Teilwiderstand zum Gesamtwiderstand.\n"
+        "U20 / U = R2 / (R1 + R2)\n"
+        "U20 = U · R2 / (R1 + R2)\n"
+        "Mit einem Potentiometer lässt sich U20 stufenlos von 0 V bis U einstellen.",
+        nullptr
+    },
+    {
+        "Teiler: Aufgaben 1",
+        nullptr,
+        nullptr,
+        "1. R1 = 100 Ω, R2 = 50 Ω, U = 20 V. U20?\n"
+        "2. R1 = 22 kΩ, R2 = 10 kΩ an 230 V. I, U1, U2?",
+        "1. U20 = 20 V · 50 / 150 ≈ 6,67 V\n"
+        "2. I = 230 V / 32 kΩ ≈ 7,19 mA\n"
+        "U1 ≈ 158,1 V; U2 ≈ 71,9 V"
+    },
+    {
+        "Teiler: Aufgaben 2",
+        nullptr,
+        nullptr,
+        "3. Poti 300 Ω an 12 V soll 2,5 V liefern. R1, R2?\n"
+        "4. 24 V auf 6 V, R1 = 1,8 kΩ. R2?",
+        "3. R2 = 300 Ω · 2,5 V / 12 V = 62,5 Ω; R1 = 237,5 Ω\n"
+        "4. U1 = 18 V, I = 18 V / 1,8 kΩ = 10 mA\n"
+        "R2 = 6 V / 10 mA = 600 Ω"
+    },
+    {
+        "Belasteter Teiler",
+        nullptr,
+        nullptr,
+        "Wird ein Verbraucher RL parallel zu R2 angeschlossen, sinkt die Ausgangsspannung (Spannungseinbruch).\n"
+        "Re = R2 · RL / (R2 + RL); U2 = U · Re / (R1 + Re)\n"
+        "Querstromverhältnis q = Iq / IL. Faustregel: q ≥ 10, der Querstrom durch R2 soll mindestens 10-mal so groß sein wie der Laststrom, dann bleibt U2 stabil (RL viel größer als R2).",
+        nullptr
+    },
+    {
+        "Brückenschaltung",
+        et_bruecke,
+        nullptr,
+        "Parallelschaltung zweier Spannungsteiler. Zwischen den Mittelpunkten A und B liegt die Brückenspannung UAB.\n"
+        "Abgeglichen: R1/R2 = R3/R4 → UAB = 0 V\n"
+        "Unabgeglichen: UAB = UA - UB ≠ 0\n"
+        "UA = U · R2 / (R1 + R2), UB = U · R4 / (R3 + R4)\n"
+        "Anwendung: unbekannte Widerstände messen, Sensoren (DMS, NTC).",
+        nullptr
+    },
+    {
+        "Brücke: Aufgaben",
+        nullptr,
+        nullptr,
+        "Abgeglichene Brücke:\n"
+        "a) R1 = 20 Ω, R2 = 40 Ω, R4 = 30 Ω: R3?\n"
+        "b) R2 = 66 Ω, R3 = 25 Ω, R4 = 75 Ω: R1?\n"
+        "c) R1 = 10 kΩ, R2 = 50 Ω, R3 = 2 kΩ: R4?",
+        "a) R3 = R1 · R4 / R2 = 15 Ω\n"
+        "b) R1 = R2 · R3 / R4 = 22 Ω\n"
+        "c) R4 = R2 · R3 / R1 = 10 Ω"
+    },
+    {
+        "Prüfung: Brücke",
+        nullptr,
+        nullptr,
+        "+20 V, links R1 = 33 kΩ oben, R2 = 47 kΩ unten; rechts R3 = 18 kΩ oben, R4 = 39 kΩ unten. UAB?",
+        "UA = 20 V · 47 / 80 = 11,75 V\n"
+        "UB = 20 V · 39 / 57 ≈ 13,68 V\n"
+        "UAB = UA - UB ≈ -1,93 V (Antwort 4)"
+    },
+};
+static Lernstapel L_8_4_teiler_bruecke = { "SPANNUNGSTEILER", ANZAHL_VON(T_8_4_teiler_bruecke), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_8_4_teiler_bruecke };
+
+// 09_gleichstrom/5_leitung.txt
+static const Thema T_8_5_leitung[] =
+{
+    {
+        "Leitungsschutzschalter",
+        nullptr,
+        nullptr,
+        "Schützt Leitungen und Betriebsmittel vor Überlastung und Kurzschluss. Wiedereinschaltbar.\n"
+        "Thermischer Auslöser (Bimetall): verzögert bei Überlast, je größer der Strom, desto schneller.\n"
+        "Elektromagnetischer Auslöser (Spule mit Schlaganker): sofort bei Kurzschluss.\n"
+        "Freiauslösung: löst auch aus, wenn der Hebel festgehalten wird.\n"
+        "Bemessungsstrom: Strom, den der LS dauerhaft führen kann, ohne auszulösen.",
+        nullptr
+    },
+    {
+        "Charakteristik",
+        nullptr,
+        nullptr,
+        "B16: Bemessungsstrom 16 A, Charakteristik B.\n"
+        "B: magnetische Auslösung bei 3- bis 5-fachem Nennstrom\n"
+        "C: 5- bis 10-fach\n"
+        "D: 10- bis 20-fach\n"
+        "Beispiel B16 mit 19,6 A: 19,6 / 16 = 1,23-fach → nur der thermische Auslöser greift (verzögert).",
+        nullptr
+    },
+    {
+        "Schmelzsicherung",
+        nullptr,
+        nullptr,
+        "Porzellankörper mit Quarzsand (Funkenlöschung), Schmelzleiter, Haltedraht, Feder und Kennmelder.\n"
+        "Bei zu großem Strom schmilzt der Leiter, der Kennmelder fällt heraus, die Sicherung muss getauscht werden.\n"
+        "Je höher der Strom, desto kürzer die Auslösezeit. Schutz von Leitungen gegen Überlast und Kurzschluss.",
+        nullptr
+    },
+    {
+        "FI-Schutzschalter",
+        nullptr,
+        nullptr,
+        "Fehlerstromschutzschalter (RCD) schützt Personen und Nutztiere bei direktem und indirektem Berühren.\n"
+        "Der Summenstromwandler vergleicht den Strom in L und N. Im Normalfall ist die Summe null. Fließt ein Teil über PE oder einen Menschen ab, entsteht eine Differenz. Überschreitet sie IΔN (z. B. 30 mA), schaltet der FI sofort ab.\n"
+        "IN: Bemessungsstrom (z. B. 25 A). Monatlich mit der Prüftaste testen.\n"
+        "Kein Schutz gegen Überlast und Kurzschluss!",
+        nullptr
+    },
+    {
+        "Was löst aus?",
+        nullptr,
+        nullptr,
+        "1. Bier in der Mehrfachsteckdose\n"
+        "2. Mehrere Gäste stehen auf der Zuleitung\n"
+        "3. N berührt das Gehäuse\n"
+        "4. N berührt den Außenleiter L\n"
+        "5. Wasser an der Wand, läuft nicht hinein",
+        "1. Schmelzsicherung, FI und LS möglich\n"
+        "2. keine\n"
+        "3. FI-Schutzschalter\n"
+        "4. LS-Schalter bzw. Schmelzsicherung (Kurzschluss)\n"
+        "5. keine"
+    },
+    {
+        "Abteilungsfest B16",
+        nullptr,
+        nullptr,
+        "Geräte: Heizstrahler 9,13 A, Lichterkette 1,73 A, Musikanlage 0,25 A, Kühlschrank 1,0 A, 2 Kochplatten 2 · 4,2 A. Reicht ein B16?",
+        "Iges = 9,13 + 1,73 + 0,25 + 1,0 + 8,4 ≈ 20,5 A > 16 A\n"
+        "Nein, der LS löst (verzögert) aus.\n"
+        "Mit Tischgrill 1,5 kW: I = 1500 W / 230 V ≈ 6,5 A mehr, ca. 27 A."
+    },
+    {
+        "Leitungen",
+        nullptr,
+        nullptr,
+        "Aufbau: Mantel, Füllmaterial, Isolierung, Leiter (Kupferdraht); Leiter mit Isolierung = Ader.\n"
+        "Aderfarben (Tabellenbuch): Schutzleiter grün-gelb, Neutralleiter blau, Außenleiter braun, schwarz, grau.\n"
+        "H05VV-F 3G1,5: H harmonisiert, 05 = 300/500 V, V PVC-Isolierung, V PVC-Mantel, F feindrähtig, 3 Adern, G mit Schutzleiter, 1,5 mm².",
+        nullptr
+    },
+    {
+        "Leitungswiderstand",
+        nullptr,
+        nullptr,
+        "R = ρ · l / A\n"
+        "Kupfer: ρ = 0,0178 Ω·mm²/m\n"
+        "Hin- und Rückleiter! Bei einer Leitung der Länge l: R = ρ · 2 · l / A\n"
+        "Je länger und dünner, desto größer R. Je wärmer, desto größer R (Kupfer).",
+        nullptr
+    },
+    {
+        "Kabeltrommel",
+        nullptr,
+        nullptr,
+        "Lichterkette (RL = 264,5 Ω) an einer Kabeltrommel 90 m, 1,5 mm² Kupfer, 230 V.",
+        "R = 0,0178 · 180 / 1,5 ≈ 2,14 Ω\n"
+        "I = 230 V / 266,6 Ω ≈ 0,86 A\n"
+        "U1 ≈ 228,2 V an der Lichterkette, U2 ≈ 1,84 V an der Leitung\n"
+        "Spannungsfall an der Leitung: die Lichterkette leuchtet schwächer."
+    },
+    {
+        "Spannungsfall",
+        nullptr,
+        nullptr,
+        "Grenzwerte: DIN VDE 0100-520: vom Zähler bis zum Verbraucher max. 3 % (Beleuchtung) bzw. 5 % (andere Verbraucher). DIN 18015-1: Hausanschluss bis Zähler max. 0,5 %.\n"
+        "Δu = ΔU / U · 100 %",
+        nullptr
+    },
+    {
+        "Aufgabe: 10 m Leitung",
+        nullptr,
+        nullptr,
+        "Kupfer, 10 m, 1,5 mm², I = 16 A, U = 230 V.",
+        "R = 0,0178 · 20 / 1,5 ≈ 0,237 Ω\n"
+        "ΔU = 16 A · 0,237 Ω ≈ 3,8 V\n"
+        "Δu = 3,8 / 230 · 100 % ≈ 1,65 %"
+    },
+    {
+        "Aufgabe: Querschnitt",
+        nullptr,
+        nullptr,
+        "Kupfer, 20 m, I = 16 A, ΔU höchstens 6,9 V. Mindestquerschnitt?",
+        "R = 6,9 V / 16 A ≈ 0,431 Ω\n"
+        "A = ρ · 2 · l / R = 0,0178 · 40 / 0,431 ≈ 1,65 mm²\n"
+        "Gewählt: 2,5 mm²"
+    },
+};
+static Lernstapel L_8_5_leitung = { "LEITUNG, SCHUTZ", ANZAHL_VON(T_8_5_leitung), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_8_5_leitung };
+
+// 09_gleichstrom/6_sensoren.txt
+static const Thema T_8_6_sensoren[] =
+{
+    {
+        "NTC",
+        et_ntc,
+        nullptr,
+        "NTC: Widerstand mit negativem Temperaturkoeffizienten, ein Heißleiter (im heißen Zustand leitet er besser).\n"
+        "Steigende Temperatur → Widerstand sinkt. Sinkende Temperatur → Widerstand steigt.\n"
+        "Nicht linear: Spannung und Strom sind nicht proportional, die Kennlinie ist keine Gerade.\n"
+        "Gegenteil: PTC (Kaltleiter).",
+        nullptr
+    },
+    {
+        "Lüftungssteuerung",
+        nullptr,
+        nullptr,
+        "NTC (20 kΩ bei 10 °C) in Reihe mit R2 = 10 kΩ an U = 15 V. UNTC und U2?",
+        "Rges = 30 kΩ; I = 15 V / 30 kΩ = 0,5 mA\n"
+        "UNTC = 0,5 mA · 20 kΩ = 10 V\n"
+        "U2 = 0,5 mA · 10 kΩ = 5 V\n"
+        "Wird es wärmer, sinkt RNTC und U2 steigt: das Relais schaltet die Lüftung ein."
+    },
+    {
+        "LDR",
+        et_ldr,
+        nullptr,
+        "LDR: lichtabhängiger Widerstand (Fotowiderstand).\n"
+        "Steigende Beleuchtungsstärke → Widerstand sinkt. Dunkel → Widerstand steigt (einige kΩ bis MΩ).\n"
+        "Im Unterricht gemessen: Raumlicht ca. 1 kΩ, mit Taschenlampe ca. 280 Ω.",
+        nullptr
+    },
+    {
+        "Lichtsteuerung",
+        nullptr,
+        nullptr,
+        "LDR (100 Ω bei Sonne) in Reihe mit Lampe RB = 75 Ω an 15 V. Die Lampe braucht 7,5 bis 15 V. Leuchtet sie?",
+        "I = 15 V / 175 Ω ≈ 86 mA\n"
+        "UB = 75 Ω · 0,086 A ≈ 6,43 V < 7,5 V\n"
+        "Nein, die Lampe leuchtet bei Sonne nicht (so soll es sein)."
+    },
+    {
+        "DMS",
+        nullptr,
+        nullptr,
+        "Dehnungsmessstreifen: ein dünner, mäanderförmiger Draht auf einer Folie.\n"
+        "R = ρ · l / A\n"
+        "Dehnung: l größer, A kleiner → R größer.\n"
+        "Stauchung: l kleiner, A größer → R kleiner.\n"
+        "Anwendung: Waagen, Kraftmessung. Ausgewertet in einer Messbrücke: Im unbelasteten Zustand abgeglichen (RDMS = R2, R3 = R4, UAB = 0 V). Unter Last ändert sich RDMS, die Brückenspannung UAB zeigt das Gewicht.",
+        nullptr
+    },
+};
+static Lernstapel L_8_6_sensoren = { "NTC, LDR, DMS", ANZAHL_VON(T_8_6_sensoren), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_8_6_sensoren };
+
+// 09_gleichstrom/7_leistung.txt
+static const Thema T_8_7_leistung[] =
+{
+    {
+        "Elektrische Leistung",
+        nullptr,
+        nullptr,
+        "Die Leistungsfähigkeit elektrischer Geräte (Heizfähigkeit, Helligkeit) gibt man durch ihre Leistung P an, Einheit Watt (W).\n"
+        "P = U · I; 1 W = 1 V · 1 A\n"
+        "P = U² / R\n"
+        "P = I² · R\n"
+        "Die Leistung ist umso größer, je größer Spannung und Strom sind.",
+        nullptr
+    },
+    {
+        "Leistung und Spannung",
+        nullptr,
+        nullptr,
+        "Bei konstantem Widerstand gilt P = U² / R:\n"
+        "Bei halber Spannung geht die Leistung auf ein Viertel zurück.\n"
+        "Bei doppelter Spannung steigt sie auf das Vierfache.\n"
+        "Beispiel Kochplatte: 70 V → 140 W, 230 V → 1500 W.\n"
+        "Halogenstrahler 500 W, Spannung 3 % kleiner: P sinkt um ca. 6 % (0,97² = 0,94).",
+        nullptr
+    },
+    {
+        "Begriffe",
+        nullptr,
+        nullptr,
+        "Bemessungsleistung (Nennleistung): Dauerleistung im normalen Betrieb, bei Bemessungsspannung und Bemessungsstrom.\n"
+        "Aufgenommene Leistung: die das Gerät aus dem Netz aufnimmt.\n"
+        "Abgegebene Leistung: z. B. mechanische Leistung bei Motoren, Wärme bei Heizgeräten.\n"
+        "Bei Kleingeräten ist die Bemessungsleistung die aufgenommene Leistung.",
+        nullptr
+    },
+    {
+        "Leistungsmessung",
+        nullptr,
+        nullptr,
+        "Indirekt (berechnete Leistung): U und I messen, P = U · I.\n"
+        "Direkt (gemessene Leistung): mit einem Leistungsmesser. Er hat einen Spannungspfad (wie ein Voltmeter, parallel) und einen Strompfad (wie ein Amperemeter, in Reihe).\n"
+        "Zum Schutz vor Überlastung zusätzlich Strom- und Spannungsmesser einbauen. Ein Pfad kann überlastet sein, auch wenn der Zeiger wenig ausschlägt.",
+        nullptr
+    },
+    {
+        "Durchschnittsleistung",
+        nullptr,
+        nullptr,
+        "Die Kochplatte heizt mit Bimetallschalter nur zeitweise:\n"
+        "Pd = Pmax · t2 / t1 (Heizdauer / Betriebsdauer)\n"
+        "Stufe 3: U = 230 V, I = 6 A → Pmax = 1380 W, t1 = 8 min, t2 = 2 min → Pd = 345 W.\n"
+        "Stufe 5: Pmax = 1483 W, 92 s / 294 s → Pd ≈ 464 W.",
+        nullptr
+    },
+    {
+        "Kochplatte 4-Takt",
+        nullptr,
+        nullptr,
+        "1500 W / 1200 W / 240 W an 230 V. Ströme, R1, R2?",
+        "240 W (R1 + R2 in Reihe): Rges = 230² / 240 ≈ 220,4 Ω, I ≈ 1,04 A\n"
+        "1200 W (nur R2): R2 = 230² / 1200 ≈ 44,1 Ω, I ≈ 5,22 A\n"
+        "R1 = 220,4 - 44,1 ≈ 176,3 Ω\n"
+        "1500 W (R1 || R2): Rges ≈ 35,3 Ω, I ≈ 6,52 A"
+    },
+    {
+        "Kochplatte: Übung",
+        nullptr,
+        nullptr,
+        "R1 = 50 Ω, R2 = 140 Ω an 230 V.\n"
+        "a) in Reihe b) parallel: R, I, P?",
+        "a) R = 190 Ω; I ≈ 1,21 A; P ≈ 278 W\n"
+        "b) R ≈ 36,84 Ω; I = 230 V / 36,84 Ω ≈ 6,24 A; P ≈ 1436 W\n"
+        "(Auf dem Blatt stand 6,3 A und 1449 W: gerundet.)"
+    },
+    {
+        "Leistung: Übungen",
+        nullptr,
+        nullptr,
+        "a) 1,6 MΩ, 0,32 mA: P?\n"
+        "b) 52,9 Ω, 1 kW: U?\n"
+        "c) 500 W, 2,4 A: R?",
+        "a) U = 512 V; P = 512 V · 0,32 mA ≈ 0,164 W\n"
+        "b) U = √(P · R) = √52900 = 230 V\n"
+        "c) R = P / I² = 500 / 2,4² ≈ 86,8 Ω"
+    },
+    {
+        "Elektrische Arbeit",
+        nullptr,
+        nullptr,
+        "W = P · t, Einheit kWh (Grundlage der Stromrechnung).\n"
+        "Kosten K = W · Tarif.\n"
+        "Zählerkonstante cz = 600 U/kWh: die Scheibe dreht sich für 1 kWh 600-mal. Je größer die Leistung, desto schneller dreht sie.\n"
+        "W = n / cz",
+        nullptr
+    },
+    {
+        "Arbeit: Aufgaben",
+        nullptr,
+        nullptr,
+        "1. Kochplatte 600 W, 2400 min, 36 ct/kWh. Kosten?\n"
+        "2. Zähler 600 U/kWh dreht sich in 2 h 750-mal. W und P?",
+        "1. W = 0,6 kW · 40 h = 24 kWh; K = 24 · 0,36 Euro = 8,64 Euro\n"
+        "2. W = 750 / 600 = 1,25 kWh; P = 1,25 kWh / 2 h = 0,625 kW = 625 W"
+    },
+    {
+        "Büro-PCs",
+        nullptr,
+        nullptr,
+        "10 PCs: der Zähler (600 U/kWh) dreht sich 15 U/min mehr. 12 h täglich, 15 Arbeitstage, 36 ct/kWh.",
+        "In 1 h: 900 U → W = 1,5 kWh, P = 1,5 kW\n"
+        "Monat: 1,5 kW · 12 h · 15 = 270 kWh\n"
+        "Kosten: 270 · 0,36 Euro = 97,20 Euro\n"
+        "Ein PC: 150 W"
+    },
+    {
+        "Wirkungsgrad",
+        nullptr,
+        nullptr,
+        "η = Pab / Pzu (ohne Einheit, < 1)\n"
+        "Mehrere Stufen hintereinander: ηges = η1 · η2 · η3 · …\n"
+        "Kraftwerk 0,42, Umspanner 0,9 · 0,9 · 0,8, Elektromotor 0,65:\n"
+        "ηges = 0,42 · 0,9 · 0,9 · 0,8 · 0,65 ≈ 0,18\n"
+        "Der Gesamtwirkungsgrad ist immer kleiner als der kleinste Einzelwirkungsgrad. Verbessern lohnt am schlechtesten Glied (Kraftwerk).",
+        nullptr
+    },
+    {
+        "Für Profis",
+        nullptr,
+        nullptr,
+        "1. Zwei Glühlampen 6 V/15 W und 6 V/25 W in Reihe an 12 V.\n"
+        "2. Kontrollleuchte 2,5 V/0,2 A in Reihe zur Lampe 230 V/40 W.",
+        "1. R15 = 2,4 Ω, R25 = 1,44 Ω, I = 12 / 3,84 = 3,125 A\n"
+        "U15 = 7,5 V (überlastet, brennt durch), U25 = 4,5 V (zu dunkel)\n"
+        "Abhilfe: zur 15-W-Lampe 3,6 Ω parallel schalten (6 V, 1,67 A).\n"
+        "2. RLampe ≈ 1322 Ω, RKontroll = 12,5 Ω, I ≈ 0,173 A\n"
+        "UKontroll ≈ 2,2 V: Die Kontrollleuchte glimmt, die Lampe leuchtet fast normal. Es funktioniert."
+    },
+};
+static Lernstapel L_8_7_leistung = { "LEISTUNG, ARBEIT", ANZAHL_VON(T_8_7_leistung), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_8_7_leistung };
+
+// 09_gleichstrom/8_pruefung.txt
+static const Thema T_8_8_pruefung[] =
+{
+    {
+        "Messbrücke 10 V",
+        nullptr,
+        nullptr,
+        "Links 30 Ω oben, 20 Ω unten; rechts 165 Ω oben, 110 Ω unten; Messgerät dazwischen. I?",
+        "30/20 = 1,5 und 165/110 = 1,5: Die Brücke ist abgeglichen.\n"
+        "I = 0 mA (Antwort 1)"
+    },
+    {
+        "U12 bei 60 V",
+        nullptr,
+        nullptr,
+        "Links 10 Ω oben, 40 Ω unten; rechts 50 Ω oben, 20 Ω unten. U12?",
+        "Punkt 1: 60 V · 40 / 50 = 48 V\n"
+        "Punkt 2: 60 V · 20 / 70 ≈ 17,1 V\n"
+        "U12 ≈ +31 V (Antwort 4)"
+    },
+    {
+        "Gesamtwiderstand",
+        nullptr,
+        nullptr,
+        "(50 Ω + 25 Ω) parallel zu (30 Ω + 15 Ω). R12?",
+        "75 Ω || 45 Ω = 75 · 45 / 120 ≈ 28 Ω (Antwort 5)"
+    },
+    {
+        "R2 gesucht",
+        nullptr,
+        nullptr,
+        "230 V, I = 2,84 A, R1 = 45 Ω in Reihe mit R2.",
+        "Rges = 230 / 2,84 ≈ 81 Ω; R2 = 81 - 45 = 36 Ω (Antwort 2)"
+    },
+    {
+        "Teilspannung U2",
+        nullptr,
+        nullptr,
+        "12 V: R1 = 10 Ω in Reihe zu R2 = 40 Ω || R3 = 60 Ω. U2?",
+        "R23 = 24 Ω; U2 = 12 V · 24 / 34 ≈ 8,5 V (Antwort 3)"
+    },
+    {
+        "Ersatzlampe",
+        nullptr,
+        nullptr,
+        "Lampe 6 V/0,2 A soll durch 4 V/0,1 A ersetzt werden, parallel 40 Ω, in Reihe mit 6 V/0,2 A an 12 V. R1?",
+        "40 Ω an 4 V: 0,1 A, zusammen mit der Lampe 0,2 A\n"
+        "An R1: 12 - 4 - 6 = 2 V; R1 = 2 V / 0,2 A = 10 Ω (Antwort 2)"
+    },
+    {
+        "R1 wird kleiner",
+        nullptr,
+        nullptr,
+        "R1 in Reihe zu R2 || R3 (Last). R1 wird verkleinert. Folge?",
+        "Der Gesamtstrom steigt, an R2 || R3 liegt mehr Spannung.\n"
+        "Der Strom durch den Lastwiderstand R3 nimmt zu (Antwort 2)."
+    },
+    {
+        "LED-Vorwiderstand",
+        nullptr,
+        nullptr,
+        "24 V, I = 20 mA, LED UF = 2,2 V. Leistung im Vorwiderstand?",
+        "U = 24 - 2,2 = 21,8 V; P = 21,8 V · 0,02 A ≈ 436 mW (Antwort 1)"
+    },
+    {
+        "Powerbank",
+        nullptr,
+        nullptr,
+        "10000 mAh, 180 min mit 1,5 A entladen (nicht im Schnellladen). Ladung? Wie viel % geladen?",
+        "Q = 1,5 A · 3 h = 4,5 Ah = 4500 mAh\n"
+        "4500 / 10000 = 45 %"
+    },
+};
+static Lernstapel L_8_8_pruefung = { "PRÜFUNGSAUFGABEN", ANZAHL_VON(T_8_8_pruefung), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_8_8_pruefung };
+
+// 09_gleichstrom/9_fragen.txt
+static const Karte K_8_9_fragen[] =
+{
+    { "Einheit der Ladung", "Coulomb (C)" },
+    { "Strom", "I = Q / t" },
+    { "Elektronenmangel", "Pluspol" },
+    { "Spannung als Unterschied zweier Potentiale", "Potentialdifferenz" },
+    { "Föhn, Herd", "Wärmewirkung" },
+    { "Relais, Motor", "magnetische Wirkung" },
+    { "Galvanisieren", "chemische Wirkung" },
+    { "Batterie, Akku", "galvanisches Element" },
+    { "Feuerzeug, Drucker", "Piezo-Kristall" },
+    { "Wichtigste Regel bei Elektrounfällen", "Eigensicherung" },
+    { "1. Sicherheitsregel", "Freischalten" },
+    { "3. Sicherheitsregel", "Spannungsfreiheit feststellen" },
+    { "Ohmsches Gesetz", "U = R · I" },
+    { "Reihenschaltung: gleich ist", "der Strom" },
+    { "Parallelschaltung: gleich ist", "die Spannung" },
+    { "Knotenregel", "Summe I zu = Summe I ab" },
+    { "Unbelasteter Teiler", "U20 = U · R2 / (R1 + R2)" },
+    { "Abgeglichene Brücke", "R1 / R2 = R3 / R4" },
+    { "Faustregel Querstromverhältnis", "q ≥ 10" },
+    { "Leitungswiderstand", "R = ρ · l / A" },
+    { "ρ von Kupfer", "0,0178 Ω·mm²/m" },
+    { "Spannungsfall Beleuchtung max.", "3 %" },
+    { "Heißleiter", "NTC" },
+    { "Widerstand sinkt bei Licht", "LDR" },
+    { "Dehnung: R wird", "größer" },
+    { "B-Charakteristik löst aus bei", "3- bis 5-fachem Nennstrom" },
+    { "Schützt Personen, 30 mA", "FI-Schutzschalter" },
+    { "Leistung", "P = U · I" },
+    { "Halbe Spannung: Leistung", "ein Viertel" },
+    { "Arbeit", "W = P · t" },
+    { "Gesamtwirkungsgrad", "η1 · η2 · η3 · …" },
+    { "Aderfarbe Schutzleiter", "grün-gelb" },
+    { "Aderfarbe Neutralleiter", "blau" },
+};
+static uint16_t R_8_9_fragen[ANZAHL_VON(K_8_9_fragen)];
+static uint8_t  G_8_9_fragen[(ANZAHL_VON(K_8_9_fragen) + 7) / 8];
+static Stapel S_8_9_fragen = { "FRAGEN", K_8_9_fragen, ANZAHL_VON(K_8_9_fragen), R_8_9_fragen, G_8_9_fragen, "g8_9_fragen", false, false, 0, false, false, false };
+static AuswahlQuiz Q_8_9_fragen = { "QUIZ", 0, nullptr, nullptr, 0, 0 };
+
 
 // ------------------------------------------------------------
 // Bereiche (Knöpfe im Hauptmenü)
@@ -4944,6 +5737,20 @@ static const BereichEintrag E_7[] =
     { E_QUIZ, "QUIZ", "QUIZ", nullptr, &S_7_4_fragen, &Q_7_4_fragen },
 };
 
+static const BereichEintrag E_8[] =
+{
+    { E_LERNKARTEN, "GRUNDLAGEN", "GRUNDLAGEN", &L_8_1_grundlagen, nullptr, nullptr },
+    { E_LERNKARTEN, "GEFAHREN, SICHERHEIT", "GEFAHREN, SICHERHEIT", &L_8_2_sicherheit, nullptr, nullptr },
+    { E_LERNKARTEN, "WIDERSTANDSSCHALTUNGEN", "WIDERSTANDSSCHALTUNGEN", &L_8_3_schaltungen, nullptr, nullptr },
+    { E_LERNKARTEN, "SPANNUNGSTEILER", "SPANNUNGSTEILER", &L_8_4_teiler_bruecke, nullptr, nullptr },
+    { E_LERNKARTEN, "LEITUNG, SCHUTZ", "LEITUNG, SCHUTZ", &L_8_5_leitung, nullptr, nullptr },
+    { E_LERNKARTEN, "NTC, LDR, DMS", "NTC, LDR, DMS", &L_8_6_sensoren, nullptr, nullptr },
+    { E_LERNKARTEN, "LEISTUNG, ARBEIT", "LEISTUNG, ARBEIT", &L_8_7_leistung, nullptr, nullptr },
+    { E_LERNKARTEN, "PRÜFUNGSAUFGABEN", "PRÜFUNGSAUFGABEN", &L_8_8_pruefung, nullptr, nullptr },
+    { E_KARTEIKARTEN, "FRAGEN", "FRAGEN", nullptr, &S_8_9_fragen, nullptr },
+    { E_QUIZ, "QUIZ", "QUIZ", nullptr, &S_8_9_fragen, &Q_8_9_fragen },
+};
+
 extern const Bereich BEREICHE[] =
 {
     { "MASCH.-ELEMENTE", "MASCHINEN-\n"
@@ -4962,6 +5769,8 @@ extern const Bereich BEREICHE[] =
       "UND MATHE", E_6, ANZAHL_VON(E_6) },
     { "MECHANIK", "KRÄFTE UND\n"
       "WINKEL", E_7, ANZAHL_VON(E_7) },
+    { "GLEICHSTROM", "GLEICH-\n"
+      "STROM", E_8, ANZAHL_VON(E_8) },
 };
 
 extern const int ANZAHL_BEREICHE = ANZAHL_VON(BEREICHE);

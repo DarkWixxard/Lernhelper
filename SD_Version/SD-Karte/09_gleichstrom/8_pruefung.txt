@@ -1,0 +1,56 @@
+titel: PRÜFUNGSAUFGABEN
+art: lernkarten
+
+# Quelle: Prüfungsaufgaben (Brückenschaltung/Spannungsteiler,
+# Kochplatte Übung). Nachgerechnet.
+
+=== Messbrücke 10 V
+Links 30 Ω oben, 20 Ω unten; rechts 165 Ω oben, 110 Ω unten; Messgerät dazwischen. I?
+loesung:
+    30/20 = 1,5 und 165/110 = 1,5: Die Brücke ist abgeglichen.
+    I = 0 mA (Antwort 1)
+
+=== U12 bei 60 V
+Links 10 Ω oben, 40 Ω unten; rechts 50 Ω oben, 20 Ω unten. U12?
+loesung:
+    Punkt 1: 60 V · 40 / 50 = 48 V
+    Punkt 2: 60 V · 20 / 70 ≈ 17,1 V
+    U12 ≈ +31 V (Antwort 4)
+
+=== Gesamtwiderstand
+(50 Ω + 25 Ω) parallel zu (30 Ω + 15 Ω). R12?
+loesung:
+    75 Ω || 45 Ω = 75 · 45 / 120 ≈ 28 Ω (Antwort 5)
+
+=== R2 gesucht
+230 V, I = 2,84 A, R1 = 45 Ω in Reihe mit R2.
+loesung:
+    Rges = 230 / 2,84 ≈ 81 Ω; R2 = 81 - 45 = 36 Ω (Antwort 2)
+
+=== Teilspannung U2
+12 V: R1 = 10 Ω in Reihe zu R2 = 40 Ω || R3 = 60 Ω. U2?
+loesung:
+    R23 = 24 Ω; U2 = 12 V · 24 / 34 ≈ 8,5 V (Antwort 3)
+
+=== Ersatzlampe
+Lampe 6 V/0,2 A soll durch 4 V/0,1 A ersetzt werden, parallel 40 Ω, in Reihe mit 6 V/0,2 A an 12 V. R1?
+loesung:
+    40 Ω an 4 V: 0,1 A, zusammen mit der Lampe 0,2 A
+    An R1: 12 - 4 - 6 = 2 V; R1 = 2 V / 0,2 A = 10 Ω (Antwort 2)
+
+=== R1 wird kleiner
+R1 in Reihe zu R2 || R3 (Last). R1 wird verkleinert. Folge?
+loesung:
+    Der Gesamtstrom steigt, an R2 || R3 liegt mehr Spannung.
+    Der Strom durch den Lastwiderstand R3 nimmt zu (Antwort 2).
+
+=== LED-Vorwiderstand
+24 V, I = 20 mA, LED UF = 2,2 V. Leistung im Vorwiderstand?
+loesung:
+    U = 24 - 2,2 = 21,8 V; P = 21,8 V · 0,02 A ≈ 436 mW (Antwort 1)
+
+=== Powerbank
+10000 mAh, 180 min mit 1,5 A entladen (nicht im Schnellladen). Ladung? Wie viel % geladen?
+loesung:
+    Q = 1,5 A · 3 h = 4,5 Ah = 4500 mAh
+    4500 / 10000 = 45 %

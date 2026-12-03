@@ -1,0 +1,99 @@
+titel: LEISTUNG, ARBEIT
+art: lernkarten
+
+# Quelle: TEM10 Projekt Kochplatte (Elektrische Leistung, Arbeit,
+# Wirkungsgrad, Übungen)
+
+=== Elektrische Leistung
+Die Leistungsfähigkeit elektrischer Geräte (Heizfähigkeit, Helligkeit) gibt man durch ihre Leistung P an, Einheit Watt (W).
+P = U · I; 1 W = 1 V · 1 A
+P = U² / R
+P = I² · R
+Die Leistung ist umso größer, je größer Spannung und Strom sind.
+
+=== Leistung und Spannung
+Bei konstantem Widerstand gilt P = U² / R:
+Bei halber Spannung geht die Leistung auf ein Viertel zurück.
+Bei doppelter Spannung steigt sie auf das Vierfache.
+Beispiel Kochplatte: 70 V → 140 W, 230 V → 1500 W.
+Halogenstrahler 500 W, Spannung 3 % kleiner: P sinkt um ca. 6 % (0,97² = 0,94).
+
+=== Begriffe
+Bemessungsleistung (Nennleistung): Dauerleistung im normalen Betrieb, bei Bemessungsspannung und Bemessungsstrom.
+Aufgenommene Leistung: die das Gerät aus dem Netz aufnimmt.
+Abgegebene Leistung: z. B. mechanische Leistung bei Motoren, Wärme bei Heizgeräten.
+Bei Kleingeräten ist die Bemessungsleistung die aufgenommene Leistung.
+
+=== Leistungsmessung
+Indirekt (berechnete Leistung): U und I messen, P = U · I.
+Direkt (gemessene Leistung): mit einem Leistungsmesser. Er hat einen Spannungspfad (wie ein Voltmeter, parallel) und einen Strompfad (wie ein Amperemeter, in Reihe).
+Zum Schutz vor Überlastung zusätzlich Strom- und Spannungsmesser einbauen. Ein Pfad kann überlastet sein, auch wenn der Zeiger wenig ausschlägt.
+
+=== Durchschnittsleistung
+Die Kochplatte heizt mit Bimetallschalter nur zeitweise:
+Pd = Pmax · t2 / t1 (Heizdauer / Betriebsdauer)
+Stufe 3: U = 230 V, I = 6 A → Pmax = 1380 W, t1 = 8 min, t2 = 2 min → Pd = 345 W.
+Stufe 5: Pmax = 1483 W, 92 s / 294 s → Pd ≈ 464 W.
+
+=== Kochplatte 4-Takt
+1500 W / 1200 W / 240 W an 230 V. Ströme, R1, R2?
+loesung:
+    240 W (R1 + R2 in Reihe): Rges = 230² / 240 ≈ 220,4 Ω, I ≈ 1,04 A
+    1200 W (nur R2): R2 = 230² / 1200 ≈ 44,1 Ω, I ≈ 5,22 A
+    R1 = 220,4 - 44,1 ≈ 176,3 Ω
+    1500 W (R1 || R2): Rges ≈ 35,3 Ω, I ≈ 6,52 A
+
+=== Kochplatte: Übung
+R1 = 50 Ω, R2 = 140 Ω an 230 V.
+a) in Reihe b) parallel: R, I, P?
+loesung:
+    a) R = 190 Ω; I ≈ 1,21 A; P ≈ 278 W
+    b) R ≈ 36,84 Ω; I = 230 V / 36,84 Ω ≈ 6,24 A; P ≈ 1436 W
+    (Auf dem Blatt stand 6,3 A und 1449 W: gerundet.)
+
+=== Leistung: Übungen
+a) 1,6 MΩ, 0,32 mA: P?
+b) 52,9 Ω, 1 kW: U?
+c) 500 W, 2,4 A: R?
+loesung:
+    a) U = 512 V; P = 512 V · 0,32 mA ≈ 0,164 W
+    b) U = √(P · R) = √52900 = 230 V
+    c) R = P / I² = 500 / 2,4² ≈ 86,8 Ω
+
+=== Elektrische Arbeit
+W = P · t, Einheit kWh (Grundlage der Stromrechnung).
+Kosten K = W · Tarif.
+Zählerkonstante cz = 600 U/kWh: die Scheibe dreht sich für 1 kWh 600-mal. Je größer die Leistung, desto schneller dreht sie.
+W = n / cz
+
+=== Arbeit: Aufgaben
+1. Kochplatte 600 W, 2400 min, 36 ct/kWh. Kosten?
+2. Zähler 600 U/kWh dreht sich in 2 h 750-mal. W und P?
+loesung:
+    1. W = 0,6 kW · 40 h = 24 kWh; K = 24 · 0,36 Euro = 8,64 Euro
+    2. W = 750 / 600 = 1,25 kWh; P = 1,25 kWh / 2 h = 0,625 kW = 625 W
+
+=== Büro-PCs
+10 PCs: der Zähler (600 U/kWh) dreht sich 15 U/min mehr. 12 h täglich, 15 Arbeitstage, 36 ct/kWh.
+loesung:
+    In 1 h: 900 U → W = 1,5 kWh, P = 1,5 kW
+    Monat: 1,5 kW · 12 h · 15 = 270 kWh
+    Kosten: 270 · 0,36 Euro = 97,20 Euro
+    Ein PC: 150 W
+
+=== Wirkungsgrad
+η = Pab / Pzu (ohne Einheit, < 1)
+Mehrere Stufen hintereinander: ηges = η1 · η2 · η3 · …
+Kraftwerk 0,42, Umspanner 0,9 · 0,9 · 0,8, Elektromotor 0,65:
+ηges = 0,42 · 0,9 · 0,9 · 0,8 · 0,65 ≈ 0,18
+Der Gesamtwirkungsgrad ist immer kleiner als der kleinste Einzelwirkungsgrad. Verbessern lohnt am schlechtesten Glied (Kraftwerk).
+
+=== Für Profis
+1. Zwei Glühlampen 6 V/15 W und 6 V/25 W in Reihe an 12 V.
+2. Kontrollleuchte 2,5 V/0,2 A in Reihe zur Lampe 230 V/40 W.
+loesung:
+    1. R15 = 2,4 Ω, R25 = 1,44 Ω, I = 12 / 3,84 = 3,125 A
+    U15 = 7,5 V (überlastet, brennt durch), U25 = 4,5 V (zu dunkel)
+    Abhilfe: zur 15-W-Lampe 3,6 Ω parallel schalten (6 V, 1,67 A).
+    2. RLampe ≈ 1322 Ω, RKontroll = 12,5 Ω, I ≈ 0,173 A
+    UKontroll ≈ 2,2 V: Die Kontrollleuchte glimmt, die Lampe leuchtet fast normal. Es funktioniert.

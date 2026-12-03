@@ -1,6 +1,6 @@
 # Lernhelper – Dokumentation: Waveshare 4,3"
 
-Ein selbstgebautes Lerngerät mit Touch-Display für die Ausbildung zum **Mechatroniker**: Maschinenelemente, Toleranzen und Passungen, Wechselstrom, Fertigungsorganisation, Fertigungsverfahren, Werkstoffe und Mathe, Kräfte und Winkel sowie Politik und Gesellschaft.
+Ein selbstgebautes Lerngerät mit Touch-Display für die Ausbildung zum **Mechatroniker**: Maschinenelemente, Toleranzen und Passungen, Gleichstrom, Wechselstrom, Fertigungsorganisation, Fertigungsverfahren, Werkstoffe und Mathe, Kräfte und Winkel sowie Politik und Gesellschaft.
 
 > Diese Dokumentation gilt für das **Waveshare ESP32-S3-Touch-LCD-4.3**.
 > Für das CYD 2,8" gibt es eine eigene: [../CYD_2.8_Zoll/DOKUMENTATION.md](../CYD_2.8_Zoll/DOKUMENTATION.md)
@@ -30,12 +30,13 @@ Ein selbstgebautes Lerngerät mit Touch-Display für die Ausbildung zum **Mechat
 
 ## 1. Überblick
 
-Das Gerät startet mit einem Hauptmenü mit neun Feldern (für EINSTELLUNGEN das Menü nach oben schieben):
+Das Gerät startet mit einem Hauptmenü mit zehn Feldern (für EINSTELLUNGEN das Menü nach oben schieben):
 
 | Bereich | Inhalt |
 |---|---|
 | **Maschinenelemente** | Achsen und Wellen (29 Lernkarten), Führungen (10), Kupplungen (9), Fügen (7), Schrauben und Muttern (17), Löten/Kleben/Pressverband (17), 74 Fragen als Karteikarten, zwei Quiz |
 | **Toleranzen / Passungen** | Grundbegriffe (12), Toleranzangaben (13), Passungsarten (10), Grenzpassungen mit Rechenbeispielen (10), 27 Abkürzungen als Karteikarten, Quiz |
+| **Gleichstrom** | 70 Lernkarten (Grundlagen, Sicherheit, Schaltungen, Spannungsteiler, Brücke, Leitung, LS/FI/Sicherung, NTC/LDR/DMS, Leistung, Arbeit, Wirkungsgrad, Prüfungsaufgaben), 33 Fragen, Quiz |
 | **Wechselstrom** | AC-Modul: 63 Lernkarten (Grundlagen, Oszilloskop, Effektivwert, Zeiger, R, L und C, Leistung, 16 Übungen mit Lösung), 24 Formeln als Karteikarten, Quiz |
 | **Fertigungsorganisation** | 19 Lernkarten (Fertigungsarten nach Stückzahl, Absatz, Werkstatt-, Fließ- und Gruppenfertigung, Einflussfaktoren, Layout), 30 Fragen, Quiz |
 | **Fertigungsverfahren** | Bohren (16 Lernkarten), Drehen (25), Fräsen (20), Biegen mit gestreckter Länge (12), Kunststoff formen (3), Keil und Spanen (12), Feilen und Sägen (10), Umformen und Schweißen (7), 66 Fragen, Quiz |
@@ -436,5 +437,6 @@ Gehäuse, Einkaufsliste und Schaltplan: **[../Gehaeuse/ANLEITUNG.md](../Gehaeuse
 | 19 | Drehen und Fräsen stark erweitert (Drehmaschine, Schneidengeometrie, Spanungsgrößen, Fräsverfahren, Werkzeuge, Rechenübungen), Biegen II mit Ausgleichswert, bei den Maschinenelementen **Fügen** und **Schrauben/Muttern**, neuer Bereich **Werkstoffe und Mathe**. Korrigiert: Flächenaufgabe 1 13 m² (Schlitz), Pleuelstange x = 22 mm, Gewindelänge M3 b = 12 mm, Einheit von f ist mm. Schriften mit allen griechischen Kleinbuchstaben. 526 Karten, Simulation pixelgleich. |
 | 20 | Neue Blätter: Stahl- und NE-Bezeichnungen, Kunststoffe, Verbundwerkstoffe, mechanische Spannung und Festigkeit (Kette am Werkstattkran), Löten, Kleben, Pressverband mit Fügetemperatur, Methodenwahl r/s bei der gestreckten Länge, Kunststoffformgebung. Korrigiert: PÜM = -0,015 mm (nicht -15 mm). 600 Karten, Simulation pixelgleich. |
 | 21 | Neue Blätter: Schweißen (E-Hand, MSG), Kleben (Info), Umformen, Keil/Spanen, Feilen, Sägen, Stahlherstellung, Stahlbezeichnungen-Übung, Schwermetalle, neuer Bereich **Kräfte und Winkel** (Winkelfunktionen, Kräfte, Hebelgesetz). 10 neue Zeichnungen. 724 Karten, Simulation pixelgleich. |
+| 22 | Neuer Bereich **Gleichstrom** aus Grundlagenmodul, Mappe Abteilungsfest, Brückenschaltung/Spannungsteiler und Projekt Kochplatte (103 Karten, 8 Zeichnungen). Korrigiert: Kochplatte parallel 6,24 A / 1436 W. 827 Karten, Simulation pixelgleich. |
 
 **Stand der Tests:** Der Stand aus Schritt 5 lief auf dem echten Board. Der Stand ab Schritt 7 läuft fehlerfrei in der PC-Simulation, auf dem echten Board aber noch nicht ausprobiert. Neu für die Hardware sind nur das Hintergrundlicht (`getBacklight()`, `on()`, `off()`) und das Speichern mit `Preferences`. Beides wurde gegen den Quellcode der Bibliothek geprüft.

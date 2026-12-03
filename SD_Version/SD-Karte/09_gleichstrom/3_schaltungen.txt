@@ -1,0 +1,74 @@
+titel: WIDERSTANDSSCHALTUNGEN
+art: lernkarten
+
+# Quelle: Grundlagenmodul (Kapitel 9 bis 12), Übungsblätter Reihen-,
+# Parallel- und gemischte Schaltungen
+
+=== Ohmsches Gesetz
+U = R · I
+I = U / R
+R = U / I
+Widerstand R in Ohm (Ω). Bei konstantem R ist der Strom proportional zur Spannung (Gerade im I-U-Diagramm).
+Leitwert G = 1 / R in Siemens (S).
+
+=== Reihenschaltung
+bild: et.reihe
+Strom: überall gleich, I = I1 = I2
+Spannung: U = U1 + U2 + … (Maschenregel)
+Widerstand: Rges = R1 + R2 + …
+Am größten Widerstand fällt die größte Spannung ab.
+
+=== Parallelschaltung
+bild: et.parallel
+Spannung: überall gleich, U = U1 = U2
+Strom: I = I1 + I2 + … (Knotenregel: Summe der zufließenden = Summe der abfließenden Ströme)
+Widerstand: 1/Rges = 1/R1 + 1/R2 + …
+Zwei Widerstände: Rges = R1 · R2 / (R1 + R2). n gleiche: Rges = R / n.
+Rges ist immer kleiner als der kleinste Teilwiderstand. Durch den kleinsten Widerstand fließt der größte Strom.
+
+=== Reihe: Aufgaben
+1. Rges = 6 kΩ, R1 = 800 Ω, R3 = 400 Ω. R2?
+2. Rges = 300 Ω, R1 = 80 Ω, R2 = 180 Ω, I = 200 mA. U, R3, U1 bis U3?
+loesung:
+    1. R2 = 6000 - 800 - 400 = 4800 Ω
+    2. R3 = 300 - 80 - 180 = 40 Ω; U = 0,2 A · 300 Ω = 60 V
+    U1 = 16 V, U2 = 36 V, U3 = 8 V
+
+=== Vorwiderstand
+Eine Glühlampe 110 V / 40 W nimmt 0,36 A auf. Sie soll am 230-V-Netz betrieben werden. Vorwiderstand (E12-Reihe)?
+loesung:
+    Am Vorwiderstand: 230 V - 110 V = 120 V
+    Rv = 120 V / 0,36 A ≈ 333 Ω
+    Gewählt aus E12: 330 Ω
+
+=== Parallel: Aufgaben
+1. R1 = 36 Ω, R2 = 48 Ω, R3 = 60 Ω parallel. Gges, Rges?
+2. I1 = 0,5 A, I2 = 0,2 A, R1 = 24 Ω, R3 = 10 Ω. U, R2, I3, I, R?
+loesung:
+    1. Gges = 1/36 + 1/48 + 1/60 = 47/720 S ≈ 0,0653 S; Rges ≈ 15,3 Ω
+    2. U = 0,5 A · 24 Ω = 12 V; R2 = 12 V / 0,2 A = 60 Ω; I3 = 1,2 A
+    I = 1,9 A; R = 12 V / 1,9 A ≈ 6,32 Ω
+
+=== Gemischt 1
+R1 = 20 Ω in Reihe zu R2 = 60 Ω || R3 = 120 Ω, U = 120 V.
+loesung:
+    R23 = 60 · 120 / 180 = 40 Ω; Rges = 60 Ω
+    I = 120 V / 60 Ω = 2 A
+    U1 = 40 V, U23 = 80 V
+    I2 = 80 V / 60 Ω ≈ 1,33 A; I3 = 80 V / 120 Ω ≈ 0,67 A
+
+=== Gemischt 2
+R1 = 60 Ω und R2 = 240 Ω in Reihe, R3 = 600 Ω parallel dazu, U = 220 V.
+loesung:
+    R12 = 300 Ω; Rges = 300 · 600 / 900 = 200 Ω
+    I = 220 V / 200 Ω = 1,1 A
+    I3 = 220 V / 600 Ω ≈ 0,37 A; I12 ≈ 0,73 A
+    U1 = 0,733 A · 60 Ω = 44 V; U2 = 176 V; U3 = 220 V
+
+=== Gemischt 3
+U = 12 V, R1 = 24 Ω parallel zu (R2 = 16 Ω + R3 = 12 Ω + R4 = 8 Ω).
+loesung:
+    R234 = 36 Ω; Rges = 24 · 36 / 60 = 14,4 Ω
+    I = 12 V / 14,4 Ω ≈ 0,83 A
+    I1 = 0,5 A; I234 = 12 V / 36 Ω ≈ 0,33 A
+    U2 ≈ 5,33 V; U3 = 4 V; U4 ≈ 2,67 V

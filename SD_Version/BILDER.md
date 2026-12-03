@@ -193,6 +193,14 @@ Automatisch erzeugt von `Werkzeuge/bilder_liste.py`.
 | `mech.hebel` | 08_mechanik/3_hebelgesetz.txt: Hebelgesetz |
 | `gr.hochofen` | 07_grundlagen/6_stahlherstellung.txt: Hochofen |
 | `gr.stahlweg` | 07_grundlagen/6_stahlherstellung.txt: Überblick |
+| `et.potential` | 09_gleichstrom/1_grundlagen.txt: Potential |
+| `et.reihe` | 09_gleichstrom/3_schaltungen.txt: Reihenschaltung |
+| `et.parallel` | 09_gleichstrom/3_schaltungen.txt: Parallelschaltung |
+| `et.spannungsteiler` | 09_gleichstrom/4_teiler_bruecke.txt: Unbelasteter Teiler |
+| `et.bruecke` | 09_gleichstrom/4_teiler_bruecke.txt: Brückenschaltung |
+| `et.strom_zeit` | 09_gleichstrom/2_sicherheit.txt: Strom-Zeit-Bereiche |
+| `et.ntc` | 09_gleichstrom/6_sensoren.txt: NTC |
+| `et.ldr` | 09_gleichstrom/6_sensoren.txt: LDR |
 
 ## Schnittstellen-Bilder (`verbindung:`)
 

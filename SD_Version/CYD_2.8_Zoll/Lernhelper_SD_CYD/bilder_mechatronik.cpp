@@ -2288,6 +2288,171 @@ void gr_stahlweg(lv_obj_t *f)
 }
 
 
+// ============================================================
+// GLEICHSTROM
+// ============================================================
+
+// Turm aus vier Batterien mit Potentialen
+void et_potential(lv_obj_t *f)
+{
+    static const char *const T[] = { "A  0 V", "B  1,5 V", "C  3 V", "D  4,5 V", "E  6 V" };
+    for (int i = 0; i < 4; i++)
+    {
+        rechteck(f, 40, 80 - i * 24, 30, 22);
+        beschriftung(f, "1,5 V", 76, 82 - i * 24, GRAU);
+    }
+    for (int i = 0; i < 5; i++)
+    {
+        int y = 102 - i * 24;
+        farblinie(f, { P(30, y), P(140, y) }, i == 0 ? BLAU : GELB, 1);
+        beschriftung(f, T[i], 146, y - 9, i == 0 ? BLAU : GELB);
+    }
+    farbpfeil(f, P(236, 6), P(236, 100), ROT);
+    beschriftung(f, "UEA", 244, 40, ROT);
+    beschriftung(f, "= 6 V", 242, 56, ROT);
+}
+
+// Quelle links, zwei Widerstände in Reihe
+void et_reihe(lv_obj_t *f)
+{
+    linie(f, { P(30, 20), P(110, 20) });
+    bt_widerstand(f, 130, 20, false, "R1");
+    linie(f, { P(150, 20), P(240, 20), P(240, 40) });
+    bt_widerstand(f, 240, 60, true, "R2");
+    linie(f, { P(240, 80), P(240, 100), P(30, 100), P(30, 80) });
+    bt_batterie(f, 30, 60, true, nullptr);
+    linie(f, { P(30, 40), P(30, 20) });
+    farbpfeil(f, P(60, 12), P(90, 12), ROT);
+    beschriftung(f, "I", 70, -4, ROT);
+    beschriftung(f, "U", 6, 52, GELB);
+    beschriftung(f, "I überall gleich", 80, 70, GELB);
+}
+
+// Quelle links, zwei Widerstände parallel
+void et_parallel(lv_obj_t *f)
+{
+    linie(f, { P(30, 20), P(240, 20) });
+    linie(f, { P(30, 100), P(240, 100) });
+    linie(f, { P(30, 20), P(30, 40) });
+    bt_batterie(f, 30, 60, true, nullptr);
+    linie(f, { P(30, 80), P(30, 100) });
+    linie(f, { P(150, 20), P(150, 40) });
+    bt_widerstand(f, 150, 60, true, "R1");
+    linie(f, { P(150, 80), P(150, 100) });
+    linie(f, { P(240, 20), P(240, 40) });
+    bt_widerstand(f, 240, 60, true, "R2");
+    linie(f, { P(240, 80), P(240, 100) });
+    punkt(f, 150, 20);
+    punkt(f, 150, 100);
+    farbpfeil(f, P(60, 12), P(100, 12), ROT);
+    beschriftung(f, "I = I1 + I2", 60, 26, ROT);
+    beschriftung(f, "U", 6, 52, GELB);
+}
+
+// Unbelasteter Spannungsteiler
+void et_spannungsteiler(lv_obj_t *f)
+{
+    linie(f, { P(80, 4), P(80, 14) });
+    bt_widerstand(f, 80, 34, true, "R1");
+    linie(f, { P(80, 54), P(80, 66) });
+    bt_widerstand(f, 80, 86, true, "R2");
+    linie(f, { P(80, 106), P(80, 108) });
+    punkt(f, 80, 60);
+    linie(f, { P(80, 60), P(170, 60) });
+    linie(f, { P(80, 108), P(170, 108) });
+    punkt(f, 170, 60);
+    punkt(f, 170, 108);
+    farbpfeil(f, P(30, 6), P(30, 104), GELB);
+    beschriftung(f, "U", 12, 46, GELB);
+    farbpfeil(f, P(190, 62), P(190, 104), BLAU);
+    beschriftung(f, "U20", 198, 74, BLAU);
+    beschriftung(f, "IL = 0", 200, 40, GRAU);
+}
+
+// Brückenschaltung: zwei Teiler, Messgerät zwischen A und B
+void et_bruecke(lv_obj_t *f)
+{
+    linie(f, { P(60, 4), P(220, 4) });
+    linie(f, { P(60, 108), P(220, 108) });
+    linie(f, { P(60, 4), P(60, 12) });
+    bt_widerstand(f, 60, 32, true, "R1");
+    linie(f, { P(60, 52), P(60, 60) });
+    bt_widerstand(f, 60, 80, true, "R2");
+    linie(f, { P(60, 100), P(60, 108) });
+    linie(f, { P(220, 4), P(220, 12) });
+    bt_widerstand(f, 220, 32, true, "R3");
+    linie(f, { P(220, 52), P(220, 60) });
+    bt_widerstand(f, 220, 80, true, "R4");
+    linie(f, { P(220, 100), P(220, 108) });
+    punkt(f, 60, 56);
+    punkt(f, 220, 56);
+    linie(f, { P(60, 56), P(120, 56) });
+    linie(f, { P(160, 56), P(220, 56) });
+    kreis(f, 140, 56, 20, "V");
+    beschriftung(f, "A", 44, 40, GELB);
+    beschriftung(f, "B", 228, 40, GELB);
+    beschriftung(f, "UAB", 126, 80, GELB);
+}
+
+// Strom-Zeit-Bereiche (vereinfacht)
+void et_strom_zeit(lv_obj_t *f)
+{
+    pfeil(f, P(30, 100), P(272, 100), 1);
+    pfeil(f, P(30, 100), P(30, 2), 1);
+    beschriftung(f, "t", 14, 0, GRAU);
+    beschriftung(f, "I", 262, 82, GRAU);
+    farblinie(f, { P(60, 100), P(60, 6) }, GELB, 2);
+    farblinie(f, { P(110, 100), P(110, 6) }, ORANGE, 2);
+    farblinie(f, { P(150, 6), P(200, 100) }, ROT, 2);
+    farblinie(f, { P(190, 6), P(210, 60), P(250, 100) }, ROT, 3);
+    beschriftung(f, "1", 40, 40, GELB);
+    beschriftung(f, "2", 80, 40, ORANGE);
+    beschriftung(f, "3", 140, 60, ROT);
+    beschriftung(f, "4", 236, 30, ROT);
+    beschriftung(f, "AC-", 34, 20, GRAU);
+}
+
+// NTC: Kennlinie fällt mit der Temperatur
+void et_ntc(lv_obj_t *f)
+{
+    bt_ntc(f, 50, 50, true, nullptr);
+    pfeil(f, P(110, 100), P(272, 100), 1);
+    pfeil(f, P(110, 100), P(110, 2), 1);
+    beschriftung(f, "R", 94, 0, GRAU);
+    beschriftung(f, "θ", 260, 82, GRAU);
+    lv_point_precise_t p[16];
+    for (int i = 0; i < 16; i++)
+    {
+        float t = i / 15.0f;
+        p[i].x = 116 + 150 * t;
+        p[i].y = 96 - 86 * expf(-3.5f * t);
+    }
+    linie(f, p, 16, 2);
+    umfaerben(f, 1, GELB);
+    beschriftung(f, "θ ↑  R ↓", 170, 30, GELB);
+}
+
+// LDR: Widerstand fällt mit der Beleuchtung
+void et_ldr(lv_obj_t *f)
+{
+    bt_ldr(f, 50, 50, true, nullptr);
+    pfeil(f, P(110, 100), P(272, 100), 1);
+    pfeil(f, P(110, 100), P(110, 2), 1);
+    beschriftung(f, "R", 94, 0, GRAU);
+    beschriftung(f, "E", 260, 82, GRAU);
+    lv_point_precise_t p[16];
+    for (int i = 0; i < 16; i++)
+    {
+        float t = i / 15.0f;
+        p[i].x = 116 + 150 * t;
+        p[i].y = 96 - 86 / (1 + 10 * t);
+    }
+    linie(f, p, 16, 2);
+    umfaerben(f, 1, GELB);
+    beschriftung(f, "hell: R klein", 160, 30, GELB);
+}
+
+
 // ------------------------------------------------------------
 // Namen der Bilder
 // ------------------------------------------------------------
@@ -2398,6 +2563,14 @@ extern const BildEintrag BILDER_MECHATRONIK[] =
     { "mech.hebel", mech_hebel },
     { "gr.hochofen", gr_hochofen },
     { "gr.stahlweg", gr_stahlweg },
+    { "et.potential", et_potential },
+    { "et.reihe", et_reihe },
+    { "et.parallel", et_parallel },
+    { "et.spannungsteiler", et_spannungsteiler },
+    { "et.bruecke", et_bruecke },
+    { "et.strom_zeit", et_strom_zeit },
+    { "et.ntc", et_ntc },
+    { "et.ldr", et_ldr },
 };
 
 extern const int ANZAHL_BILDER_MECHATRONIK = ANZAHL_VON(BILDER_MECHATRONIK);

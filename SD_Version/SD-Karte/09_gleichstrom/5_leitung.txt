@@ -1,0 +1,87 @@
+titel: LEITUNG, SCHUTZ
+art: lernkarten
+
+# Quelle: Mappe "Abteilungsfest" (Schutzeinrichtungen, Leitung,
+# Leitungswiderstand, Spannungsfall, Lichterkette)
+
+=== Leitungsschutzschalter
+Schützt Leitungen und Betriebsmittel vor Überlastung und Kurzschluss. Wiedereinschaltbar.
+Thermischer Auslöser (Bimetall): verzögert bei Überlast, je größer der Strom, desto schneller.
+Elektromagnetischer Auslöser (Spule mit Schlaganker): sofort bei Kurzschluss.
+Freiauslösung: löst auch aus, wenn der Hebel festgehalten wird.
+Bemessungsstrom: Strom, den der LS dauerhaft führen kann, ohne auszulösen.
+
+=== Charakteristik
+B16: Bemessungsstrom 16 A, Charakteristik B.
+B: magnetische Auslösung bei 3- bis 5-fachem Nennstrom
+C: 5- bis 10-fach
+D: 10- bis 20-fach
+Beispiel B16 mit 19,6 A: 19,6 / 16 = 1,23-fach → nur der thermische Auslöser greift (verzögert).
+
+=== Schmelzsicherung
+Porzellankörper mit Quarzsand (Funkenlöschung), Schmelzleiter, Haltedraht, Feder und Kennmelder.
+Bei zu großem Strom schmilzt der Leiter, der Kennmelder fällt heraus, die Sicherung muss getauscht werden.
+Je höher der Strom, desto kürzer die Auslösezeit. Schutz von Leitungen gegen Überlast und Kurzschluss.
+
+=== FI-Schutzschalter
+Fehlerstromschutzschalter (RCD) schützt Personen und Nutztiere bei direktem und indirektem Berühren.
+Der Summenstromwandler vergleicht den Strom in L und N. Im Normalfall ist die Summe null. Fließt ein Teil über PE oder einen Menschen ab, entsteht eine Differenz. Überschreitet sie IΔN (z. B. 30 mA), schaltet der FI sofort ab.
+IN: Bemessungsstrom (z. B. 25 A). Monatlich mit der Prüftaste testen.
+Kein Schutz gegen Überlast und Kurzschluss!
+
+=== Was löst aus?
+1. Bier in der Mehrfachsteckdose
+2. Mehrere Gäste stehen auf der Zuleitung
+3. N berührt das Gehäuse
+4. N berührt den Außenleiter L
+5. Wasser an der Wand, läuft nicht hinein
+loesung:
+    1. Schmelzsicherung, FI und LS möglich
+    2. keine
+    3. FI-Schutzschalter
+    4. LS-Schalter bzw. Schmelzsicherung (Kurzschluss)
+    5. keine
+
+=== Abteilungsfest B16
+Geräte: Heizstrahler 9,13 A, Lichterkette 1,73 A, Musikanlage 0,25 A, Kühlschrank 1,0 A, 2 Kochplatten 2 · 4,2 A. Reicht ein B16?
+loesung:
+    Iges = 9,13 + 1,73 + 0,25 + 1,0 + 8,4 ≈ 20,5 A > 16 A
+    Nein, der LS löst (verzögert) aus.
+    Mit Tischgrill 1,5 kW: I = 1500 W / 230 V ≈ 6,5 A mehr, ca. 27 A.
+
+=== Leitungen
+Aufbau: Mantel, Füllmaterial, Isolierung, Leiter (Kupferdraht); Leiter mit Isolierung = Ader.
+Aderfarben (Tabellenbuch): Schutzleiter grün-gelb, Neutralleiter blau, Außenleiter braun, schwarz, grau.
+H05VV-F 3G1,5: H harmonisiert, 05 = 300/500 V, V PVC-Isolierung, V PVC-Mantel, F feindrähtig, 3 Adern, G mit Schutzleiter, 1,5 mm².
+
+=== Leitungswiderstand
+R = ρ · l / A
+Kupfer: ρ = 0,0178 Ω·mm²/m
+Hin- und Rückleiter! Bei einer Leitung der Länge l: R = ρ · 2 · l / A
+Je länger und dünner, desto größer R. Je wärmer, desto größer R (Kupfer).
+
+=== Kabeltrommel
+Lichterkette (RL = 264,5 Ω) an einer Kabeltrommel 90 m, 1,5 mm² Kupfer, 230 V.
+loesung:
+    R = 0,0178 · 180 / 1,5 ≈ 2,14 Ω
+    I = 230 V / 266,6 Ω ≈ 0,86 A
+    U1 ≈ 228,2 V an der Lichterkette, U2 ≈ 1,84 V an der Leitung
+    Spannungsfall an der Leitung: die Lichterkette leuchtet schwächer.
+
+=== Spannungsfall
+Grenzwerte: DIN VDE 0100-520: vom Zähler bis zum Verbraucher max. 3 % (Beleuchtung) bzw. 5 % (andere Verbraucher). DIN 18015-1: Hausanschluss bis Zähler max. 0,5 %.
+Δu = ΔU / U · 100 %
+
+=== Aufgabe: 10 m Leitung
+Kupfer, 10 m, 1,5 mm², I = 16 A, U = 230 V.
+loesung:
+    R = 0,0178 · 20 / 1,5 ≈ 0,237 Ω
+    ΔU = 16 A · 0,237 Ω ≈ 3,8 V
+    Δu = 3,8 / 230 · 100 % ≈ 1,65 %
+
+=== Aufgabe: Querschnitt
+Kupfer, 20 m, I = 16 A, ΔU höchstens 6,9 V. Mindestquerschnitt?
+loesung:
+    R = 6,9 V / 16 A ≈ 0,431 Ω
+    A = ρ · 2 · l / R = 0,0178 · 40 / 0,431 ≈ 1,65 mm²
+    Gewählt: 2,5 mm²

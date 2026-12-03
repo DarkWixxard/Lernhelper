@@ -1,0 +1,58 @@
+titel: SPANNUNGSTEILER
+art: lernkarten
+
+# Quelle: Unbelasteter / belasteter Spannungsteiler, Brückenschaltung
+
+=== Unbelasteter Teiler
+bild: et.spannungsteiler
+Zwei Widerstände in Reihe, die Teilspannung U20 wird an R2 abgegriffen. Unbelastet heißt: Leerlauf, es hängt kein Verbraucher am Ausgang, IL = 0 A.
+Merksatz: Die Teilspannung verhält sich zur Gesamtspannung wie der Teilwiderstand zum Gesamtwiderstand.
+U20 / U = R2 / (R1 + R2)
+U20 = U · R2 / (R1 + R2)
+Mit einem Potentiometer lässt sich U20 stufenlos von 0 V bis U einstellen.
+
+=== Teiler: Aufgaben 1
+1. R1 = 100 Ω, R2 = 50 Ω, U = 20 V. U20?
+2. R1 = 22 kΩ, R2 = 10 kΩ an 230 V. I, U1, U2?
+loesung:
+    1. U20 = 20 V · 50 / 150 ≈ 6,67 V
+    2. I = 230 V / 32 kΩ ≈ 7,19 mA
+    U1 ≈ 158,1 V; U2 ≈ 71,9 V
+
+=== Teiler: Aufgaben 2
+3. Poti 300 Ω an 12 V soll 2,5 V liefern. R1, R2?
+4. 24 V auf 6 V, R1 = 1,8 kΩ. R2?
+loesung:
+    3. R2 = 300 Ω · 2,5 V / 12 V = 62,5 Ω; R1 = 237,5 Ω
+    4. U1 = 18 V, I = 18 V / 1,8 kΩ = 10 mA
+    R2 = 6 V / 10 mA = 600 Ω
+
+=== Belasteter Teiler
+Wird ein Verbraucher RL parallel zu R2 angeschlossen, sinkt die Ausgangsspannung (Spannungseinbruch).
+Re = R2 · RL / (R2 + RL); U2 = U · Re / (R1 + Re)
+Querstromverhältnis q = Iq / IL. Faustregel: q ≥ 10, der Querstrom durch R2 soll mindestens 10-mal so groß sein wie der Laststrom, dann bleibt U2 stabil (RL viel größer als R2).
+
+=== Brückenschaltung
+bild: et.bruecke
+Parallelschaltung zweier Spannungsteiler. Zwischen den Mittelpunkten A und B liegt die Brückenspannung UAB.
+Abgeglichen: R1/R2 = R3/R4 → UAB = 0 V
+Unabgeglichen: UAB = UA - UB ≠ 0
+UA = U · R2 / (R1 + R2), UB = U · R4 / (R3 + R4)
+Anwendung: unbekannte Widerstände messen, Sensoren (DMS, NTC).
+
+=== Brücke: Aufgaben
+Abgeglichene Brücke:
+a) R1 = 20 Ω, R2 = 40 Ω, R4 = 30 Ω: R3?
+b) R2 = 66 Ω, R3 = 25 Ω, R4 = 75 Ω: R1?
+c) R1 = 10 kΩ, R2 = 50 Ω, R3 = 2 kΩ: R4?
+loesung:
+    a) R3 = R1 · R4 / R2 = 15 Ω
+    b) R1 = R2 · R3 / R4 = 22 Ω
+    c) R4 = R2 · R3 / R1 = 10 Ω
+
+=== Prüfung: Brücke
++20 V, links R1 = 33 kΩ oben, R2 = 47 kΩ unten; rechts R3 = 18 kΩ oben, R4 = 39 kΩ unten. UAB?
+loesung:
+    UA = 20 V · 47 / 80 = 11,75 V
+    UB = 20 V · 39 / 57 ≈ 13,68 V
+    UAB = UA - UB ≈ -1,93 V (Antwort 4)

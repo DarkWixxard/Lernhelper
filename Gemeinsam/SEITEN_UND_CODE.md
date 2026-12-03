@@ -29,6 +29,7 @@ Hardware, Einrichtung und Fehlersuche stehen in der Dokumentation des jeweiligen
 |---|---|---|
 | **Maschinenelemente** | Achsen und Wellen, Fragen, Quiz, Führungen, Kupplungen, Fügen, Schrauben und Muttern, Fragen Fügen, Quiz, Löten/Kleben/Pressverband | 29 + 10 + 9 + 7 + 17 + 17 Lernkarten, 36 + 38 Fragen |
 | **Toleranzen / Passungen** | Grundbegriffe, Toleranzangaben, Passungsarten, Grenzpassungen (mit Rechenbeispielen), Abkürzungen, Quiz | 45 Lernkarten, 27 Abkürzungen |
+| **Gleichstrom** | Grundlagen, Gefahren/Sicherheit, Widerstandsschaltungen, Spannungsteiler, Leitung/Schutz, NTC/LDR/DMS, Leistung/Arbeit, Prüfungsaufgaben, Fragen, Quiz | 70 Lernkarten, 33 Fragen |
 | **Wechselstrom** | Grundlagen, Oszilloskop, Effektivwert, Zeiger und Winkel, R, L und C, Leistung, Übungen, Formeln, Quiz | 63 Lernkarten, 24 Formeln |
 | **Fertigungsorganisation** | Organisationsformen, Fragen, Quiz | 19 Lernkarten, 30 Fragen |
 | **Fertigungsverfahren** | Bohren, Drehen, Fräsen, Biegen, Fragen, Quiz, Kunststoff formen, Keil und Spanen, Feilen und Sägen, Umformen und Schweißen | 105 Lernkarten, 66 Fragen |
@@ -37,7 +38,7 @@ Hardware, Einrichtung und Fehlersuche stehen in der Dokumentation des jeweiligen
 | **Politik und Gesellschaft** | Grundgesetz, Grundrechte, Quiz | 16 Lernkarten, 17 Grundrechte |
 | **Einstellungen** | Lernen, Gerät | Abfragerichtung, Mischen, Gewusste überspringen, Auf Karte 1, Gewusst löschen, Helligkeit, Bildschirm aus, Button-Farbe, Touch kalibrieren, Info |
 
-Die Inhalte kommen aus den Arbeitsblättern der Berufsschule: *Achsen und Wellen*, *Grundbegriffe an Passungen / Toleranzangaben*, *Passungsarten*, *Grenzpassungen*, *Führungen*, *Metallbalgkupplung / Kupplungsberechnung*, *AC-Modul Mechatroniker*, *Organisationsformen in der Produktion* (mit Tafelbild und Notiz) und *Grundgesetz / Grundrechte* (PuG), *Bohrwerkzeuge / Bohren*, *Drehen* (Drehmaschine, Drehverfahren, Schneidengeometrie, Spanungsgrößen, Schnittdaten), *Fräsen* (Verfahren, Werkzeuge, Zerspangrößen, Rechenübung), *Biegen / gestreckte Länge I und II*, *Fügen*, *Stationenlernen Schrauben*, *Werkstoffe und ihre Einteilung*, *Flächenberechnung*, *Stahlbezeichnungen*, *Nichteisenmetalle*, *Wiederholung Werkstoffe*, *Mechanische Spannung / Festigkeitsberechnung*, *Löten und Kleben*, *Pressverband*, *Kunststoffformgebung*, *Schweißverfahren*, *Umformen*, *Keil als Werkzeugschneide*, *Feilen*, *Sägen*, *Stahlherstellung*, *Winkelfunktionen*, *Kräfte und ihre Darstellung* und *Hebelgesetz*. Die Lücken der Arbeitsblätter sind als Text oder als Lösung zum Aufdecken ausgefüllt, alle Rechenaufgaben sind nachgerechnet, die Bilder sind neu gezeichnet (104 Zeichnungen).
+Die Inhalte kommen aus den Arbeitsblättern der Berufsschule: *Achsen und Wellen*, *Grundbegriffe an Passungen / Toleranzangaben*, *Passungsarten*, *Grenzpassungen*, *Führungen*, *Metallbalgkupplung / Kupplungsberechnung*, *AC-Modul Mechatroniker*, *Organisationsformen in der Produktion* (mit Tafelbild und Notiz) und *Grundgesetz / Grundrechte* (PuG), *Bohrwerkzeuge / Bohren*, *Drehen* (Drehmaschine, Drehverfahren, Schneidengeometrie, Spanungsgrößen, Schnittdaten), *Fräsen* (Verfahren, Werkzeuge, Zerspangrößen, Rechenübung), *Biegen / gestreckte Länge I und II*, *Fügen*, *Stationenlernen Schrauben*, *Werkstoffe und ihre Einteilung*, *Flächenberechnung*, *Stahlbezeichnungen*, *Nichteisenmetalle*, *Wiederholung Werkstoffe*, *Mechanische Spannung / Festigkeitsberechnung*, *Löten und Kleben*, *Pressverband*, *Kunststoffformgebung*, *Schweißverfahren*, *Umformen*, *Keil als Werkzeugschneide*, *Feilen*, *Sägen*, *Stahlherstellung*, *Winkelfunktionen*, *Kräfte und ihre Darstellung*, *Hebelgesetz*, *Grundlagenmodul Gleichstrom*, *Mappe Abteilungsfest* (Schutzeinrichtungen, Leitungen, NTC, LDR, DMS), *Brückenschaltung / Spannungsteiler* und *Projekt Kochplatte*. Die Lücken der Arbeitsblätter sind als Text oder als Lösung zum Aufdecken ausgefüllt, alle Rechenaufgaben sind nachgerechnet, die Bilder sind neu gezeichnet (112 Zeichnungen).
 
 In jedem Bereich öffnet die **Lupe oben rechts** eine Suchliste mit allen Karten des Bereichs.
 
@@ -149,6 +150,8 @@ Ein Knopf pro Bereich, dahinter **Einstellungen**. Kommen weitere Themen dazu, k
 
 ![Hebelgesetz](../CYD_2.8_Zoll/bilder/30_hebel.png)
 
+![Brückenschaltung](../CYD_2.8_Zoll/bilder/31_bruecke.png) ![NTC](../CYD_2.8_Zoll/bilder/32_ntc.png)
+
 Farben in den Zeichnungen: **Blau** = Bohrung, Achse bzw. Strom, **Orange** = Welle, **Gelb** in Diagrammen = Spannung, **Rot** = Kräfte und Fehler, **Gelb** = das Wichtige. Formeln und Tabellen stehen im dunklen Kasten in einer Schrift mit gleich breiten Zeichen, damit die Spalten stimmen. Aufgaben haben unten „Tippen für die Lösung“.
 
 ### Karteikarten und Quiz
@@ -250,7 +253,7 @@ Auf dem Waveshare ist die Fläche für Bilder breiter als die 280 Punkte eines B
 Alle vier Programme (CYD und Waveshare, normal und SD-Version) wurden auf dem PC mit **LVGL 9.2** und einem Ersatz für die Hardware übersetzt (ohne Warnungen) und ausgeführt. Die SD-Version liest dabei die Textdateien direkt aus `SD_Version/SD-Karte/`. Ein Testprogramm
 
 1. öffnet jeden Bereich und jeden Stapel über die echten Knöpfe,
-2. blättert durch **jede einzelne Karte** (724 Karten), deckt jede Lösung auf und schiebt den Inhalt bis ganz nach unten,
+2. blättert durch **jede einzelne Karte** (827 Karten), deckt jede Lösung auf und schiebt den Inhalt bis ganz nach unten,
 3. öffnet beide Quiz und beantwortet eine Frage,
 4. öffnet die Suchliste und die Einstellungen,
 5. macht von allem Bilder. Die Bilder wurden angeschaut (Zeichnungen, abgeschnittene Titel, Überlappungen).

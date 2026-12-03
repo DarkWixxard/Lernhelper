@@ -1,0 +1,71 @@
+titel: GRUNDLAGEN
+art: lernkarten
+
+# Quelle: Grundlagenmodul Gleichstrom (Kapitel 1 bis 8)
+
+=== Energieformen
+Elektrizität ist eine Energieform. Weitere: thermische, mechanische (potenzielle und kinetische), chemische Energie und Licht.
+Vorteile elektrischer Energie: große Mengen lassen sich weit transportieren und leicht in andere Energieformen umwandeln.
+Merke: Energie kann nicht verbraucht, nur umgewandelt werden.
+
+=== Atom und Ladung
+Bohrsches Atommodell: Protonen (positiv) und Neutronen (keine Ladung) im Kern, Elektronen (negativ) in der Hülle.
+Gleichartige Ladungen stoßen sich ab, ungleichartige ziehen sich an.
+Ladung: Formelzeichen Q, Einheit Coulomb (C). 1 C ≈ 6,25 · 10^18 Elementarladungen.
+Elementarladung (kleinste Ladung, die eines Elektrons): 1,602 · 10^-19 C.
+
+=== Spannung
+Zwischen getrennten ungleichartigen Ladungen entsteht eine Spannung U, Einheit Volt (V).
+Pluspol: Elektronenmangel. Minuspol: Elektronenüberschuss.
+Spannung ist der Unterschied zwischen zwei Potentialen (Potentialdifferenz). Der Spannungspfeil an der Quelle zeigt vom Plus- zum Minuspol.
+
+=== Potential
+bild: et.potential
+Das Potential φ ist die „Höhe“ eines Punktes gegenüber einem Bezugspunkt (φ = 0 V), wie die Ebene in einem Turm.
+Beispiel: 4 Batterien à 1,5 V übereinander, Bezugspunkt A: φB = 1,5 V, φC = 3 V, φD = 4,5 V, φE = 6 V.
+UEA = φE - φA = 6 V
+UBE = φB - φE = -4,5 V (Richtung beachten!)
+
+=== Strom
+Die Stromstärke gibt an, wie viele Elektronen in einer bestimmten Zeit durch den Leiterquerschnitt fließen.
+I = Q / t, Einheit Ampere (A), 1 A = 1 C/s
+Grundlage für Strom: freie Elektronen, die sich gerichtet in einem metallischen Leiter bewegen. Dazu braucht man einen geschlossenen Stromkreis (Quelle, Leitung, Verbraucher).
+
+=== DC, AC, Drehstrom
+Gleichstrom (DC): fließt immer in eine Richtung.
+Wechselstrom (AC): wechselt ständig seine Richtung.
+Drehstrom: drei um 120° versetzte Wechselströme in drei Leitungen (auch Kraftstrom, Starkstrom).
+Ursache und Wirkung: Gleichspannung bewirkt Gleichstrom, Wechselspannung Wechselstrom.
+
+=== Spannungserzeugung
+Induktion: Leiter und Magnetfeld bewegen sich zueinander (Generator).
+Chemische Wirkung: zwei Metalle im Elektrolyt (galvanisches Element, Batterie, Akku).
+Wärme: Thermoelement (Temperatur messen).
+Licht: Fotoelement, Solarzelle.
+Kristallverformung: Piezo-Kristall (Feuerzeug, Drucker).
+Reibung: elektrostatische Aufladung (Gewitter, Lackieren).
+
+=== Wirkungen des Stroms
+Wärmewirkung: Föhn, Herd, Wasserkocher, Tauchsieder
+Lichtwirkung: Glühlampe, LED, Leuchtstoffröhre
+Magnetische Wirkung: Elektromagnet, Relais, Motor, Lautsprecher, MRT
+Chemische Wirkung: Galvanisieren, Elektrolyse, Akku laden
+Physiologische Wirkung: Muskelkrampf, EKG, EMS-Gerät
+Den Strom selbst sieht man nicht, nur seine Wirkungen.
+
+=== Einheitenvorsätze
+code:
+    G  Giga   10^9
+    M  Mega   10^6
+    k  Kilo   10^3
+    m  Milli  10^-3
+    µ  Mikro  10^-6
+    n  Nano   10^-9
+    p  Piko   10^-12
+Beispiele: 18 mV = 0,018 V; 0,32 A = 320 mA; 0,47 MΩ = 470 kΩ; 100 nF = 0,1 µF; 1180 mC = 1,18 C.
+
+=== Analoges Messgerät
+Vielfachinstrument (z. B. UNIGOR): erst den Messbereich wählen, dann auf der passenden Skala ablesen und mit dem Bereichsendwert umrechnen.
+Unbekannte Spannung: immer im größten Messbereich beginnen.
+Die Ohm-Skala wird von rechts nach links abgelesen.
+Nach dem Messen: Schalter auf „Aus“ bzw. höchsten Spannungsbereich.

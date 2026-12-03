@@ -1,0 +1,103 @@
+titel: FRAGEN
+art: karteikarten
+quiz: QUIZ
+umkehrbar: nein
+
+=== Einheit der Ladung
+Coulomb (C)
+
+=== Strom
+I = Q / t
+
+=== Elektronenmangel
+Pluspol
+
+=== Spannung als Unterschied zweier Potentiale
+Potentialdifferenz
+
+=== Föhn, Herd
+Wärmewirkung
+
+=== Relais, Motor
+magnetische Wirkung
+
+=== Galvanisieren
+chemische Wirkung
+
+=== Batterie, Akku
+galvanisches Element
+
+=== Feuerzeug, Drucker
+Piezo-Kristall
+
+=== Wichtigste Regel bei Elektrounfällen
+Eigensicherung
+
+=== 1. Sicherheitsregel
+Freischalten
+
+=== 3. Sicherheitsregel
+Spannungsfreiheit feststellen
+
+=== Ohmsches Gesetz
+U = R · I
+
+=== Reihenschaltung: gleich ist
+der Strom
+
+=== Parallelschaltung: gleich ist
+die Spannung
+
+=== Knotenregel
+Summe I zu = Summe I ab
+
+=== Unbelasteter Teiler
+U20 = U · R2 / (R1 + R2)
+
+=== Abgeglichene Brücke
+R1 / R2 = R3 / R4
+
+=== Faustregel Querstromverhältnis
+q ≥ 10
+
+=== Leitungswiderstand
+R = ρ · l / A
+
+=== ρ von Kupfer
+0,0178 Ω·mm²/m
+
+=== Spannungsfall Beleuchtung max.
+3 %
+
+=== Heißleiter
+NTC
+
+=== Widerstand sinkt bei Licht
+LDR
+
+=== Dehnung: R wird
+größer
+
+=== B-Charakteristik löst aus bei
+3- bis 5-fachem Nennstrom
+
+=== Schützt Personen, 30 mA
+FI-Schutzschalter
+
+=== Leistung
+P = U · I
+
+=== Halbe Spannung: Leistung
+ein Viertel
+
+=== Arbeit
+W = P · t
+
+=== Gesamtwirkungsgrad
+η1 · η2 · η3 · …
+
+=== Aderfarbe Schutzleiter
+grün-gelb
+
+=== Aderfarbe Neutralleiter
+blau

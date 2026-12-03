@@ -1,0 +1,41 @@
+titel: GEFAHREN, SICHERHEIT
+art: lernkarten
+
+# Quelle: Grundlagenmodul (Kapitel 4 bis 6)
+
+=== Erste Hilfe
+1. Trennung des Opfers vom Stromkreis: Stromkreis unterbrechen (NOT-AUS, Sicherung) oder den Verunglückten mit einem isolierenden Gegenstand wegziehen (z. B. Holzbesen).
+Wichtigste Regel: Eigensicherung beachten!
+2. Hilfskräfte alarmieren (112, Hinweis „Elektrounfall“, Notarzt) und Erste Hilfe leisten.
+
+=== Notruf: 5 W
+Wo ist es passiert?
+Was ist passiert?
+Wie viele Personen sind betroffen?
+Wer ruft an?
+Welche Verletzungen liegen vor?
+Danach: Warten auf Rückfragen!
+
+=== Gefahren
+Vier Bereiche:
+• Durchströmungsunfall (Strom fließt über den Körper)
+• Verbrennungen durch Lichtbögen oder stark erwärmte Leiter
+• Zündung explosionsfähiger Atmosphären
+• Brand durch Kurzschluss, Überlastung oder Überhitzung
+Durchströmungsunfall: Der Körper wird Teil des geschlossenen Stromkreises. Die Schwere hängt ab von der Stromstärke durch den Körper und der Einwirkzeit.
+
+=== Strom-Zeit-Bereiche
+bild: et.strom_zeit
+AC-1: leicht stechende Wahrnehmung
+AC-2: unwillkürliche Muskelreaktionen, meist nicht schädlich (ab Loslassschwelle ca. 10 mA)
+AC-3: starke Muskelkontraktion, Störungen im Herz, meist kein organischer Schaden
+AC-4: Herzstillstand, Atemstillstand, Herzkammerflimmern (AC-4.1 bis 5 %, AC-4.2 bis 50 %, AC-4.3 über 50 %)
+Je größer der Strom und je länger er fließt, desto gefährlicher.
+
+=== 5 Sicherheitsregeln
+1. Freischalten
+2. Gegen Wiedereinschalten sichern
+3. Spannungsfreiheit feststellen (zweipoliger Spannungsprüfer!)
+4. Erden und kurzschließen (erst ab 1000 V Pflicht, zuerst erden)
+5. Benachbarte, unter Spannung stehende Teile abdecken oder abschranken
+Reihenfolge einhalten!

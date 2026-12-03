@@ -1,0 +1,39 @@
+titel: NTC, LDR, DMS
+art: lernkarten
+
+# Quelle: Lüftungssteuerung mit NTC, Lichtsteuerung mit LDR, DMS-Waage
+
+=== NTC
+bild: et.ntc
+NTC: Widerstand mit negativem Temperaturkoeffizienten, ein Heißleiter (im heißen Zustand leitet er besser).
+Steigende Temperatur → Widerstand sinkt. Sinkende Temperatur → Widerstand steigt.
+Nicht linear: Spannung und Strom sind nicht proportional, die Kennlinie ist keine Gerade.
+Gegenteil: PTC (Kaltleiter).
+
+=== Lüftungssteuerung
+NTC (20 kΩ bei 10 °C) in Reihe mit R2 = 10 kΩ an U = 15 V. UNTC und U2?
+loesung:
+    Rges = 30 kΩ; I = 15 V / 30 kΩ = 0,5 mA
+    UNTC = 0,5 mA · 20 kΩ = 10 V
+    U2 = 0,5 mA · 10 kΩ = 5 V
+    Wird es wärmer, sinkt RNTC und U2 steigt: das Relais schaltet die Lüftung ein.
+
+=== LDR
+bild: et.ldr
+LDR: lichtabhängiger Widerstand (Fotowiderstand).
+Steigende Beleuchtungsstärke → Widerstand sinkt. Dunkel → Widerstand steigt (einige kΩ bis MΩ).
+Im Unterricht gemessen: Raumlicht ca. 1 kΩ, mit Taschenlampe ca. 280 Ω.
+
+=== Lichtsteuerung
+LDR (100 Ω bei Sonne) in Reihe mit Lampe RB = 75 Ω an 15 V. Die Lampe braucht 7,5 bis 15 V. Leuchtet sie?
+loesung:
+    I = 15 V / 175 Ω ≈ 86 mA
+    UB = 75 Ω · 0,086 A ≈ 6,43 V < 7,5 V
+    Nein, die Lampe leuchtet bei Sonne nicht (so soll es sein).
+
+=== DMS
+Dehnungsmessstreifen: ein dünner, mäanderförmiger Draht auf einer Folie.
+R = ρ · l / A
+Dehnung: l größer, A kleiner → R größer.
+Stauchung: l kleiner, A größer → R kleiner.
+Anwendung: Waagen, Kraftmessung. Ausgewertet in einer Messbrücke: Im unbelasteten Zustand abgeglichen (RDMS = R2, R3 = R4, UAB = 0 V). Unter Last ändert sich RDMS, die Brückenspannung UAB zeigt das Gewicht.
