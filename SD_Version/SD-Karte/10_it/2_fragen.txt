@@ -1,0 +1,52 @@
+titel: FRAGEN
+art: karteikarten
+quiz: QUIZ
+umkehrbar: nein
+
+=== EVA
+Eingabe, Verarbeitung, Ausgabe
+
+=== RAM
+Arbeitsspeicher
+
+=== GPU
+Grafikprozessor
+
+=== Basis des Dualsystems
+2
+
+=== Ziffern im Hexsystem
+0 bis 9 und A bis F
+
+=== 1011 binär
+11
+
+=== FF hex
+255
+
+=== 12 dezimal binär
+1100
+
+=== Verbindet Geräte im selben Netz
+Switch
+
+=== Verbindet verschiedene Netze
+Router
+
+=== Gerät im Netzwerk (PC, SPS)
+Host
+
+=== Topologie des Internets
+vermascht
+
+=== Typisch im lokalen Netz
+Stern / Baum
+
+=== Hardware-Adresse, 48 Bit
+MAC-Adresse
+
+=== Veränderbare Netzadresse
+IP-Adresse
+
+=== Erreichbarkeit prüfen
+ping

@@ -1,0 +1,75 @@
+titel: KONDENSATOR (AED)
+art: lernkarten
+
+# Quelle: Projekt AED (Einführung, Kapazität, Laden/Entladen,
+# Schaltungen von Kondensatoren, Übungen zum AED-Kondensator)
+
+=== Der AED
+Ein AED (automatischer externer Defibrillator) gibt bei Herzkammerflimmern einen Stromstoß ab.
+Zentrale Komponente ist der Kondensator: Er dient als Energiespeicher. Die Batterie lädt ihn langsam auf eine hohe Spannung auf. Beim Auslösen gibt er die gespeicherte Energie in sehr kurzer Zeit als starken Stromstoß über die Elektroden ab.
+
+=== Aufbau
+bild: et.kondensator
+Ein Kondensator besteht aus zwei leitenden Platten (Beläge, z. B. Aluminiumfolie), getrennt durch einen Isolator (Dielektrikum, z. B. Papier, Luft, Kunststoff), dazu die Anschlüsse.
+Beim Elko gibt es einen Pluspol (Anode) und einen Minuspol (Kathode): Polung beachten!
+
+=== Kapazität
+Die Kapazität C gibt an, wie viel Ladung ein Kondensator bei einer bestimmten Spannung speichern kann.
+C = Q / U, also Q = C · U
+Einheit: Farad (F), 1 F = 1 As/V
+Übliche Werte: µF, nF, pF. Beispiel: 0,22 µF = 220 nF = 220 000 pF.
+
+=== Plattenfläche, Abstand
+C = ε0 · εr · A / d
+ε0 = 8,85 · 10^-12 As/Vm (elektrische Feldkonstante)
+εr: Permittivitätszahl (Luft 1, Polystyrol 2,5)
+Je größer die Plattenfläche A, desto größer C.
+Je größer der Plattenabstand d, desto kleiner C, aber desto größer die zulässige Spannung.
+
+=== Aufgabe: Polystyrol
+A = 150 cm² = 0,015 m², d = 100 µm, Polystyrol (εr = 2,5). C?
+loesung:
+    C = 8,85 · 10^-12 · 2,5 · 0,015 / (100 · 10^-6) F
+    C ≈ 3,32 nF
+    Mit Luft (εr = 1): 1,33 nF
+    Achtung: 1 cm² = 0,0001 m²
+
+=== Parallel und Reihe
+Parallelschaltung: Cges = C1 + C2 (die Plattenflächen addieren sich)
+Reihenschaltung: 1/Cges = 1/C1 + 1/C2 (die Plattenabstände addieren sich)
+Also genau umgekehrt wie bei Widerständen!
+
+=== AED: Schock
+Der Patient (RM = 75 Ω) wird mit IS = 26,66 A geschockt. Für einen Schock werden Q = 0,2 As benötigt.
+a) Schockspannung?
+b) Nötige Kapazität?
+loesung:
+    a) U = R · I = 75 Ω · 26,66 A ≈ 2000 V
+    b) C = Q / U = 0,2 As / 2000 V = 100 µF
+
+=== AED: Kondensator wählen
+Am Lehrerpult liegt ein Kondensator 1000 µF / 40 V. Reicht er?
+loesung:
+    Q = C · U = 1000 µF · 40 V = 0,04 As < 0,2 As
+    Nein, außerdem ist er nur für 40 V gebaut.
+    Nötig: 100 µF und Spannungsfestigkeit mindestens 2000 V.
+    Zwei Angebote 100 µF und 220 µF, beide 2100 V: gleicher Plattenabstand, der 220-µF-Kondensator hat die größere Plattenfläche.
+
+=== Notlicht
+Ein Notlicht im AED braucht Q = 50 mC bei 10 V. Kapazität?
+loesung:
+    C = Q / U = 0,05 As / 10 V = 0,005 F = 5 mF = 5000 µF
+    (Auf dem Blatt stand „5 mAs“: die Einheit ist Farad!)
+
+=== Zeitkonstante
+τ = R · C
+Nach 1 τ ist der Kondensator zu ca. 63 % geladen, nach 5 τ gilt er als voll geladen (bzw. entladen).
+Laden: Die Spannung steigt, der Strom fällt (beide e-Kurven).
+Entladen: Spannung und Strom fallen.
+
+=== AED: Laden, Entladen
+CAED = 150 µF, Patient RM = 80 Ω, Ladezeit tLaden = 15 s. Gesucht: τ und Zeiten.
+loesung:
+    Entladen: τ = 80 Ω · 150 µF = 12 ms; tEntladen = 5 · τ = 60 ms
+    Laden: τ = 15 s / 5 = 3 s; RL = τ / C = 3 s / 150 µF = 20 kΩ
+    Schnell entladen (Schock), langsam laden (schont die Batterie).

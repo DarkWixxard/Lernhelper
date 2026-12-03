@@ -201,6 +201,11 @@ Automatisch erzeugt von `Werkzeuge/bilder_liste.py`.
 | `et.strom_zeit` | 09_gleichstrom/2_sicherheit.txt: Strom-Zeit-Bereiche |
 | `et.ntc` | 09_gleichstrom/6_sensoren.txt: NTC |
 | `et.ldr` | 09_gleichstrom/6_sensoren.txt: LDR |
+| `et.kondensator` | 09_gleichstrom/8a_kondensator.txt: Aufbau |
+| `it.eva` | 10_it/1_grundlagen.txt: EVA-Prinzip |
+| `it.topologien` | 10_it/1_grundlagen.txt: Topologien |
+| `st.schuetz` | 11_steuerung/1_steuerungstechnik.txt: Das Schütz |
+| `st.selbsthaltung` | 11_steuerung/1_steuerungstechnik.txt: Selbsthaltung |
 
 ## Schnittstellen-Bilder (`verbindung:`)
 

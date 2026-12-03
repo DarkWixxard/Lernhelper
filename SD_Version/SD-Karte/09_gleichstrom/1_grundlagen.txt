@@ -69,3 +69,16 @@ Vielfachinstrument (z. B. UNIGOR): erst den Messbereich wählen, dann auf der pa
 Unbekannte Spannung: immer im größten Messbereich beginnen.
 Die Ohm-Skala wird von rechts nach links abgelesen.
 Nach dem Messen: Schalter auf „Aus“ bzw. höchsten Spannungsbereich.
+
+=== Messfehler
+Ein Drehspulmessgerät mit Genauigkeitsklasse 1,0 (130-V-Bereich) zeigt 33 V an.
+Absoluter Fehler F = Messbereichsendwert · Klasse / 100 = 130 V · 1 % = 1,3 V
+Wahrer Wert: 31,7 V bis 34,3 V
+Relativer Fehler: 1,3 / 31,7 ≈ 4,1 %
+Merke: Immer einen Messbereich wählen, in dem der Zeiger weit ausschlägt, sonst wird der relative Fehler groß.
+
+=== Skalensymbole
+Drehspulmesswerk mit Gleichrichter, Dreheisenmesswerk, magnetische Abschirmung.
+Waagrechtes Symbol: waagrechte Gebrauchslage.
+Zahl (0,5, 1,0): Genauigkeitsklasse in % vom Endwert.
+Stern mit Zahl: Prüfspannung (z. B. 2 kV).

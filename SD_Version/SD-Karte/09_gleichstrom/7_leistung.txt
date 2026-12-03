@@ -97,3 +97,30 @@ loesung:
     Abhilfe: zur 15-W-Lampe 3,6 Ω parallel schalten (6 V, 1,67 A).
     2. RLampe ≈ 1322 Ω, RKontroll = 12,5 Ω, I ≈ 0,173 A
     UKontroll ≈ 2,2 V: Die Kontrollleuchte glimmt, die Lampe leuchtet fast normal. Es funktioniert.
+
+=== Wasser erwärmen
+1 Liter Wasser von 25 °C auf 80 °C. Kochplatte: 1310 W, 8 min, Zähler 102 Umdrehungen (600 U/kWh). Tauchsieder: 0,1 kWh. Wirkungsgrade?
+loesung:
+    Wärme: Q = c · m · Δθ = 4,19 kJ/(kg·K) · 1 kg · 55 K ≈ 230 kJ ≈ 0,064 kWh
+    Kochplatte: W = 102 / 600 = 0,17 kWh (P · t = 1310 W · 8/60 h ≈ 0,175 kWh)
+    η = 0,064 / 0,17 ≈ 38 %
+    Tauchsieder: η = 0,064 / 0,1 = 64 %
+    Der Tauchsieder gibt die Wärme direkt ans Wasser, bei der Kochplatte geht viel an Topf und Luft verloren.
+
+=== Energiekosten
+1. Flurbeleuchtung: 230 V, 182 mA, 7 h. P und W?
+2. Glühlampe 100 W, 8 h täglich, 35 ct/kWh. Kosten im Jahr?
+3. Ersatz durch LED 7,3 W: Ersparnis?
+loesung:
+    1. P = 230 V · 0,182 A ≈ 41,9 W; W ≈ 293 Wh
+    2. W = 100 W · 8 h · 365 = 292 kWh; K ≈ 102,20 Euro
+    3. 92,7 W weniger: 270,7 kWh, ca. 94,74 Euro im Jahr
+
+=== Wirkungsgrad: Übungen
+1. Wischermotor 12 V, 4,4 A, η = 0,75, Getriebe η = 0,8.
+2. Gleichstrommotor 220 V, 16,4 A, Nennleistung 2,6 kW.
+3. Turbine 0,8, Generator 0,8, Motor 0,7, Pumpe 0,5; Motor gibt 120 kW ab.
+loesung:
+    1. ηges = 0,6; Pzu = 52,8 W; Pab = 31,68 W
+    2. Pzu = 3608 W; η = 2600 / 3608 ≈ 72 %; Verlust 1008 W
+    3. ηges = 0,224 (22,4 %); P2 = 120 kW · 0,5 = 60 kW

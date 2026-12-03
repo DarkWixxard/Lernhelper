@@ -72,3 +72,36 @@ loesung:
     I = 12 V / 14,4 Ω ≈ 0,83 A
     I1 = 0,5 A; I234 = 12 V / 36 Ω ≈ 0,33 A
     U2 ≈ 5,33 V; U3 = 4 V; U4 ≈ 2,67 V
+
+=== Messübung Ohm
+Messung mit R = 100 Ω und 330 Ω, U von 0 bis 12 V.
+Je größer U, desto größer I: I ~ U (direkt proportional).
+Je größer R, desto kleiner I: I ~ 1/R (umgekehrt proportional).
+Im I-U-Diagramm ist ein Widerstand eine Ursprungsgerade. Je steiler die Kennlinie, desto kleiner der Widerstand.
+Abweichungen zwischen Messung und Rechnung: Widerstandstoleranz, Messgenauigkeit, Ablesefehler.
+
+=== Ohm: Aufgaben
+1. Körperwiderstand 1000 Ω, tödlich ab 120 mA (Gleichspannung). Berührungsspannung?
+2. Leuchte 230 V, Kurzschluss, Leitung RL = 280 mΩ. Kurzschlussstrom?
+loesung:
+    1. UB = 1000 Ω · 0,12 A = 120 V
+    2. IK = 230 V / 0,28 Ω ≈ 821 A
+
+=== Gemischter Kreis
+U = 230 V, R1 = 25 Ω mit U1 = 50 V, I23 = 1,5 A durch R2 und R3 in Reihe (U2 = 60 V, U3 = 90 V), parallel dazu R4 = 300 Ω (U4 = 150 V), R5 = 15 Ω mit I5 = 2 A. Fehlende Werte?
+loesung:
+    I1 = 50 V / 25 Ω = 2 A
+    R2 = 60 V / 1,5 A = 40 Ω; R3 = 90 V / 1,5 A = 60 Ω
+    I4 = 150 V / 300 Ω = 0,5 A; I = 1,5 + 0,5 = 2 A
+    U5 = 2 A · 15 Ω = 30 V
+    Kontrolle: 50 + 150 + 30 = 230 V
+
+=== Schreibtischlampen
+Lampen 6 V / 7,2 Ω an 12 V. Drei Varianten:
+1. drei gleiche Lampen in Reihe
+2. zwei Lampen mit 220 Ω in Reihe
+3. eine Lampe allein
+loesung:
+    1. I = 12 / 21,6 ≈ 0,56 A, je 4 V: alle leuchten gleich, aber zu dunkel
+    2. I = 12 / 234,4 ≈ 0,05 A: Lampen leuchten kaum
+    3. I = 12 / 7,2 ≈ 1,67 A, 12 V an der 6-V-Lampe: viel zu hell, sie brennt durch

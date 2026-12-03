@@ -13,7 +13,8 @@
 //
 // Die Namen beginnen mit dem Bereich: mech. (Maschinenelemente,
 // Passungen), et. (Wechselstrom), fert. (Fertigung), pol. (Politik),
-// fv. (Fertigungsverfahren), gr. (Grundlagen).
+// fv. (Fertigungsverfahren), gr. (Grundlagen), it. (IT-Systeme),
+// st. (Steuerungstechnik).
 //
 // Diese Datei ist im normalen Lernhelper und in der SD-Version
 // gleich. Neues Bild: Funktion schreiben, unten eintragen, dann
@@ -2453,6 +2454,119 @@ void et_ldr(lv_obj_t *f)
 }
 
 
+// ============================================================
+// KONDENSATOR, IT, STEUERUNG
+// ============================================================
+
+// Plattenkondensator: zwei Platten, Dielektrikum, A und d
+void et_kondensator(lv_obj_t *f)
+{
+    feld(f, 90, 10, 12, 90, BLAU);
+    feld(f, 102, 10, 36, 90, GRAU);
+    feld(f, 138, 10, 12, 90, ROT);
+    linie(f, { P(20, 55), P(90, 55) });
+    linie(f, { P(150, 55), P(220, 55) });
+    beschriftung(f, "-", 60, 30, BLAU);
+    beschriftung(f, "+", 176, 30, ROT);
+    beschriftung(f, "Isolator", 186, 4, GRAU);
+    farblinie(f, { P(184, 12), P(134, 30) }, GRAU, 1);
+    masspfeil(f, P(102, 4), P(138, 4), GELB);
+    beschriftung(f, "d", 86, -6, GELB);
+    beschriftung(f, "Fläche A", 196, 76, GELB);
+    beschriftung(f, "Platten", 4, 84, GRAU);
+}
+
+// EVA: drei Kästen mit Pfeilen
+void it_eva(lv_obj_t *f)
+{
+    static const char *const T[] = { "Eingabe", "Verarb.", "Ausgabe" };
+    static const char *const B[] = { "Tastatur", "CPU, RAM", "Monitor" };
+    for (int i = 0; i < 3; i++)
+    {
+        feld(f, 6 + i * 94, 30, 80, 34, i == 1 ? ORANGE : BLAU);
+        beschriftung(f, T[i], 12 + i * 94, 38);
+        beschriftung(f, B[i], 10 + i * 94, 74, GRAU);
+        if (i < 2) farbpfeil(f, P(88 + i * 94, 47), P(98 + i * 94, 47), GELB);
+    }
+}
+
+// Netzwerk-Topologien: Bus, Ring, Stern
+void it_topologien(lv_obj_t *f)
+{
+    // Bus
+    linie(f, { P(30, 10), P(30, 90) });
+    for (int y = 20; y <= 80; y += 20) { linie(f, { P(30, y), P(44, y) }); punkt(f, 48, y); }
+    beschriftung(f, "Bus", 18, 94, GELB);
+    // Ring
+    kreis(f, 120, 50, 30, nullptr, 2);
+    for (int i = 0; i < 6; i++)
+    {
+        float w = i * 1.0472f;
+        punkt(f, 120 + (int)(30 * cosf(w)), 50 + (int)(30 * sinf(w)));
+    }
+    beschriftung(f, "Ring", 106, 94, GELB);
+    // Stern
+    punkt(f, 220, 50);
+    for (int i = 0; i < 6; i++)
+    {
+        float w = i * 1.0472f;
+        int x = 220 + (int)(34 * cosf(w)), y = 50 + (int)(34 * sinf(w));
+        linie(f, { P(220, 50), P(x, y) });
+        punkt(f, x, y);
+    }
+    beschriftung(f, "Stern", 204, 94, GELB);
+}
+
+// Schütz: Steuerstromkreis links, Hauptstromkreis rechts
+void st_schuetz(lv_obj_t *f)
+{
+    beschriftung(f, "24 V DC", 4, 0, BLAU);
+    linie(f, { P(30, 18), P(30, 34) });
+    bt_taster(f, 30, 50, true, "S1");
+    linie(f, { P(30, 66), P(30, 76) });
+    rechteck(f, 18, 76, 24, 14);
+    beschriftung(f, "Q1", 46, 76, BLAU);
+    linie(f, { P(30, 90), P(30, 104) });
+    // Wirkungslinie
+    gestrichelt(f, P(42, 83), P(180, 83), 1);
+    umfaerben(f, 1, GRAU);
+    beschriftung(f, "230 V AC", 196, 0, ROT);
+    linie(f, { P(180, 18), P(180, 70) });
+    linie(f, { P(180, 70), P(190, 92) });
+    linie(f, { P(190, 96), P(190, 104), P(240, 104) });
+    bt_lampe(f, 240, 70, true, "E1");
+    linie(f, { P(240, 18), P(240, 50) });
+    linie(f, { P(240, 90), P(240, 104) });
+    beschriftung(f, "Steuerkreis", 64, 20, BLAU);
+    beschriftung(f, "Hauptkreis", 186, 32, ROT);
+}
+
+// Selbsthaltung: AUS-Taster in Reihe, EIN-Taster || Q1 13-14
+void st_selbsthaltung(lv_obj_t *f)
+{
+    linie(f, { P(100, 0), P(100, 8) });
+    beschriftung(f, "S1 AUS (Öffner)", 120, 6, ROT);
+    rechteck(f, 92, 8, 16, 14, 1);
+    randfarbe(f, ROT);
+    linie(f, { P(100, 22), P(100, 34) });
+    punkt(f, 100, 34);
+    linie(f, { P(70, 34), P(150, 34) });
+    linie(f, { P(70, 34), P(70, 44) });
+    bt_taster(f, 70, 56, true, nullptr);
+    linie(f, { P(70, 70), P(70, 78) });
+    beschriftung(f, "S2 EIN", 10, 48, GELB);
+    linie(f, { P(150, 34), P(150, 44) });
+    linie(f, { P(150, 44), P(160, 66) });
+    linie(f, { P(150, 70), P(150, 78) });
+    beschriftung(f, "Q1 13-14", 168, 48, GELB);
+    linie(f, { P(70, 78), P(150, 78) });
+    punkt(f, 100, 78);
+    linie(f, { P(100, 78), P(100, 86) });
+    rechteck(f, 88, 86, 24, 14);
+    beschriftung(f, "Q1", 118, 86, BLAU);
+}
+
+
 // ------------------------------------------------------------
 // Namen der Bilder
 // ------------------------------------------------------------
@@ -2571,6 +2685,11 @@ extern const BildEintrag BILDER_MECHATRONIK[] =
     { "et.strom_zeit", et_strom_zeit },
     { "et.ntc", et_ntc },
     { "et.ldr", et_ldr },
+    { "et.kondensator", et_kondensator },
+    { "it.eva", it_eva },
+    { "it.topologien", it_topologien },
+    { "st.schuetz", st_schuetz },
+    { "st.selbsthaltung", st_selbsthaltung },
 };
 
 extern const int ANZAHL_BILDER_MECHATRONIK = ANZAHL_VON(BILDER_MECHATRONIK);

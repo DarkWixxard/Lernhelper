@@ -31,7 +31,9 @@ SD_Version/
 │   ├── 06_fertigungsverfahren/    ← Bohren, Drehen, Fräsen, Biegen
 │   ├── 07_grundlagen/             ← Werkstoffe, Flächen, Festigkeit, Stahlherstellung
 │   ├── 08_mechanik/               ← Winkelfunktionen, Kräfte, Hebelgesetz
-│   └── 09_gleichstrom/            ← Grundlagen, Schaltungen, Leitung, Sensoren, Leistung
+│   ├── 09_gleichstrom/            ← Grundlagen, Schaltungen, Leitung, Sensoren, Leistung, Kondensator
+│   ├── 10_it/                     ← Hardware, Zahlensysteme, Netzwerk
+│   └── 11_steuerung/              ← Schütz, Selbsthaltung, Wendeschütz, Zeitrelais
 ├── CYD_2.8_Zoll/Lernhelper_SD_CYD/                ← Programm für das CYD
 ├── Waveshare_4.3_Zoll/Lernhelper_SD_Waveshare/    ← Programm für das Waveshare
 └── Werkzeuge/                     ← Python-Skripte zum Prüfen (für den PC)
@@ -267,7 +269,7 @@ Am Ende steht `… Karten geprüft: 0 Fehler, 0 Warnungen`, dann ist alles gut.
 
 ## Was noch nicht auf echter Hardware getestet ist
 
-Das Programm wurde im PC-Simulator mit beiden Bildschirmgrößen geprüft: alle 827 Karten,
+Das Programm wurde im PC-Simulator mit beiden Bildschirmgrößen geprüft: alle 917 Karten,
 alle Menüs, Quiz, Suche und Einstellungen. Die Bilder sind pixelgleich mit dem normalen Lernhelper (der seine Inhalte aus denselben Textdateien erzeugt).
 Die **SD-Karte selbst** konnte dabei nicht getestet werden:
 

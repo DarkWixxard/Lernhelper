@@ -15,6 +15,7 @@ void et_esb_kondensator(lv_obj_t *f);
 void et_esb_spule(lv_obj_t *f);
 void et_generator(lv_obj_t *f);
 void et_kenngroessen(lv_obj_t *f);
+void et_kondensator(lv_obj_t *f);
 void et_ldr(lv_obj_t *f);
 void et_leistung_l(lv_obj_t *f);
 void et_leistung_r(lv_obj_t *f);
@@ -67,6 +68,8 @@ void gr_pleuel(lv_obj_t *f);
 void gr_spannung_dehnung(lv_obj_t *f);
 void gr_stahlweg(lv_obj_t *f);
 void gr_werkstoffe(lv_obj_t *f);
+void it_eva(lv_obj_t *f);
+void it_topologien(lv_obj_t *f);
 void mech_achse_fest(lv_obj_t *f);
 void mech_achse_umlaufend(lv_obj_t *f);
 void mech_balgkupplung(lv_obj_t *f);
@@ -121,6 +124,8 @@ void mech_welle_glatt(lv_obj_t *f);
 void mech_zerlegung(lv_obj_t *f);
 void pol_grundgesetz(lv_obj_t *f);
 void pol_grundrechte(lv_obj_t *f);
+void st_schuetz(lv_obj_t *f);
+void st_selbsthaltung(lv_obj_t *f);
 
 
 // 01_maschinenelemente/1_achsen_und_wellen.txt
@@ -4969,6 +4974,27 @@ static const Thema T_8_1_grundlagen[] =
         "Nach dem Messen: Schalter auf „Aus“ bzw. höchsten Spannungsbereich.",
         nullptr
     },
+    {
+        "Messfehler",
+        nullptr,
+        nullptr,
+        "Ein Drehspulmessgerät mit Genauigkeitsklasse 1,0 (130-V-Bereich) zeigt 33 V an.\n"
+        "Absoluter Fehler F = Messbereichsendwert · Klasse / 100 = 130 V · 1 % = 1,3 V\n"
+        "Wahrer Wert: 31,7 V bis 34,3 V\n"
+        "Relativer Fehler: 1,3 / 31,7 ≈ 4,1 %\n"
+        "Merke: Immer einen Messbereich wählen, in dem der Zeiger weit ausschlägt, sonst wird der relative Fehler groß.",
+        nullptr
+    },
+    {
+        "Skalensymbole",
+        nullptr,
+        nullptr,
+        "Drehspulmesswerk mit Gleichrichter, Dreheisenmesswerk, magnetische Abschirmung.\n"
+        "Waagrechtes Symbol: waagrechte Gebrauchslage.\n"
+        "Zahl (0,5, 1,0): Genauigkeitsklasse in % vom Endwert.\n"
+        "Stern mit Zahl: Prüfspannung (z. B. 2 kV).",
+        nullptr
+    },
 };
 static Lernstapel L_8_1_grundlagen = { "GRUNDLAGEN", ANZAHL_VON(T_8_1_grundlagen), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_8_1_grundlagen };
 
@@ -5127,6 +5153,49 @@ static const Thema T_8_3_schaltungen[] =
         "I = 12 V / 14,4 Ω ≈ 0,83 A\n"
         "I1 = 0,5 A; I234 = 12 V / 36 Ω ≈ 0,33 A\n"
         "U2 ≈ 5,33 V; U3 = 4 V; U4 ≈ 2,67 V"
+    },
+    {
+        "Messübung Ohm",
+        nullptr,
+        nullptr,
+        "Messung mit R = 100 Ω und 330 Ω, U von 0 bis 12 V.\n"
+        "Je größer U, desto größer I: I ~ U (direkt proportional).\n"
+        "Je größer R, desto kleiner I: I ~ 1/R (umgekehrt proportional).\n"
+        "Im I-U-Diagramm ist ein Widerstand eine Ursprungsgerade. Je steiler die Kennlinie, desto kleiner der Widerstand.\n"
+        "Abweichungen zwischen Messung und Rechnung: Widerstandstoleranz, Messgenauigkeit, Ablesefehler.",
+        nullptr
+    },
+    {
+        "Ohm: Aufgaben",
+        nullptr,
+        nullptr,
+        "1. Körperwiderstand 1000 Ω, tödlich ab 120 mA (Gleichspannung). Berührungsspannung?\n"
+        "2. Leuchte 230 V, Kurzschluss, Leitung RL = 280 mΩ. Kurzschlussstrom?",
+        "1. UB = 1000 Ω · 0,12 A = 120 V\n"
+        "2. IK = 230 V / 0,28 Ω ≈ 821 A"
+    },
+    {
+        "Gemischter Kreis",
+        nullptr,
+        nullptr,
+        "U = 230 V, R1 = 25 Ω mit U1 = 50 V, I23 = 1,5 A durch R2 und R3 in Reihe (U2 = 60 V, U3 = 90 V), parallel dazu R4 = 300 Ω (U4 = 150 V), R5 = 15 Ω mit I5 = 2 A. Fehlende Werte?",
+        "I1 = 50 V / 25 Ω = 2 A\n"
+        "R2 = 60 V / 1,5 A = 40 Ω; R3 = 90 V / 1,5 A = 60 Ω\n"
+        "I4 = 150 V / 300 Ω = 0,5 A; I = 1,5 + 0,5 = 2 A\n"
+        "U5 = 2 A · 15 Ω = 30 V\n"
+        "Kontrolle: 50 + 150 + 30 = 230 V"
+    },
+    {
+        "Schreibtischlampen",
+        nullptr,
+        nullptr,
+        "Lampen 6 V / 7,2 Ω an 12 V. Drei Varianten:\n"
+        "1. drei gleiche Lampen in Reihe\n"
+        "2. zwei Lampen mit 220 Ω in Reihe\n"
+        "3. eine Lampe allein",
+        "1. I = 12 / 21,6 ≈ 0,56 A, je 4 V: alle leuchten gleich, aber zu dunkel\n"
+        "2. I = 12 / 234,4 ≈ 0,05 A: Lampen leuchten kaum\n"
+        "3. I = 12 / 7,2 ≈ 1,67 A, 12 V an der 6-V-Lampe: viel zu hell, sie brennt durch"
     },
 };
 static Lernstapel L_8_3_schaltungen = { "WIDERSTANDSSCHALTUNGEN", ANZAHL_VON(T_8_3_schaltungen), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_8_3_schaltungen };
@@ -5527,6 +5596,39 @@ static const Thema T_8_7_leistung[] =
         "2. RLampe ≈ 1322 Ω, RKontroll = 12,5 Ω, I ≈ 0,173 A\n"
         "UKontroll ≈ 2,2 V: Die Kontrollleuchte glimmt, die Lampe leuchtet fast normal. Es funktioniert."
     },
+    {
+        "Wasser erwärmen",
+        nullptr,
+        nullptr,
+        "1 Liter Wasser von 25 °C auf 80 °C. Kochplatte: 1310 W, 8 min, Zähler 102 Umdrehungen (600 U/kWh). Tauchsieder: 0,1 kWh. Wirkungsgrade?",
+        "Wärme: Q = c · m · Δθ = 4,19 kJ/(kg·K) · 1 kg · 55 K ≈ 230 kJ ≈ 0,064 kWh\n"
+        "Kochplatte: W = 102 / 600 = 0,17 kWh (P · t = 1310 W · 8/60 h ≈ 0,175 kWh)\n"
+        "η = 0,064 / 0,17 ≈ 38 %\n"
+        "Tauchsieder: η = 0,064 / 0,1 = 64 %\n"
+        "Der Tauchsieder gibt die Wärme direkt ans Wasser, bei der Kochplatte geht viel an Topf und Luft verloren."
+    },
+    {
+        "Energiekosten",
+        nullptr,
+        nullptr,
+        "1. Flurbeleuchtung: 230 V, 182 mA, 7 h. P und W?\n"
+        "2. Glühlampe 100 W, 8 h täglich, 35 ct/kWh. Kosten im Jahr?\n"
+        "3. Ersatz durch LED 7,3 W: Ersparnis?",
+        "1. P = 230 V · 0,182 A ≈ 41,9 W; W ≈ 293 Wh\n"
+        "2. W = 100 W · 8 h · 365 = 292 kWh; K ≈ 102,20 Euro\n"
+        "3. 92,7 W weniger: 270,7 kWh, ca. 94,74 Euro im Jahr"
+    },
+    {
+        "Wirkungsgrad: Übungen",
+        nullptr,
+        nullptr,
+        "1. Wischermotor 12 V, 4,4 A, η = 0,75, Getriebe η = 0,8.\n"
+        "2. Gleichstrommotor 220 V, 16,4 A, Nennleistung 2,6 kW.\n"
+        "3. Turbine 0,8, Generator 0,8, Motor 0,7, Pumpe 0,5; Motor gibt 120 kW ab.",
+        "1. ηges = 0,6; Pzu = 52,8 W; Pab = 31,68 W\n"
+        "2. Pzu = 3608 W; η = 2600 / 3608 ≈ 72 %; Verlust 1008 W\n"
+        "3. ηges = 0,224 (22,4 %); P2 = 120 kW · 0,5 = 60 kW"
+    },
 };
 static Lernstapel L_8_7_leistung = { "LEISTUNG, ARBEIT", ANZAHL_VON(T_8_7_leistung), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_8_7_leistung };
 
@@ -5605,6 +5707,115 @@ static const Thema T_8_8_pruefung[] =
 };
 static Lernstapel L_8_8_pruefung = { "PRÜFUNGSAUFGABEN", ANZAHL_VON(T_8_8_pruefung), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_8_8_pruefung };
 
+// 09_gleichstrom/8a_kondensator.txt
+static const Thema T_8_8a_kondensator[] =
+{
+    {
+        "Der AED",
+        nullptr,
+        nullptr,
+        "Ein AED (automatischer externer Defibrillator) gibt bei Herzkammerflimmern einen Stromstoß ab.\n"
+        "Zentrale Komponente ist der Kondensator: Er dient als Energiespeicher. Die Batterie lädt ihn langsam auf eine hohe Spannung auf. Beim Auslösen gibt er die gespeicherte Energie in sehr kurzer Zeit als starken Stromstoß über die Elektroden ab.",
+        nullptr
+    },
+    {
+        "Aufbau",
+        et_kondensator,
+        nullptr,
+        "Ein Kondensator besteht aus zwei leitenden Platten (Beläge, z. B. Aluminiumfolie), getrennt durch einen Isolator (Dielektrikum, z. B. Papier, Luft, Kunststoff), dazu die Anschlüsse.\n"
+        "Beim Elko gibt es einen Pluspol (Anode) und einen Minuspol (Kathode): Polung beachten!",
+        nullptr
+    },
+    {
+        "Kapazität",
+        nullptr,
+        nullptr,
+        "Die Kapazität C gibt an, wie viel Ladung ein Kondensator bei einer bestimmten Spannung speichern kann.\n"
+        "C = Q / U, also Q = C · U\n"
+        "Einheit: Farad (F), 1 F = 1 As/V\n"
+        "Übliche Werte: µF, nF, pF. Beispiel: 0,22 µF = 220 nF = 220 000 pF.",
+        nullptr
+    },
+    {
+        "Plattenfläche, Abstand",
+        nullptr,
+        nullptr,
+        "C = ε0 · εr · A / d\n"
+        "ε0 = 8,85 · 10^-12 As/Vm (elektrische Feldkonstante)\n"
+        "εr: Permittivitätszahl (Luft 1, Polystyrol 2,5)\n"
+        "Je größer die Plattenfläche A, desto größer C.\n"
+        "Je größer der Plattenabstand d, desto kleiner C, aber desto größer die zulässige Spannung.",
+        nullptr
+    },
+    {
+        "Aufgabe: Polystyrol",
+        nullptr,
+        nullptr,
+        "A = 150 cm² = 0,015 m², d = 100 µm, Polystyrol (εr = 2,5). C?",
+        "C = 8,85 · 10^-12 · 2,5 · 0,015 / (100 · 10^-6) F\n"
+        "C ≈ 3,32 nF\n"
+        "Mit Luft (εr = 1): 1,33 nF\n"
+        "Achtung: 1 cm² = 0,0001 m²"
+    },
+    {
+        "Parallel und Reihe",
+        nullptr,
+        nullptr,
+        "Parallelschaltung: Cges = C1 + C2 (die Plattenflächen addieren sich)\n"
+        "Reihenschaltung: 1/Cges = 1/C1 + 1/C2 (die Plattenabstände addieren sich)\n"
+        "Also genau umgekehrt wie bei Widerständen!",
+        nullptr
+    },
+    {
+        "AED: Schock",
+        nullptr,
+        nullptr,
+        "Der Patient (RM = 75 Ω) wird mit IS = 26,66 A geschockt. Für einen Schock werden Q = 0,2 As benötigt.\n"
+        "a) Schockspannung?\n"
+        "b) Nötige Kapazität?",
+        "a) U = R · I = 75 Ω · 26,66 A ≈ 2000 V\n"
+        "b) C = Q / U = 0,2 As / 2000 V = 100 µF"
+    },
+    {
+        "AED: Kondensator wählen",
+        nullptr,
+        nullptr,
+        "Am Lehrerpult liegt ein Kondensator 1000 µF / 40 V. Reicht er?",
+        "Q = C · U = 1000 µF · 40 V = 0,04 As < 0,2 As\n"
+        "Nein, außerdem ist er nur für 40 V gebaut.\n"
+        "Nötig: 100 µF und Spannungsfestigkeit mindestens 2000 V.\n"
+        "Zwei Angebote 100 µF und 220 µF, beide 2100 V: gleicher Plattenabstand, der 220-µF-Kondensator hat die größere Plattenfläche."
+    },
+    {
+        "Notlicht",
+        nullptr,
+        nullptr,
+        "Ein Notlicht im AED braucht Q = 50 mC bei 10 V. Kapazität?",
+        "C = Q / U = 0,05 As / 10 V = 0,005 F = 5 mF = 5000 µF\n"
+        "(Auf dem Blatt stand „5 mAs“: die Einheit ist Farad!)"
+    },
+    {
+        "Zeitkonstante",
+        nullptr,
+        nullptr,
+        "τ = R · C\n"
+        "Nach 1 τ ist der Kondensator zu ca. 63 % geladen, nach 5 τ gilt er als voll geladen (bzw. entladen).\n"
+        "Laden: Die Spannung steigt, der Strom fällt (beide e-Kurven).\n"
+        "Entladen: Spannung und Strom fallen.",
+        nullptr
+    },
+    {
+        "AED: Laden, Entladen",
+        nullptr,
+        nullptr,
+        "CAED = 150 µF, Patient RM = 80 Ω, Ladezeit tLaden = 15 s. Gesucht: τ und Zeiten.",
+        "Entladen: τ = 80 Ω · 150 µF = 12 ms; tEntladen = 5 · τ = 60 ms\n"
+        "Laden: τ = 15 s / 5 = 3 s; RL = τ / C = 3 s / 150 µF = 20 kΩ\n"
+        "Schnell entladen (Schock), langsam laden (schont die Batterie)."
+    },
+};
+static Lernstapel L_8_8a_kondensator = { "KONDENSATOR (AED)", ANZAHL_VON(T_8_8a_kondensator), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_8_8a_kondensator };
+
 // 09_gleichstrom/9_fragen.txt
 static const Karte K_8_9_fragen[] =
 {
@@ -5641,11 +5852,345 @@ static const Karte K_8_9_fragen[] =
     { "Gesamtwirkungsgrad", "η1 · η2 · η3 · …" },
     { "Aderfarbe Schutzleiter", "grün-gelb" },
     { "Aderfarbe Neutralleiter", "blau" },
+    { "Kapazität", "C = Q / U" },
+    { "Einheit der Kapazität", "Farad (F)" },
+    { "Plattenfläche größer", "Kapazität größer" },
+    { "Plattenabstand größer", "Kapazität kleiner" },
+    { "Kondensatoren parallel", "Cges = C1 + C2" },
+    { "Zeitkonstante", "τ = R · C" },
+    { "Voll geladen nach", "5 τ" },
+    { "Zentrales Bauteil im AED", "Kondensator" },
 };
 static uint16_t R_8_9_fragen[ANZAHL_VON(K_8_9_fragen)];
 static uint8_t  G_8_9_fragen[(ANZAHL_VON(K_8_9_fragen) + 7) / 8];
 static Stapel S_8_9_fragen = { "FRAGEN", K_8_9_fragen, ANZAHL_VON(K_8_9_fragen), R_8_9_fragen, G_8_9_fragen, "g8_9_fragen", false, false, 0, false, false, false };
 static AuswahlQuiz Q_8_9_fragen = { "QUIZ", 0, nullptr, nullptr, 0, 0 };
+
+// 10_it/1_grundlagen.txt
+static const Thema T_9_1_grundlagen[] =
+{
+    {
+        "Hardware",
+        nullptr,
+        nullptr,
+        "Bauteile eines PCs: Monitor, Motherboard (Mainboard), CPU (Prozessor), Arbeitsspeicher (RAM, Random Access Memory), Grafikkarte (GPU, Graphics Processing Unit), Netzteil, Laufwerk, Festplatte (HDD, SSD), Maus, Tastatur.",
+        nullptr
+    },
+    {
+        "EVA-Prinzip",
+        it_eva,
+        nullptr,
+        "Grundprinzip der Datenverarbeitung, als zeitlicher Ablauf:\n"
+        "Eingabe: Tastatur, Maus, Sensor, Laufwerk\n"
+        "Verarbeitung: CPU, RAM, GPU\n"
+        "Ausgabe: Monitor, Lautsprecher, Drucker",
+        nullptr
+    },
+    {
+        "Schnittstellen",
+        nullptr,
+        nullptr,
+        "Am Mainboard: HDMI, DisplayPort, USB-A (3.1/3.2), USB 2.0, LAN (RJ45), Audio/Aux, PS/2.\n"
+        "Weitere: USB-B, USB-C, VGA, DVI, Bluetooth.",
+        nullptr
+    },
+    {
+        "Zahlensysteme",
+        nullptr,
+        nullptr,
+        "Stellenwertsysteme: Die Wertigkeit eines Zeichens hängt von seiner Stellung ab.\n"
+        "Dezimal: Basis 10, Ziffern 0 bis 9, Alltag\n"
+        "Dual (Binär): Basis 2, Ziffern 0 und 1, Datenverarbeitung im Computer (0 = AUS, 1 = EIN)\n"
+        "Hexadezimal: Basis 16, Ziffern 0 bis 9 und A bis F (A = 10 … F = 15). Kürzer und übersichtlicher, z. B. Farbcodes, Speicheradressen. 4 Bit = 1 Hex-Ziffer.",
+        nullptr
+    },
+    {
+        "Umrechnen",
+        nullptr,
+        nullptr,
+        "Binär → Dezimal: Stellenwerte addieren: 11011 = 16 + 8 + 0 + 2 + 1 = 27\n"
+        "Dezimal → Binär: fortlaufend durch 2 teilen, Reste von unten nach oben lesen: 12 → 1100\n"
+        "Hex → Dezimal: 4A = 4 · 16 + 10 = 74\n"
+        "Dezimal → Hex: durch 16 teilen: 59 = 3 · 16 + 11 → 3B",
+        nullptr
+    },
+    {
+        "Übungen 1",
+        nullptr,
+        nullptr,
+        "Binär in Dezimal: 0101, 0010, 1110, 0010 0010, 1100 0010\n"
+        "Dezimal in Binär: 3, 13, 15, 8, 48, 513",
+        "5, 2, 14, 34, 194\n"
+        "11, 1101, 1111, 1000, 110000, 10 0000 0001"
+    },
+    {
+        "Übungen 2",
+        nullptr,
+        nullptr,
+        "Hex in Dezimal: 5, F, 11, A1, FF, 10\n"
+        "Dezimal in Hex: 21, 11, 15, 38, 257",
+        "5, 15, 17, 161, 255, 16\n"
+        "15, B, F, 26, 101"
+    },
+    {
+        "Host, Switch, Router",
+        nullptr,
+        nullptr,
+        "Host: Gerät, das direkt an der Kommunikation teilnimmt (PC, Drucker, SPS, HMI).\n"
+        "Switch: verbindet mehrere Geräte innerhalb eines Netzwerks, merkt sich, wo welcher Computer angeschlossen ist.\n"
+        "Router: verbindet verschiedene Netzwerke (z. B. LAN mit dem Internet/WAN) anhand der IP-Adresse, wählt den effizientesten Weg.",
+        nullptr
+    },
+    {
+        "Welche Komponenten?",
+        nullptr,
+        nullptr,
+        "a) 6 SPSen in einer Werkhalle\n"
+        "b) ein PC ins Internet\n"
+        "c) 3 PCs tauschen Daten aus\n"
+        "d) 4 PCs ins Internet",
+        "a) 6 Hosts + 1 Switch\n"
+        "b) 1 Host + 1 (Heim-)Router\n"
+        "c) 3 Hosts + 1 Switch\n"
+        "d) 4 Hosts + 1 Switch + 1 Router"
+    },
+    {
+        "Topologien",
+        it_topologien,
+        nullptr,
+        "Bus, Ring, Stern, Masche, Baum.\n"
+        "Internet: vermaschte Struktur, hohe Ausfallsicherheit, Lastverteilung, keine Abhängigkeit von einem Knoten.\n"
+        "Lokale Netze: meist Stern- oder Baumtopologie, einfach, günstig, übersichtlich, leichte Fehlersuche.",
+        nullptr
+    },
+    {
+        "MAC- und IP-Adresse",
+        nullptr,
+        nullptr,
+        "MAC-Adresse: eindeutige Hardware-Adresse der Netzwerkkarte, vom Hersteller vergeben, in der Regel nicht änderbar, 48 Bit, hexadezimal (z. B. 00:1A:2B:3C:4D:5E). Für die Übertragung im lokalen Netz. Vergleich: Personalausweis.\n"
+        "IP-Adresse: veränderbar, oft nur temporär gültig, damit Daten über verschiedene Netze ihr Ziel finden (z. B. 192.168.178.45). Vergleich: Postadresse.",
+        nullptr
+    },
+    {
+        "Subnetzmaske, Ping",
+        nullptr,
+        nullptr,
+        "Subnetzmaske, z. B. 255.255.255.0: Bei 192.168.1.25 gehören die ersten drei Zahlen zum Netz, die letzte (25) bezeichnet das Gerät.\n"
+        "ping: prüft, ob ein anderes Gerät erreichbar ist (z. B. ping 192.168.0.27), und misst die Antwortzeit.\n"
+        "ipconfig /all (Windows) bzw. ifconfig (Mac): eigene IP- und MAC-Adresse anzeigen.",
+        nullptr
+    },
+    {
+        "Richtig oder falsch?",
+        nullptr,
+        nullptr,
+        "1. Eine IP-Adresse hat 48 Bit und wird hexadezimal geschrieben.\n"
+        "2. Zwei Geräte im selben Netz haben dieselbe MAC-Adresse.\n"
+        "3. Ein Router arbeitet mit IP-Adressen.\n"
+        "4. Die IP-Adresse kann sich beim WLAN-Wechsel ändern.\n"
+        "5. Mit ping prüft man die Erreichbarkeit.",
+        "1. falsch (das ist die MAC-Adresse; IPv4 hat 32 Bit, dezimal)\n"
+        "2. falsch\n"
+        "3. richtig\n"
+        "4. richtig\n"
+        "5. richtig"
+    },
+};
+static Lernstapel L_9_1_grundlagen = { "GRUNDLAGEN IT", ANZAHL_VON(T_9_1_grundlagen), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_9_1_grundlagen };
+
+// 10_it/2_fragen.txt
+static const Karte K_9_2_fragen[] =
+{
+    { "EVA", "Eingabe, Verarbeitung, Ausgabe" },
+    { "RAM", "Arbeitsspeicher" },
+    { "GPU", "Grafikprozessor" },
+    { "Basis des Dualsystems", "2" },
+    { "Ziffern im Hexsystem", "0 bis 9 und A bis F" },
+    { "1011 binär", "11" },
+    { "FF hex", "255" },
+    { "12 dezimal binär", "1100" },
+    { "Verbindet Geräte im selben Netz", "Switch" },
+    { "Verbindet verschiedene Netze", "Router" },
+    { "Gerät im Netzwerk (PC, SPS)", "Host" },
+    { "Topologie des Internets", "vermascht" },
+    { "Typisch im lokalen Netz", "Stern / Baum" },
+    { "Hardware-Adresse, 48 Bit", "MAC-Adresse" },
+    { "Veränderbare Netzadresse", "IP-Adresse" },
+    { "Erreichbarkeit prüfen", "ping" },
+};
+static uint16_t R_9_2_fragen[ANZAHL_VON(K_9_2_fragen)];
+static uint8_t  G_9_2_fragen[(ANZAHL_VON(K_9_2_fragen) + 7) / 8];
+static Stapel S_9_2_fragen = { "FRAGEN", K_9_2_fragen, ANZAHL_VON(K_9_2_fragen), R_9_2_fragen, G_9_2_fragen, "g9_2_fragen", false, false, 0, false, false, false };
+static AuswahlQuiz Q_9_2_fragen = { "QUIZ", 0, nullptr, nullptr, 0, 0 };
+
+// 11_steuerung/1_steuerungstechnik.txt
+static const Thema T_10_1_steuerungstechnik[] =
+{
+    {
+        "Steuern",
+        nullptr,
+        nullptr,
+        "Steuern ist die Beeinflussung von Ausgangsgrößen durch eine oder mehrere Eingangsgrößen nach vorgegebenen Gesetzmäßigkeiten. Kennzeichen: der offene Wirkungsablauf (keine Rückmeldung wie beim Regeln).\n"
+        "EVA: Eingabe (Sensor, Taster START) → Verarbeitung (Schütz, SPS, Kleinsteuerung, Mikrocontroller) → Ausgabe (Leuchte, Hupe, Motor).",
+        nullptr
+    },
+    {
+        "VPS und SPS",
+        nullptr,
+        nullptr,
+        "VPS: verbindungsprogrammierte Steuerung, z. B. Schützschaltungen, Steuerplatinen.\n"
+        "SPS: speicherprogrammierbare Steuerung (engl. PLC), z. B. Kleinsteuerungen (LOGO, Easy), Mikrocontroller.\n"
+        "Nach der Signalart: analog (z. B. Temperatursensor), binär (z. B. Relais), digital (z. B. SPS).",
+        nullptr
+    },
+    {
+        "VPS oder SPS?",
+        nullptr,
+        nullptr,
+        "Vor- und Nachteile (Prüfungsfrage)?",
+        "VPS +: keine Programmierkenntnisse nötig, relativ kostengünstig, einfach.\n"
+        "VPS -: hoher Verdrahtungsaufwand, Fehlersuche zeitaufwendig, Änderungen nur durch Umverdrahten.\n"
+        "SPS +: hohe Flexibilität, Änderungen durch Umprogrammieren, platzsparend, integrierte Fehlerdiagnose.\n"
+        "SPS -: höhere Anschaffungskosten, qualifiziertes Personal für Programmierung.\n"
+        "Rolltor (einfacher Auftrag): VPS, kostengünstig und einfach."
+    },
+    {
+        "Das Schütz",
+        st_schuetz,
+        nullptr,
+        "Ein elektromagnetischer Schalter: Mit einem kleinen Steuerstrom (z. B. 24 V DC) wird ein großer Laststrom (z. B. 230/400 V AC) geschaltet. Steuer- und Hauptstromkreis sind galvanisch getrennt.\n"
+        "Taster S1 gedrückt → Spule A1-A2 bekommt Strom → Anker zieht an → Kontakte schließen → Lampe leuchtet.",
+        nullptr
+    },
+    {
+        "Kontaktbezeichnung",
+        nullptr,
+        nullptr,
+        "Spule: A1 und A2.\n"
+        "Hauptkontakte: einstellig, ungerade Zahlen oben (L1, L2, L3: 1, 3, 5), gerade unten zum Verbraucher (T1, T2, T3: 2, 4, 6).\n"
+        "Hilfskontakte: zweistellig. Erste Ziffer: Ordnungsziffer (Nummer). Zweite Ziffer: Funktionsziffer.\n"
+        "1-2: Öffner (NC, normally closed), 3-4: Schließer (NO, normally open). Beispiel 13-14 Schließer, 21-22 Öffner.",
+        nullptr
+    },
+    {
+        "Arten von Schützen",
+        nullptr,
+        nullptr,
+        "Leistungsschütz (Q): Hauptstromkontakte für große Lasten.\n"
+        "Hilfsschütz (K): nur Steuerkontakte.\n"
+        "Kombiniertes Schütz: Haupt- und Hilfskontakte.\n"
+        "Kennbuchstaben: Q Schütz, S Taster/Schalter, M Motor, F Sicherung/Schutz, P Anzeige, E Lampe.",
+        nullptr
+    },
+    {
+        "Rolltor: Betriebsmittel",
+        nullptr,
+        nullptr,
+        "Taster AUF (Schließer): S, Öffnen des Rolltors\n"
+        "Schütz: Q, Schalten des Motors\n"
+        "Drehstrommotor: M, Bewegen des Rolltors\n"
+        "Schmelzsicherung: F, Schutz vor Kurzschluss und Überlast\n"
+        "Stromlaufpläne werden in Steuerstromkreis und Hauptstromkreis unterteilt.",
+        nullptr
+    },
+    {
+        "Tippbetrieb",
+        nullptr,
+        nullptr,
+        "Das Schütz ist nur so lange eingeschaltet, wie der Taster gedrückt wird: Tippbetrieb.\n"
+        "Damit es nach kurzem Drücken eingeschaltet bleibt, braucht man eine Selbsthaltung.",
+        nullptr
+    },
+    {
+        "Selbsthaltung",
+        st_selbsthaltung,
+        nullptr,
+        "Ein Schließer des Schützes (Q1: 13-14) wird parallel zum EIN-Taster geschaltet. Nach dem Loslassen hält sich das Schütz über diesen Kontakt selbst.\n"
+        "Zum Ausschalten braucht man einen AUS-Taster (Öffner) in Reihe.\n"
+        "Merke: Alle AUS-Taster in Reihe, alle EIN-Taster parallel.",
+        nullptr
+    },
+    {
+        "Warum Selbsthaltung?",
+        nullptr,
+        nullptr,
+        "Warum Selbsthaltung statt Schalter (Prüfungsfrage)?",
+        "Sicherheit: Fällt die Spannung aus (z. B. LS löst aus) und kommt wieder, läuft die Maschine NICHT von selbst wieder an. Erst ein neuer EIN-Befehl startet sie (Wiederanlaufschutz).\n"
+        "Bei einem Schalter würde z. B. das Sägeblatt sofort wieder drehen."
+    },
+    {
+        "Drahtbruchsicherheit",
+        nullptr,
+        nullptr,
+        "Bei einem Drahtbruch darf von einer VPS-gesteuerten Anlage keine Gefahr ausgehen.\n"
+        "Deshalb: AUS-Taster und sicherheitsrelevante Betriebsmittel als Öffner, EIN-Taster als Schließer.\n"
+        "Reißt ein Draht zum AUS-Taster, schaltet die Anlage ab, statt nicht mehr abschaltbar zu sein.",
+        nullptr
+    },
+    {
+        "Wendeschützschaltung",
+        nullptr,
+        nullptr,
+        "Ändert die Drehrichtung eines Drehstrommotors durch Vertauschen von zwei Außenleitern (z. B. L1 und L3) mit zwei Schützen.\n"
+        "Beide Schütze dürfen nie gleichzeitig anziehen (Kurzschluss!): Schützverriegelung über Öffner des jeweils anderen Schützes.\n"
+        "Direktes Umschalten: über die EIN-Taster (Öffner im anderen Zweig). Indirektes Umschalten: erst AUS drücken, dann neue Richtung.",
+        nullptr
+    },
+    {
+        "Folgeschaltung",
+        nullptr,
+        nullptr,
+        "Ein zweites Betriebsmittel kann erst eingeschaltet werden, wenn das erste eingeschaltet ist. Realisiert durch einen Folgekontakt (Schließer des ersten Schützes) im Strompfad des zweiten.\n"
+        "Beispiel Förderband und Mischtrommel: Erst muss das Abtransportband laufen, dann darf die Mischtrommel einschalten.",
+        nullptr
+    },
+    {
+        "Zeitrelais",
+        nullptr,
+        nullptr,
+        "Ein elektronischer Timer in Schützsteuerungen.\n"
+        "Ansprechverzögerung (einschaltverzögert): Der Kontakt schaltet erst nach der eingestellten Zeit t nach dem Einschalten.\n"
+        "Rückfallverzögerung (ausschaltverzögert): Der Kontakt schaltet sofort ein, fällt aber erst nach der Zeit t nach dem Abschalten ab.\n"
+        "Kennzeichnung K, Kontakte 15-16-18 (Wechsler).",
+        nullptr
+    },
+    {
+        "Stern-Dreieck-Anlauf",
+        nullptr,
+        nullptr,
+        "Anlassschaltung für größere Drehstrommotoren. Direkt eingeschaltet zieht ein Motor das 6- bis 8-Fache des Nennstroms: Das belastet das Netz, löst Sicherungen aus und stört andere Geräte.\n"
+        "Ablauf: Erst im Stern anlaufen (Q2 + Q3, kleiner Strom, ca. 1/3), nach einer Zeit (Zeitrelais K1) auf Dreieck umschalten (Q2 + Q1). Stern- und Dreieckschütz gegeneinander verriegeln.",
+        nullptr
+    },
+};
+static Lernstapel L_10_1_steuerungstechnik = { "STEUERN, SCHÜTZ", ANZAHL_VON(T_10_1_steuerungstechnik), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_10_1_steuerungstechnik };
+
+// 11_steuerung/2_fragen.txt
+static const Karte K_10_2_fragen[] =
+{
+    { "Kennzeichen des Steuerns", "offener Wirkungsablauf" },
+    { "VPS", "verbindungsprogrammierte Steuerung" },
+    { "SPS", "speicherprogrammierbare Steuerung" },
+    { "Schaltet großen Laststrom mit kleinem Steuerstrom", "Schütz" },
+    { "Spulenanschlüsse", "A1 und A2" },
+    { "Funktionsziffer 1-2", "Öffner (NC)" },
+    { "Funktionsziffer 3-4", "Schließer (NO)" },
+    { "Kennbuchstabe Leistungsschütz", "Q" },
+    { "Kennbuchstabe Hilfsschütz", "K" },
+    { "Nur eingeschaltet, solange gedrückt", "Tippbetrieb" },
+    { "Schließer parallel zum EIN-Taster", "Selbsthaltung" },
+    { "AUS-Taster werden geschaltet", "in Reihe" },
+    { "EIN-Taster werden geschaltet", "parallel" },
+    { "AUS-Taster als Öffner", "Drahtbruchsicherheit" },
+    { "Drehrichtung umkehren", "Wendeschützschaltung" },
+    { "Zwei Außenleiter tauschen", "Drehrichtungsumkehr" },
+    { "Einschaltverzögert", "Ansprechverzögerung" },
+    { "Anlaufstrom begrenzen", "Stern-Dreieck-Schaltung" },
+};
+static uint16_t R_10_2_fragen[ANZAHL_VON(K_10_2_fragen)];
+static uint8_t  G_10_2_fragen[(ANZAHL_VON(K_10_2_fragen) + 7) / 8];
+static Stapel S_10_2_fragen = { "FRAGEN", K_10_2_fragen, ANZAHL_VON(K_10_2_fragen), R_10_2_fragen, G_10_2_fragen, "g10_2_fragen", false, false, 0, false, false, false };
+static AuswahlQuiz Q_10_2_fragen = { "QUIZ", 0, nullptr, nullptr, 0, 0 };
 
 
 // ------------------------------------------------------------
@@ -5747,8 +6292,23 @@ static const BereichEintrag E_8[] =
     { E_LERNKARTEN, "NTC, LDR, DMS", "NTC, LDR, DMS", &L_8_6_sensoren, nullptr, nullptr },
     { E_LERNKARTEN, "LEISTUNG, ARBEIT", "LEISTUNG, ARBEIT", &L_8_7_leistung, nullptr, nullptr },
     { E_LERNKARTEN, "PRÜFUNGSAUFGABEN", "PRÜFUNGSAUFGABEN", &L_8_8_pruefung, nullptr, nullptr },
+    { E_LERNKARTEN, "KONDENSATOR (AED)", "KONDENSATOR (AED)", &L_8_8a_kondensator, nullptr, nullptr },
     { E_KARTEIKARTEN, "FRAGEN", "FRAGEN", nullptr, &S_8_9_fragen, nullptr },
     { E_QUIZ, "QUIZ", "QUIZ", nullptr, &S_8_9_fragen, &Q_8_9_fragen },
+};
+
+static const BereichEintrag E_9[] =
+{
+    { E_LERNKARTEN, "GRUNDLAGEN IT", "GRUNDLAGEN IT", &L_9_1_grundlagen, nullptr, nullptr },
+    { E_KARTEIKARTEN, "FRAGEN", "FRAGEN", nullptr, &S_9_2_fragen, nullptr },
+    { E_QUIZ, "QUIZ", "QUIZ", nullptr, &S_9_2_fragen, &Q_9_2_fragen },
+};
+
+static const BereichEintrag E_10[] =
+{
+    { E_LERNKARTEN, "STEUERN, SCHÜTZ", "STEUERN, SCHÜTZ", &L_10_1_steuerungstechnik, nullptr, nullptr },
+    { E_KARTEIKARTEN, "FRAGEN", "FRAGEN", nullptr, &S_10_2_fragen, nullptr },
+    { E_QUIZ, "QUIZ", "QUIZ", nullptr, &S_10_2_fragen, &Q_10_2_fragen },
 };
 
 extern const Bereich BEREICHE[] =
@@ -5771,6 +6331,10 @@ extern const Bereich BEREICHE[] =
       "WINKEL", E_7, ANZAHL_VON(E_7) },
     { "GLEICHSTROM", "GLEICH-\n"
       "STROM", E_8, ANZAHL_VON(E_8) },
+    { "IT-SYSTEME", "IT-\n"
+      "SYSTEME", E_9, ANZAHL_VON(E_9) },
+    { "STEUERUNG", "STEUERUNGS-\n"
+      "TECHNIK", E_10, ANZAHL_VON(E_10) },
 };
 
 extern const int ANZAHL_BEREICHE = ANZAHL_VON(BEREICHE);

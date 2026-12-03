@@ -1,0 +1,58 @@
+titel: FRAGEN
+art: karteikarten
+quiz: QUIZ
+umkehrbar: nein
+
+=== Kennzeichen des Steuerns
+offener Wirkungsablauf
+
+=== VPS
+verbindungsprogrammierte Steuerung
+
+=== SPS
+speicherprogrammierbare Steuerung
+
+=== Schaltet großen Laststrom mit kleinem Steuerstrom
+Schütz
+
+=== Spulenanschlüsse
+A1 und A2
+
+=== Funktionsziffer 1-2
+Öffner (NC)
+
+=== Funktionsziffer 3-4
+Schließer (NO)
+
+=== Kennbuchstabe Leistungsschütz
+Q
+
+=== Kennbuchstabe Hilfsschütz
+K
+
+=== Nur eingeschaltet, solange gedrückt
+Tippbetrieb
+
+=== Schließer parallel zum EIN-Taster
+Selbsthaltung
+
+=== AUS-Taster werden geschaltet
+in Reihe
+
+=== EIN-Taster werden geschaltet
+parallel
+
+=== AUS-Taster als Öffner
+Drahtbruchsicherheit
+
+=== Drehrichtung umkehren
+Wendeschützschaltung
+
+=== Zwei Außenleiter tauschen
+Drehrichtungsumkehr
+
+=== Einschaltverzögert
+Ansprechverzögerung
+
+=== Anlaufstrom begrenzen
+Stern-Dreieck-Schaltung

@@ -101,3 +101,29 @@ grün-gelb
 
 === Aderfarbe Neutralleiter
 blau
+
+# --- Kondensator (hinten angefügt) ---
+
+=== Kapazität
+C = Q / U
+
+=== Einheit der Kapazität
+Farad (F)
+
+=== Plattenfläche größer
+Kapazität größer
+
+=== Plattenabstand größer
+Kapazität kleiner
+
+=== Kondensatoren parallel
+Cges = C1 + C2
+
+=== Zeitkonstante
+τ = R · C
+
+=== Voll geladen nach
+5 τ
+
+=== Zentrales Bauteil im AED
+Kondensator
