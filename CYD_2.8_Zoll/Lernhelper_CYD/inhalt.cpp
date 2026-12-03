@@ -2725,6 +2725,340 @@ static uint8_t  G_4_2_artikel[(ANZAHL_VON(K_4_2_artikel) + 7) / 8];
 static Stapel S_4_2_artikel = { "GRUNDRECHTE", K_4_2_artikel, ANZAHL_VON(K_4_2_artikel), R_4_2_artikel, G_4_2_artikel, "g4_2_artikel", true, false, 0, false, false, false };
 static AuswahlQuiz Q_4_2_artikel = { "QUIZ", 0, nullptr, nullptr, 0, 0 };
 
+// 05_politik/3_ausbildung.txt
+static const Thema T_4_3_ausbildung[] =
+{
+    {
+        "Duale Ausbildung",
+        nullptr,
+        nullptr,
+        "Dual heißt: Lernen an zwei Lernorten, im Betrieb (ca. 70 %) und in der Berufsschule (ca. 30 %). Rund 500 000 Jugendliche beginnen jedes Jahr so eine Ausbildung.\n"
+        "Daneben gibt es die vollschulische Berufsausbildung (Berufsfachschule).\n"
+        "Es gibt ca. 330 staatlich anerkannte Ausbildungsberufe.",
+        nullptr
+    },
+    {
+        "Betrieb und Schule",
+        nullptr,
+        nullptr,
+        "Ausbildungsbetrieb: vermittelt praktische Inhalte. Grundlage: Berufsbildungsgesetz (BBiG), Handwerksordnung (HwO). Lerninhalte: Ausbildungsrahmenplan (Ausbildungsordnung). Aufsicht: Kammern (IHK, HWK). Abschluss: Kammerprüfung, Gesellen- bzw. Facharbeiterbrief.\n"
+        "Berufsschule: vermittelt theoretische Grundlagen und Allgemeinbildung. Grundlage: Schulgesetze der Länder. Lerninhalte: Rahmenlehrplan. Aufsicht: Kultusministerium. Abschluss: Abschlusszeugnis.",
+        nullptr
+    },
+    {
+        "Dual oder schulisch?",
+        nullptr,
+        nullptr,
+        "Theorie: dual in der Berufsschule (Teilzeit oder Blockunterricht), schulisch großteils in der Berufsfachschule (Vollzeit).\n"
+        "Praxis: dual hauptsächlich im Betrieb, schulisch vor allem Unterricht mit mehrwöchigen Praktika.\n"
+        "Finanzen: dual gibt es eine vertraglich vereinbarte Ausbildungsvergütung. Schulisch meist keine Vergütung, private Schulen verlangen Schulgeld, staatliche sind meist schulgeldfrei, ggf. BAföG.",
+        nullptr
+    },
+    {
+        "Vor- und Nachteile",
+        nullptr,
+        nullptr,
+        "Auszubildende: + frühe Berufserfahrung, gute Übernahmechancen, bezahlte Ausbildung. - geringe Bezahlung, zwei Lernorte, Qualität hängt stark vom Betrieb ab.\n"
+        "Unternehmen: + Fachkräfte nach eigenem Bedarf ausbilden, günstige Arbeitskräfte. - organisatorischer und finanzieller Aufwand, Risiko von Schäden.\n"
+        "Gesellschaft: + geringe Jugendarbeitslosigkeit, gegen den Fachkräftemangel. - teuer, bürokratisch, Anpassung der Ausbildungsinhalte dauert lange.",
+        nullptr
+    },
+    {
+        "BBiG",
+        nullptr,
+        nullptr,
+        "Das Berufsbildungsgesetz gilt für die Berufsbildung: Berufsausbildungsvorbereitung, Berufsausbildung, berufliche Fortbildung und berufliche Umschulung.\n"
+        "Der Berufsausbildungsvertrag wird zwischen Ausbildendem und Auszubildendem (bei Minderjährigen zusätzlich die gesetzlichen Vertreter, also die Eltern) geschlossen. Vorgeschriebene Form: schriftlich (§ 11).",
+        nullptr
+    },
+    {
+        "Mindestinhalte (§ 11)",
+        nullptr,
+        nullptr,
+        "Art, Ziel und Gliederung der Ausbildung (Ausbildungsberuf)\n"
+        "Beginn und Dauer der Ausbildung\n"
+        "Ausbildungsmaßnahmen außerhalb der Ausbildungsstätte\n"
+        "Dauer der regelmäßigen täglichen Ausbildungszeit\n"
+        "Dauer der Probezeit\n"
+        "Zahlung und Höhe der Vergütung\n"
+        "Dauer des Urlaubs\n"
+        "Voraussetzungen der Kündigung\n"
+        "Namen und Anschriften der Vertragspartner, bei Minderjährigen auch der gesetzlichen Vertreter",
+        nullptr
+    },
+    {
+        "Pflichten Ausbildender",
+        nullptr,
+        nullptr,
+        "• dafür sorgen, dass die berufliche Handlungsfähigkeit vermittelt wird\n"
+        "• selbst ausbilden oder einen Ausbilder ausdrücklich beauftragen\n"
+        "• kostenlos Ausbildungsmittel, Werkzeuge, Werkstoffe zur Verfügung stellen\n"
+        "• zum Besuch der Berufsschule anhalten und freistellen\n"
+        "• dafür sorgen, dass Auszubildende körperlich nicht gefährdet werden\n"
+        "• Vergütung zahlen",
+        nullptr
+    },
+    {
+        "Pflichten Auszubildender",
+        nullptr,
+        nullptr,
+        "Lernpflicht, dazu:\n"
+        "• Aufgaben sorgfältig ausführen\n"
+        "• an Ausbildungsmaßnahmen teilnehmen (auch Berufsschule)\n"
+        "• Weisungen folgen\n"
+        "• Werkzeuge, Maschinen und Einrichtungen pfleglich behandeln\n"
+        "• Betriebs- und Geschäftsgeheimnisse wahren (Schweigepflicht)\n"
+        "• einen schriftlichen oder elektronischen Ausbildungsnachweis führen\n"
+        "• die Ordnung der Ausbildungsstätte beachten",
+        nullptr
+    },
+    {
+        "Probezeit, Vergütung",
+        nullptr,
+        nullptr,
+        "Probezeit: mindestens 1 Monat, höchstens 4 Monate. Eine Probezeit ist Pflicht, ein Vertrag ganz ohne Probezeit ist nicht zulässig.\n"
+        "Vergütung: muss angemessen sein und mit fortschreitender Ausbildung mindestens jährlich steigen. Es gibt eine gesetzliche Mindestvergütung.",
+        nullptr
+    },
+    {
+        "Kündigung (§ 22)",
+        nullptr,
+        nullptr,
+        "In der Probezeit: jederzeit, ohne Einhalten einer Kündigungsfrist, von beiden Seiten.\n"
+        "Nach der Probezeit: nur\n"
+        "• aus einem wichtigen Grund ohne Kündigungsfrist (z. B. Diebstahl)\n"
+        "• vom Auszubildenden mit einer Frist von 4 Wochen, wenn er die Ausbildung aufgeben oder einen anderen Beruf erlernen will\n"
+        "Immer schriftlich, nach der Probezeit mit Angabe der Gründe.",
+        nullptr
+    },
+    {
+        "Beendigung",
+        nullptr,
+        nullptr,
+        "Die Ausbildung endet mit Ablauf der Ausbildungszeit oder schon vorher mit dem Bestehen der Abschlussprüfung (Bekanntgabe des Ergebnisses).\n"
+        "Wer die Prüfung nicht besteht, kann auf eigenes Verlangen bis zur nächstmöglichen Wiederholungsprüfung verlängern, höchstens um ein Jahr.\n"
+        "Verkürzung auf Antrag möglich (z. B. Abitur, gute Leistungen), wenn das Ziel in der kürzeren Zeit erreicht werden kann.",
+        nullptr
+    },
+    {
+        "Übungsfälle 1",
+        nullptr,
+        nullptr,
+        "1. Kerstin besucht regelmäßig die Schule, arbeitet mit, aber die Zwischenprüfung ist mangelhaft. Der Ausbilder droht mit Kündigung.\n"
+        "2. Leonie erzählt ihrem Cousin (Konkurrenzbetrieb) von neuen Angeboten ihrer Firma.\n"
+        "3. Ein Betrieb will einer Auszubildenden keine Vergütung zahlen, weil er eigentlich niemanden braucht.\n"
+        "4. Walter verkauft Material aus dem Lager privat im Internet.",
+        "1. Kündigung nicht zulässig (kein wichtiger Grund, sie erfüllt ihre Pflichten).\n"
+        "2. Verstoß gegen die Schweigepflicht.\n"
+        "3. Nicht zulässig, er muss die Vergütung zahlen.\n"
+        "4. Diebstahl: fristlose Kündigung aus wichtigem Grund gerechtfertigt."
+    },
+    {
+        "Übungsfälle 2",
+        nullptr,
+        nullptr,
+        "5. Claudia will nach sechs Monaten die Ausbildung fristlos kündigen, weil sie ihr nicht gefällt.\n"
+        "6. Kerstin hat die Abschlussprüfung nicht bestanden.\n"
+        "7. Mike hat dienstags und donnerstags je sechs Stunden Berufsschule und soll danach noch arbeiten.",
+        "5. Nicht fristlos: Nach der Probezeit gilt eine Kündigungsfrist von 4 Wochen.\n"
+        "6. Sie kann verlangen, dass die Ausbildung bis zur Wiederholungsprüfung verlängert wird (höchstens 1 Jahr).\n"
+        "7. Nur an EINEM Berufsschultag pro Woche mit mehr als 5 Unterrichtsstunden ist er ganz freigestellt (zählt wie ein Arbeitstag). Am zweiten Tag muss er danach in den Betrieb.\n"
+        "(Auf dem Blatt stand, beide Tage seien frei: das stimmt nicht.)"
+    },
+    {
+        "Prüfung vor Vertragsende",
+        nullptr,
+        nullptr,
+        "Nadine besteht die Abschlussprüfung vor dem vertraglichen Ende und fährt am nächsten Tag in den Urlaub. Darf sie das?",
+        "Ja. Mit Bekanntgabe des bestandenen Ergebnisses endet das Ausbildungsverhältnis, auch wenn der Vertrag länger läuft. Sie ist nicht mehr zur Arbeit verpflichtet (außer sie wird übernommen)."
+    },
+};
+static Lernstapel L_4_3_ausbildung = { "BERUFSAUSBILDUNG", ANZAHL_VON(T_4_3_ausbildung), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_4_3_ausbildung };
+
+// 05_politik/4_arbeitsrecht.txt
+static const Thema T_4_4_arbeitsrecht[] =
+{
+    {
+        "Jugendarbeitsschutz",
+        nullptr,
+        nullptr,
+        "Jugendliche: mindestens 15, aber noch keine 18 Jahre. Unter 15 sind Kinder.\n"
+        "Kinderarbeit ist grundsätzlich verboten. Ausnahmen: Betriebspraktikum in der Schulzeit; ab 13 Jahren leichte, geeignete Arbeiten mit Einwilligung der Eltern, höchstens 2 Stunden täglich und 10 Stunden pro Woche (z. B. Prospekte austragen).",
+        nullptr
+    },
+    {
+        "JArbSchG: Arbeitszeit",
+        nullptr,
+        nullptr,
+        "Täglich: 8 Stunden, höchstens 8,5 Stunden, wenn an anderen Tagen der Woche weniger gearbeitet wird.\n"
+        "Wöchentlich: 40 Stunden.\n"
+        "5-Tage-Woche: nur an 5 Tagen der Woche.\n"
+        "Freizeit: mindestens 12 Stunden zwischen zwei Arbeitstagen.\n"
+        "Nachtruhe: 20 bis 6 Uhr (Ausnahmen für bestimmte Branchen ab 16 Jahren).\n"
+        "Samstags- und Sonntagsarbeit: verboten, Ausnahmen z. B. Krankenhaus, Notdienste.",
+        nullptr
+    },
+    {
+        "JArbSchG: Pausen",
+        nullptr,
+        nullptr,
+        "Mehr als 4,5 bis 6 Stunden Arbeit: mindestens 30 Minuten\n"
+        "Mehr als 6 Stunden: mindestens 60 Minuten\n"
+        "Als Pause zählt nur eine Unterbrechung von mindestens 15 Minuten.\n"
+        "Frühestens 1 Stunde nach Beginn, spätestens 1 Stunde vor Ende.\n"
+        "Nie länger als 4,5 Stunden ohne Pause.",
+        nullptr
+    },
+    {
+        "JArbSchG: Urlaub, Schule",
+        nullptr,
+        nullptr,
+        "Urlaub (Alter zu Beginn des Kalenderjahres): unter 16 Jahre: 30 Werktage, unter 17: 27, unter 18: 25.\n"
+        "Berufsschule: Freistellung für den Unterricht. Nicht beschäftigt werden darf er:\n"
+        "1. vor einem vor 9 Uhr beginnenden Unterricht\n"
+        "2. einmal pro Woche an einem Tag mit mehr als 5 Unterrichtsstunden (je 45 min)\n"
+        "3. in Wochen mit Blockunterricht von mindestens 25 Stunden an 5 Tagen",
+        nullptr
+    },
+    {
+        "JArbSchG: Fälle",
+        nullptr,
+        nullptr,
+        "1. Silke (14) soll mittwochs 14 bis 18 Uhr im Versand helfen.\n"
+        "2. Jan (17) will täglich 9 Stunden arbeiten, damit er freitags mittags frei hat.\n"
+        "3. Jan will Mo bis Do je 8,5 Stunden arbeiten.\n"
+        "4. Der Tag der Deutschen Einheit fällt auf einen Mittwoch.\n"
+        "5. Stefan (17) soll eine Woche Nachtschicht machen.",
+        "1. Nein: Sie ist ein Kind, höchstens 2 Stunden täglich.\n"
+        "2. Nein, höchstens 8,5 Stunden.\n"
+        "3. Ja, wenn die Woche insgesamt 40 Stunden nicht überschreitet.\n"
+        "4. Der Feiertag wird mit den ausgefallenen 8 Stunden auf die Wochenarbeitszeit angerechnet.\n"
+        "5. Nein, Nachtruhe 20 bis 6 Uhr, auch mit Einverständnis."
+    },
+    {
+        "Arbeitszeitgesetz",
+        nullptr,
+        nullptr,
+        "Arbeitszeit (§ 2): die Zeit von Beginn bis Ende der Arbeit ohne die Ruhepausen.\n"
+        "Werktäglich 8 Stunden (Werktage Mo bis Sa: 48 h pro Woche).\n"
+        "Verlängerung auf bis zu 10 Stunden, wenn innerhalb von 6 Kalendermonaten oder 24 Wochen im Durchschnitt 8 Stunden werktäglich nicht überschritten werden.\n"
+        "Ausnahmen: Tarifvertrag, Betriebsvereinbarung, Notfälle, behördliche Erlaubnis.\n"
+        "Auch mit Zustimmung des Arbeitnehmers darf nicht länger gearbeitet werden!",
+        nullptr
+    },
+    {
+        "ArbZG: Pausen, Ruhe",
+        nullptr,
+        nullptr,
+        "Ruhepausen (§ 4): spätestens nach 6 Stunden. Mehr als 6 Stunden: mindestens 30 Minuten, mehr als 9 Stunden: mindestens 45 Minuten.\n"
+        "Ruhezeit (§ 5): mindestens 11 Stunden ununterbrochen zwischen Arbeitsende und Wiederbeginn.\n"
+        "Nachtarbeit: mehr als 2 Stunden zwischen 23 und 6 Uhr.\n"
+        "Sonn- und Feiertage (§ 9): grundsätzlich Beschäftigungsverbot von 0 bis 24 Uhr. Ausnahmen mit Ersatzruhetag (Sonntag: binnen 2 Wochen, Feiertag: binnen 8 Wochen).\n"
+        "Überwachung: Gewerbeaufsichtsamt.",
+        nullptr
+    },
+    {
+        "ArbZG: Übungsfälle",
+        nullptr,
+        nullptr,
+        "1. Arbeit bis 23 Uhr. Wann frühestens wieder am nächsten Tag?\n"
+        "2. Frühschicht ab 6 Uhr:\n"
+        "a) Bis wann ohne Pause?\n"
+        "b) Arbeitsende bei 8 Stunden und Mindestpause?\n"
+        "c) Wie lange ausnahmsweise mit Mindestpause?",
+        "1. 23 Uhr + 11 h Ruhezeit = 10 Uhr\n"
+        "2a) bis 12 Uhr (6 Stunden)\n"
+        "2b) 8 h + 30 min Pause: 14:30 Uhr\n"
+        "2c) 10 h + 45 min Pause (mehr als 9 h): 16:45 Uhr\n"
+        "(Auf dem Blatt stand 14:45 Uhr: dabei fehlt die Verlängerung auf 10 Stunden.)"
+    },
+    {
+        "ArbZG: Verlängerung",
+        nullptr,
+        nullptr,
+        "Auf wie viele Stunden kann die werktägliche Arbeitszeit erhöht werden, und unter welcher Voraussetzung?",
+        "Auf 10 Stunden. Voraussetzung: Innerhalb von 6 Kalendermonaten oder 24 Wochen werden im Durchschnitt 8 Stunden werktäglich nicht überschritten.\n"
+        "(Nicht „30 min pro Werktag“ oder „Ausgleich bis Ende der Woche“.)"
+    },
+    {
+        "Elias: Überstunden",
+        nullptr,
+        nullptr,
+        "Elias (Azubi) muss sonntags und an vier Samstagen 10 Stunden arbeiten, Überstunden werden nicht bezahlt, er soll sie in der Berufsschulzeit abfeiern.",
+        "Sonntagsarbeit nur mit Ausnahme und Ersatzruhetag, 10 Stunden nur mit Ausgleich auf 8 h im Schnitt.\n"
+        "Überstunden in der Ausbildung müssen besonders vergütet oder durch Freizeit ausgeglichen werden.\n"
+        "Berufsschulzeit zählt als Arbeitszeit, Überstunden dürfen dort nicht „abgefeiert“ werden."
+    },
+    {
+        "Bundesurlaubsgesetz",
+        nullptr,
+        nullptr,
+        "Geltung (§ 2): Arbeiter, Angestellte und Auszubildende.\n"
+        "Dauer (§ 3): mindestens 24 Werktage (Mo bis Sa), also 4 Wochen = 20 Arbeitstage bei der 5-Tage-Woche.\n"
+        "Wartezeit (§ 4): voller Anspruch erst nach 6 Monaten im Betrieb.\n"
+        "Teilurlaub (§ 5): 1/12 pro vollem Monat, wenn die Wartezeit nicht erfüllt ist.\n"
+        "Keine Doppelansprüche (§ 6): Schon beim alten Arbeitgeber genommener Urlaub wird angerechnet (Urlaubsbescheinigung).",
+        nullptr
+    },
+    {
+        "BUrlG: Zeitpunkt",
+        nullptr,
+        nullptr,
+        "Zeitpunkt (§ 7): Urlaubswünsche sind zu berücksichtigen, außer dringende betriebliche Belange oder sozial vorrangige Wünsche anderer Mitarbeiter stehen entgegen. Möglichst zusammenhängend, ein Teil mindestens 2 Wochen am Stück.\n"
+        "Übertragung: nur bei dringenden betrieblichen oder persönlichen Gründen, dann bis 31. März des Folgejahres.\n"
+        "Abgeltung: Urlaub wird in Freizeit gewährt. Auszahlung nur, wenn er wegen Ende des Arbeitsverhältnisses nicht mehr genommen werden kann.\n"
+        "Krankheit (§ 9): Mit ärztlichem Attest nachgewiesene Krankheitstage zählen nicht als Urlaub.",
+        nullptr
+    },
+    {
+        "Arbeitsgericht",
+        nullptr,
+        nullptr,
+        "Zwei Verfahrensarten:\n"
+        "Urteilsverfahren: Die Parteien müssen dem Gericht die Beweise vorbringen. Streitigkeiten zwischen Arbeitnehmer und Arbeitgeber, z. B. Bestehen oder Nichtbestehen eines Arbeitsverhältnisses, Arbeitspapiere, unerlaubte Handlungen, Nachwirkungen, Verhandlungen über die Eingehung eines Arbeitsverhältnisses. Außerdem Streitigkeiten zwischen Tarifvertragsparteien.\n"
+        "Beschlussverfahren: Das Gericht ermittelt von sich aus. Angelegenheiten aus dem Betriebsverfassungsgesetz (z. B. Beteiligungsrechte des Betriebsrats) und dem Mitbestimmungsgesetz.",
+        nullptr
+    },
+    {
+        "Sozialgericht",
+        nullptr,
+        nullptr,
+        "Das Sozialgericht entscheidet Rechtsstreitigkeiten zwischen Versicherten und den Trägern der Sozialversicherung (Kranken-, Pflege-, Renten-, Unfall-, Arbeitslosenversicherung), außerdem zwischen Ärzten, Zahnärzten und Krankenkassen.\n"
+        "Streit um die Lohnfortzahlung im Krankheitsfall durch den Arbeitgeber gehört dagegen zum Arbeitsgericht.",
+        nullptr
+    },
+};
+static Lernstapel L_4_4_arbeitsrecht = { "ARBEITSRECHT", ANZAHL_VON(T_4_4_arbeitsrecht), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_4_4_arbeitsrecht };
+
+// 05_politik/5_fragen.txt
+static const Karte K_4_5_fragen[] =
+{
+    { "BBiG", "Berufsbildungsgesetz" },
+    { "Form des Ausbildungsvertrags", "schriftlich" },
+    { "Probezeit Ausbildung", "1 bis 4 Monate" },
+    { "Kündigung in der Probezeit", "jederzeit ohne Frist" },
+    { "Kündigungsfrist Azubi nach Probezeit", "4 Wochen" },
+    { "Lernort-Anteil Betrieb", "ca. 70 %" },
+    { "Aufsicht über den Betrieb", "Kammer (IHK, HWK)" },
+    { "Jugendlicher", "15 bis unter 18 Jahre" },
+    { "Jugendliche: max. Stunden pro Woche", "40 Stunden" },
+    { "Jugendliche: Nachtruhe", "20 bis 6 Uhr" },
+    { "Jugendliche: Pause bei mehr als 6 h", "60 Minuten" },
+    { "Jugendliche: Freizeit zwischen Arbeitstagen", "12 Stunden" },
+    { "Urlaub mit 16 Jahren", "27 Werktage" },
+    { "ArbZG: Ruhezeit", "11 Stunden" },
+    { "ArbZG: Pause bei mehr als 9 h", "45 Minuten" },
+    { "ArbZG: max. werktäglich", "10 Stunden" },
+    { "Gesetzlicher Mindesturlaub", "24 Werktage" },
+    { "Voller Urlaub nach", "6 Monaten" },
+    { "Gericht ermittelt von sich aus", "Beschlussverfahren" },
+    { "Streit mit der Krankenkasse", "Sozialgericht" },
+};
+static uint16_t R_4_5_fragen[ANZAHL_VON(K_4_5_fragen)];
+static uint8_t  G_4_5_fragen[(ANZAHL_VON(K_4_5_fragen) + 7) / 8];
+static Stapel S_4_5_fragen = { "FRAGEN ARBEITSRECHT", K_4_5_fragen, ANZAHL_VON(K_4_5_fragen), R_4_5_fragen, G_4_5_fragen, "g4_5_fragen", false, false, 0, false, false, false };
+static AuswahlQuiz Q_4_5_fragen = { "QUIZ ARBEITSRECHT", 0, nullptr, nullptr, 0, 0 };
+
 // 06_fertigungsverfahren/1_bohren.txt
 static const Thema T_5_1_bohren[] =
 {
@@ -6246,6 +6580,10 @@ static const BereichEintrag E_4[] =
     { E_LERNKARTEN, "GRUNDGESETZ", "GRUNDGESETZ", &L_4_1_grundgesetz, nullptr, nullptr },
     { E_KARTEIKARTEN, "GRUNDRECHTE", "GRUNDRECHTE", nullptr, &S_4_2_artikel, nullptr },
     { E_QUIZ, "QUIZ", "QUIZ", nullptr, &S_4_2_artikel, &Q_4_2_artikel },
+    { E_LERNKARTEN, "BERUFSAUSBILDUNG", "BERUFSAUSBILDUNG", &L_4_3_ausbildung, nullptr, nullptr },
+    { E_LERNKARTEN, "ARBEITSRECHT", "ARBEITSRECHT", &L_4_4_arbeitsrecht, nullptr, nullptr },
+    { E_KARTEIKARTEN, "FRAGEN ARBEITSRECHT", "FRAGEN ARBEITSRECHT", nullptr, &S_4_5_fragen, nullptr },
+    { E_QUIZ, "QUIZ ARBEITSRECHT", "QUIZ ARBEITSRECHT", nullptr, &S_4_5_fragen, &Q_4_5_fragen },
 };
 
 static const BereichEintrag E_5[] =

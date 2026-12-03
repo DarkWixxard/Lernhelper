@@ -1,0 +1,64 @@
+titel: FRAGEN ARBEITSRECHT
+art: karteikarten
+quiz: QUIZ ARBEITSRECHT
+umkehrbar: nein
+
+=== BBiG
+Berufsbildungsgesetz
+
+=== Form des Ausbildungsvertrags
+schriftlich
+
+=== Probezeit Ausbildung
+1 bis 4 Monate
+
+=== Kündigung in der Probezeit
+jederzeit ohne Frist
+
+=== Kündigungsfrist Azubi nach Probezeit
+4 Wochen
+
+=== Lernort-Anteil Betrieb
+ca. 70 %
+
+=== Aufsicht über den Betrieb
+Kammer (IHK, HWK)
+
+=== Jugendlicher
+15 bis unter 18 Jahre
+
+=== Jugendliche: max. Stunden pro Woche
+40 Stunden
+
+=== Jugendliche: Nachtruhe
+20 bis 6 Uhr
+
+=== Jugendliche: Pause bei mehr als 6 h
+60 Minuten
+
+=== Jugendliche: Freizeit zwischen Arbeitstagen
+12 Stunden
+
+=== Urlaub mit 16 Jahren
+27 Werktage
+
+=== ArbZG: Ruhezeit
+11 Stunden
+
+=== ArbZG: Pause bei mehr als 9 h
+45 Minuten
+
+=== ArbZG: max. werktäglich
+10 Stunden
+
+=== Gesetzlicher Mindesturlaub
+24 Werktage
+
+=== Voller Urlaub nach
+6 Monaten
+
+=== Gericht ermittelt von sich aus
+Beschlussverfahren
+
+=== Streit mit der Krankenkasse
+Sozialgericht

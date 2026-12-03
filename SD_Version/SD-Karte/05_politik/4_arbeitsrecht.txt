@@ -1,0 +1,107 @@
+titel: ARBEITSRECHT
+art: lernkarten
+
+# Quelle: PuG "Jugendarbeitsschutzgesetz", "Arbeitszeitrecht",
+# "Übersicht/Übungsfälle Arbeitszeitgesetz", "Bundesurlaubsgesetz",
+# "Leitfragen Arbeitsgerichtsbarkeit"
+
+=== Jugendarbeitsschutz
+Jugendliche: mindestens 15, aber noch keine 18 Jahre. Unter 15 sind Kinder.
+Kinderarbeit ist grundsätzlich verboten. Ausnahmen: Betriebspraktikum in der Schulzeit; ab 13 Jahren leichte, geeignete Arbeiten mit Einwilligung der Eltern, höchstens 2 Stunden täglich und 10 Stunden pro Woche (z. B. Prospekte austragen).
+
+=== JArbSchG: Arbeitszeit
+Täglich: 8 Stunden, höchstens 8,5 Stunden, wenn an anderen Tagen der Woche weniger gearbeitet wird.
+Wöchentlich: 40 Stunden.
+5-Tage-Woche: nur an 5 Tagen der Woche.
+Freizeit: mindestens 12 Stunden zwischen zwei Arbeitstagen.
+Nachtruhe: 20 bis 6 Uhr (Ausnahmen für bestimmte Branchen ab 16 Jahren).
+Samstags- und Sonntagsarbeit: verboten, Ausnahmen z. B. Krankenhaus, Notdienste.
+
+=== JArbSchG: Pausen
+Mehr als 4,5 bis 6 Stunden Arbeit: mindestens 30 Minuten
+Mehr als 6 Stunden: mindestens 60 Minuten
+Als Pause zählt nur eine Unterbrechung von mindestens 15 Minuten.
+Frühestens 1 Stunde nach Beginn, spätestens 1 Stunde vor Ende.
+Nie länger als 4,5 Stunden ohne Pause.
+
+=== JArbSchG: Urlaub, Schule
+Urlaub (Alter zu Beginn des Kalenderjahres): unter 16 Jahre: 30 Werktage, unter 17: 27, unter 18: 25.
+Berufsschule: Freistellung für den Unterricht. Nicht beschäftigt werden darf er:
+1. vor einem vor 9 Uhr beginnenden Unterricht
+2. einmal pro Woche an einem Tag mit mehr als 5 Unterrichtsstunden (je 45 min)
+3. in Wochen mit Blockunterricht von mindestens 25 Stunden an 5 Tagen
+
+=== JArbSchG: Fälle
+1. Silke (14) soll mittwochs 14 bis 18 Uhr im Versand helfen.
+2. Jan (17) will täglich 9 Stunden arbeiten, damit er freitags mittags frei hat.
+3. Jan will Mo bis Do je 8,5 Stunden arbeiten.
+4. Der Tag der Deutschen Einheit fällt auf einen Mittwoch.
+5. Stefan (17) soll eine Woche Nachtschicht machen.
+loesung:
+    1. Nein: Sie ist ein Kind, höchstens 2 Stunden täglich.
+    2. Nein, höchstens 8,5 Stunden.
+    3. Ja, wenn die Woche insgesamt 40 Stunden nicht überschreitet.
+    4. Der Feiertag wird mit den ausgefallenen 8 Stunden auf die Wochenarbeitszeit angerechnet.
+    5. Nein, Nachtruhe 20 bis 6 Uhr, auch mit Einverständnis.
+
+=== Arbeitszeitgesetz
+Arbeitszeit (§ 2): die Zeit von Beginn bis Ende der Arbeit ohne die Ruhepausen.
+Werktäglich 8 Stunden (Werktage Mo bis Sa: 48 h pro Woche).
+Verlängerung auf bis zu 10 Stunden, wenn innerhalb von 6 Kalendermonaten oder 24 Wochen im Durchschnitt 8 Stunden werktäglich nicht überschritten werden.
+Ausnahmen: Tarifvertrag, Betriebsvereinbarung, Notfälle, behördliche Erlaubnis.
+Auch mit Zustimmung des Arbeitnehmers darf nicht länger gearbeitet werden!
+
+=== ArbZG: Pausen, Ruhe
+Ruhepausen (§ 4): spätestens nach 6 Stunden. Mehr als 6 Stunden: mindestens 30 Minuten, mehr als 9 Stunden: mindestens 45 Minuten.
+Ruhezeit (§ 5): mindestens 11 Stunden ununterbrochen zwischen Arbeitsende und Wiederbeginn.
+Nachtarbeit: mehr als 2 Stunden zwischen 23 und 6 Uhr.
+Sonn- und Feiertage (§ 9): grundsätzlich Beschäftigungsverbot von 0 bis 24 Uhr. Ausnahmen mit Ersatzruhetag (Sonntag: binnen 2 Wochen, Feiertag: binnen 8 Wochen).
+Überwachung: Gewerbeaufsichtsamt.
+
+=== ArbZG: Übungsfälle
+1. Arbeit bis 23 Uhr. Wann frühestens wieder am nächsten Tag?
+2. Frühschicht ab 6 Uhr:
+a) Bis wann ohne Pause?
+b) Arbeitsende bei 8 Stunden und Mindestpause?
+c) Wie lange ausnahmsweise mit Mindestpause?
+loesung:
+    1. 23 Uhr + 11 h Ruhezeit = 10 Uhr
+    2a) bis 12 Uhr (6 Stunden)
+    2b) 8 h + 30 min Pause: 14:30 Uhr
+    2c) 10 h + 45 min Pause (mehr als 9 h): 16:45 Uhr
+    (Auf dem Blatt stand 14:45 Uhr: dabei fehlt die Verlängerung auf 10 Stunden.)
+
+=== ArbZG: Verlängerung
+Auf wie viele Stunden kann die werktägliche Arbeitszeit erhöht werden, und unter welcher Voraussetzung?
+loesung:
+    Auf 10 Stunden. Voraussetzung: Innerhalb von 6 Kalendermonaten oder 24 Wochen werden im Durchschnitt 8 Stunden werktäglich nicht überschritten.
+    (Nicht „30 min pro Werktag“ oder „Ausgleich bis Ende der Woche“.)
+
+=== Elias: Überstunden
+Elias (Azubi) muss sonntags und an vier Samstagen 10 Stunden arbeiten, Überstunden werden nicht bezahlt, er soll sie in der Berufsschulzeit abfeiern.
+loesung:
+    Sonntagsarbeit nur mit Ausnahme und Ersatzruhetag, 10 Stunden nur mit Ausgleich auf 8 h im Schnitt.
+    Überstunden in der Ausbildung müssen besonders vergütet oder durch Freizeit ausgeglichen werden.
+    Berufsschulzeit zählt als Arbeitszeit, Überstunden dürfen dort nicht „abgefeiert“ werden.
+
+=== Bundesurlaubsgesetz
+Geltung (§ 2): Arbeiter, Angestellte und Auszubildende.
+Dauer (§ 3): mindestens 24 Werktage (Mo bis Sa), also 4 Wochen = 20 Arbeitstage bei der 5-Tage-Woche.
+Wartezeit (§ 4): voller Anspruch erst nach 6 Monaten im Betrieb.
+Teilurlaub (§ 5): 1/12 pro vollem Monat, wenn die Wartezeit nicht erfüllt ist.
+Keine Doppelansprüche (§ 6): Schon beim alten Arbeitgeber genommener Urlaub wird angerechnet (Urlaubsbescheinigung).
+
+=== BUrlG: Zeitpunkt
+Zeitpunkt (§ 7): Urlaubswünsche sind zu berücksichtigen, außer dringende betriebliche Belange oder sozial vorrangige Wünsche anderer Mitarbeiter stehen entgegen. Möglichst zusammenhängend, ein Teil mindestens 2 Wochen am Stück.
+Übertragung: nur bei dringenden betrieblichen oder persönlichen Gründen, dann bis 31. März des Folgejahres.
+Abgeltung: Urlaub wird in Freizeit gewährt. Auszahlung nur, wenn er wegen Ende des Arbeitsverhältnisses nicht mehr genommen werden kann.
+Krankheit (§ 9): Mit ärztlichem Attest nachgewiesene Krankheitstage zählen nicht als Urlaub.
+
+=== Arbeitsgericht
+Zwei Verfahrensarten:
+Urteilsverfahren: Die Parteien müssen dem Gericht die Beweise vorbringen. Streitigkeiten zwischen Arbeitnehmer und Arbeitgeber, z. B. Bestehen oder Nichtbestehen eines Arbeitsverhältnisses, Arbeitspapiere, unerlaubte Handlungen, Nachwirkungen, Verhandlungen über die Eingehung eines Arbeitsverhältnisses. Außerdem Streitigkeiten zwischen Tarifvertragsparteien.
+Beschlussverfahren: Das Gericht ermittelt von sich aus. Angelegenheiten aus dem Betriebsverfassungsgesetz (z. B. Beteiligungsrechte des Betriebsrats) und dem Mitbestimmungsgesetz.
+
+=== Sozialgericht
+Das Sozialgericht entscheidet Rechtsstreitigkeiten zwischen Versicherten und den Trägern der Sozialversicherung (Kranken-, Pflege-, Renten-, Unfall-, Arbeitslosenversicherung), außerdem zwischen Ärzten, Zahnärzten und Krankenkassen.
+Streit um die Lohnfortzahlung im Krankheitsfall durch den Arbeitgeber gehört dagegen zum Arbeitsgericht.

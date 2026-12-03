@@ -44,7 +44,7 @@ Das Gerät startet mit einem Hauptmenü mit zwölf Feldern (für EINSTELLUNGEN d
 | **Fertigungsverfahren** | Bohren (16 Lernkarten), Drehen (25), Fräsen (20), Biegen mit gestreckter Länge (12), Kunststoff formen (3), Keil und Spanen (12), Feilen und Sägen (10), Umformen und Schweißen (7), 66 Fragen, Quiz |
 | **Werkstoffe und Mathe** | Werkstoffe (8 Lernkarten), Flächenberechnung (5), Stahl/NE/Kunststoff (20), Festigkeit (12), Stahlherstellung (9), 45 Fragen, Quiz |
 | **Kräfte und Winkel** | Winkelfunktionen (11), Kräfte (10), Hebelgesetz (11), 18 Fragen, Quiz |
-| **Politik und Gesellschaft** | Grundgesetz (16 Lernkarten), 17 Grundrechte als Karteikarten, Quiz |
+| **Politik und Gesellschaft** | Grundgesetz (16 Lernkarten), 17 Grundrechte, Berufsausbildung (14), Arbeitsrecht (14), 20 Fragen, zwei Quiz |
 | **Einstellungen** | Abfragerichtung, Mischen, Gewusste überspringen, Zurücksetzen, Helligkeit, Bildschirm aus, Button-Farbe, Touch kalibrieren, Info |
 
 Weitere Themen kommen als Textdateien dazu, siehe [SEITEN_UND_CODE.md](../Gemeinsam/SEITEN_UND_CODE.md#5-neue-inhalte-eintragen).
@@ -417,5 +417,6 @@ Für das Waveshare ESP32-S3-Touch-LCD-4.3 gibt es ein eigenes Projekt im Ordner 
 | 26 | Neue Blätter: Schweißen (E-Hand, MSG), Kleben (Info), Umformen, Keil/Spanen, Feilen, Sägen, Stahlherstellung, Stahlbezeichnungen-Übung, Schwermetalle, neuer Bereich **Kräfte und Winkel** (Winkelfunktionen, Kräfte, Hebelgesetz). 10 neue Zeichnungen. 724 Karten, Simulation pixelgleich. |
 | 27 | Neuer Bereich **Gleichstrom** aus Grundlagenmodul, Mappe Abteilungsfest, Brückenschaltung/Spannungsteiler und Projekt Kochplatte (103 Karten, 8 Zeichnungen). Korrigiert: Kochplatte parallel 6,24 A / 1436 W. 827 Karten, Simulation pixelgleich. |
 | 28 | Kondensator (AED), Energiekosten, Wirkungsgrad, Ohm-Messübung und Messfehler im Bereich Gleichstrom, neue Bereiche **IT-Systeme** und **Steuerungstechnik**. Korrigiert: Notlicht-Kondensator 5 mF (nicht 5 mAs), Wirkungsgrad Kochplatte ca. 38 %. 917 Karten, Simulation pixelgleich. |
+| 29 | Politik: Berufsausbildung (BBiG, duales System) und Arbeitsrecht (JArbSchG, ArbZG, BUrlG, Arbeitsgerichte). Korrigiert: Berufsschule nur einmal pro Woche ganz frei, ArbZG Verlängerung auf 10 h mit Ausgleich in 6 Monaten, Fall 7c 16:45 Uhr. 965 Karten, Simulation pixelgleich. |
 
 **Stand der Tests:** Bis Schritt 12 auf dem echten CYD getestet. Der Stand ab Schritt 13 läuft fehlerfrei in der PC-Simulation, auf dem echten Board aber noch nicht ausprobiert.

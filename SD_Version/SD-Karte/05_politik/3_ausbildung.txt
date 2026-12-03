@@ -1,0 +1,99 @@
+titel: BERUFSAUSBILDUNG
+art: lernkarten
+
+# Quelle: PuG "Einen Ausbildungsvertrag abschließen - das Berufs-
+# bildungsgesetz", "Die duale Berufsausbildung", Übungsaufgaben BBiG
+
+=== Duale Ausbildung
+Dual heißt: Lernen an zwei Lernorten, im Betrieb (ca. 70 %) und in der Berufsschule (ca. 30 %). Rund 500 000 Jugendliche beginnen jedes Jahr so eine Ausbildung.
+Daneben gibt es die vollschulische Berufsausbildung (Berufsfachschule).
+Es gibt ca. 330 staatlich anerkannte Ausbildungsberufe.
+
+=== Betrieb und Schule
+Ausbildungsbetrieb: vermittelt praktische Inhalte. Grundlage: Berufsbildungsgesetz (BBiG), Handwerksordnung (HwO). Lerninhalte: Ausbildungsrahmenplan (Ausbildungsordnung). Aufsicht: Kammern (IHK, HWK). Abschluss: Kammerprüfung, Gesellen- bzw. Facharbeiterbrief.
+Berufsschule: vermittelt theoretische Grundlagen und Allgemeinbildung. Grundlage: Schulgesetze der Länder. Lerninhalte: Rahmenlehrplan. Aufsicht: Kultusministerium. Abschluss: Abschlusszeugnis.
+
+=== Dual oder schulisch?
+Theorie: dual in der Berufsschule (Teilzeit oder Blockunterricht), schulisch großteils in der Berufsfachschule (Vollzeit).
+Praxis: dual hauptsächlich im Betrieb, schulisch vor allem Unterricht mit mehrwöchigen Praktika.
+Finanzen: dual gibt es eine vertraglich vereinbarte Ausbildungsvergütung. Schulisch meist keine Vergütung, private Schulen verlangen Schulgeld, staatliche sind meist schulgeldfrei, ggf. BAföG.
+
+=== Vor- und Nachteile
+Auszubildende: + frühe Berufserfahrung, gute Übernahmechancen, bezahlte Ausbildung. - geringe Bezahlung, zwei Lernorte, Qualität hängt stark vom Betrieb ab.
+Unternehmen: + Fachkräfte nach eigenem Bedarf ausbilden, günstige Arbeitskräfte. - organisatorischer und finanzieller Aufwand, Risiko von Schäden.
+Gesellschaft: + geringe Jugendarbeitslosigkeit, gegen den Fachkräftemangel. - teuer, bürokratisch, Anpassung der Ausbildungsinhalte dauert lange.
+
+=== BBiG
+Das Berufsbildungsgesetz gilt für die Berufsbildung: Berufsausbildungsvorbereitung, Berufsausbildung, berufliche Fortbildung und berufliche Umschulung.
+Der Berufsausbildungsvertrag wird zwischen Ausbildendem und Auszubildendem (bei Minderjährigen zusätzlich die gesetzlichen Vertreter, also die Eltern) geschlossen. Vorgeschriebene Form: schriftlich (§ 11).
+
+=== Mindestinhalte (§ 11)
+Art, Ziel und Gliederung der Ausbildung (Ausbildungsberuf)
+Beginn und Dauer der Ausbildung
+Ausbildungsmaßnahmen außerhalb der Ausbildungsstätte
+Dauer der regelmäßigen täglichen Ausbildungszeit
+Dauer der Probezeit
+Zahlung und Höhe der Vergütung
+Dauer des Urlaubs
+Voraussetzungen der Kündigung
+Namen und Anschriften der Vertragspartner, bei Minderjährigen auch der gesetzlichen Vertreter
+
+=== Pflichten Ausbildender
+• dafür sorgen, dass die berufliche Handlungsfähigkeit vermittelt wird
+• selbst ausbilden oder einen Ausbilder ausdrücklich beauftragen
+• kostenlos Ausbildungsmittel, Werkzeuge, Werkstoffe zur Verfügung stellen
+• zum Besuch der Berufsschule anhalten und freistellen
+• dafür sorgen, dass Auszubildende körperlich nicht gefährdet werden
+• Vergütung zahlen
+
+=== Pflichten Auszubildender
+Lernpflicht, dazu:
+• Aufgaben sorgfältig ausführen
+• an Ausbildungsmaßnahmen teilnehmen (auch Berufsschule)
+• Weisungen folgen
+• Werkzeuge, Maschinen und Einrichtungen pfleglich behandeln
+• Betriebs- und Geschäftsgeheimnisse wahren (Schweigepflicht)
+• einen schriftlichen oder elektronischen Ausbildungsnachweis führen
+• die Ordnung der Ausbildungsstätte beachten
+
+=== Probezeit, Vergütung
+Probezeit: mindestens 1 Monat, höchstens 4 Monate. Eine Probezeit ist Pflicht, ein Vertrag ganz ohne Probezeit ist nicht zulässig.
+Vergütung: muss angemessen sein und mit fortschreitender Ausbildung mindestens jährlich steigen. Es gibt eine gesetzliche Mindestvergütung.
+
+=== Kündigung (§ 22)
+In der Probezeit: jederzeit, ohne Einhalten einer Kündigungsfrist, von beiden Seiten.
+Nach der Probezeit: nur
+• aus einem wichtigen Grund ohne Kündigungsfrist (z. B. Diebstahl)
+• vom Auszubildenden mit einer Frist von 4 Wochen, wenn er die Ausbildung aufgeben oder einen anderen Beruf erlernen will
+Immer schriftlich, nach der Probezeit mit Angabe der Gründe.
+
+=== Beendigung
+Die Ausbildung endet mit Ablauf der Ausbildungszeit oder schon vorher mit dem Bestehen der Abschlussprüfung (Bekanntgabe des Ergebnisses).
+Wer die Prüfung nicht besteht, kann auf eigenes Verlangen bis zur nächstmöglichen Wiederholungsprüfung verlängern, höchstens um ein Jahr.
+Verkürzung auf Antrag möglich (z. B. Abitur, gute Leistungen), wenn das Ziel in der kürzeren Zeit erreicht werden kann.
+
+=== Übungsfälle 1
+1. Kerstin besucht regelmäßig die Schule, arbeitet mit, aber die Zwischenprüfung ist mangelhaft. Der Ausbilder droht mit Kündigung.
+2. Leonie erzählt ihrem Cousin (Konkurrenzbetrieb) von neuen Angeboten ihrer Firma.
+3. Ein Betrieb will einer Auszubildenden keine Vergütung zahlen, weil er eigentlich niemanden braucht.
+4. Walter verkauft Material aus dem Lager privat im Internet.
+loesung:
+    1. Kündigung nicht zulässig (kein wichtiger Grund, sie erfüllt ihre Pflichten).
+    2. Verstoß gegen die Schweigepflicht.
+    3. Nicht zulässig, er muss die Vergütung zahlen.
+    4. Diebstahl: fristlose Kündigung aus wichtigem Grund gerechtfertigt.
+
+=== Übungsfälle 2
+5. Claudia will nach sechs Monaten die Ausbildung fristlos kündigen, weil sie ihr nicht gefällt.
+6. Kerstin hat die Abschlussprüfung nicht bestanden.
+7. Mike hat dienstags und donnerstags je sechs Stunden Berufsschule und soll danach noch arbeiten.
+loesung:
+    5. Nicht fristlos: Nach der Probezeit gilt eine Kündigungsfrist von 4 Wochen.
+    6. Sie kann verlangen, dass die Ausbildung bis zur Wiederholungsprüfung verlängert wird (höchstens 1 Jahr).
+    7. Nur an EINEM Berufsschultag pro Woche mit mehr als 5 Unterrichtsstunden ist er ganz freigestellt (zählt wie ein Arbeitstag). Am zweiten Tag muss er danach in den Betrieb.
+    (Auf dem Blatt stand, beide Tage seien frei: das stimmt nicht.)
+
+=== Prüfung vor Vertragsende
+Nadine besteht die Abschlussprüfung vor dem vertraglichen Ende und fährt am nächsten Tag in den Urlaub. Darf sie das?
+loesung:
+    Ja. Mit Bekanntgabe des bestandenen Ergebnisses endet das Ausbildungsverhältnis, auch wenn der Vertrag länger läuft. Sie ist nicht mehr zur Arbeit verpflichtet (außer sie wird übernommen).
