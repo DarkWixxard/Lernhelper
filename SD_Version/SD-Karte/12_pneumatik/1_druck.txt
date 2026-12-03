@@ -1,0 +1,63 @@
+titel: DRUCK
+art: lernkarten
+
+# Quelle: AB "Druck", "Rechenübung Druckarten", Mitschrift Schulaufgabe
+
+=== Druck
+bild: pn.druck
+Druck entsteht, wenn eine Kraft F auf eine Fläche A wirkt.
+p = F / A
+Gleiche Kraft: je größer die Fläche, desto kleiner der Druck.
+Gleiche Fläche: je kleiner die Kraft, desto kleiner der Druck.
+Doppelte Kraft oder halbe Fläche ergibt doppelten Druck.
+
+=== Druckeinheiten
+N/cm²: bei Berechnungen
+bar: Druckeinheit der Technik
+Pa (Pascal): internationale Druckeinheit, 1 Pa = 1 N/m²
+psi: pounds per square inch (USA, England)
+code:
+    10 N/cm² = 1 bar
+             = 100 000 Pa
+    1 mbar   = 1 hPa
+    1 bar    = 1000 hPa
+
+=== Druckarten
+bild: pn.druckarten
+Absoluter Druck pabs: bezogen auf den luftleeren Raum (0 bar).
+Umgebungsdruck pamb: Atmosphärendruck, ca. 1 bar (1013 hPa).
+Überdruck pe: bezogen auf den Atmosphärendruck. Kann auch negativ sein (Unterdruck), der kleinste negative Überdruck ist -1 bar.
+pe = pabs - pamb
+pabs = pe + pamb
+
+=== Aufgaben 1
+1. pabs = 16,5 bar, pamb = 1013 hPa. pe?
+2. pe = -350 mbar, pamb = 1020 hPa. pabs in bar?
+3. Reifen pe = 3,5 bar, pamb = 980 mbar. pabs in hPa?
+loesung:
+    1. pe = 16,5 - 1,013 = 15,487 bar
+    2. pabs = -0,35 + 1,02 = 0,67 bar
+    3. pabs = 3500 + 980 = 4480 hPa
+
+=== Aufgaben 2
+4. Vergaser pabs = 0,91 bar, pamb = 1020 hPa. pe in mbar?
+5. Flughöhe 5,5 km: pamb = 500 hPa, Kabine pabs = 0,9 bar. pe in hPa?
+6. Apollo 7: Kabine 0,33 bar, Start pamb = 1012 hPa. pe in mbar?
+loesung:
+    4. pe = 910 - 1020 = -110 mbar
+    5. pe = 900 - 500 = 400 hPa
+    6. pe = 330 - 1012 = -682 mbar
+
+=== Aufgabe 7: Tabelle
+a) pamb 1020 hPa, pe 900 mbar: pabs?
+b) pamb 999 hPa, pe -0,2 bar: pabs?
+d) pabs 101 300 Pa, pamb 1,012 bar: pe?
+g) pabs 800 hPa, pe 99 mbar: pamb?
+h) pabs 3,3 bar, pe 1,5 bar: pamb?
+loesung:
+    a) 1,92 bar
+    b) 799 hPa
+    d) 1 mbar
+    g) 0,701 bar
+    h) 1800 mbar
+    Immer zuerst in dieselbe Einheit umrechnen!

@@ -1,0 +1,80 @@
+titel: PNEUMATIK
+art: lernkarten
+
+# Quelle: "Pneumatik - Einführung", "Einfach wirkender Zylinder",
+# "Zusatzübungen Luftverbrauch", "Kolbenkraft", "Rechenübung Kolbenkraft"
+
+=== Verdichter
+Aufgabe: den erforderlichen Anlagendruck erzeugen, um Maschinen und Steuerungen zu betreiben.
+Bauarten: Kolbenverdichter, Flügelzellenverdichter, Drehkolbenverdichter (Roots), Axialverdichter.
+S = Saugseite, D = Druckseite.
+Ansaugfilter: halten Verschmutzungen fern, um Schäden an der Anlage zu vermeiden.
+
+=== Einfachwirk. Zylinder
+bild: pn.zylinder
+Der Kolben wird mit Druckluft ausgefahren und durch eine Rückholfeder zurückgeholt.
+Ausfahren: pabs1 > pabs2 (Lufteinstrom).
+Einfahren: Feder drückt zurück, Luft strömt aus.
+Ruhe: pabs1 = pabs2.
+Bezeichnungen: A Kolbenfläche (mm²), s Kolbenhub (mm), pe Überdruck im Zylinder (bar), pamb Luftdruck (bar), pabs absoluter Druck (bar).
+
+=== Luftverbrauch
+Hubvolumen V = A · s mit A = π · d² / 4
+Verdichtungsverhältnis = (pe + pamb) / pamb
+Luftverbrauch einfach wirkend:
+Q = A · s · n · (pe + pamb) / pamb in l/min
+Doppelt wirkend: Q ≈ 2 · A · s · n · (pe + pamb) / pamb
+Mit dem spezifischen Luftverbrauch q (Tabellenbuch, l/cm, abhängig von Kolbendurchmesser und Betriebsdruck): Q = q · s · n
+1 l = 1 dm³ = 1 000 000 mm³
+
+=== Je-desto Luftverbrauch
+Je größer der Zylinder, desto höher der Luftverbrauch.
+Je höher die Hubzahl, desto höher der Luftverbrauch.
+Je höher der Betriebsdruck, desto höher das Verdichtungsverhältnis und der Luftverbrauch.
+Hubzahl n: wie oft ein Werkzeug pro Minute eine vollständige Hin- und Herbewegung macht.
+
+=== Aufgabe: Presse
+Alter Zylinder d = 40 mm, s = 100 mm, n = 120/min, pe = 6 bar, pamb = 1 bar. Neuer Zylinder d = 50 mm. Der Verdichter liefert höchstens 180 l/min. Reicht er?
+loesung:
+    Q40 = 1256,6 mm² · 100 mm · 120/min · 7 ≈ 105,6 l/min
+    Q50 = 1963,5 mm² · 100 mm · 120/min · 7 ≈ 164,9 l/min
+    164,9 < 180 l/min: Ja, der neue Zylinder kann eingebaut werden.
+
+=== Zusatzübungen
+1. d = 50 mm, s = 120 mm, n = 100/min, pe = 8 bar.
+2. d = 20 mm, s = 25 mm, n = 100/min, pabs = 9 bar.
+loesung:
+    1. Verdichtungsverhältnis (8 + 1) / 1 = 9
+    Q = 1963,5 · 120 · 100 · 9 mm³/min ≈ 212 l/min
+    2. pe = 9 - 1 = 8 bar, Verhältnis 9
+    Q = 314,2 · 25 · 100 · 9 mm³/min ≈ 7,07 l/min
+
+=== Kolbenkraft
+Theoretisch: F = p · A
+Hauptfaktoren: Druck und Fläche.
+Gleicher Druck: je größer die Fläche, desto größer die Kraft.
+Effektiv (einfach wirkend): Feff = p · A - FR - FF (FR Reibungskraft, FF Federkraft)
+Vereinfacht mit Wirkungsgrad: Feff = p · A · η
+Umrechnung: 6 bar = 60 N/cm²
+Mehr Kraft: größere Zylinderfläche, höherer Anlagendruck, Hebel, zweiter Zylinder, weniger Reibung oder schwächere Feder.
+
+=== Aufgabe: Biegewinkel
+d = 20 mm, p = 6 bar, FR = 18,8 N, FF = 13,6 N. Benötigt werden 180 N.
+a) Feff?
+b) Mindestdurchmesser neuer Zylinder (FR = 20 N)?
+loesung:
+    a) A = 3,14 cm²; Feff = 60 N/cm² · 3,14 cm² - 18,8 N - 13,6 N ≈ 156 N < 180 N
+    b) A = (180 + 20 + 13,6) N / 60 N/cm² = 3,56 cm² = 356 mm²
+    d = √(4 · A / π) ≈ 21,3 mm
+    (Auf dem Blatt wurde zuerst 190 N / 60 = 3,16 cm² gerechnet: Reibung und Feder müssen dazu.)
+
+=== Rechenübung Kolbenkraft
+1. Hydraulik D = 100 mm, pe = 80 bar, η = 85 %.
+2. Pneumatik d = 40 mm, Stange 15 mm, 5,5 bar, η = 80 %: F1, F2?
+3. d = 60 mm, F = 1200 N, η = 83 %: Druck?
+4. d = 35 mm, 7 bar, η = 88 %: F1?
+loesung:
+    1. F = 800 N/cm² · 78,54 cm² · 0,85 ≈ 53,4 kN
+    2. F1 = 55 · 12,57 · 0,8 ≈ 553 N; F2 (Ringfläche) = 55 · 10,80 · 0,8 ≈ 475 N
+    3. p = 1200 N / (28,27 cm² · 0,83) ≈ 51,1 N/cm² ≈ 5,1 bar
+    4. F1 = 70 · 9,62 · 0,88 ≈ 593 N

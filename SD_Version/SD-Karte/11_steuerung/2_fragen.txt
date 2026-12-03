@@ -56,3 +56,22 @@ Ansprechverzögerung
 
 === Anlaufstrom begrenzen
 Stern-Dreieck-Schaltung
+
+=== Offener Wirkungsablauf
+Steuern
+
+=== Geschlossener Wirkungsablauf
+Regeln
+
+=== Sollwert, von außen vorgegeben
+Führungsgröße
+
+=== Unbeabsichtigt von außen wirkend
+Störgröße
+
+=== Messen, Vergleichen, Angleichen
+Regelung
+
+=== ABS
+Regelung
+

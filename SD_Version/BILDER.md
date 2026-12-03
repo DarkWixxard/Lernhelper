@@ -206,6 +206,11 @@ Automatisch erzeugt von `Werkzeuge/bilder_liste.py`.
 | `it.topologien` | 10_it/1_grundlagen.txt: Topologien |
 | `st.schuetz` | 11_steuerung/1_steuerungstechnik.txt: Das Schütz |
 | `st.selbsthaltung` | 11_steuerung/1_steuerungstechnik.txt: Selbsthaltung |
+| `st.steuerkette` | 11_steuerung/3_steuern_regeln.txt: Steuern |
+| `st.regelkreis` | 11_steuerung/3_steuern_regeln.txt: Regeln |
+| `pn.druck` | 12_pneumatik/1_druck.txt: Druck |
+| `pn.druckarten` | 12_pneumatik/1_druck.txt: Druckarten |
+| `pn.zylinder` | 12_pneumatik/2_pneumatik.txt: Einfachwirk. Zylinder |
 
 ## Schnittstellen-Bilder (`verbindung:`)
 

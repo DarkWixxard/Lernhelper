@@ -62,3 +62,25 @@ Beschlussverfahren
 
 === Streit mit der Krankenkasse
 Sozialgericht
+
+=== Form jeder Kündigung
+schriftlich
+
+=== Fristlose Kündigung
+außerordentliche Kündigung
+
+=== Frist für die Kündigungsschutzklage
+3 Wochen
+
+=== Widerspruch Betriebsrat (ordentlich)
+1 Woche
+
+=== KSchG gilt ab
+mehr als 10 Arbeitnehmer, 6 Monate
+
+=== Drei Kündigungsgründe nach KSchG
+personen-, verhaltens-, betriebsbedingt
+
+=== Schwerbehinderte: Kündigung nur mit
+Zustimmung des Integrationsamts
+

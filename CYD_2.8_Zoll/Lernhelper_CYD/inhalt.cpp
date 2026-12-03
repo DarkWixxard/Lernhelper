@@ -122,10 +122,15 @@ void mech_welle_abgesetzt(lv_obj_t *f);
 void mech_welle_biegsam(lv_obj_t *f);
 void mech_welle_glatt(lv_obj_t *f);
 void mech_zerlegung(lv_obj_t *f);
+void pn_druck(lv_obj_t *f);
+void pn_druckarten(lv_obj_t *f);
+void pn_zylinder(lv_obj_t *f);
 void pol_grundgesetz(lv_obj_t *f);
 void pol_grundrechte(lv_obj_t *f);
+void st_regelkreis(lv_obj_t *f);
 void st_schuetz(lv_obj_t *f);
 void st_selbsthaltung(lv_obj_t *f);
+void st_steuerkette(lv_obj_t *f);
 
 
 // 01_maschinenelemente/1_achsen_und_wellen.txt
@@ -3027,6 +3032,76 @@ static const Thema T_4_4_arbeitsrecht[] =
         "Streit um die Lohnfortzahlung im Krankheitsfall durch den Arbeitgeber gehört dagegen zum Arbeitsgericht.",
         nullptr
     },
+    {
+        "Kündigungsarten",
+        nullptr,
+        nullptr,
+        "Ordentliche Kündigung: unter Einhaltung der vertraglichen bzw. gesetzlichen Kündigungsfrist.\n"
+        "Außerordentliche Kündigung: fristlos, nur aus wichtigem Grund, wenn die Fortsetzung bis zum Fristende nicht zumutbar ist. Muss innerhalb von 2 Wochen nach Bekanntwerden des Grundes erfolgen.\n"
+        "Jede Kündigung muss schriftlich erfolgen, eine mündliche Kündigung ist unwirksam.",
+        nullptr
+    },
+    {
+        "Wichtige Gründe",
+        nullptr,
+        nullptr,
+        "Für den Arbeitgeber: beharrliche Arbeitsverweigerung, Tätlichkeiten, grobe Beleidigungen, sexuelle Belästigung, Betrug und Diebstahl, Vortäuschen einer Arbeitsunfähigkeit.\n"
+        "Für den Arbeitnehmer: grobe Verletzung der Fürsorgepflicht, Tätlichkeiten, grobe Beleidigungen, sexuelle Belästigung, keine Lohnzahlung, Mobbing.",
+        nullptr
+    },
+    {
+        "Betriebsrat (§ 102)",
+        nullptr,
+        nullptr,
+        "Vor jeder Kündigung muss der Betriebsrat angehört werden, sonst ist sie unwirksam.\n"
+        "Widerspruch bei ordentlicher Kündigung: innerhalb einer Woche, schriftlich.\n"
+        "Bedenken bei außerordentlicher Kündigung: innerhalb von 3 Tagen.\n"
+        "Widerspruchsgründe: soziale Gesichtspunkte nicht berücksichtigt, Verstoß gegen die Auswahlrichtlinie, Weiterbeschäftigung an einem anderen Arbeitsplatz, nach Umschulung oder zu geänderten Bedingungen möglich.",
+        nullptr
+    },
+    {
+        "Kündigungsschutzgesetz",
+        nullptr,
+        nullptr,
+        "Gilt in Betrieben mit regelmäßig mehr als 10 Arbeitnehmern, wenn der Arbeitnehmer länger als 6 Monate im Betrieb ist.\n"
+        "Eine Kündigung ist nur sozial gerechtfertigt, wenn sie bedingt ist durch Gründe\n"
+        "• in der Person (personenbedingt, z. B. fehlende Arbeitserlaubnis)\n"
+        "• im Verhalten (verhaltensbedingt, z. B. Beleidigungen)\n"
+        "• durch dringende betriebliche Erfordernisse (betriebsbedingt, z. B. Absatzprobleme)\n"
+        "Bei betriebsbedingter Kündigung: Sozialauswahl (Betriebszugehörigkeit, Alter, Unterhaltspflichten, Schwerbehinderung).",
+        nullptr
+    },
+    {
+        "Kündigungsschutzklage",
+        nullptr,
+        nullptr,
+        "Hält der Arbeitnehmer die Kündigung für sozial ungerechtfertigt: Einspruch beim Betriebsrat binnen einer Woche, Klage beim Arbeitsgericht binnen 3 Wochen nach Zugang der Kündigung.\n"
+        "Hat der Betriebsrat widersprochen und klagt der Arbeitnehmer, muss er bis zum Ende des Verfahrens weiterbeschäftigt werden.",
+        nullptr
+    },
+    {
+        "Besonderer Schutz",
+        nullptr,
+        nullptr,
+        "Schwerbehinderte: nur mit Zustimmung des Integrationsamts (§ 168 SGB IX).\n"
+        "Pflegezeit: keine Kündigung (§ 5 PflegeZG).\n"
+        "Auszubildende: nach der Probezeit keine ordentliche Kündigung durch den Arbeitgeber (§ 22 BBiG).\n"
+        "Schwangere und Mütter: ab Schwangerschaft bis 4 Monate nach der Entbindung unzulässig (§ 17 MuSchG).\n"
+        "Elternzeit: keine ordentliche Kündigung (§ 18 BEEG).\n"
+        "Betriebsrat und Jugend- und Auszubildendenvertretung: während und bis 1 Jahr nach der Amtszeit keine ordentliche Kündigung (§ 15 KSchG).",
+        nullptr
+    },
+    {
+        "Fall Claudia Hammer",
+        nullptr,
+        nullptr,
+        "Wegen Auslagerung der Buchhaltung soll Frau Hammer (40, zwei Jahre im Betrieb, alleinerziehend, chronisch krank) gehen, nicht der 24-jährige, ungebundene Kollege Schweiger. Die Kündigung wurde mündlich ausgesprochen. Wirksam?",
+        "Nein:\n"
+        "• Mündliche Kündigung ist unwirksam (Schriftform).\n"
+        "• Betriebsbedingte Kündigung erfordert eine Sozialauswahl: Frau Hammer ist älter, alleinerziehend mit Unterhaltspflicht, Herr Schweiger ist sozial weniger schutzwürdig.\n"
+        "• Der Betriebsrat muss vorher angehört werden.\n"
+        "• Die Weiterbeschäftigung auf einem anderen Arbeitsplatz (z. B. freie Stelle in der Personalabteilung) muss geprüft werden."
+    },
 };
 static Lernstapel L_4_4_arbeitsrecht = { "ARBEITSRECHT", ANZAHL_VON(T_4_4_arbeitsrecht), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_4_4_arbeitsrecht };
 
@@ -3053,6 +3128,13 @@ static const Karte K_4_5_fragen[] =
     { "Voller Urlaub nach", "6 Monaten" },
     { "Gericht ermittelt von sich aus", "Beschlussverfahren" },
     { "Streit mit der Krankenkasse", "Sozialgericht" },
+    { "Form jeder Kündigung", "schriftlich" },
+    { "Fristlose Kündigung", "außerordentliche Kündigung" },
+    { "Frist für die Kündigungsschutzklage", "3 Wochen" },
+    { "Widerspruch Betriebsrat (ordentlich)", "1 Woche" },
+    { "KSchG gilt ab", "mehr als 10 Arbeitnehmer, 6 Monate" },
+    { "Drei Kündigungsgründe nach KSchG", "personen-, verhaltens-, betriebsbedingt" },
+    { "Schwerbehinderte: Kündigung nur mit", "Zustimmung des Integrationsamts" },
 };
 static uint16_t R_4_5_fragen[ANZAHL_VON(K_4_5_fragen)];
 static uint8_t  G_4_5_fragen[(ANZAHL_VON(K_4_5_fragen) + 7) / 8];
@@ -6520,11 +6602,279 @@ static const Karte K_10_2_fragen[] =
     { "Zwei Außenleiter tauschen", "Drehrichtungsumkehr" },
     { "Einschaltverzögert", "Ansprechverzögerung" },
     { "Anlaufstrom begrenzen", "Stern-Dreieck-Schaltung" },
+    { "Offener Wirkungsablauf", "Steuern" },
+    { "Geschlossener Wirkungsablauf", "Regeln" },
+    { "Sollwert, von außen vorgegeben", "Führungsgröße" },
+    { "Unbeabsichtigt von außen wirkend", "Störgröße" },
+    { "Messen, Vergleichen, Angleichen", "Regelung" },
+    { "ABS", "Regelung" },
 };
 static uint16_t R_10_2_fragen[ANZAHL_VON(K_10_2_fragen)];
 static uint8_t  G_10_2_fragen[(ANZAHL_VON(K_10_2_fragen) + 7) / 8];
 static Stapel S_10_2_fragen = { "FRAGEN", K_10_2_fragen, ANZAHL_VON(K_10_2_fragen), R_10_2_fragen, G_10_2_fragen, "g10_2_fragen", false, false, 0, false, false, false };
 static AuswahlQuiz Q_10_2_fragen = { "QUIZ", 0, nullptr, nullptr, 0, 0 };
+
+// 11_steuerung/3_steuern_regeln.txt
+static const Thema T_10_3_steuern_regeln[] =
+{
+    {
+        "Steuern",
+        st_steuerkette,
+        nullptr,
+        "Steuern: offener Wirkungsablauf (Steuerkette). Die Ausgangsgröße wird über die Stellgröße beeinflusst, aber nicht gemessen und zurückgemeldet. Störgrößen werden nicht ausgeglichen.\n"
+        "Beispiel: Lenkung eines Autos (gesteuert wird der Radeinschlag, Störgrößen: Kurve, Schlagloch, hängende Straße).",
+        nullptr
+    },
+    {
+        "Regeln",
+        st_regelkreis,
+        nullptr,
+        "Regeln: geschlossener Wirkungsablauf (Regelkreis). Die Regelgröße wird ständig gemessen (Istwert), mit dem Sollwert (Führungsgröße) verglichen und bei Abweichung angeglichen. Störgrößen werden ausgeglichen.\n"
+        "Kennzeichnende Vorgänge: Messen, Vergleichen, Angleichen.\n"
+        "Beispiel: ABS (überwacht mit Sensor die Raddrehzahl, geregelt wird die Bremskraft).",
+        nullptr
+    },
+    {
+        "Begriffe",
+        nullptr,
+        nullptr,
+        "Führungsgröße: wird von außen als Sollwert vorgegeben, Vorgabe für die Ausgangsgröße.\n"
+        "Regelgröße: Ergebnis des Regelvorgangs, soll möglichst gleich der Führungsgröße sein.\n"
+        "Stellgröße: über sie wird die Strecke gezielt beeinflusst (z. B. Heizleistung im Ofen).\n"
+        "Steuergröße: Ausgangsgröße einer Steuerung, deren Verhalten interessiert.\n"
+        "Störgröße: alle von außen unbeabsichtigt wirkenden Größen, die das System beeinträchtigen.\n"
+        "Steuerkette: Signalglied, Steuerglied und Stellglied, wirkt über das Stellglied auf die Steuerstrecke.",
+        nullptr
+    },
+    {
+        "Steuerung oder Regelung?",
+        nullptr,
+        nullptr,
+        "1. Lenkung eines Autos\n"
+        "2. ABS-System\n"
+        "3. Heizung mit Thermostat\n"
+        "4. Toaster mit Zeitschalter",
+        "1. Steuerung: kein automatischer Vergleich mit dem Sollwert\n"
+        "2. Regelung: Raddrehzahl wird gemessen, Bremskraft angepasst (Störgröße: Glatteis)\n"
+        "3. Regelung: Raumtemperatur wird gemessen\n"
+        "4. Steuerung: Zeit fest eingestellt, die Bräune wird nicht gemessen"
+    },
+};
+static Lernstapel L_10_3_steuern_regeln = { "STEUERN UND REGELN", ANZAHL_VON(T_10_3_steuern_regeln), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_10_3_steuern_regeln };
+
+// 12_pneumatik/1_druck.txt
+static const Thema T_11_1_druck[] =
+{
+    {
+        "Druck",
+        pn_druck,
+        nullptr,
+        "Druck entsteht, wenn eine Kraft F auf eine Fläche A wirkt.\n"
+        "p = F / A\n"
+        "Gleiche Kraft: je größer die Fläche, desto kleiner der Druck.\n"
+        "Gleiche Fläche: je kleiner die Kraft, desto kleiner der Druck.\n"
+        "Doppelte Kraft oder halbe Fläche ergibt doppelten Druck.",
+        nullptr
+    },
+    {
+        "Druckeinheiten",
+        nullptr,
+        "10 N/cm² = 1 bar\n"
+        "         = 100 000 Pa\n"
+        "1 mbar   = 1 hPa\n"
+        "1 bar    = 1000 hPa",
+        "N/cm²: bei Berechnungen\n"
+        "bar: Druckeinheit der Technik\n"
+        "Pa (Pascal): internationale Druckeinheit, 1 Pa = 1 N/m²\n"
+        "psi: pounds per square inch (USA, England)",
+        nullptr
+    },
+    {
+        "Druckarten",
+        pn_druckarten,
+        nullptr,
+        "Absoluter Druck pabs: bezogen auf den luftleeren Raum (0 bar).\n"
+        "Umgebungsdruck pamb: Atmosphärendruck, ca. 1 bar (1013 hPa).\n"
+        "Überdruck pe: bezogen auf den Atmosphärendruck. Kann auch negativ sein (Unterdruck), der kleinste negative Überdruck ist -1 bar.\n"
+        "pe = pabs - pamb\n"
+        "pabs = pe + pamb",
+        nullptr
+    },
+    {
+        "Aufgaben 1",
+        nullptr,
+        nullptr,
+        "1. pabs = 16,5 bar, pamb = 1013 hPa. pe?\n"
+        "2. pe = -350 mbar, pamb = 1020 hPa. pabs in bar?\n"
+        "3. Reifen pe = 3,5 bar, pamb = 980 mbar. pabs in hPa?",
+        "1. pe = 16,5 - 1,013 = 15,487 bar\n"
+        "2. pabs = -0,35 + 1,02 = 0,67 bar\n"
+        "3. pabs = 3500 + 980 = 4480 hPa"
+    },
+    {
+        "Aufgaben 2",
+        nullptr,
+        nullptr,
+        "4. Vergaser pabs = 0,91 bar, pamb = 1020 hPa. pe in mbar?\n"
+        "5. Flughöhe 5,5 km: pamb = 500 hPa, Kabine pabs = 0,9 bar. pe in hPa?\n"
+        "6. Apollo 7: Kabine 0,33 bar, Start pamb = 1012 hPa. pe in mbar?",
+        "4. pe = 910 - 1020 = -110 mbar\n"
+        "5. pe = 900 - 500 = 400 hPa\n"
+        "6. pe = 330 - 1012 = -682 mbar"
+    },
+    {
+        "Aufgabe 7: Tabelle",
+        nullptr,
+        nullptr,
+        "a) pamb 1020 hPa, pe 900 mbar: pabs?\n"
+        "b) pamb 999 hPa, pe -0,2 bar: pabs?\n"
+        "d) pabs 101 300 Pa, pamb 1,012 bar: pe?\n"
+        "g) pabs 800 hPa, pe 99 mbar: pamb?\n"
+        "h) pabs 3,3 bar, pe 1,5 bar: pamb?",
+        "a) 1,92 bar\n"
+        "b) 799 hPa\n"
+        "d) 1 mbar\n"
+        "g) 0,701 bar\n"
+        "h) 1800 mbar\n"
+        "Immer zuerst in dieselbe Einheit umrechnen!"
+    },
+};
+static Lernstapel L_11_1_druck = { "DRUCK", ANZAHL_VON(T_11_1_druck), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_11_1_druck };
+
+// 12_pneumatik/2_pneumatik.txt
+static const Thema T_11_2_pneumatik[] =
+{
+    {
+        "Verdichter",
+        nullptr,
+        nullptr,
+        "Aufgabe: den erforderlichen Anlagendruck erzeugen, um Maschinen und Steuerungen zu betreiben.\n"
+        "Bauarten: Kolbenverdichter, Flügelzellenverdichter, Drehkolbenverdichter (Roots), Axialverdichter.\n"
+        "S = Saugseite, D = Druckseite.\n"
+        "Ansaugfilter: halten Verschmutzungen fern, um Schäden an der Anlage zu vermeiden.",
+        nullptr
+    },
+    {
+        "Einfachwirk. Zylinder",
+        pn_zylinder,
+        nullptr,
+        "Der Kolben wird mit Druckluft ausgefahren und durch eine Rückholfeder zurückgeholt.\n"
+        "Ausfahren: pabs1 > pabs2 (Lufteinstrom).\n"
+        "Einfahren: Feder drückt zurück, Luft strömt aus.\n"
+        "Ruhe: pabs1 = pabs2.\n"
+        "Bezeichnungen: A Kolbenfläche (mm²), s Kolbenhub (mm), pe Überdruck im Zylinder (bar), pamb Luftdruck (bar), pabs absoluter Druck (bar).",
+        nullptr
+    },
+    {
+        "Luftverbrauch",
+        nullptr,
+        nullptr,
+        "Hubvolumen V = A · s mit A = π · d² / 4\n"
+        "Verdichtungsverhältnis = (pe + pamb) / pamb\n"
+        "Luftverbrauch einfach wirkend:\n"
+        "Q = A · s · n · (pe + pamb) / pamb in l/min\n"
+        "Doppelt wirkend: Q ≈ 2 · A · s · n · (pe + pamb) / pamb\n"
+        "Mit dem spezifischen Luftverbrauch q (Tabellenbuch, l/cm, abhängig von Kolbendurchmesser und Betriebsdruck): Q = q · s · n\n"
+        "1 l = 1 dm³ = 1 000 000 mm³",
+        nullptr
+    },
+    {
+        "Je-desto Luftverbrauch",
+        nullptr,
+        nullptr,
+        "Je größer der Zylinder, desto höher der Luftverbrauch.\n"
+        "Je höher die Hubzahl, desto höher der Luftverbrauch.\n"
+        "Je höher der Betriebsdruck, desto höher das Verdichtungsverhältnis und der Luftverbrauch.\n"
+        "Hubzahl n: wie oft ein Werkzeug pro Minute eine vollständige Hin- und Herbewegung macht.",
+        nullptr
+    },
+    {
+        "Aufgabe: Presse",
+        nullptr,
+        nullptr,
+        "Alter Zylinder d = 40 mm, s = 100 mm, n = 120/min, pe = 6 bar, pamb = 1 bar. Neuer Zylinder d = 50 mm. Der Verdichter liefert höchstens 180 l/min. Reicht er?",
+        "Q40 = 1256,6 mm² · 100 mm · 120/min · 7 ≈ 105,6 l/min\n"
+        "Q50 = 1963,5 mm² · 100 mm · 120/min · 7 ≈ 164,9 l/min\n"
+        "164,9 < 180 l/min: Ja, der neue Zylinder kann eingebaut werden."
+    },
+    {
+        "Zusatzübungen",
+        nullptr,
+        nullptr,
+        "1. d = 50 mm, s = 120 mm, n = 100/min, pe = 8 bar.\n"
+        "2. d = 20 mm, s = 25 mm, n = 100/min, pabs = 9 bar.",
+        "1. Verdichtungsverhältnis (8 + 1) / 1 = 9\n"
+        "Q = 1963,5 · 120 · 100 · 9 mm³/min ≈ 212 l/min\n"
+        "2. pe = 9 - 1 = 8 bar, Verhältnis 9\n"
+        "Q = 314,2 · 25 · 100 · 9 mm³/min ≈ 7,07 l/min"
+    },
+    {
+        "Kolbenkraft",
+        nullptr,
+        nullptr,
+        "Theoretisch: F = p · A\n"
+        "Hauptfaktoren: Druck und Fläche.\n"
+        "Gleicher Druck: je größer die Fläche, desto größer die Kraft.\n"
+        "Effektiv (einfach wirkend): Feff = p · A - FR - FF (FR Reibungskraft, FF Federkraft)\n"
+        "Vereinfacht mit Wirkungsgrad: Feff = p · A · η\n"
+        "Umrechnung: 6 bar = 60 N/cm²\n"
+        "Mehr Kraft: größere Zylinderfläche, höherer Anlagendruck, Hebel, zweiter Zylinder, weniger Reibung oder schwächere Feder.",
+        nullptr
+    },
+    {
+        "Aufgabe: Biegewinkel",
+        nullptr,
+        nullptr,
+        "d = 20 mm, p = 6 bar, FR = 18,8 N, FF = 13,6 N. Benötigt werden 180 N.\n"
+        "a) Feff?\n"
+        "b) Mindestdurchmesser neuer Zylinder (FR = 20 N)?",
+        "a) A = 3,14 cm²; Feff = 60 N/cm² · 3,14 cm² - 18,8 N - 13,6 N ≈ 156 N < 180 N\n"
+        "b) A = (180 + 20 + 13,6) N / 60 N/cm² = 3,56 cm² = 356 mm²\n"
+        "d = √(4 · A / π) ≈ 21,3 mm\n"
+        "(Auf dem Blatt wurde zuerst 190 N / 60 = 3,16 cm² gerechnet: Reibung und Feder müssen dazu.)"
+    },
+    {
+        "Rechenübung Kolbenkraft",
+        nullptr,
+        nullptr,
+        "1. Hydraulik D = 100 mm, pe = 80 bar, η = 85 %.\n"
+        "2. Pneumatik d = 40 mm, Stange 15 mm, 5,5 bar, η = 80 %: F1, F2?\n"
+        "3. d = 60 mm, F = 1200 N, η = 83 %: Druck?\n"
+        "4. d = 35 mm, 7 bar, η = 88 %: F1?",
+        "1. F = 800 N/cm² · 78,54 cm² · 0,85 ≈ 53,4 kN\n"
+        "2. F1 = 55 · 12,57 · 0,8 ≈ 553 N; F2 (Ringfläche) = 55 · 10,80 · 0,8 ≈ 475 N\n"
+        "3. p = 1200 N / (28,27 cm² · 0,83) ≈ 51,1 N/cm² ≈ 5,1 bar\n"
+        "4. F1 = 70 · 9,62 · 0,88 ≈ 593 N"
+    },
+};
+static Lernstapel L_11_2_pneumatik = { "PNEUMATIK", ANZAHL_VON(T_11_2_pneumatik), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_11_2_pneumatik };
+
+// 12_pneumatik/3_fragen.txt
+static const Karte K_11_3_fragen[] =
+{
+    { "Druck", "p = F / A" },
+    { "1 bar in N/cm²", "10 N/cm²" },
+    { "1 bar in Pa", "100 000 Pa" },
+    { "1 mbar", "1 hPa" },
+    { "Überdruck", "pe = pabs - pamb" },
+    { "Bezogen auf den luftleeren Raum", "absoluter Druck" },
+    { "Kleinster negativer Überdruck", "-1 bar" },
+    { "Atmosphärendruck", "ca. 1013 hPa" },
+    { "psi", "pounds per square inch" },
+    { "Verdichtungsverhältnis", "(pe + pamb) / pamb" },
+    { "Luftverbrauch einfach wirkend", "Q = A · s · n · (pe + pamb) / pamb" },
+    { "Einheit des Luftverbrauchs", "l/min" },
+    { "Einheit spezifischer Luftverbrauch q", "l/cm" },
+    { "Theoretische Kolbenkraft", "F = p · A" },
+    { "Effektive Kolbenkraft", "Feff = p · A · η" },
+    { "Holt den einfach wirkenden Kolben zurück", "Rückholfeder" },
+    { "Warum Ansaugfilter?", "Schutz vor Verschmutzung" },
+    { "Kolbenfläche", "A = π · d² / 4" },
+};
+static uint16_t R_11_3_fragen[ANZAHL_VON(K_11_3_fragen)];
+static uint8_t  G_11_3_fragen[(ANZAHL_VON(K_11_3_fragen) + 7) / 8];
+static Stapel S_11_3_fragen = { "FRAGEN", K_11_3_fragen, ANZAHL_VON(K_11_3_fragen), R_11_3_fragen, G_11_3_fragen, "g11_3_fragen", false, false, 0, false, false, false };
+static AuswahlQuiz Q_11_3_fragen = { "QUIZ", 0, nullptr, nullptr, 0, 0 };
 
 
 // ------------------------------------------------------------
@@ -6647,6 +6997,15 @@ static const BereichEintrag E_10[] =
     { E_LERNKARTEN, "STEUERN, SCHÜTZ", "STEUERN, SCHÜTZ", &L_10_1_steuerungstechnik, nullptr, nullptr },
     { E_KARTEIKARTEN, "FRAGEN", "FRAGEN", nullptr, &S_10_2_fragen, nullptr },
     { E_QUIZ, "QUIZ", "QUIZ", nullptr, &S_10_2_fragen, &Q_10_2_fragen },
+    { E_LERNKARTEN, "STEUERN UND REGELN", "STEUERN UND REGELN", &L_10_3_steuern_regeln, nullptr, nullptr },
+};
+
+static const BereichEintrag E_11[] =
+{
+    { E_LERNKARTEN, "DRUCK", "DRUCK", &L_11_1_druck, nullptr, nullptr },
+    { E_LERNKARTEN, "PNEUMATIK", "PNEUMATIK", &L_11_2_pneumatik, nullptr, nullptr },
+    { E_KARTEIKARTEN, "FRAGEN", "FRAGEN", nullptr, &S_11_3_fragen, nullptr },
+    { E_QUIZ, "QUIZ", "QUIZ", nullptr, &S_11_3_fragen, &Q_11_3_fragen },
 };
 
 extern const Bereich BEREICHE[] =
@@ -6673,6 +7032,8 @@ extern const Bereich BEREICHE[] =
       "SYSTEME", E_9, ANZAHL_VON(E_9) },
     { "STEUERUNG", "STEUERUNGS-\n"
       "TECHNIK", E_10, ANZAHL_VON(E_10) },
+    { "PNEUMATIK", "PNEUMATIK\n"
+      "UND DRUCK", E_11, ANZAHL_VON(E_11) },
 };
 
 extern const int ANZAHL_BEREICHE = ANZAHL_VON(BEREICHE);

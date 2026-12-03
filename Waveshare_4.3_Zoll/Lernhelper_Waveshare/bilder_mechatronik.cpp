@@ -14,7 +14,7 @@
 // Die Namen beginnen mit dem Bereich: mech. (Maschinenelemente,
 // Passungen), et. (Wechselstrom), fert. (Fertigung), pol. (Politik),
 // fv. (Fertigungsverfahren), gr. (Grundlagen), it. (IT-Systeme),
-// st. (Steuerungstechnik).
+// st. (Steuerungstechnik), pn. (Pneumatik).
 //
 // Diese Datei ist im normalen Lernhelper und in der SD-Version
 // gleich. Neues Bild: Funktion schreiben, unten eintragen, dann
@@ -2567,6 +2567,100 @@ void st_selbsthaltung(lv_obj_t *f)
 }
 
 
+// ============================================================
+// STEUERN/REGELN, DRUCK, PNEUMATIK
+// ============================================================
+
+// Steuerkette: Führungsgröße -> Steuerglied -> Stellglied -> Strecke
+void st_steuerkette(lv_obj_t *f)
+{
+    feld(f, 50, 40, 60, 30, BLAU);
+    beschriftung(f, "Steuer-", 56, 40);
+    beschriftung(f, "glied", 62, 54);
+    feld(f, 160, 40, 70, 30, ORANGE);
+    beschriftung(f, "Strecke", 168, 46);
+    farbpfeil(f, P(4, 55), P(48, 55), GELB);
+    beschriftung(f, "w", 16, 34, GELB);
+    farbpfeil(f, P(110, 55), P(158, 55), GELB);
+    beschriftung(f, "y", 128, 34, GELB);
+    farbpfeil(f, P(230, 55), P(274, 55), GELB);
+    beschriftung(f, "x", 252, 34, GELB);
+    farbpfeil(f, P(195, 6), P(195, 38), ROT);
+    beschriftung(f, "Störgröße z", 92, 4, ROT);
+    beschriftung(f, "offen: keine Rückmeldung", 40, 86, GRAU);
+}
+
+// Regelkreis mit Rückführung
+void st_regelkreis(lv_obj_t *f)
+{
+    kreis(f, 40, 40, 10, nullptr, 2);
+    farbpfeil(f, P(0, 40), P(28, 40), GELB);
+    beschriftung(f, "w", 4, 20, GELB);
+    feld(f, 70, 26, 60, 28, BLAU);
+    beschriftung(f, "Regler", 76, 30);
+    farbpfeil(f, P(50, 40), P(68, 40), GELB);
+    feld(f, 170, 26, 64, 28, ORANGE);
+    beschriftung(f, "Strecke", 176, 30);
+    farbpfeil(f, P(130, 40), P(168, 40), GELB);
+    beschriftung(f, "y", 146, 20, GELB);
+    linie(f, { P(234, 40), P(270, 40), P(270, 90), P(40, 90) }, 2);
+    farbpfeil(f, P(40, 90), P(40, 52), BLAU);
+    beschriftung(f, "x (Istwert)", 120, 92, BLAU);
+    farbpfeil(f, P(202, 0), P(202, 24), ROT);
+    beschriftung(f, "z", 210, 0, ROT);
+    beschriftung(f, "-", 48, 48, BLAU);
+}
+
+// Druck: Kraft auf Fläche
+void pn_druck(lv_obj_t *f)
+{
+    linie(f, { P(60, 90), P(200, 90), P(240, 60), P(100, 60), P(60, 90) }, 2);
+    umfaerben(f, 1, GRAU);
+    feld(f, 110, 66, 60, 18, BLAU);
+    beschriftung(f, "A", 134, 66);
+    farbpfeil(f, P(140, 4), P(140, 62), ROT);
+    beschriftung(f, "F", 148, 8, ROT);
+    beschriftung(f, "p = F / A", 196, 18, GELB);
+}
+
+// Druckarten: Nulllinie (Vakuum), Atmosphäre, Überdruck
+void pn_druckarten(lv_obj_t *f)
+{
+    linie(f, { P(20, 100), P(260, 100) }, 2);
+    beschriftung(f, "0 bar (Vakuum)", 150, 82, GRAU);
+    gestrichelt(f, P(20, 60), P(260, 60), 1);
+    umfaerben(f, 1, BLAU);
+    beschriftung(f, "pamb ≈ 1 bar", 150, 42, BLAU);
+    farbpfeil(f, P(40, 100), P(40, 10), GELB);
+    beschriftung(f, "pabs", 46, 4, GELB);
+    farbpfeil(f, P(90, 60), P(90, 10), ROT);
+    beschriftung(f, "pe > 0", 96, 20, ROT);
+    farbpfeil(f, P(250, 60), P(250, 84), ORANGE);
+    beschriftung(f, "pe < 0", 196, 64, ORANGE);
+}
+
+// Einfach wirkender Zylinder: Kolben, Feder, Anschluss
+void pn_zylinder(lv_obj_t *f)
+{
+    rechteck(f, 40, 30, 160, 50);
+    feld(f, 42, 32, 50, 46, ORANGE);
+    beschriftung(f, "pe", 54, 44);
+    feld(f, 92, 32, 10, 46, GRAU);
+    linie(f, { P(102, 55), P(260, 55) }, 4);
+    lv_point_precise_t p[11];
+    for (int i = 0; i < 11; i++) { p[i].x = 104 + i * 9; p[i].y = (i % 2) ? 38 : 72; }
+    linie(f, p, 11, 2);
+    umfaerben(f, 1, BLAU);
+    linie(f, { P(50, 80), P(50, 100) }, 2);
+    farbpfeil(f, P(30, 100), P(48, 100), GELB);
+    beschriftung(f, "Luft", 4, 82, GELB);
+    beschriftung(f, "Feder", 130, 6, BLAU);
+    masspfeil(f, P(206, 92), P(260, 92), ROT);
+    beschriftung(f, "Hub s", 214, 70, ROT);
+    beschriftung(f, "Kolben A", 40, 6, GRAU);
+}
+
+
 // ------------------------------------------------------------
 // Namen der Bilder
 // ------------------------------------------------------------
@@ -2690,6 +2784,11 @@ extern const BildEintrag BILDER_MECHATRONIK[] =
     { "it.topologien", it_topologien },
     { "st.schuetz", st_schuetz },
     { "st.selbsthaltung", st_selbsthaltung },
+    { "st.steuerkette", st_steuerkette },
+    { "st.regelkreis", st_regelkreis },
+    { "pn.druck", pn_druck },
+    { "pn.druckarten", pn_druckarten },
+    { "pn.zylinder", pn_zylinder },
 };
 
 extern const int ANZAHL_BILDER_MECHATRONIK = ANZAHL_VON(BILDER_MECHATRONIK);

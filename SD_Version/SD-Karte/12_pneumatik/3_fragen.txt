@@ -1,0 +1,58 @@
+titel: FRAGEN
+art: karteikarten
+quiz: QUIZ
+umkehrbar: nein
+
+=== Druck
+p = F / A
+
+=== 1 bar in N/cm²
+10 N/cm²
+
+=== 1 bar in Pa
+100 000 Pa
+
+=== 1 mbar
+1 hPa
+
+=== Überdruck
+pe = pabs - pamb
+
+=== Bezogen auf den luftleeren Raum
+absoluter Druck
+
+=== Kleinster negativer Überdruck
+-1 bar
+
+=== Atmosphärendruck
+ca. 1013 hPa
+
+=== psi
+pounds per square inch
+
+=== Verdichtungsverhältnis
+(pe + pamb) / pamb
+
+=== Luftverbrauch einfach wirkend
+Q = A · s · n · (pe + pamb) / pamb
+
+=== Einheit des Luftverbrauchs
+l/min
+
+=== Einheit spezifischer Luftverbrauch q
+l/cm
+
+=== Theoretische Kolbenkraft
+F = p · A
+
+=== Effektive Kolbenkraft
+Feff = p · A · η
+
+=== Holt den einfach wirkenden Kolben zurück
+Rückholfeder
+
+=== Warum Ansaugfilter?
+Schutz vor Verschmutzung
+
+=== Kolbenfläche
+A = π · d² / 4

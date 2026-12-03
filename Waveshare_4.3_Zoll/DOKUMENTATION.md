@@ -1,6 +1,6 @@
 # Lernhelper – Dokumentation: Waveshare 4,3"
 
-Ein selbstgebautes Lerngerät mit Touch-Display für die Ausbildung zum **Mechatroniker**: Maschinenelemente, Toleranzen und Passungen, Gleichstrom, Wechselstrom, IT-Systeme, Steuerungstechnik, Fertigungsorganisation, Fertigungsverfahren, Werkstoffe und Mathe, Kräfte und Winkel sowie Politik und Gesellschaft.
+Ein selbstgebautes Lerngerät mit Touch-Display für die Ausbildung zum **Mechatroniker**: Maschinenelemente, Toleranzen und Passungen, Gleichstrom, Wechselstrom, IT-Systeme, Steuerungstechnik, Pneumatik, Fertigungsorganisation, Fertigungsverfahren, Werkstoffe und Mathe, Kräfte und Winkel sowie Politik und Gesellschaft.
 
 > Diese Dokumentation gilt für das **Waveshare ESP32-S3-Touch-LCD-4.3**.
 > Für das CYD 2,8" gibt es eine eigene: [../CYD_2.8_Zoll/DOKUMENTATION.md](../CYD_2.8_Zoll/DOKUMENTATION.md)
@@ -30,7 +30,7 @@ Ein selbstgebautes Lerngerät mit Touch-Display für die Ausbildung zum **Mechat
 
 ## 1. Überblick
 
-Das Gerät startet mit einem Hauptmenü mit zwölf Feldern (für EINSTELLUNGEN das Menü nach oben schieben):
+Das Gerät startet mit einem Hauptmenü mit dreizehn Feldern (für EINSTELLUNGEN das Menü nach oben schieben):
 
 | Bereich | Inhalt |
 |---|---|
@@ -38,13 +38,14 @@ Das Gerät startet mit einem Hauptmenü mit zwölf Feldern (für EINSTELLUNGEN d
 | **Toleranzen / Passungen** | Grundbegriffe (12), Toleranzangaben (13), Passungsarten (10), Grenzpassungen mit Rechenbeispielen (10), 27 Abkürzungen als Karteikarten, Quiz |
 | **Gleichstrom** | 90 Lernkarten (Grundlagen, Sicherheit, Schaltungen, Spannungsteiler, Brücke, Leitung, LS/FI/Sicherung, NTC/LDR/DMS, Leistung, Arbeit, Wirkungsgrad, Prüfungsaufgaben, Kondensator/AED), 41 Fragen, Quiz |
 | **IT-Systeme** | 13 Lernkarten (Hardware, EVA, Zahlensysteme, Netzwerk), 16 Fragen, Quiz |
-| **Steuerungstechnik** | 15 Lernkarten (Schütz, Selbsthaltung, Wendeschütz, Zeitrelais, Stern-Dreieck), 18 Fragen, Quiz |
+| **Steuerungstechnik** | 19 Lernkarten (Schütz, Selbsthaltung, Wendeschütz, Zeitrelais, Stern-Dreieck, Steuern und Regeln), 24 Fragen, Quiz |
+| **Pneumatik und Druck** | 15 Lernkarten (Druck, Druckarten, Verdichter, Zylinder, Luftverbrauch, Kolbenkraft), 18 Fragen, Quiz |
 | **Wechselstrom** | AC-Modul: 63 Lernkarten (Grundlagen, Oszilloskop, Effektivwert, Zeiger, R, L und C, Leistung, 16 Übungen mit Lösung), 24 Formeln als Karteikarten, Quiz |
 | **Fertigungsorganisation** | 19 Lernkarten (Fertigungsarten nach Stückzahl, Absatz, Werkstatt-, Fließ- und Gruppenfertigung, Einflussfaktoren, Layout), 30 Fragen, Quiz |
 | **Fertigungsverfahren** | Bohren (16 Lernkarten), Drehen (25), Fräsen (20), Biegen mit gestreckter Länge (12), Kunststoff formen (3), Keil und Spanen (12), Feilen und Sägen (10), Umformen und Schweißen (7), 66 Fragen, Quiz |
 | **Werkstoffe und Mathe** | Werkstoffe (8 Lernkarten), Flächenberechnung (5), Stahl/NE/Kunststoff (20), Festigkeit (12), Stahlherstellung (9), 45 Fragen, Quiz |
 | **Kräfte und Winkel** | Winkelfunktionen (11), Kräfte (10), Hebelgesetz (11), 18 Fragen, Quiz |
-| **Politik und Gesellschaft** | Grundgesetz (16 Lernkarten), 17 Grundrechte, Berufsausbildung (14), Arbeitsrecht (14), 20 Fragen, zwei Quiz |
+| **Politik und Gesellschaft** | Grundgesetz (16 Lernkarten), 17 Grundrechte, Berufsausbildung (14), Arbeitsrecht mit Kündigungsschutz (21), 27 Fragen, zwei Quiz |
 | **Einstellungen** | Abfragerichtung, Mischen, Gewusste überspringen, Zurücksetzen, Helligkeit, Bildschirm aus, Button-Farbe, Touch kalibrieren, Info |
 
 Weitere Themen kommen als Textdateien dazu, siehe [SEITEN_UND_CODE.md](../Gemeinsam/SEITEN_UND_CODE.md#5-neue-inhalte-eintragen).
@@ -442,5 +443,6 @@ Gehäuse, Einkaufsliste und Schaltplan: **[../Gehaeuse/ANLEITUNG.md](../Gehaeuse
 | 22 | Neuer Bereich **Gleichstrom** aus Grundlagenmodul, Mappe Abteilungsfest, Brückenschaltung/Spannungsteiler und Projekt Kochplatte (103 Karten, 8 Zeichnungen). Korrigiert: Kochplatte parallel 6,24 A / 1436 W. 827 Karten, Simulation pixelgleich. |
 | 23 | Kondensator (AED), Energiekosten, Wirkungsgrad, Ohm-Messübung und Messfehler im Bereich Gleichstrom, neue Bereiche **IT-Systeme** und **Steuerungstechnik**. Korrigiert: Notlicht-Kondensator 5 mF (nicht 5 mAs), Wirkungsgrad Kochplatte ca. 38 %. 917 Karten, Simulation pixelgleich. |
 | 24 | Politik: Berufsausbildung (BBiG, duales System) und Arbeitsrecht (JArbSchG, ArbZG, BUrlG, Arbeitsgerichte). Korrigiert: Berufsschule nur einmal pro Woche ganz frei, ArbZG Verlängerung auf 10 h mit Ausgleich in 6 Monaten, Fall 7c 16:45 Uhr. 965 Karten, Simulation pixelgleich. |
+| 25 | Kündigungsschutz im Arbeitsrecht, Steuern und Regeln in der Steuerungstechnik, neuer Bereich **Pneumatik und Druck**. Korrigiert: Je-desto Kolbenkraft (größere Fläche = größere Kraft). 1022 Karten, Simulation pixelgleich. |
 
 **Stand der Tests:** Der Stand aus Schritt 5 lief auf dem echten Board. Der Stand ab Schritt 7 läuft fehlerfrei in der PC-Simulation, auf dem echten Board aber noch nicht ausprobiert. Neu für die Hardware sind nur das Hintergrundlicht (`getBacklight()`, `on()`, `off()`) und das Speichern mit `Preferences`. Beides wurde gegen den Quellcode der Bibliothek geprüft.

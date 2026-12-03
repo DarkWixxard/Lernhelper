@@ -1,0 +1,34 @@
+titel: STEUERN UND REGELN
+art: lernkarten
+
+# Quelle: IB/AB "Steuern und Regeln" (Automatisierungstechnik)
+
+=== Steuern
+bild: st.steuerkette
+Steuern: offener Wirkungsablauf (Steuerkette). Die Ausgangsgröße wird über die Stellgröße beeinflusst, aber nicht gemessen und zurückgemeldet. Störgrößen werden nicht ausgeglichen.
+Beispiel: Lenkung eines Autos (gesteuert wird der Radeinschlag, Störgrößen: Kurve, Schlagloch, hängende Straße).
+
+=== Regeln
+bild: st.regelkreis
+Regeln: geschlossener Wirkungsablauf (Regelkreis). Die Regelgröße wird ständig gemessen (Istwert), mit dem Sollwert (Führungsgröße) verglichen und bei Abweichung angeglichen. Störgrößen werden ausgeglichen.
+Kennzeichnende Vorgänge: Messen, Vergleichen, Angleichen.
+Beispiel: ABS (überwacht mit Sensor die Raddrehzahl, geregelt wird die Bremskraft).
+
+=== Begriffe
+Führungsgröße: wird von außen als Sollwert vorgegeben, Vorgabe für die Ausgangsgröße.
+Regelgröße: Ergebnis des Regelvorgangs, soll möglichst gleich der Führungsgröße sein.
+Stellgröße: über sie wird die Strecke gezielt beeinflusst (z. B. Heizleistung im Ofen).
+Steuergröße: Ausgangsgröße einer Steuerung, deren Verhalten interessiert.
+Störgröße: alle von außen unbeabsichtigt wirkenden Größen, die das System beeinträchtigen.
+Steuerkette: Signalglied, Steuerglied und Stellglied, wirkt über das Stellglied auf die Steuerstrecke.
+
+=== Steuerung oder Regelung?
+1. Lenkung eines Autos
+2. ABS-System
+3. Heizung mit Thermostat
+4. Toaster mit Zeitschalter
+loesung:
+    1. Steuerung: kein automatischer Vergleich mit dem Sollwert
+    2. Regelung: Raddrehzahl wird gemessen, Bremskraft angepasst (Störgröße: Glatteis)
+    3. Regelung: Raumtemperatur wird gemessen
+    4. Steuerung: Zeit fest eingestellt, die Bräune wird nicht gemessen

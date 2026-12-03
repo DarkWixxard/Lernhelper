@@ -105,3 +105,50 @@ Beschlussverfahren: Das Gericht ermittelt von sich aus. Angelegenheiten aus dem 
 === Sozialgericht
 Das Sozialgericht entscheidet Rechtsstreitigkeiten zwischen Versicherten und den Trägern der Sozialversicherung (Kranken-, Pflege-, Renten-, Unfall-, Arbeitslosenversicherung), außerdem zwischen Ärzten, Zahnärzten und Krankenkassen.
 Streit um die Lohnfortzahlung im Krankheitsfall durch den Arbeitgeber gehört dagegen zum Arbeitsgericht.
+
+# --- Kündigungsschutz (hinten angefügt) ---
+
+=== Kündigungsarten
+Ordentliche Kündigung: unter Einhaltung der vertraglichen bzw. gesetzlichen Kündigungsfrist.
+Außerordentliche Kündigung: fristlos, nur aus wichtigem Grund, wenn die Fortsetzung bis zum Fristende nicht zumutbar ist. Muss innerhalb von 2 Wochen nach Bekanntwerden des Grundes erfolgen.
+Jede Kündigung muss schriftlich erfolgen, eine mündliche Kündigung ist unwirksam.
+
+=== Wichtige Gründe
+Für den Arbeitgeber: beharrliche Arbeitsverweigerung, Tätlichkeiten, grobe Beleidigungen, sexuelle Belästigung, Betrug und Diebstahl, Vortäuschen einer Arbeitsunfähigkeit.
+Für den Arbeitnehmer: grobe Verletzung der Fürsorgepflicht, Tätlichkeiten, grobe Beleidigungen, sexuelle Belästigung, keine Lohnzahlung, Mobbing.
+
+=== Betriebsrat (§ 102)
+Vor jeder Kündigung muss der Betriebsrat angehört werden, sonst ist sie unwirksam.
+Widerspruch bei ordentlicher Kündigung: innerhalb einer Woche, schriftlich.
+Bedenken bei außerordentlicher Kündigung: innerhalb von 3 Tagen.
+Widerspruchsgründe: soziale Gesichtspunkte nicht berücksichtigt, Verstoß gegen die Auswahlrichtlinie, Weiterbeschäftigung an einem anderen Arbeitsplatz, nach Umschulung oder zu geänderten Bedingungen möglich.
+
+=== Kündigungsschutzgesetz
+Gilt in Betrieben mit regelmäßig mehr als 10 Arbeitnehmern, wenn der Arbeitnehmer länger als 6 Monate im Betrieb ist.
+Eine Kündigung ist nur sozial gerechtfertigt, wenn sie bedingt ist durch Gründe
+• in der Person (personenbedingt, z. B. fehlende Arbeitserlaubnis)
+• im Verhalten (verhaltensbedingt, z. B. Beleidigungen)
+• durch dringende betriebliche Erfordernisse (betriebsbedingt, z. B. Absatzprobleme)
+Bei betriebsbedingter Kündigung: Sozialauswahl (Betriebszugehörigkeit, Alter, Unterhaltspflichten, Schwerbehinderung).
+
+=== Kündigungsschutzklage
+Hält der Arbeitnehmer die Kündigung für sozial ungerechtfertigt: Einspruch beim Betriebsrat binnen einer Woche, Klage beim Arbeitsgericht binnen 3 Wochen nach Zugang der Kündigung.
+Hat der Betriebsrat widersprochen und klagt der Arbeitnehmer, muss er bis zum Ende des Verfahrens weiterbeschäftigt werden.
+
+=== Besonderer Schutz
+Schwerbehinderte: nur mit Zustimmung des Integrationsamts (§ 168 SGB IX).
+Pflegezeit: keine Kündigung (§ 5 PflegeZG).
+Auszubildende: nach der Probezeit keine ordentliche Kündigung durch den Arbeitgeber (§ 22 BBiG).
+Schwangere und Mütter: ab Schwangerschaft bis 4 Monate nach der Entbindung unzulässig (§ 17 MuSchG).
+Elternzeit: keine ordentliche Kündigung (§ 18 BEEG).
+Betriebsrat und Jugend- und Auszubildendenvertretung: während und bis 1 Jahr nach der Amtszeit keine ordentliche Kündigung (§ 15 KSchG).
+
+=== Fall Claudia Hammer
+Wegen Auslagerung der Buchhaltung soll Frau Hammer (40, zwei Jahre im Betrieb, alleinerziehend, chronisch krank) gehen, nicht der 24-jährige, ungebundene Kollege Schweiger. Die Kündigung wurde mündlich ausgesprochen. Wirksam?
+loesung:
+    Nein:
+    • Mündliche Kündigung ist unwirksam (Schriftform).
+    • Betriebsbedingte Kündigung erfordert eine Sozialauswahl: Frau Hammer ist älter, alleinerziehend mit Unterhaltspflicht, Herr Schweiger ist sozial weniger schutzwürdig.
+    • Der Betriebsrat muss vorher angehört werden.
+    • Die Weiterbeschäftigung auf einem anderen Arbeitsplatz (z. B. freie Stelle in der Personalabteilung) muss geprüft werden.
+
