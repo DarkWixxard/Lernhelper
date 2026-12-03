@@ -141,3 +141,32 @@ Kupfer + Zink
 
 === Bronze
 Kupfer + Zinn
+
+# --- Kunst- und Verbundstoffe (hinten angefügt) ---
+
+=== durus
+hart
+
+=== Bakelit, Epoxidharz, Melaminharz
+Duroplaste
+
+=== Schwefelbrücken, Reifen, Dichtungen
+Elastomere
+
+=== Duroplast bei großer Hitze
+schmilzt nicht, zersetzt sich
+
+=== Verbundwerkstoffe auf Englisch
+composite materials
+
+=== GFK
+glasfaserverstärkter Kunststoff
+
+=== CFK
+kohlenstofffaserverstärkter Kunststoff
+
+=== Fasern ausrichten nach
+den Lastpfaden
+
+=== Fasern um einen Kern wickeln
+Faserwickeln

@@ -270,7 +270,7 @@ Am Ende steht `… Karten geprüft: 0 Fehler, 0 Warnungen`, dann ist alles gut.
 
 ## Was noch nicht auf echter Hardware getestet ist
 
-Das Programm wurde im PC-Simulator mit beiden Bildschirmgrößen geprüft: alle 1038 Karten,
+Das Programm wurde im PC-Simulator mit beiden Bildschirmgrößen geprüft: alle 1067 Karten,
 alle Menüs, Quiz, Suche und Einstellungen. Die Bilder sind pixelgleich mit dem normalen Lernhelper (der seine Inhalte aus denselben Textdateien erzeugt).
 Die **SD-Karte selbst** konnte dabei nicht getestet werden:
 

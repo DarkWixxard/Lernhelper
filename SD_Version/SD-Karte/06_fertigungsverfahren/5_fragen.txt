@@ -204,3 +204,23 @@ MIG
 
 === Schutzgas CO2, für Baustahl
 MAG
+
+# --- Kunststoffformgebung (hinten angefügt) ---
+
+=== Granulat zyklisch in Form gespritzt
+Spritzgießen
+
+=== Endlose Profile durch eine Düse
+Extrudieren
+
+=== Rohling unter Druck und Hitze ausgehärtet
+Formpressen
+
+=== Flaschen, Kanister
+Hohlkörperblasen
+
+=== Folien durch beheizte Walzen
+Kalandrieren
+
+=== Wirtschaftlich ab 1 Stück
+3D-Druck

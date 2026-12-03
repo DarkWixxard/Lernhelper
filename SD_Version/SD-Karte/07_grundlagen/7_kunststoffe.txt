@@ -1,0 +1,63 @@
+titel: KUNST- UND VERBUNDSTOFFE
+art: lernkarten
+
+# Quelle: Präsentationen "Duroplaste", "Elastomere",
+# AB "Fragen zu Verbundstoffen"
+
+=== Drei Kunststoffgruppen
+bild: gr.kunststoffe
+Thermoplaste: lange, nicht vernetzte Molekülketten, beim Erwärmen weich und schmelzbar, schweißbar, recycelbar.
+Duroplaste: engmaschig vernetzt, hart, schmelzen nicht.
+Elastomere: weitmaschig vernetzt, gummielastisch.
+
+=== Duroplaste
+Duroplaste (lat. durus = hart) sind sehr stabile, harte Kunststoffe.
+Innere Struktur: engmaschig, räumlich vernetzte Molekülketten. Sehr stabile Verbindung, keine Verschiebung der Molekülketten möglich.
+Verhalten bei Erwärmung: schmelzen nicht, verbrennen (zersetzen sich) bei zu großer Hitze. Deshalb nicht schweißbar und nicht umformbar.
+
+=== Duroplaste: Merkmale
+Mechanisch: geringe Dehnbarkeit, sehr hart (spröde).
+Thermisch: kein Schmelzpunkt, kein flüssiger Zustand.
+Elektrisch: halten extrem hohen elektrischen Spannungen stand (gute Isolatoren).
+Beispiele: Bakelit (Phenolharz), Epoxidharz, Melaminharz.
+
+=== Duroplaste: Anwendung
+Bakelit: Steckdosen, Schalter, Topfgriffe, Gehäuse.
+Epoxidharz: starker Klebstoff, Autobauteile, Faserverbundwerkstoffe (GFK, CFK), Leiterplatten.
+Melaminharz: Beschichtung von Möbeln, Geschirr, Laminatböden.
+
+=== Elastomere
+Formfeste, aber hochelastische Kunststoffe: Sie verformen sich bei Zug oder Druck und kehren nach der Entlastung in ihre ursprüngliche Form zurück.
+Aufbau: weitmaschig vernetzte Makromoleküle. Die langen, flexiblen Ketten sind nur an wenigen Punkten fest (kovalent) verknüpft, z. B. durch Schwefelbrücken (Vulkanisation).
+Schon bei Raumtemperatur gummielastisch. Beim Erwärmen werden sie nur wenig weicher und schmelzen nicht, bei zu hoher Temperatur zersetzen sie sich.
+
+=== Elastomere: Einsatz
+Es gibt isolierende und leitfähige Elastomere.
+Automobilindustrie: Reifen, Stoßdämpfer, Abdichtungen.
+Maschinen- und Anlagenbau: Wellendichtringe, Membranen, Isolierung.
+Elektrotechnik: Kabelummantelung, Isolierungen.
+Haushalt: Gummibänder, Luftballons, Dichtungen.
+
+=== Verbund: Vorteile
+Welche Vorteile haben Verbundwerkstoffe gegenüber Einzelwerkstoffen?
+loesung:
+    Höherwertige Eigenschaften durch das Zusammenspiel beider Komponenten. Drei wirkende Phasen: sehr zugfeste Fasern, eine relativ weiche, bettende Matrix und eine Grenzschicht, die beide verbindet.
+    Englisch: composite materials.
+
+=== GFK und CFK
+GFK: glasfaserverstärkter Kunststoff
+CFK: kohlenstofffaserverstärkter Kunststoff
+Beide bestehen aus verstärkenden Fasern, eingebettet in eine Matrix (Füll- bzw. Klebstoff, meist Epoxidharz).
+GFK: kostengünstiger, aber hochwertiger Verbund, hohe Bruchdehnung, hohe elastische Energieaufnahme, relativ niedriger E-Modul, korrosionsbeständig, gute elektrische Isolation.
+CFK: noch leichter und steifer, aber teurer.
+
+=== Faseranordnung
+Wie sollten die Fasern im Verbundwerkstoff liegen?
+loesung:
+    Entsprechend den Lastpfaden ausgerichtet, damit die Belastung gleichmäßig über die gleichgerichteten Fasern verteilt wird. Quer zur Faser ist der Werkstoff deutlich weniger fest.
+
+=== Herstellung Faserverbund
+Handlegeverfahren: Faserhalbzeuge werden von Hand in der Form mit Kunstharz getränkt.
+Vakuum-Infusion: trockenes Fasermaterial in eine mit Trennmittel beschichtete Form legen, im Vakuum zusammenpressen, Harz wird eingesaugt.
+Faserwickeln: Fasern werden eng um einen formgebenden Zylinder (Kern) gewickelt und ausgehärtet (Rohre, Behälter).
+Faserspritzen: Endlosfasern werden auf Länge geschnitten und mit Harz und Härter per Faserspritzpistole in die Form gebracht.

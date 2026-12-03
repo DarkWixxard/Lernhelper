@@ -1,24 +1,57 @@
 titel: KUNSTSTOFF FORMEN
 art: lernkarten
 
-# Quelle: Arbeitsauftrag "Kunststoffformgebung durch Hohlkörperblasen,
-# Kalandrieren und 3D-Druck". Das Blatt enthält nur den Auftrag, die
-# Inhalte sind allgemeines Fachwissen als Grundlage für die Präsentation.
+# Quelle: Handout "Kunststoffformgebung" (Spritzgießen, Extrudieren,
+# Formpressen) und Übersicht "Verfahren der Kunststoffformgebung"
+# (Hohlkörperblasen, Kalandrieren, 3D-Druck)
+
+=== Spritzgießen
+bild: fv.spritzgiessen
+Kunststoffgranulat wird im Zylinder geschmolzen und zyklisch unter hohem Druck in ein formgebendes Werkzeug gespritzt. Nach dem Abkühlen wird das feste Bauteil ausgeworfen.
+Werkstoffe: hauptsächlich Thermoplaste (teilweise Duroplaste und Elastomere).
+Produkte: LEGO-Steine, Zahnbürsten, Handygehäuse, Autoteile, Getränkekisten.
+Vorteile: sehr hohe Maßgenauigkeit, vollständig automatisierbar, direkt einbaufertige komplexe Teile.
+Nachteile: sehr teure Werkzeuge, erst bei großen Stückzahlen wirtschaftlich.
+
+=== Extrudieren
+Kontinuierliches Verfahren: Geschmolzener Kunststoff wird mit einer rotierenden Förderschnecke gleichmäßig durch eine formgebende Düse (Matrize) gepresst.
+Werkstoffe: ausschließlich Thermoplaste.
+Produkte: Rohre, Schläuche, Fensterprofile, Kabelummantelungen, Folien.
+Vorteile: endloser Produktionsprozess, sehr schnell, günstig pro Meter.
+Nachteile: nur gleichbleibender Querschnitt, wenig 3D-Formvielfalt.
+
+=== Formpressen
+Ein genau dosierter Rohling (Pulver oder Matte) wird in ein beheiztes Werkzeug gelegt. Beim Schließen der Form härtet er unter Druck und Hitze aus.
+Werkstoffe: überwiegend Duroplaste und Elastomere.
+Produkte: Steckdosen, Topfgriffe, Schalter, Bremsbeläge, Gummidichtungen.
+Vorteile: sehr stabile, hitzebeständige Teile, gut für faserverstärkte Kunststoffe, wenig Abfall.
+Nachteile: längere Produktionszeiten (Aushärtung), weniger Stück pro Zeit.
 
 === Hohlkörperblasen
-Ein schlauchförmiger, warmer Rohling aus Thermoplast (Vorformling) wird in eine geteilte Form gelegt. Druckluft bläst ihn auf, bis er an der kalten Formwand anliegt und erstarrt.
-Produkte: Flaschen, Kanister, Tanks, Spielzeugbälle.
-Werkstoffe: PE, PP, PET.
-Vorteile: hohle Teile in einem Stück, schnell, billig. Nachteile: ungleichmäßige Wanddicke, teure Formen.
+Ein warmer Kunststoffschlauch (Vorformling) wird in einer Form mit Druckluft aufgeblasen und erstarrt an der kalten Wand.
+Produkte: Flaschen (Shampoo, Getränke), Kanister, Fässer, Autotanks.
+Materialien: PE (HDPE/LDPE), PP.
+Vorteile: günstige Massenfertigung leichter, nahtloser Hohlkörper.
+Probleme: ungleichmäßige Wanddicke (Ecken).
 
 === Kalandrieren
-Der plastische (warme) Kunststoff läuft durch mehrere beheizte Walzen (Kalander) und wird zu Folien oder Platten ausgewalzt.
-Produkte: Folien, Bodenbeläge, Kunstleder, Platten.
-Werkstoffe: vor allem PVC.
-Vorteile: sehr gleichmäßige Dicke, große Mengen. Nachteile: sehr teure Anlage, nur flache Produkte.
+Teigige Kunststoffmasse wird durch mehrere beheizte Walzen zu Endlosbahnen gewalzt.
+Produkte: Bodenbeläge (PVC), Kreditkarten, Folien, Zeltplanen.
+Materialien: PVC, TPU.
+Vorteile: enorme Geschwindigkeit für flache Endlosware, präzise Dicke.
+Probleme: sehr teure, große Anlagen, nur flache Teile.
 
 === 3D-Druck
-Additives Verfahren: Das Teil wird Schicht für Schicht aufgebaut, z. B. FDM (geschmolzener Kunststoffdraht wird durch eine Düse abgelegt) oder SLA (flüssiges Harz wird mit Licht gehärtet).
-Produkte: Prototypen, Ersatzteile, Vorrichtungen, Einzelteile.
-Werkstoffe: PLA, PETG, ABS, Harze.
-Vorteile: keine Form nötig, komplizierte Formen, schnell geändert. Nachteile: langsam, raue Oberfläche, geringere Festigkeit zwischen den Schichten.
+Additives Verfahren: schichtweiser Aufbau direkt aus digitalen Modellen, ohne teure Werkzeugform (z. B. FDM: geschmolzener Kunststoffdraht wird durch eine Düse abgelegt).
+Produkte: Prototypen, Ersatzteile, Prothesen, Kunstobjekte.
+Materialien: PLA, ABS, PETG, PA.
+Vorteile: hohe Komplexität, wirtschaftlich ab 1 Stück.
+Probleme: sehr langsam, ungeeignet für Massenware.
+
+=== Merksätze
+Spritzgießen = komplexe, präzise Einzelteile in riesigen Stückzahlen.
+Extrudieren = endlose Produkte mit immer gleichem Querschnitt.
+Formpressen = hitzebeständige Duroplaste und Elastomere stabil in Form gebracht.
+Hohlkörperblasen = Flaschen und Kanister.
+Kalandrieren = Folien und Platten.
+3D-Druck = Einzelstücke ohne Form.

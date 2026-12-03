@@ -55,6 +55,7 @@ void fv_rohrschelle(lv_obj_t *f);
 void fv_schneide(lv_obj_t *f);
 void fv_spiralbohrer(lv_obj_t *f);
 void fv_spitzenwinkel(lv_obj_t *f);
+void fv_spritzgiessen(lv_obj_t *f);
 void fv_umformen(lv_obj_t *f);
 void fv_verbindungswinkel(lv_obj_t *f);
 void fv_vorbohren(lv_obj_t *f);
@@ -63,6 +64,7 @@ void gr_elastisch(lv_obj_t *f);
 void gr_flaechen(lv_obj_t *f);
 void gr_hochofen(lv_obj_t *f);
 void gr_kettenglied(lv_obj_t *f);
+void gr_kunststoffe(lv_obj_t *f);
 void gr_laufschiene(lv_obj_t *f);
 void gr_pleuel(lv_obj_t *f);
 void gr_spannung_dehnung(lv_obj_t *f);
@@ -3980,6 +3982,12 @@ static const Karte K_5_5_fragen[] =
     { "Schweißen im Freien, ohne Schutzgas", "Lichtbogenhandschweißen" },
     { "Schutzgas Argon, für Aluminium", "MIG" },
     { "Schutzgas CO2, für Baustahl", "MAG" },
+    { "Granulat zyklisch in Form gespritzt", "Spritzgießen" },
+    { "Endlose Profile durch eine Düse", "Extrudieren" },
+    { "Rohling unter Druck und Hitze ausgehärtet", "Formpressen" },
+    { "Flaschen, Kanister", "Hohlkörperblasen" },
+    { "Folien durch beheizte Walzen", "Kalandrieren" },
+    { "Wirtschaftlich ab 1 Stück", "3D-Druck" },
 };
 static uint16_t R_5_5_fragen[ANZAHL_VON(K_5_5_fragen)];
 static uint8_t  G_5_5_fragen[(ANZAHL_VON(K_5_5_fragen) + 7) / 8];
@@ -3990,33 +3998,81 @@ static AuswahlQuiz Q_5_5_fragen = { "QUIZ", 0, nullptr, nullptr, 0, 0 };
 static const Thema T_5_6_kunststoff_formgebung[] =
 {
     {
+        "Spritzgießen",
+        fv_spritzgiessen,
+        nullptr,
+        "Kunststoffgranulat wird im Zylinder geschmolzen und zyklisch unter hohem Druck in ein formgebendes Werkzeug gespritzt. Nach dem Abkühlen wird das feste Bauteil ausgeworfen.\n"
+        "Werkstoffe: hauptsächlich Thermoplaste (teilweise Duroplaste und Elastomere).\n"
+        "Produkte: LEGO-Steine, Zahnbürsten, Handygehäuse, Autoteile, Getränkekisten.\n"
+        "Vorteile: sehr hohe Maßgenauigkeit, vollständig automatisierbar, direkt einbaufertige komplexe Teile.\n"
+        "Nachteile: sehr teure Werkzeuge, erst bei großen Stückzahlen wirtschaftlich.",
+        nullptr
+    },
+    {
+        "Extrudieren",
+        nullptr,
+        nullptr,
+        "Kontinuierliches Verfahren: Geschmolzener Kunststoff wird mit einer rotierenden Förderschnecke gleichmäßig durch eine formgebende Düse (Matrize) gepresst.\n"
+        "Werkstoffe: ausschließlich Thermoplaste.\n"
+        "Produkte: Rohre, Schläuche, Fensterprofile, Kabelummantelungen, Folien.\n"
+        "Vorteile: endloser Produktionsprozess, sehr schnell, günstig pro Meter.\n"
+        "Nachteile: nur gleichbleibender Querschnitt, wenig 3D-Formvielfalt.",
+        nullptr
+    },
+    {
+        "Formpressen",
+        nullptr,
+        nullptr,
+        "Ein genau dosierter Rohling (Pulver oder Matte) wird in ein beheiztes Werkzeug gelegt. Beim Schließen der Form härtet er unter Druck und Hitze aus.\n"
+        "Werkstoffe: überwiegend Duroplaste und Elastomere.\n"
+        "Produkte: Steckdosen, Topfgriffe, Schalter, Bremsbeläge, Gummidichtungen.\n"
+        "Vorteile: sehr stabile, hitzebeständige Teile, gut für faserverstärkte Kunststoffe, wenig Abfall.\n"
+        "Nachteile: längere Produktionszeiten (Aushärtung), weniger Stück pro Zeit.",
+        nullptr
+    },
+    {
         "Hohlkörperblasen",
         nullptr,
         nullptr,
-        "Ein schlauchförmiger, warmer Rohling aus Thermoplast (Vorformling) wird in eine geteilte Form gelegt. Druckluft bläst ihn auf, bis er an der kalten Formwand anliegt und erstarrt.\n"
-        "Produkte: Flaschen, Kanister, Tanks, Spielzeugbälle.\n"
-        "Werkstoffe: PE, PP, PET.\n"
-        "Vorteile: hohle Teile in einem Stück, schnell, billig. Nachteile: ungleichmäßige Wanddicke, teure Formen.",
+        "Ein warmer Kunststoffschlauch (Vorformling) wird in einer Form mit Druckluft aufgeblasen und erstarrt an der kalten Wand.\n"
+        "Produkte: Flaschen (Shampoo, Getränke), Kanister, Fässer, Autotanks.\n"
+        "Materialien: PE (HDPE/LDPE), PP.\n"
+        "Vorteile: günstige Massenfertigung leichter, nahtloser Hohlkörper.\n"
+        "Probleme: ungleichmäßige Wanddicke (Ecken).",
         nullptr
     },
     {
         "Kalandrieren",
         nullptr,
         nullptr,
-        "Der plastische (warme) Kunststoff läuft durch mehrere beheizte Walzen (Kalander) und wird zu Folien oder Platten ausgewalzt.\n"
-        "Produkte: Folien, Bodenbeläge, Kunstleder, Platten.\n"
-        "Werkstoffe: vor allem PVC.\n"
-        "Vorteile: sehr gleichmäßige Dicke, große Mengen. Nachteile: sehr teure Anlage, nur flache Produkte.",
+        "Teigige Kunststoffmasse wird durch mehrere beheizte Walzen zu Endlosbahnen gewalzt.\n"
+        "Produkte: Bodenbeläge (PVC), Kreditkarten, Folien, Zeltplanen.\n"
+        "Materialien: PVC, TPU.\n"
+        "Vorteile: enorme Geschwindigkeit für flache Endlosware, präzise Dicke.\n"
+        "Probleme: sehr teure, große Anlagen, nur flache Teile.",
         nullptr
     },
     {
         "3D-Druck",
         nullptr,
         nullptr,
-        "Additives Verfahren: Das Teil wird Schicht für Schicht aufgebaut, z. B. FDM (geschmolzener Kunststoffdraht wird durch eine Düse abgelegt) oder SLA (flüssiges Harz wird mit Licht gehärtet).\n"
-        "Produkte: Prototypen, Ersatzteile, Vorrichtungen, Einzelteile.\n"
-        "Werkstoffe: PLA, PETG, ABS, Harze.\n"
-        "Vorteile: keine Form nötig, komplizierte Formen, schnell geändert. Nachteile: langsam, raue Oberfläche, geringere Festigkeit zwischen den Schichten.",
+        "Additives Verfahren: schichtweiser Aufbau direkt aus digitalen Modellen, ohne teure Werkzeugform (z. B. FDM: geschmolzener Kunststoffdraht wird durch eine Düse abgelegt).\n"
+        "Produkte: Prototypen, Ersatzteile, Prothesen, Kunstobjekte.\n"
+        "Materialien: PLA, ABS, PETG, PA.\n"
+        "Vorteile: hohe Komplexität, wirtschaftlich ab 1 Stück.\n"
+        "Probleme: sehr langsam, ungeeignet für Massenware.",
+        nullptr
+    },
+    {
+        "Merksätze",
+        nullptr,
+        nullptr,
+        "Spritzgießen = komplexe, präzise Einzelteile in riesigen Stückzahlen.\n"
+        "Extrudieren = endlose Produkte mit immer gleichem Querschnitt.\n"
+        "Formpressen = hitzebeständige Duroplaste und Elastomere stabil in Form gebracht.\n"
+        "Hohlkörperblasen = Flaschen und Kanister.\n"
+        "Kalandrieren = Folien und Platten.\n"
+        "3D-Druck = Einzelstücke ohne Form.",
         nullptr
     },
 };
@@ -4506,6 +4562,15 @@ static const Karte K_6_3_fragen[] =
     { "Bestimmt das Format beim Stranggießen", "Kokille" },
     { "Messing", "Kupfer + Zink" },
     { "Bronze", "Kupfer + Zinn" },
+    { "durus", "hart" },
+    { "Bakelit, Epoxidharz, Melaminharz", "Duroplaste" },
+    { "Schwefelbrücken, Reifen, Dichtungen", "Elastomere" },
+    { "Duroplast bei großer Hitze", "schmilzt nicht, zersetzt sich" },
+    { "Verbundwerkstoffe auf Englisch", "composite materials" },
+    { "GFK", "glasfaserverstärkter Kunststoff" },
+    { "CFK", "kohlenstofffaserverstärkter Kunststoff" },
+    { "Fasern ausrichten nach", "den Lastpfaden" },
+    { "Fasern um einen Kern wickeln", "Faserwickeln" },
 };
 static uint16_t R_6_3_fragen[ANZAHL_VON(K_6_3_fragen)];
 static uint8_t  G_6_3_fragen[(ANZAHL_VON(K_6_3_fragen) + 7) / 8];
@@ -4935,6 +5000,105 @@ static const Thema T_6_6_stahlherstellung[] =
     },
 };
 static Lernstapel L_6_6_stahlherstellung = { "STAHLHERSTELLUNG", ANZAHL_VON(T_6_6_stahlherstellung), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_6_6_stahlherstellung };
+
+// 07_grundlagen/7_kunststoffe.txt
+static const Thema T_6_7_kunststoffe[] =
+{
+    {
+        "Drei Kunststoffgruppen",
+        gr_kunststoffe,
+        nullptr,
+        "Thermoplaste: lange, nicht vernetzte Molekülketten, beim Erwärmen weich und schmelzbar, schweißbar, recycelbar.\n"
+        "Duroplaste: engmaschig vernetzt, hart, schmelzen nicht.\n"
+        "Elastomere: weitmaschig vernetzt, gummielastisch.",
+        nullptr
+    },
+    {
+        "Duroplaste",
+        nullptr,
+        nullptr,
+        "Duroplaste (lat. durus = hart) sind sehr stabile, harte Kunststoffe.\n"
+        "Innere Struktur: engmaschig, räumlich vernetzte Molekülketten. Sehr stabile Verbindung, keine Verschiebung der Molekülketten möglich.\n"
+        "Verhalten bei Erwärmung: schmelzen nicht, verbrennen (zersetzen sich) bei zu großer Hitze. Deshalb nicht schweißbar und nicht umformbar.",
+        nullptr
+    },
+    {
+        "Duroplaste: Merkmale",
+        nullptr,
+        nullptr,
+        "Mechanisch: geringe Dehnbarkeit, sehr hart (spröde).\n"
+        "Thermisch: kein Schmelzpunkt, kein flüssiger Zustand.\n"
+        "Elektrisch: halten extrem hohen elektrischen Spannungen stand (gute Isolatoren).\n"
+        "Beispiele: Bakelit (Phenolharz), Epoxidharz, Melaminharz.",
+        nullptr
+    },
+    {
+        "Duroplaste: Anwendung",
+        nullptr,
+        nullptr,
+        "Bakelit: Steckdosen, Schalter, Topfgriffe, Gehäuse.\n"
+        "Epoxidharz: starker Klebstoff, Autobauteile, Faserverbundwerkstoffe (GFK, CFK), Leiterplatten.\n"
+        "Melaminharz: Beschichtung von Möbeln, Geschirr, Laminatböden.",
+        nullptr
+    },
+    {
+        "Elastomere",
+        nullptr,
+        nullptr,
+        "Formfeste, aber hochelastische Kunststoffe: Sie verformen sich bei Zug oder Druck und kehren nach der Entlastung in ihre ursprüngliche Form zurück.\n"
+        "Aufbau: weitmaschig vernetzte Makromoleküle. Die langen, flexiblen Ketten sind nur an wenigen Punkten fest (kovalent) verknüpft, z. B. durch Schwefelbrücken (Vulkanisation).\n"
+        "Schon bei Raumtemperatur gummielastisch. Beim Erwärmen werden sie nur wenig weicher und schmelzen nicht, bei zu hoher Temperatur zersetzen sie sich.",
+        nullptr
+    },
+    {
+        "Elastomere: Einsatz",
+        nullptr,
+        nullptr,
+        "Es gibt isolierende und leitfähige Elastomere.\n"
+        "Automobilindustrie: Reifen, Stoßdämpfer, Abdichtungen.\n"
+        "Maschinen- und Anlagenbau: Wellendichtringe, Membranen, Isolierung.\n"
+        "Elektrotechnik: Kabelummantelung, Isolierungen.\n"
+        "Haushalt: Gummibänder, Luftballons, Dichtungen.",
+        nullptr
+    },
+    {
+        "Verbund: Vorteile",
+        nullptr,
+        nullptr,
+        "Welche Vorteile haben Verbundwerkstoffe gegenüber Einzelwerkstoffen?",
+        "Höherwertige Eigenschaften durch das Zusammenspiel beider Komponenten. Drei wirkende Phasen: sehr zugfeste Fasern, eine relativ weiche, bettende Matrix und eine Grenzschicht, die beide verbindet.\n"
+        "Englisch: composite materials."
+    },
+    {
+        "GFK und CFK",
+        nullptr,
+        nullptr,
+        "GFK: glasfaserverstärkter Kunststoff\n"
+        "CFK: kohlenstofffaserverstärkter Kunststoff\n"
+        "Beide bestehen aus verstärkenden Fasern, eingebettet in eine Matrix (Füll- bzw. Klebstoff, meist Epoxidharz).\n"
+        "GFK: kostengünstiger, aber hochwertiger Verbund, hohe Bruchdehnung, hohe elastische Energieaufnahme, relativ niedriger E-Modul, korrosionsbeständig, gute elektrische Isolation.\n"
+        "CFK: noch leichter und steifer, aber teurer.",
+        nullptr
+    },
+    {
+        "Faseranordnung",
+        nullptr,
+        nullptr,
+        "Wie sollten die Fasern im Verbundwerkstoff liegen?",
+        "Entsprechend den Lastpfaden ausgerichtet, damit die Belastung gleichmäßig über die gleichgerichteten Fasern verteilt wird. Quer zur Faser ist der Werkstoff deutlich weniger fest."
+    },
+    {
+        "Herstellung Faserverbund",
+        nullptr,
+        nullptr,
+        "Handlegeverfahren: Faserhalbzeuge werden von Hand in der Form mit Kunstharz getränkt.\n"
+        "Vakuum-Infusion: trockenes Fasermaterial in eine mit Trennmittel beschichtete Form legen, im Vakuum zusammenpressen, Harz wird eingesaugt.\n"
+        "Faserwickeln: Fasern werden eng um einen formgebenden Zylinder (Kern) gewickelt und ausgehärtet (Rohre, Behälter).\n"
+        "Faserspritzen: Endlosfasern werden auf Länge geschnitten und mit Harz und Härter per Faserspritzpistole in die Form gebracht.",
+        nullptr
+    },
+};
+static Lernstapel L_6_7_kunststoffe = { "KUNST- UND VERBUNDSTOFFE", ANZAHL_VON(T_6_7_kunststoffe), nullptr, nullptr, 0, "Tippen für die Lösung", 0, T_6_7_kunststoffe };
 
 // 08_mechanik/1_winkelfunktionen.txt
 static const Thema T_7_1_winkelfunktionen[] =
@@ -7056,6 +7220,7 @@ static const BereichEintrag E_6[] =
     { E_LERNKARTEN, "STAHL, NE, KUNSTSTOFF", "STAHL, NE, KUNSTSTOFF", &L_6_4_werkstoffe_2, nullptr, nullptr },
     { E_LERNKARTEN, "FESTIGKEIT", "FESTIGKEIT", &L_6_5_festigkeit, nullptr, nullptr },
     { E_LERNKARTEN, "STAHLHERSTELLUNG", "STAHLHERSTELLUNG", &L_6_6_stahlherstellung, nullptr, nullptr },
+    { E_LERNKARTEN, "KUNST- UND VERBUNDSTOFFE", "KUNST- UND VERBUNDSTOFFE", &L_6_7_kunststoffe, nullptr, nullptr },
 };
 
 static const BereichEintrag E_7[] =

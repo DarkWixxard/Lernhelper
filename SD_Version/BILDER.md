@@ -213,6 +213,8 @@ Automatisch erzeugt von `Werkzeuge/bilder_liste.py`.
 | `pn.zylinder` | 12_pneumatik/2_pneumatik.txt: Einfachwirk. Zylinder |
 | `pn.erzeugung` | 12_pneumatik/2_pneumatik.txt: Drucklufterzeugung |
 | `pn.doppelt` | 12_pneumatik/2_pneumatik.txt: Doppelt wirkend |
+| `gr.kunststoffe` | 07_grundlagen/7_kunststoffe.txt: Drei Kunststoffgruppen |
+| `fv.spritzgiessen` | 06_fertigungsverfahren/6_kunststoff_formgebung.txt: Spritzgießen |
 
 ## Schnittstellen-Bilder (`verbindung:`)
 

@@ -2704,6 +2704,58 @@ void pn_doppelt(lv_obj_t *f)
 }
 
 
+// Drei Kunststoffgruppen: Molekülketten
+void gr_kunststoffe(lv_obj_t *f)
+{
+    // Thermoplast: lose Linien
+    for (int i = 0; i < 4; i++)
+    {
+        lv_point_precise_t p[6];
+        for (int k = 0; k < 6; k++) { p[k].x = 8 + k * 14; p[k].y = 20 + i * 16 + ((k + i) % 2) * 8; }
+        linie(f, p, 6, 2);
+        umfaerben(f, 1, BLAU);
+    }
+    beschriftung(f, "Thermoplast", 2, 92, BLAU);
+    // Elastomer: wenige Verbindungen
+    for (int i = 0; i < 4; i++)
+    {
+        lv_point_precise_t p[6];
+        for (int k = 0; k < 6; k++) { p[k].x = 104 + k * 14; p[k].y = 20 + i * 16 + ((k + i) % 2) * 8; }
+        linie(f, p, 6, 2);
+        umfaerben(f, 1, 0x43A047);
+    }
+    farblinie(f, { P(132, 28), P(132, 44) }, ROT, 2);
+    farblinie(f, { P(160, 60), P(160, 76) }, ROT, 2);
+    beschriftung(f, "Elastomer", 104, 92, 0x43A047);
+    // Duroplast: Gitter
+    for (int i = 0; i < 4; i++) farblinie(f, { P(200, 18 + i * 20), P(276, 18 + i * 20) }, ORANGE, 2);
+    for (int k = 0; k < 4; k++) farblinie(f, { P(206 + k * 22, 12), P(206 + k * 22, 84) }, ROT, 2);
+    beschriftung(f, "Duroplast", 204, 92, ORANGE);
+}
+
+// Spritzgießmaschine: Trichter, Schnecke, Werkzeug
+void fv_spritzgiessen(lv_obj_t *f)
+{
+    linie(f, { P(40, 4), P(70, 4), P(60, 30), P(50, 30), P(40, 4) }, 2);
+    umfaerben(f, 1, GRAU);
+    beschriftung(f, "Granulat", 76, 6, GRAU);
+    rechteck(f, 20, 30, 170, 30);
+    lv_point_precise_t p[15];
+    for (int i = 0; i < 15; i++) { p[i].x = 28 + i * 10; p[i].y = (i % 2) ? 36 : 54; }
+    linie(f, p, 15, 2);
+    umfaerben(f, 1, BLAU);
+    beschriftung(f, "Schnecke", 150, 6, BLAU);
+    farblinie(f, { P(164, 22), P(158, 34) }, BLAU, 1);
+    for (int x = 40; x < 190; x += 30) { bogen(f, x, 74, 4, 4, 180, 360, ROT, false); }
+    beschriftung(f, "Heizung", 20, 84, ROT);
+    farbpfeil(f, P(190, 45), P(212, 45), ORANGE);
+    feld(f, 214, 20, 26, 50, GRAU);
+    feld(f, 244, 20, 26, 50, GRAU);
+    feld(f, 236, 34, 12, 22, ORANGE);
+    beschriftung(f, "Werkzeug", 206, 76, GELB);
+}
+
+
 // ------------------------------------------------------------
 // Namen der Bilder
 // ------------------------------------------------------------
@@ -2834,6 +2886,8 @@ extern const BildEintrag BILDER_MECHATRONIK[] =
     { "pn.zylinder", pn_zylinder },
     { "pn.erzeugung", pn_erzeugung },
     { "pn.doppelt", pn_doppelt },
+    { "gr.kunststoffe", gr_kunststoffe },
+    { "fv.spritzgiessen", fv_spritzgiessen },
 };
 
 extern const int ANZAHL_BILDER_MECHATRONIK = ANZAHL_VON(BILDER_MECHATRONIK);
