@@ -43,7 +43,7 @@ Das Gerät startet mit einem Hauptmenü mit dreizehn Feldern (für EINSTELLUNGEN
 | **Wechselstrom** | AC-Modul: 63 Lernkarten (Grundlagen, Oszilloskop, Effektivwert, Zeiger, R, L und C, Leistung, 16 Übungen mit Lösung), 24 Formeln als Karteikarten, Quiz |
 | **Fertigungsorganisation** | 19 Lernkarten (Fertigungsarten nach Stückzahl, Absatz, Werkstatt-, Fließ- und Gruppenfertigung, Einflussfaktoren, Layout), 30 Fragen, Quiz |
 | **Fertigungsverfahren** | Bohren (16 Lernkarten), Drehen (25), Fräsen (20), Biegen mit gestreckter Länge (12), Kunststoff formen (7), Keil und Spanen (12), Feilen und Sägen (10), Umformen und Schweißen (7), 66 Fragen, Quiz |
-| **Werkstoffe und Mathe** | Werkstoffe (8 Lernkarten), Flächenberechnung (5), Stahl/NE/Kunststoff (20), Festigkeit (12), Stahlherstellung (9), Kunst- und Verbundstoffe (10), 54 Fragen, Quiz |
+| **Werkstoffe und Mathe** | Werkstoffe (8 Lernkarten), Flächenberechnung (5), Stahl/NE/Kunststoff (20), Festigkeit (12), Stahlherstellung (9), Kunst- und Verbundstoffe (15), 61 Fragen, Quiz |
 | **Kräfte und Winkel** | Winkelfunktionen (11), Kräfte (10), Hebelgesetz (11), 18 Fragen, Quiz |
 | **Politik und Gesellschaft** | Grundgesetz (16 Lernkarten), 17 Grundrechte, Berufsausbildung (14), Arbeitsrecht mit Kündigungsschutz (21), 27 Fragen, zwei Quiz |
 | **Einstellungen** | Abfragerichtung, Mischen, Gewusste überspringen, Zurücksetzen, Helligkeit, Bildschirm aus, Button-Farbe, Touch kalibrieren, Info |
@@ -446,5 +446,6 @@ Gehäuse, Einkaufsliste und Schaltplan: **[../Gehaeuse/ANLEITUNG.md](../Gehaeuse
 | 25 | Kündigungsschutz im Arbeitsrecht, Steuern und Regeln in der Steuerungstechnik, neuer Bereich **Pneumatik und Druck**. Korrigiert: Je-desto Kolbenkraft (größere Fläche = größere Kraft). 1022 Karten, Simulation pixelgleich. |
 | 26 | Pneumatik ergänzt: Einführung (Begriff, Drosselrückschlagventil, Drucklufterzeugung, Behälter, Netz), Messgeräte, Druckaufgaben, doppelt wirkender Zylinder mit Weichen-Aufgabe. 1038 Karten, Simulation pixelgleich. |
 | 27 | Kunst- und Verbundstoffe (Duroplaste, Elastomere, GFK/CFK, Faserverbund-Herstellung), Kunststoffformgebung jetzt aus dem Handout (Spritzgießen, Extrudieren, Formpressen dazu). Korrigiert: Elastomere sind schon bei Raumtemperatur gummielastisch. 1067 Karten, Simulation pixelgleich. |
+| 28 | Thermoplaste aus der Präsentation ergänzt (Begriff, Polymerisation, amorph/teilkristallin, drei Zustände, Vorteile, Beispiele, Recycling). 1079 Karten, Simulation pixelgleich. |
 
 **Stand der Tests:** Der Stand aus Schritt 5 lief auf dem echten Board. Der Stand ab Schritt 7 läuft fehlerfrei in der PC-Simulation, auf dem echten Board aber noch nicht ausprobiert. Neu für die Hardware sind nur das Hintergrundlicht (`getBacklight()`, `on()`, `off()`) und das Speichern mit `Preferences`. Beides wurde gegen den Quellcode der Bibliothek geprüft.

@@ -1,7 +1,7 @@
 titel: KUNST- UND VERBUNDSTOFFE
 art: lernkarten
 
-# Quelle: Präsentationen "Duroplaste", "Elastomere",
+# Quelle: Präsentationen "Thermoplaste", "Duroplaste", "Elastomere",
 # AB "Fragen zu Verbundstoffen"
 
 === Drei Kunststoffgruppen
@@ -9,6 +9,36 @@ bild: gr.kunststoffe
 Thermoplaste: lange, nicht vernetzte Molekülketten, beim Erwärmen weich und schmelzbar, schweißbar, recycelbar.
 Duroplaste: engmaschig vernetzt, hart, schmelzen nicht.
 Elastomere: weitmaschig vernetzt, gummielastisch.
+
+=== Thermoplaste
+Name: griech. thermos = warm, plastisch = formbar. Thermoplaste werden beim Erwärmen weich und formbar und beim Abkühlen wieder fest. Das lässt sich (theoretisch) beliebig oft wiederholen.
+Hergestellt durch Polymerisation: Viele kleine Moleküle (Monomere, z. B. Styrol) verbinden sich zu langen Ketten (Polymer, z. B. Polystyrol).
+Geliefert meist als Granulat.
+
+=== Thermopl.: Struktur
+bild: gr.thermoplast
+Lange, lineare oder verzweigte Makromoleküle, keine chemische Vernetzung. Die Ketten halten nur durch schwache Kräfte zusammen und können beim Erwärmen aneinander abgleiten.
+Amorph: Ketten liegen völlig ungeordnet wie Watte (z. B. PS, PVC), meist durchsichtig.
+Teilkristallin: zum Teil parallel geordnete Bereiche (Kristallite) zwischen ungeordneten (z. B. PE, PP), fester und zäher.
+
+=== Thermopl.: Erwärmung
+Drei Zustände:
+1. Festzustand: hart bzw. zäh, die Ketten sind fest.
+2. Erweichung: thermoelastisch, gummiartig weich, gut umformbar.
+3. Schmelze: flüssig (thermoplastisch), spritzgießbar, extrudierbar.
+Beim Abkühlen geht es wieder zurück. Bei zu großer Hitze zersetzt sich der Kunststoff.
+
+=== Thermopl.: Vorteile
+Verarbeitung: schweißbar (Kontaktflächen durch Wärme verschmelzen), sehr gut warmumformbar, spritzgießbar (sehr schnelle Massenproduktion), extrudierbar.
+Eigenschaften: häufig hohe Zähigkeit und gute Flexibilität, ausgezeichnete elektrische Isolation, gute Beständigkeit gegen viele Chemikalien.
+Nachteile: geringere Wärmebeständigkeit als Duroplaste, neigen unter Dauerlast zum Kriechen.
+
+=== Thermopl.: Beispiele
+PE und PVC (Polyethylen, Polyvinylchlorid): Rohrsysteme, Folien, Isoliermaterial, Bauprofile, Kabelbinder.
+PP (Polypropylen): Kfz-Innenteile, technische Gehäuse, Scharniere.
+PET (Polyethylenterephthalat): Getränkeflaschen, Lebensmittelverpackungen, Textilfasern.
+PS (Polystyrol): Verpackungen, Styropor.
+Bedeutung: die einzige Kunststoffart, die sich beliebig oft aufschmelzen und recyceln lässt, Rückgrat der Massenkunststoffe und wichtig für die Kreislaufwirtschaft.
 
 === Duroplaste
 Duroplaste (lat. durus = hart) sind sehr stabile, harte Kunststoffe.

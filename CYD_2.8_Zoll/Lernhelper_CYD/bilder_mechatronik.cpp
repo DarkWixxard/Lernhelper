@@ -2756,6 +2756,26 @@ void fv_spritzgiessen(lv_obj_t *f)
 }
 
 
+// Thermoplast: amorph (Knäuel) und teilkristallin (geordnete Bereiche)
+void gr_thermoplast(lv_obj_t *f)
+{
+    // amorph: Zufallsknäuel
+    lv_point_precise_t p[24];
+    static const int8_t dx[24] = { 0, 18, 6, 30, 12, 40, 22, 50, 8, 34, 46, 16, 28, 4, 44, 24, 10, 38, 20, 52, 14, 32, 2, 42 };
+    static const int8_t dy[24] = { 10, 0, 30, 14, 44, 26, 60, 40, 70, 52, 8, 22, 66, 48, 34, 4, 56, 72, 18, 62, 38, 28, 64, 50 };
+    for (int i = 0; i < 24; i++) { p[i].x = 20 + dx[i] * 1.6f; p[i].y = 8 + dy[i] * 1.1f; }
+    linie(f, p, 24, 2);
+    beschriftung(f, "amorph", 40, 92, BLAU);
+    // teilkristallin: Knäuel mit geordneten Bündeln
+    for (int i = 0; i < 24; i++) p[i].x += 140;
+    linie(f, p, 24, 2);
+    umfaerben(f, 1, GRAU);
+    for (int k = 0; k < 5; k++) farblinie(f, { P(176 + k * 6, 20), P(176 + k * 6, 60) }, ROT, 2);
+    for (int k = 0; k < 4; k++) farblinie(f, { P(220, 50 + k * 6), P(262, 50 + k * 6) }, ROT, 2);
+    beschriftung(f, "teilkristallin", 170, 92, ROT);
+}
+
+
 // ------------------------------------------------------------
 // Namen der Bilder
 // ------------------------------------------------------------
@@ -2888,6 +2908,7 @@ extern const BildEintrag BILDER_MECHATRONIK[] =
     { "pn.doppelt", pn_doppelt },
     { "gr.kunststoffe", gr_kunststoffe },
     { "fv.spritzgiessen", fv_spritzgiessen },
+    { "gr.thermoplast", gr_thermoplast },
 };
 
 extern const int ANZAHL_BILDER_MECHATRONIK = ANZAHL_VON(BILDER_MECHATRONIK);

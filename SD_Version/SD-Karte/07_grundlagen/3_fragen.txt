@@ -170,3 +170,27 @@ den Lastpfaden
 
 === Fasern um einen Kern wickeln
 Faserwickeln
+
+# --- Thermoplaste (hinten angefügt) ---
+
+=== thermos, plastisch
+warm, formbar
+
+=== Monomere zu langen Ketten
+Polymerisation
+
+=== Ketten völlig ungeordnet
+amorph
+
+=== Teilweise geordnete Ketten
+teilkristallin
+
+=== Einzige recycelbare Kunststoffart
+Thermoplaste
+
+=== PET
+Getränkeflaschen
+
+=== Drei Zustände Thermoplast
+fest, erweicht, Schmelze
+

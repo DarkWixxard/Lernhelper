@@ -69,6 +69,7 @@ void gr_laufschiene(lv_obj_t *f);
 void gr_pleuel(lv_obj_t *f);
 void gr_spannung_dehnung(lv_obj_t *f);
 void gr_stahlweg(lv_obj_t *f);
+void gr_thermoplast(lv_obj_t *f);
 void gr_werkstoffe(lv_obj_t *f);
 void it_eva(lv_obj_t *f);
 void it_topologien(lv_obj_t *f);
@@ -4571,6 +4572,13 @@ static const Karte K_6_3_fragen[] =
     { "CFK", "kohlenstofffaserverstärkter Kunststoff" },
     { "Fasern ausrichten nach", "den Lastpfaden" },
     { "Fasern um einen Kern wickeln", "Faserwickeln" },
+    { "thermos, plastisch", "warm, formbar" },
+    { "Monomere zu langen Ketten", "Polymerisation" },
+    { "Ketten völlig ungeordnet", "amorph" },
+    { "Teilweise geordnete Ketten", "teilkristallin" },
+    { "Einzige recycelbare Kunststoffart", "Thermoplaste" },
+    { "PET", "Getränkeflaschen" },
+    { "Drei Zustände Thermoplast", "fest, erweicht, Schmelze" },
 };
 static uint16_t R_6_3_fragen[ANZAHL_VON(K_6_3_fragen)];
 static uint8_t  G_6_3_fragen[(ANZAHL_VON(K_6_3_fragen) + 7) / 8];
@@ -5011,6 +5019,55 @@ static const Thema T_6_7_kunststoffe[] =
         "Thermoplaste: lange, nicht vernetzte Molekülketten, beim Erwärmen weich und schmelzbar, schweißbar, recycelbar.\n"
         "Duroplaste: engmaschig vernetzt, hart, schmelzen nicht.\n"
         "Elastomere: weitmaschig vernetzt, gummielastisch.",
+        nullptr
+    },
+    {
+        "Thermoplaste",
+        nullptr,
+        nullptr,
+        "Name: griech. thermos = warm, plastisch = formbar. Thermoplaste werden beim Erwärmen weich und formbar und beim Abkühlen wieder fest. Das lässt sich (theoretisch) beliebig oft wiederholen.\n"
+        "Hergestellt durch Polymerisation: Viele kleine Moleküle (Monomere, z. B. Styrol) verbinden sich zu langen Ketten (Polymer, z. B. Polystyrol).\n"
+        "Geliefert meist als Granulat.",
+        nullptr
+    },
+    {
+        "Thermopl.: Struktur",
+        gr_thermoplast,
+        nullptr,
+        "Lange, lineare oder verzweigte Makromoleküle, keine chemische Vernetzung. Die Ketten halten nur durch schwache Kräfte zusammen und können beim Erwärmen aneinander abgleiten.\n"
+        "Amorph: Ketten liegen völlig ungeordnet wie Watte (z. B. PS, PVC), meist durchsichtig.\n"
+        "Teilkristallin: zum Teil parallel geordnete Bereiche (Kristallite) zwischen ungeordneten (z. B. PE, PP), fester und zäher.",
+        nullptr
+    },
+    {
+        "Thermopl.: Erwärmung",
+        nullptr,
+        nullptr,
+        "Drei Zustände:\n"
+        "1. Festzustand: hart bzw. zäh, die Ketten sind fest.\n"
+        "2. Erweichung: thermoelastisch, gummiartig weich, gut umformbar.\n"
+        "3. Schmelze: flüssig (thermoplastisch), spritzgießbar, extrudierbar.\n"
+        "Beim Abkühlen geht es wieder zurück. Bei zu großer Hitze zersetzt sich der Kunststoff.",
+        nullptr
+    },
+    {
+        "Thermopl.: Vorteile",
+        nullptr,
+        nullptr,
+        "Verarbeitung: schweißbar (Kontaktflächen durch Wärme verschmelzen), sehr gut warmumformbar, spritzgießbar (sehr schnelle Massenproduktion), extrudierbar.\n"
+        "Eigenschaften: häufig hohe Zähigkeit und gute Flexibilität, ausgezeichnete elektrische Isolation, gute Beständigkeit gegen viele Chemikalien.\n"
+        "Nachteile: geringere Wärmebeständigkeit als Duroplaste, neigen unter Dauerlast zum Kriechen.",
+        nullptr
+    },
+    {
+        "Thermopl.: Beispiele",
+        nullptr,
+        nullptr,
+        "PE und PVC (Polyethylen, Polyvinylchlorid): Rohrsysteme, Folien, Isoliermaterial, Bauprofile, Kabelbinder.\n"
+        "PP (Polypropylen): Kfz-Innenteile, technische Gehäuse, Scharniere.\n"
+        "PET (Polyethylenterephthalat): Getränkeflaschen, Lebensmittelverpackungen, Textilfasern.\n"
+        "PS (Polystyrol): Verpackungen, Styropor.\n"
+        "Bedeutung: die einzige Kunststoffart, die sich beliebig oft aufschmelzen und recyceln lässt, Rückgrat der Massenkunststoffe und wichtig für die Kreislaufwirtschaft.",
         nullptr
     },
     {
